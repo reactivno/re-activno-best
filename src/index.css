@@ -2678,6 +2678,640 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 /* ═══════════════════════════════════════════
+   DEVELOPMENT PAGE — Light, clean Liqium-inspired
+   ═══════════════════════════════════════════ */
+
+.dev-page {
+  background: #fafafa;
+  color: #1a1a1a;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Hero ── */
+.dev-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 1.5rem 4rem;
+  overflow: hidden;
+}
+@media (min-width: 768px) { .dev-hero { padding: 10rem 4rem 6rem; } }
+@media (min-width: 1280px) { .dev-hero { padding: 10rem 8rem 6rem; } }
+
+.dev-hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 60% at 70% 30%, hsl(28, 100%, 50%, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 20% 80%, hsl(220, 80%, 60%, 0.05) 0%, transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #f5f5f5 100%);
+  z-index: 0;
+}
+
+.dev-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.dev-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid hsl(28, 100%, 50%, 0.3);
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: hsl(28, 100%, 45%);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.dev-hero-title {
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #0a0a0a;
+  margin-bottom: 1.5rem;
+}
+
+.dev-hero-accent {
+  background: linear-gradient(135deg, hsl(28, 100%, 50%), hsl(35, 100%, 55%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dev-hero-sub {
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  color: #555;
+  line-height: 1.7;
+  max-width: 52rem;
+  margin-bottom: 2.5rem;
+}
+
+.dev-hero-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.dev-hero-bullet {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.05rem;
+  color: #333;
+}
+
+.dev-bullet-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsl(28, 100%, 50%);
+  flex-shrink: 0;
+}
+
+.dev-hero-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.dev-hero-micro {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* ── Buttons ── */
+.dev-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2.5rem;
+  background: hsl(28, 100%, 50%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px hsl(28, 100%, 50%, 0.3);
+  text-decoration: none;
+}
+.dev-btn-primary:hover {
+  box-shadow: 0 8px 40px hsl(28, 100%, 50%, 0.4);
+}
+
+.dev-btn-full { width: 100%; }
+
+.dev-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2.25rem;
+  background: transparent;
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+}
+.dev-btn-outline:hover {
+  border-color: hsl(28, 100%, 50%);
+  color: hsl(28, 100%, 50%);
+}
+
+.dev-btn-outline-light {
+  color: #fff;
+  border-color: hsl(0 0% 100% / 0.3);
+}
+.dev-btn-outline-light:hover {
+  background: hsl(28, 100%, 50%);
+  border-color: hsl(28, 100%, 50%);
+  color: #fff;
+}
+
+/* ── Scroll hint ── */
+.dev-scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #aaa;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.dev-scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, hsl(28, 100%, 50%), transparent);
+}
+
+/* ── Sections ── */
+.dev-section {
+  padding: 6rem 1.5rem;
+}
+@media (min-width: 768px) { .dev-section { padding: 8rem 4rem; } }
+@media (min-width: 1280px) { .dev-section { padding: 10rem 8rem; } }
+
+.dev-section-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.dev-narrow {
+  max-width: 48rem;
+}
+
+.dev-section-alt {
+  background: #f0f0f0;
+}
+
+.dev-section-dark {
+  background: #0a0a0a;
+  color: #fff;
+}
+
+.dev-section-cta {
+  background: #0a0a0a;
+  color: #fff;
+}
+
+.dev-section-tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: hsl(28, 100%, 50%);
+  margin-bottom: 1.5rem;
+}
+
+.dev-section-tag-light {
+  color: hsl(28, 100%, 60%);
+}
+
+.dev-heading {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #0a0a0a;
+  margin-bottom: 1.5rem;
+}
+
+.dev-heading-light {
+  color: #fff;
+}
+
+.dev-heading-accent {
+  background: linear-gradient(135deg, hsl(28, 100%, 50%), hsl(35, 100%, 55%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dev-text-lead {
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  color: #666;
+  line-height: 1.7;
+  max-width: 52rem;
+  margin-bottom: 3rem;
+}
+
+.dev-text-lead-light {
+  color: hsl(0 0% 100% / 0.6);
+}
+
+.dev-center-cta {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+/* ── Approach cards ── */
+.dev-approach-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+@media (min-width: 768px) { .dev-approach-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.dev-approach-card-inner {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 1.5rem;
+  padding: 2.5rem 2rem;
+  height: 100%;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dev-approach-icon {
+  width: 56px;
+  height: 56px;
+  color: hsl(28, 100%, 50%);
+  margin-bottom: 1.5rem;
+}
+
+.dev-approach-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dev-approach-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0a0a0a;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.dev-approach-desc {
+  font-size: 1rem;
+  color: #777;
+  line-height: 1.6;
+}
+
+/* ── Project cards — LARGE ── */
+.dev-projects-list {
+  display: grid;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.dev-project-card {
+  border-radius: 1.5rem;
+  overflow: hidden;
+  cursor: pointer;
+  background: #111;
+}
+
+.dev-project-image-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.dev-project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dev-project-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, hsl(0 0% 0% / 0.85) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem;
+  opacity: 0;
+}
+
+.dev-project-overlay-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dev-project-tag {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  background: hsl(28, 100%, 50%);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 100px;
+  width: fit-content;
+  margin-bottom: 0.25rem;
+}
+
+.dev-project-task {
+  font-size: 1rem;
+  color: hsl(0 0% 100% / 0.8);
+  line-height: 1.5;
+}
+
+.dev-project-result {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: hsl(28, 100%, 55%);
+}
+
+.dev-project-info {
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dev-project-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.dev-project-industry {
+  font-size: 0.9rem;
+  color: hsl(0 0% 100% / 0.5);
+}
+
+/* ── Process steps ── */
+.dev-process-list {
+  display: grid;
+  gap: 0;
+  margin-top: 3rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.dev-process-step {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 2rem;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid #e0e0e0;
+  align-items: start;
+}
+@media (min-width: 768px) {
+  .dev-process-step {
+    grid-template-columns: 120px 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+  }
+}
+
+.dev-process-num {
+  font-size: 3rem;
+  font-weight: 900;
+  color: hsl(28, 100%, 50%, 0.15);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+@media (min-width: 768px) { .dev-process-num { font-size: 4.5rem; } }
+
+.dev-process-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dev-process-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0a0a0a;
+  letter-spacing: -0.02em;
+}
+
+.dev-process-desc {
+  font-size: 1.05rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+.dev-process-result {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: hsl(28, 100%, 50%);
+  margin-top: 0.25rem;
+}
+
+/* ── Results grid ── */
+.dev-results-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+@media (min-width: 768px) { .dev-results-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.dev-result-card {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 1.5rem;
+  padding: 2.5rem 2rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dev-result-emoji {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+.dev-result-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0a0a0a;
+  margin-bottom: 0.5rem;
+}
+
+.dev-result-desc {
+  font-size: 1rem;
+  color: #777;
+  line-height: 1.6;
+}
+
+/* ── Trust grid ── */
+.dev-trust-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+@media (min-width: 768px) { .dev-trust-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.dev-trust-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  transition: all 0.35s ease;
+}
+
+.dev-trust-num {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: hsl(28, 100%, 50%, 0.12);
+  line-height: 1;
+  margin-bottom: 1rem;
+  letter-spacing: -0.05em;
+}
+
+.dev-trust-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0a0a0a;
+  margin-bottom: 0.5rem;
+}
+
+.dev-trust-desc {
+  font-size: 0.95rem;
+  color: #777;
+  line-height: 1.6;
+}
+
+/* ── FAQ ── */
+.dev-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dev-faq-item {
+  background: #fff;
+  border: 1px solid #eee !important;
+  border-radius: 1rem !important;
+  overflow: hidden;
+}
+
+.dev-faq-trigger {
+  padding: 1.25rem 1.5rem !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: #1a1a1a !important;
+}
+.dev-faq-trigger:hover {
+  text-decoration: none !important;
+  color: hsl(28, 100%, 50%) !important;
+}
+
+.dev-faq-content {
+  padding: 0 1.5rem 1.25rem !important;
+  color: #666;
+  line-height: 1.7;
+}
+
+/* ── CTA form ── */
+.dev-cta-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 28rem;
+  margin: 0 auto;
+  margin-top: 2rem;
+}
+
+.dev-input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: hsl(0 0% 100% / 0.08);
+  border: 1px solid hsl(0 0% 100% / 0.15);
+  border-radius: 0.75rem;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.dev-input::placeholder {
+  color: hsl(0 0% 100% / 0.4);
+}
+.dev-input:focus {
+  border-color: hsl(28, 100%, 50%);
+}
+
+.dev-form-success {
+  text-align: center;
+  padding: 1rem;
+  color: hsl(28, 100%, 55%);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.dev-cta-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+.dev-cta-contacts a,
+.dev-cta-contacts span {
+  font-size: 0.9rem;
+  color: hsl(0 0% 100% / 0.5);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.dev-cta-contacts a:hover {
+  color: hsl(28, 100%, 55%);
+}
+
+/* ── Parallax image ── */
+.dev-parallax-wrap {
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.dev-parallax-img {
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════
    TAILWIND LAYERS (for shadcn compatibility)
    ═══════════════════════════════════════════ */
 
