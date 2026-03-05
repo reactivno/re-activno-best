@@ -427,16 +427,34 @@ const DevelopmentPage = () => {
 
             <div className="dev-results-grid">
               {[
-                { title: "Прозрачность и аналитика", desc: "Все, что мы делаем, мы отслеживаем и измеряем. Вы видите результат в цифрах.", icon: "📊" },
-                { title: "Техническая готовность", desc: "Оптимизируем сайт для быстрого функционирования и хорошей индексации.", icon: "⚡" },
-                { title: "Конверсия", desc: "Продуманный дизайн и оптимизированные страницы с фокусом на конверсию.", icon: "🎯" },
+                {
+                  title: "Прозрачность и аналитика",
+                  desc: "Все, что мы делаем, мы отслеживаем и измеряем. Вы видите результат в цифрах.",
+                  icon: (
+                    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="30" width="4" height="6" rx="1" fill="hsl(28,100%,50%)" opacity="0.4"/><rect x="21" y="24" width="4" height="12" rx="1" fill="hsl(28,100%,50%)" opacity="0.6"/><rect x="28" y="16" width="4" height="20" rx="1" fill="hsl(28,100%,50%)" opacity="0.8"/></svg>
+                  ),
+                },
+                {
+                  title: "Техническая готовность",
+                  desc: "Оптимизируем сайт для быстрого функционирования и хорошей индексации.",
+                  icon: (
+                    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="24" r="8" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M24 12V16M24 32V36M12 24H16M32 24H36" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                  ),
+                },
+                {
+                  title: "Конверсия",
+                  desc: "Продуманный дизайн и оптимизированные страницы с фокусом на конверсию.",
+                  icon: (
+                    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M14 34L20 26L26 30L34 16" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="34" cy="16" r="2.5" fill="hsl(28,100%,50%)"/></svg>
+                  ),
+                },
               ].map((d, i) => (
                 <FadeIn key={i} delay={i * 0.1}>
                   <motion.div
                     className="dev-result-card"
-                    whileHover={{ y: -6, boxShadow: "0 24px 48px rgba(0,0,0,0.08)" }}
+                    whileHover={{ y: -6, boxShadow: "0 24px 48px hsl(230, 75%, 5%, 0.4)" }}
                   >
-                    <span className="dev-result-emoji">{d.icon}</span>
+                    <div className="dev-approach-icon">{d.icon}</div>
                     <h3 className="dev-result-title">{d.title}</h3>
                     <p className="dev-result-desc">{d.desc}</p>
                   </motion.div>
