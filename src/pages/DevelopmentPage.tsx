@@ -428,10 +428,13 @@ const DevelopmentPage = () => {
               </p>
             </FadeIn>
 
-            <div className="dev-process-list">
-              {processSteps.map((step, i) => (
-                <ProcessStep key={i} step={step} index={i} />
-              ))}
+            <div className="roadmap-wrapper" style={{ marginTop: "2.5rem" }}>
+              <ScrollDrawnLine />
+              <div className="roadmap-steps-list">
+                {processSteps.map((step, i) => (
+                  <RoadmapStep key={i} step={step} index={i} />
+                ))}
+              </div>
             </div>
           </div>
         </section>
