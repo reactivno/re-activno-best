@@ -498,24 +498,24 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Every other glass-card gets orange fill on hover */
-.glass-card.card-padding:nth-child(even):hover,
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover,
 .icon-card:nth-child(even):hover {
   background: hsl(var(--primary));
   border-color: hsl(var(--primary));
   box-shadow: 0 20px 50px hsl(28, 100%, 50%, 0.25), 0 4px 16px hsl(230, 75%, 5%, 0.2);
 }
 
-.glass-card.card-padding:nth-child(even):hover .cause-title,
-.glass-card.card-padding:nth-child(even):hover .text-body,
-.glass-card.card-padding:nth-child(even):hover .cause-desc,
-.glass-card.card-padding:nth-child(even):hover .cause-number,
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover .cause-title,
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover .text-body,
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover .cause-desc,
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover .cause-number,
 .icon-card:nth-child(even):hover .icon-card-title,
 .icon-card:nth-child(even):hover .icon-card-desc {
   color: hsl(var(--primary-foreground));
 }
 
-.glass-card.card-padding:nth-child(even):hover .branded-check-icon circle,
-.glass-card.card-padding:nth-child(even):hover .branded-check-icon path {
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover .branded-check-icon circle,
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover .branded-check-icon path {
   stroke: hsl(var(--primary-foreground));
 }
 
@@ -546,7 +546,7 @@ h1, h2, h3, h4, h5, h6 {
   opacity: 1;
 }
 
-.glass-card.card-padding:nth-child(even):hover::before {
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover::before {
   background: linear-gradient(135deg, hsl(0 0% 100% / 0) 0%, hsl(0 0% 100% / 0.08) 100%);
   opacity: 1;
 }
