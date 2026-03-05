@@ -514,8 +514,8 @@ h1, h2, h3, h4, h5, h6 {
   color: hsl(var(--primary-foreground));
 }
 
-.glass-card.card-padding:nth-child(even):hover .branded-check-icon circle,
-.glass-card.card-padding:nth-child(even):hover .branded-check-icon path {
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover .branded-check-icon circle,
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover .branded-check-icon path {
   stroke: hsl(var(--primary-foreground));
 }
 
