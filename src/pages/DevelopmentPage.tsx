@@ -262,7 +262,7 @@ const DevelopmentPage = () => {
 
             <motion.div
               className="hero-features-grid"
-              style={{ gridTemplateColumns: "repeat(2, 1fr)", marginBottom: "2rem" }}
+              style={{ marginBottom: "2rem" }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.7 }}
