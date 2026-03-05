@@ -1,58 +1,14 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { AnimatedSection, StaggerChildren, StaggerItem } from "@/components/AnimatedSection";
-import { GlowOrb, FloatingParticles } from "@/components/LightEffects";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-
-/* ─── SVG Icons ─── */
-
-const CheckSvg = () => (
-  <svg viewBox="0 0 24 24" fill="none" className="branded-check-icon">
-    <circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/>
-    <path d="M8 12L11 15L16 9" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
-
-const uniqueIcons = [
-  // SEO from day 1
-  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M14 34L20 26L26 30L34 16" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="34" cy="16" r="2.5" fill="hsl(28,100%,50%)"/><line x1="14" y1="14" x2="14" y2="36" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/><line x1="14" y1="36" x2="36" y2="36" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
-  // Scalable
-  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="14" width="20" height="20" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M14 22H34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M22 14V34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
-  // User-centric
-  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="20" r="6" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M14 36C14 30 18 26 24 26C30 26 34 30 34 36" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
-];
-
-const approachIcons = [
-  // Discovery
-  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="4 3"/><circle cx="24" cy="24" r="6" stroke="hsl(28,100%,50%)" strokeWidth="2"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
-  // Prototype
-  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="16" y="14" width="16" height="20" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="20" x2="28" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.5"/><line x1="20" y1="24" x2="28" y2="24" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.5"/><line x1="20" y1="28" x2="25" y2="28" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.5"/></svg>,
-  // Design
-  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M16 32L24 16L32 32" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><line x1="19" y1="26" x2="29" y2="26" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
-  // Launch
-  <svg key="3" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M24 12V24L32 28" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
-];
-
-const deliverableIcons = [
-  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="30" width="4" height="6" rx="1" fill="hsl(28,100%,50%)" opacity="0.4"/><rect x="21" y="24" width="4" height="12" rx="1" fill="hsl(28,100%,50%)" opacity="0.6"/><rect x="28" y="16" width="4" height="20" rx="1" fill="hsl(28,100%,50%)" opacity="0.8"/></svg>,
-  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="24" r="8" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M24 12V16M24 32V36M12 24H16M32 24H36" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
-  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M14 34L20 26L26 30L34 16" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="34" cy="16" r="2.5" fill="hsl(28,100%,50%)"/></svg>,
-];
-
-const trustIcons = [
-  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M14 34L20 26L26 30L34 16" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="34" cy="16" r="2.5" fill="hsl(28,100%,50%)"/><line x1="14" y1="14" x2="14" y2="36" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/><line x1="14" y1="36" x2="36" y2="36" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
-  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="14" width="20" height="20" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="14" y1="20" x2="34" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="28" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="28" r="1.5" fill="hsl(28,100%,50%)"/></svg>,
-  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="4 3"/><circle cx="24" cy="24" r="6" stroke="hsl(28,100%,50%)" strokeWidth="2"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
-  <svg key="3" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="18" cy="18" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="30" cy="18" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="32" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="21" y1="20" x2="27" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="21" x2="22" y2="29" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="28" y1="21" x2="26" y2="29" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
-];
 
 /* ─── Data ─── */
 
@@ -61,21 +17,6 @@ const navAnchors = [
   { href: "#projects", label: "Проекты" },
   { href: "#process", label: "Процесс" },
   { href: "#faq", label: "FAQ" },
-];
-
-const uniqueApproach = [
-  {
-    title: "SEO-оптимизация с нуля",
-    desc: "Делаем сайт видимым для поисковиков с первых дней. Структура, скорость, семантика — всё закладывается на этапе разработки.",
-  },
-  {
-    title: "Гибкость и масштабируемость",
-    desc: "Учитываем дальнейший рост и изменения в бизнесе. Архитектура сайта готова к расширению каталога, новых разделов и интеграций.",
-  },
-  {
-    title: "UX и дизайн для пользователя",
-    desc: "Разрабатываем сайты, которые понравятся не только вам, но и вашим клиентам. Каждый элемент работает на конверсию.",
-  },
 ];
 
 const projects = [
@@ -102,40 +43,31 @@ const projects = [
   },
 ];
 
-const approachSteps = [
+const processSteps = [
   {
+    num: "01",
     title: "Диагностика и ТЗ",
     desc: "Понимаем ваш бизнес, его цели и задачи. Анализируем конкурентов, целевую аудиторию и текущий сайт.",
     result: "Чёткое понимание задач и документированное ТЗ.",
   },
   {
+    num: "02",
     title: "Проектирование",
     desc: "Создаём макеты, разрабатываем структуру, проектируем взаимодействие. Прототипируем ключевые сценарии пользователя.",
     result: "Готовый прототип, согласованный с вами.",
   },
   {
+    num: "03",
     title: "Дизайн и разработка",
     desc: "Превращаем идеи в реальность: создаём уникальный дизайн, верстаем и программируем с учётом SEO и скорости.",
     result: "Готовый к запуску сайт с уникальным дизайном.",
   },
   {
+    num: "04",
     title: "Запуск и оптимизация",
     desc: "Публикуем сайт, подключаем аналитику, настраиваем цели. Постоянно оптимизируем для лучшего результата.",
     result: "Работающий сайт, который приносит заявки.",
   },
-];
-
-const deliverables = [
-  { title: "Прозрачность и аналитика", desc: "Все, что мы делаем, мы отслеживаем и измеряем. Вы видите результат в цифрах." },
-  { title: "Техническая готовность", desc: "Оптимизируем сайт для быстрого функционирования и хорошей индексации поисковыми системами." },
-  { title: "Конверсия", desc: "Продуманный дизайн и оптимизированные страницы с фокусом на превращение посетителей в клиентов." },
-];
-
-const trustReasons = [
-  { title: "Полный цикл разработки", desc: "От концепции до запуска и поддержки — всё в одних руках." },
-  { title: "Сайт под бизнес-задачи", desc: "Не просто красивый дизайн, а инструмент для роста продаж." },
-  { title: "SEO и конверсия с первого дня", desc: "Закладываем фундамент для продвижения ещё на этапе разработки." },
-  { title: "Прозрачный процесс", desc: "Вы видите каждый этап, согласовываете решения и контролируете результат." },
 ];
 
 const faqData = [
@@ -146,88 +78,98 @@ const faqData = [
   { q: "Какие дополнительные услуги вы предоставляете?", a: "SEO-продвижение, контекстная реклама, техническая поддержка сайта, интеграции с CRM и 1С." },
 ];
 
-/* ─── Roadmap helpers ─── */
+/* ─── Animated helpers ─── */
 
-function ScrollDrawnLine() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start center", "end center"] });
-  const pathLength = useTransform(scrollYProgress, [0, 1], [0, 1]);
+function FadeIn({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
   return (
-    <div ref={containerRef} className="roadmap-scroll-line-container">
-      <svg className="roadmap-scroll-svg" preserveAspectRatio="none" viewBox="0 0 4 100" fill="none">
-        <line x1="2" y1="0" x2="2" y2="100" stroke="hsl(28,100%,50%)" strokeWidth="0.5" opacity="0.15" />
-        <motion.line x1="2" y1="0" x2="2" y2="100" stroke="hsl(28,100%,50%)" strokeWidth="1.5" style={{ pathLength }} strokeLinecap="round" />
-      </svg>
-      <motion.div className="roadmap-scroll-dot" style={{ top: useTransform(scrollYProgress, [0, 1], ["0%", "100%"]) }} />
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 60 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function ParallaxImage({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+  return (
+    <div ref={ref} className={`dev-parallax-wrap ${className}`}>
+      <motion.img src={src} alt={alt} loading="lazy" style={{ y }} className="dev-parallax-img" />
     </div>
   );
 }
 
-function RoadmapStep({ step, index }: { step: typeof approachSteps[0]; index: number }) {
+/* ─── Process step with scroll line ─── */
+
+function ProcessStep({ step, index }: { step: typeof processSteps[0]; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const isInView = useInView(ref, { once: true, margin: "-60px" });
   return (
-    <motion.div ref={ref} initial={{ opacity: 0, x: -30 }} animate={isInView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.6, delay: index * 0.12 }} className="roadmap-step">
-      <div className="roadmap-rail">
-        <motion.div className="roadmap-circle" initial={{ scale: 0 }} animate={isInView ? { scale: 1 } : {}} transition={{ duration: 0.4, delay: index * 0.12 + 0.1, type: "spring" }}>
-          <div className="roadmap-step-icon">{approachIcons[index]}</div>
-        </motion.div>
-      </div>
-      <div className="roadmap-content">
-        <div className="glass-card card-padding">
-          <div className="roadmap-step-number">0{index + 1}</div>
-          <h3 className="roadmap-card-title">{step.title}</h3>
-          <p className="roadmap-card-desc">{step.desc}</p>
-          <p className="roadmap-card-result">↳ {step.result}</p>
-        </div>
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40 }}
+      animate={isInView ? { opacity: 1, x: 0 } : {}}
+      transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+      className="dev-process-step"
+    >
+      <div className="dev-process-num">{step.num}</div>
+      <div className="dev-process-body">
+        <h3 className="dev-process-title">{step.title}</h3>
+        <p className="dev-process-desc">{step.desc}</p>
+        <p className="dev-process-result">→ {step.result}</p>
       </div>
     </motion.div>
   );
 }
 
-/* ─── Project Card ─── */
+/* ─── Full-screen project card ─── */
 
-function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+function FullProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
+  const [hovered, setHovered] = useState(false);
   return (
-    <motion.div ref={ref} initial={{ opacity: 0, y: 40 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: index * 0.12 }} className="glass-card overflow-hidden">
-      <div className="relative aspect-video overflow-hidden">
-        <img
-          src={project.image}
-          alt={project.name}
-          className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-          loading="lazy"
-        />
-        <div className="absolute top-4 left-4">
-          <span className="text-xs px-3 py-1.5 rounded-full" style={{ background: "hsl(var(--primary) / 0.9)", color: "hsl(var(--primary-foreground))" }}>{project.industry}</span>
+    <FadeIn delay={index * 0.1}>
+      <motion.div
+        className="dev-project-card"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
+        <div className="dev-project-image-wrap">
+          <motion.img
+            src={project.image}
+            alt={project.name}
+            loading="lazy"
+            animate={{ scale: hovered ? 1.05 : 1 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="dev-project-image"
+          />
+          <motion.div
+            className="dev-project-overlay"
+            animate={{ opacity: hovered ? 1 : 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <div className="dev-project-overlay-content">
+              <span className="dev-project-tag">{project.industry}</span>
+              <p className="dev-project-task">{project.task}</p>
+              <p className="dev-project-result">{project.result}</p>
+            </div>
+          </motion.div>
         </div>
-      </div>
-      <div className="card-padding">
-        <h3 className="text-xl font-bold mb-2" style={{ color: "hsl(var(--foreground))" }}>{project.name}</h3>
-        <p className="text-body text-muted mb-3">{project.task}</p>
-        <div className="flex items-start gap-2">
-          <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 shrink-0 mt-0.5"><path d="M14 34L20 26L26 30L34 16" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 12L11 15L16 9" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-          <p className="text-sm font-medium gradient-text">{project.result}</p>
+        <div className="dev-project-info">
+          <h3 className="dev-project-name">{project.name}</h3>
+          <span className="dev-project-industry">{project.industry}</span>
         </div>
-      </div>
-    </motion.div>
+      </motion.div>
+    </FadeIn>
   );
 }
-
-/* ─── Hero bullets ─── */
-
-const heroBullets = [
-  "Ведём проект от концепции до готового продукта",
-  "Уникальный дизайн, который выделяет на рынке",
-  "Разработка под SEO и конверсии",
-];
-
-const heroBulletIcons = [
-  <svg key="0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 16L12 8L16 16" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><line x1="9.5" y1="13" x2="14.5" y2="13" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
-  <svg key="1" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M7 17L10 10L14 14L17 7" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="17" cy="7" r="1.5" fill="hsl(28,100%,50%)"/></svg>,
-  <svg key="2" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><rect x="8" y="8" width="8" height="8" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="12" cy="12" r="2" fill="hsl(28,100%,50%)"/></svg>,
-];
 
 /* ─── Component ─── */
 
@@ -238,7 +180,7 @@ const DevelopmentPage = () => {
   useEffect(() => {
     document.title = "Веб-разработка, которая растит бизнес | Re:activno";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Проектируем и разрабатываем сайты, которые обеспечивают рост продаж. Корпоративные сайты, интернет-магазины, landing pages.");
+    if (meta) meta.setAttribute("content", "Проектируем и разрабатываем сайты, которые обеспечивают рост продаж.");
   }, []);
 
   const scrollTo = (id: string) => {
@@ -254,312 +196,402 @@ const DevelopmentPage = () => {
   };
 
   return (
-    <div className="page-wrapper">
+    <div className="dev-page">
       <SiteHeader variant="seo" navLinks={navAnchors} onCtaClick={() => scrollTo("cta-final")} />
 
       <main>
-        {/* ── 1. Hero ── */}
-        <section className="seo-hero section-padding section-relative" id="hero">
-          <GlowOrb color="28 100% 50%" size={800} position="center-right" />
-          <div className="section-inner">
-            <AnimatedSection>
-              <div className="section-label">
-                <div className="section-label-line" />
-                <span className="section-label-text">Веб-разработка</span>
-              </div>
-            </AnimatedSection>
-            <AnimatedSection>
-              <h1 className="seo-hero-title">
-                Веб-разработка, которая <span className="gradient-text">растит бизнес</span>
-              </h1>
-            </AnimatedSection>
-            <AnimatedSection delay={0.1}>
-              <p className="text-sub" style={{ marginBottom: "2rem", maxWidth: "52rem" }}>
-                Проектируем и разрабатываем сайты, которые обеспечивают рост продаж.
-                Наша цель — создавать платформы, которые работают на бизнес.
+        {/* ═══ 1. HERO ═══ */}
+        <section className="dev-hero" id="hero">
+          {/* Animated gradient background */}
+          <div className="dev-hero-gradient" />
+
+          <div className="dev-hero-inner">
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="dev-hero-tag"
+            >
+              <span>Веб-разработка</span>
+            </motion.div>
+
+            <motion.h1
+              className="dev-hero-title"
+              initial={{ opacity: 0, y: 60 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
+              Веб-разработка,
+              <br />
+              которая <span className="dev-hero-accent">растит бизнес</span>
+            </motion.h1>
+
+            <motion.p
+              className="dev-hero-sub"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.55 }}
+            >
+              Проектируем и разрабатываем сайты, которые обеспечивают рост продаж.
+              <br className="hidden md:block" />
+              Наша цель — создавать платформы, которые работают на бизнес.
+            </motion.p>
+
+            <motion.div
+              className="dev-hero-bullets"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.7 }}
+            >
+              {[
+                "Ведём проект от концепции до готового продукта",
+                "Используем уникальные подходы в дизайне",
+                "Разработка под SEO и конверсии",
+                "Быстрая отдача с первых месяцев",
+              ].map((b, i) => (
+                <div key={i} className="dev-hero-bullet">
+                  <div className="dev-bullet-dot" />
+                  <span>{b}</span>
+                </div>
+              ))}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.9 }}
+              className="dev-hero-cta-wrap"
+            >
+              <motion.button
+                onClick={() => scrollTo("cta-final")}
+                className="dev-btn-primary"
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                Заказать консультацию по разработке сайта
+              </motion.button>
+              <p className="dev-hero-micro">Давайте обсудим, как сайт может приносить вам клиентов.</p>
+            </motion.div>
+          </div>
+
+          <motion.div
+            className="dev-scroll-hint"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.5 }}
+          >
+            <span>scroll</span>
+            <motion.div
+              className="dev-scroll-line"
+              animate={{ y: [0, 12, 0] }}
+              transition={{ repeat: Infinity, duration: 2.5 }}
+            />
+          </motion.div>
+        </section>
+
+        {/* ═══ 2. UNIQUE APPROACH ═══ */}
+        <section className="dev-section" id="approach">
+          <div className="dev-section-inner">
+            <FadeIn>
+              <p className="dev-section-tag">Наш подход</p>
+              <h2 className="dev-heading">
+                Мы не просто разрабатываем сайты —<br />
+                <span className="dev-heading-accent">мы создаём платформы для бизнеса</span>
+              </h2>
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <p className="dev-text-lead">
+                Мы понимаем, что сайт — это не просто «витрина», это инструмент,
+                который должен работать на ваш бизнес. Мы создаём платформы с оптимизированной
+                архитектурой, способной увеличивать конверсию и быть гибкой для роста.
               </p>
-            </AnimatedSection>
-            <AnimatedSection delay={0.2}>
-              <div className="hero-features-grid" style={{ marginBottom: "2rem" }}>
-                {heroBullets.map((b, i) => (
-                  <motion.div key={i} className="hero-feature-card" whileHover={{ y: -4, borderColor: "hsl(28, 100%, 50%)" }}>
-                    <span className="hero-feature-icon-svg">{heroBulletIcons[i]}</span>
-                    <p className="hero-feature-text">{b}</p>
+            </FadeIn>
+
+            <div className="dev-approach-grid">
+              {[
+                {
+                  title: "SEO-оптимизация с нуля",
+                  desc: "Делаем сайт видимым для поисковиков с первых дней.",
+                  icon: (
+                    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" strokeWidth="1.5" /><path d="M14 34L20 26L26 30L34 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><circle cx="34" cy="16" r="2.5" fill="currentColor"/></svg>
+                  ),
+                },
+                {
+                  title: "Гибкость и масштабируемость",
+                  desc: "Учитываем дальнейший рост и изменения в бизнесе.",
+                  icon: (
+                    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" strokeWidth="1.5" /><rect x="14" y="14" width="20" height="20" rx="3" stroke="currentColor" strokeWidth="1.5"/><path d="M14 22H34M22 14V34" stroke="currentColor" strokeWidth="1.5"/></svg>
+                  ),
+                },
+                {
+                  title: "UX-дизайн для пользователя",
+                  desc: "Разрабатываем сайты, которые понравятся вашим клиентам.",
+                  icon: (
+                    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" strokeWidth="1.5" /><circle cx="24" cy="20" r="6" stroke="currentColor" strokeWidth="1.5"/><path d="M14 36C14 30 18 26 24 26C30 26 34 30 34 36" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                  ),
+                },
+              ].map((item, i) => (
+                <FadeIn key={i} delay={i * 0.12} className="dev-approach-card">
+                  <motion.div
+                    className="dev-approach-card-inner"
+                    whileHover={{ y: -8, boxShadow: "0 30px 60px rgba(0,0,0,0.12)" }}
+                    transition={{ duration: 0.4 }}
+                  >
+                    <div className="dev-approach-icon">{item.icon}</div>
+                    <h3 className="dev-approach-title">{item.title}</h3>
+                    <p className="dev-approach-desc">{item.desc}</p>
                   </motion.div>
-                ))}
-              </div>
-            </AnimatedSection>
-            <AnimatedSection delay={0.25}>
-              <p className="text-body text-muted" style={{ marginBottom: "1.5rem" }}>
-                • Быстрая отдача на вложения с первых месяцев работы
-              </p>
-            </AnimatedSection>
-            <AnimatedSection delay={0.3}>
-              <div className="hero-cta-group">
-                <motion.button onClick={() => scrollTo("cta-final")} className="btn-primary" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                  Заказать консультацию по разработке <span className="animate-bounce-arrow">→</span>
-                </motion.button>
-                <p className="text-muted" style={{ fontSize: "0.9rem", lineHeight: 1.7, maxWidth: "28rem" }}>
-                  Давайте обсудим, как сайт может приносить вам клиентов.
-                </p>
-              </div>
-            </AnimatedSection>
-          </div>
-        </section>
-
-        {/* ── 2. Почему наш подход уникален ── */}
-        <section className="section-padding section-alt-bg section-relative" id="approach">
-          <GlowOrb color="230 70% 50%" size={600} position="top-right" />
-          <div className="section-inner">
-            <AnimatedSection>
-              <div className="section-label">
-                <div className="section-label-line" />
-                <span className="section-label-text">Наш подход</span>
-              </div>
-            </AnimatedSection>
-            <AnimatedSection>
-              <h2 className="heading-lg">Мы не просто разрабатываем сайты — <span className="gradient-text">мы создаём платформы для бизнеса</span></h2>
-              <p className="text-sub" style={{ marginBottom: "2.5rem" }}>
-                Мы понимаем, что сайт — это не просто «витрина», это инструмент, который должен работать на ваш бизнес. 
-                Мы создаём платформы с оптимизированной архитектурой, способной увеличивать конверсию и быть гибкой для роста.
-              </p>
-            </AnimatedSection>
-            <StaggerChildren className="grid-3col">
-              {uniqueApproach.map((item, i) => (
-                <StaggerItem key={i}>
-                  <div className="icon-card">
-                    <div className="problem-icon-svg">{uniqueIcons[i]}</div>
-                    <h3 className="icon-card-title">{item.title}</h3>
-                    <p className="icon-card-desc">{item.desc}</p>
-                  </div>
-                </StaggerItem>
+                </FadeIn>
               ))}
-            </StaggerChildren>
-            <AnimatedSection delay={0.3}>
-              <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
-                <motion.button onClick={() => scrollTo("cta-final")} className="btn-primary" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                  Узнать больше о нашем подходе <span className="animate-bounce-arrow">→</span>
+            </div>
+
+            <FadeIn delay={0.3}>
+              <div className="dev-center-cta">
+                <motion.button
+                  onClick={() => scrollTo("cta-final")}
+                  className="dev-btn-outline"
+                  whileHover={{ scale: 1.03, backgroundColor: "hsl(28, 100%, 50%)", color: "#fff", borderColor: "hsl(28, 100%, 50%)" }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  Узнать больше о нашем подходе
                 </motion.button>
-                <p className="text-muted" style={{ fontSize: "0.85rem", marginTop: "0.75rem" }}>Готовы поговорить о том, как наш подход может помочь вам?</p>
               </div>
-            </AnimatedSection>
+            </FadeIn>
           </div>
         </section>
 
-        {/* ── 3. Наши проекты ── */}
-        <section className="section-padding section-relative" id="projects">
-          <GlowOrb color="28 100% 50%" size={600} position="center-left" />
-          <div className="section-inner">
-            <AnimatedSection>
-              <div className="section-label">
-                <div className="section-label-line" />
-                <span className="section-label-text">Проекты</span>
-              </div>
-            </AnimatedSection>
-            <AnimatedSection>
-              <h2 className="heading-lg">Сайт — это не просто картинка, а <span className="gradient-text">инструмент продаж</span></h2>
-              <p className="text-sub" style={{ marginBottom: "2.5rem" }}>
-                Мы гордимся каждым проектом, который разрабатываем. Каждый сайт делает бизнес наших клиентов успешнее.
+        {/* ═══ 3. PROJECTS — LARGE VISUAL ═══ */}
+        <section className="dev-section dev-section-dark" id="projects">
+          <div className="dev-section-inner">
+            <FadeIn>
+              <p className="dev-section-tag dev-section-tag-light">Проекты</p>
+              <h2 className="dev-heading dev-heading-light">
+                Сайт — это не просто картинка,<br />
+                а <span className="dev-heading-accent">инструмент продаж</span>
+              </h2>
+              <p className="dev-text-lead dev-text-lead-light">
+                Наши работы говорят сами за себя.
               </p>
-            </AnimatedSection>
-            <StaggerChildren className="grid-3col">
+            </FadeIn>
+
+            <div className="dev-projects-list">
               {projects.map((p, i) => (
-                <StaggerItem key={i}>
-                  <ProjectCard project={p} index={i} />
-                </StaggerItem>
+                <FullProjectCard key={i} project={p} index={i} />
               ))}
-            </StaggerChildren>
-            <AnimatedSection delay={0.3}>
-              <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
-                <Link to="/cases" className="btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", textDecoration: "none" }}>
-                  Посмотреть все проекты <span className="animate-bounce-arrow">→</span>
+            </div>
+
+            <FadeIn delay={0.2}>
+              <div className="dev-center-cta">
+                <Link to="/cases" className="dev-btn-outline dev-btn-outline-light">
+                  Посмотреть все проекты →
                 </Link>
-                <p className="text-muted" style={{ fontSize: "0.85rem", marginTop: "0.75rem" }}>Нажмите, чтобы увидеть все кейсы и узнать, что мы делаем.</p>
               </div>
-            </AnimatedSection>
+            </FadeIn>
           </div>
         </section>
 
-        {/* ── 4. Как мы работаем (Roadmap) ── */}
-        <section className="section-padding section-alt-bg section-relative" id="process">
-          <GlowOrb color="28 100% 50%" size={600} position="center-right" />
-          <div className="section-inner">
-            <AnimatedSection>
-              <div className="section-label">
-                <div className="section-label-line" />
-                <span className="section-label-text">Процесс</span>
-              </div>
-            </AnimatedSection>
-            <AnimatedSection>
-              <h2 className="heading-lg">Наш процесс <span className="gradient-text">разработки сайта</span></h2>
-              <p className="text-sub" style={{ marginBottom: "2.5rem" }}>
-                Мы следуем отработанному процессу, который помогает не только создать сайт, но и сделать его эффективным инструментом продаж.
+        {/* ═══ 4. HOW WE WORK ═══ */}
+        <section className="dev-section" id="process">
+          <div className="dev-section-inner">
+            <FadeIn>
+              <p className="dev-section-tag">Процесс</p>
+              <h2 className="dev-heading">
+                Наш процесс<br />
+                <span className="dev-heading-accent">разработки сайта</span>
+              </h2>
+              <p className="dev-text-lead">
+                Мы следуем отработанному процессу, который помогает не только создать сайт,
+                но и сделать его эффективным инструментом продаж.
               </p>
-            </AnimatedSection>
-            <div className="roadmap-wrapper" style={{ marginTop: "2.5rem" }}>
-              <ScrollDrawnLine />
-              <div className="roadmap-steps-list">
-                {approachSteps.map((step, i) => (
-                  <RoadmapStep key={i} step={step} index={i} />
-                ))}
-              </div>
+            </FadeIn>
+
+            <div className="dev-process-list">
+              {processSteps.map((step, i) => (
+                <ProcessStep key={i} step={step} index={i} />
+              ))}
             </div>
           </div>
         </section>
 
-        {/* ── 5. Что вы получите ── */}
-        <section className="section-padding section-relative">
-          <GlowOrb color="230 70% 50%" size={500} position="center-left" />
-          <div className="section-inner">
-            <AnimatedSection>
-              <div className="section-label">
-                <div className="section-label-line" />
-                <span className="section-label-text">Результат</span>
-              </div>
-            </AnimatedSection>
-            <AnimatedSection>
-              <h2 className="heading-lg">Сайт, который работает <span className="gradient-text">на ваш бизнес</span></h2>
-              <p className="text-sub" style={{ marginBottom: "2rem" }}>Наши сайты — это системы для роста.</p>
-            </AnimatedSection>
-            <StaggerChildren className="grid-3col">
-              {deliverables.map((d, i) => (
-                <StaggerItem key={i}>
-                  <div className="icon-card">
-                    <div className="problem-icon-svg">{deliverableIcons[i]}</div>
-                    <h3 className="icon-card-title">{d.title}</h3>
-                    <p className="icon-card-desc">{d.desc}</p>
-                  </div>
-                </StaggerItem>
+        {/* ═══ 5. WHAT YOU GET ═══ */}
+        <section className="dev-section dev-section-alt">
+          <div className="dev-section-inner">
+            <FadeIn>
+              <p className="dev-section-tag">Результат</p>
+              <h2 className="dev-heading">
+                Сайт, который работает<br />
+                <span className="dev-heading-accent">на ваш бизнес</span>
+              </h2>
+              <p className="dev-text-lead">Наши сайты — это системы для роста.</p>
+            </FadeIn>
+
+            <div className="dev-results-grid">
+              {[
+                { title: "Прозрачность и аналитика", desc: "Все, что мы делаем, мы отслеживаем и измеряем. Вы видите результат в цифрах.", icon: "📊" },
+                { title: "Техническая готовность", desc: "Оптимизируем сайт для быстрого функционирования и хорошей индексации.", icon: "⚡" },
+                { title: "Конверсия", desc: "Продуманный дизайн и оптимизированные страницы с фокусом на конверсию.", icon: "🎯" },
+              ].map((d, i) => (
+                <FadeIn key={i} delay={i * 0.1}>
+                  <motion.div
+                    className="dev-result-card"
+                    whileHover={{ y: -6, boxShadow: "0 24px 48px rgba(0,0,0,0.08)" }}
+                  >
+                    <span className="dev-result-emoji">{d.icon}</span>
+                    <h3 className="dev-result-title">{d.title}</h3>
+                    <p className="dev-result-desc">{d.desc}</p>
+                  </motion.div>
+                </FadeIn>
               ))}
-            </StaggerChildren>
-            <AnimatedSection delay={0.3}>
-              <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
-                <motion.button onClick={() => scrollTo("cta-final")} className="btn-primary" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                  Обсудить ваш проект <span className="animate-bounce-arrow">→</span>
+            </div>
+
+            <FadeIn delay={0.3}>
+              <div className="dev-center-cta">
+                <motion.button
+                  onClick={() => scrollTo("cta-final")}
+                  className="dev-btn-primary"
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  Обсудить ваш проект
                 </motion.button>
               </div>
-            </AnimatedSection>
+            </FadeIn>
           </div>
         </section>
 
-        {/* ── 6. Почему нам доверяют ── */}
-        <section className="section-padding section-alt-bg section-relative">
-          <GlowOrb color="230 70% 50%" size={500} position="center-right" />
-          <div className="section-inner">
-            <AnimatedSection>
-              <div className="section-label">
-                <div className="section-label-line" />
-                <span className="section-label-text">Почему мы</span>
-              </div>
-            </AnimatedSection>
-            <AnimatedSection>
-              <h2 className="heading-lg">Почему нас <span className="gradient-text">выбирают компании</span></h2>
-              <p className="text-sub" style={{ marginBottom: "2.5rem" }}>
-                Мы работаем с разными нишами, но всегда придерживаемся одного подхода: создаём сайты, которые помогают бизнесу расти.
+        {/* ═══ 6. TRUST ═══ */}
+        <section className="dev-section">
+          <div className="dev-section-inner">
+            <FadeIn>
+              <p className="dev-section-tag">Почему мы</p>
+              <h2 className="dev-heading">
+                Почему нас выбирают<br />
+                <span className="dev-heading-accent">компании</span>
+              </h2>
+              <p className="dev-text-lead">
+                Мы работаем с разными нишами, но всегда придерживаемся одного подхода:
+                создаём сайты, которые помогают бизнесу расти.
               </p>
-            </AnimatedSection>
-            <StaggerChildren className="grid-2col">
-              {trustReasons.map((t, i) => (
-                <StaggerItem key={i}>
-                  <div className="icon-card">
-                    <div className="problem-icon-svg">{trustIcons[i]}</div>
-                    <h3 className="icon-card-title">{t.title}</h3>
-                    <p className="icon-card-desc">{t.desc}</p>
-                  </div>
-                </StaggerItem>
+            </FadeIn>
+
+            <div className="dev-trust-grid">
+              {[
+                { title: "Полный цикл разработки", desc: "От концепции до запуска и поддержки — всё в одних руках." },
+                { title: "Сайт под бизнес-задачи", desc: "Не просто красивый дизайн, а инструмент для роста продаж." },
+                { title: "SEO и конверсия с первого дня", desc: "Закладываем фундамент для продвижения ещё на этапе разработки." },
+                { title: "Прозрачный процесс", desc: "Вы видите каждый этап, согласовываете решения и контролируете результат." },
+              ].map((t, i) => (
+                <FadeIn key={i} delay={i * 0.08}>
+                  <motion.div
+                    className="dev-trust-card"
+                    whileHover={{ y: -4, borderColor: "hsl(28, 100%, 50%)" }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="dev-trust-num">0{i + 1}</div>
+                    <h3 className="dev-trust-title">{t.title}</h3>
+                    <p className="dev-trust-desc">{t.desc}</p>
+                  </motion.div>
+                </FadeIn>
               ))}
-            </StaggerChildren>
+            </div>
           </div>
         </section>
 
-        {/* ── 7. FAQ ── */}
-        <section className="section-padding section-relative" id="faq">
-          <GlowOrb color="230 70% 50%" size={400} position="bottom-left" />
-          <div className="section-inner" style={{ maxWidth: "48rem" }}>
-            <AnimatedSection>
-              <div className="section-label">
-                <div className="section-label-line" />
-                <span className="section-label-text">FAQ</span>
-              </div>
-              <h2 className="heading-lg">Ответы на <span className="gradient-text">частые вопросы</span></h2>
-            </AnimatedSection>
-            <AnimatedSection delay={0.2}>
-              <Accordion type="single" collapsible className="stack stack-4">
+        {/* ═══ 7. FAQ ═══ */}
+        <section className="dev-section dev-section-alt" id="faq">
+          <div className="dev-section-inner dev-narrow">
+            <FadeIn>
+              <p className="dev-section-tag">FAQ</p>
+              <h2 className="dev-heading">
+                Ответы на<br />
+                <span className="dev-heading-accent">частые вопросы</span>
+              </h2>
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <Accordion type="single" collapsible className="dev-faq-list">
                 {faqData.map((f, i) => (
-                  <AccordionItem key={i} value={`faq-${i}`} className="glass-card" style={{ borderRadius: "1rem", overflow: "hidden", border: "1px solid hsl(var(--border) / 0.6)" }}>
-                    <AccordionTrigger className="px-6 py-5 hover:no-underline" style={{ fontSize: "1.05rem", fontWeight: 600 }}>
+                  <AccordionItem key={i} value={`faq-${i}`} className="dev-faq-item">
+                    <AccordionTrigger className="dev-faq-trigger">
                       {f.q}
                     </AccordionTrigger>
-                    <AccordionContent className="px-6 pb-5">
-                      <p className="text-muted" style={{ lineHeight: 1.7 }}>{f.a}</p>
+                    <AccordionContent className="dev-faq-content">
+                      <p>{f.a}</p>
                     </AccordionContent>
                   </AccordionItem>
                 ))}
               </Accordion>
-            </AnimatedSection>
+            </FadeIn>
           </div>
         </section>
 
-        {/* ── 8. Финальный CTA ── */}
-        <section className="section-padding section-alt-bg section-relative" id="cta-final">
-          <GlowOrb color="28 100% 50%" size={700} position="center" />
-          <FloatingParticles count={15} color="230 80% 60%" />
-          <div className="section-inner" style={{ maxWidth: "48rem", textAlign: "center" }}>
-            <AnimatedSection>
-              <div className="section-label" style={{ justifyContent: "center" }}>
-                <div className="section-label-line" />
-                <span className="section-label-text">Следующий шаг</span>
-                <div className="section-label-line" />
-              </div>
-            </AnimatedSection>
-            <AnimatedSection>
-              <h2 className="heading-lg">Готовы <span className="gradient-text">начать?</span></h2>
-              <p className="text-sub" style={{ marginBottom: "2rem", marginLeft: "auto", marginRight: "auto" }}>
+        {/* ═══ 8. FINAL CTA ═══ */}
+        <section className="dev-section dev-section-cta" id="cta-final">
+          <div className="dev-section-inner dev-narrow" style={{ textAlign: "center" }}>
+            <FadeIn>
+              <h2 className="dev-heading dev-heading-light">
+                Готовы <span className="dev-heading-accent">начать?</span>
+              </h2>
+              <p className="dev-text-lead dev-text-lead-light">
                 Давайте обсудим, какой сайт подойдёт именно вашему бизнесу.
               </p>
-            </AnimatedSection>
-            <AnimatedSection delay={0.1}>
-              <div className="cta-checklist" style={{ textAlign: "left", display: "inline-block", marginBottom: "2.5rem" }}>
-                {["Обсудим задачи вашего бизнеса", "Предложим оптимальное решение", "Рассчитаем сроки и стоимость"].map((item, i) => (
-                  <div key={i} className="cta-check-item">
-                    <svg viewBox="0 0 24 24" fill="none" className="cta-check-svg"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 12L11 15L16 9" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                    <span className="cta-check-text">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </AnimatedSection>
-            <AnimatedSection delay={0.2}>
-              <form onSubmit={handleSubmit} className="glass-card card-padding">
-                <div className="form-stack">
-                  <input type="text" placeholder="Ваше имя" value={formData.name} onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))} className="form-input" required />
-                  <input type="text" placeholder="Телефон или Email" value={formData.contact} onChange={(e) => setFormData(prev => ({ ...prev, contact: e.target.value }))} className="form-input" required />
-                  <input type="text" placeholder="Сайт (если есть)" value={formData.site} onChange={(e) => setFormData(prev => ({ ...prev, site: e.target.value }))} className="form-input" />
+            </FadeIn>
+            <FadeIn delay={0.15}>
+              <form onSubmit={handleSubmit} className="dev-cta-form">
+                <input
+                  type="text"
+                  placeholder="Ваше имя"
+                  value={formData.name}
+                  onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                  className="dev-input"
+                  required
+                />
+                <input
+                  type="text"
+                  placeholder="Телефон или Email"
+                  value={formData.contact}
+                  onChange={(e) => setFormData(prev => ({ ...prev, contact: e.target.value }))}
+                  className="dev-input"
+                  required
+                />
+                <input
+                  type="text"
+                  placeholder="Сайт (если есть)"
+                  value={formData.site}
+                  onChange={(e) => setFormData(prev => ({ ...prev, site: e.target.value }))}
+                  className="dev-input"
+                />
+                <AnimatePresence mode="wait">
                   {formSent ? (
-                    <div className="seo-form-success">Спасибо! Мы свяжемся с вами.</div>
+                    <motion.div
+                      key="success"
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="dev-form-success"
+                    >
+                      ✓ Спасибо! Мы свяжемся с вами.
+                    </motion.div>
                   ) : (
-                    <motion.button type="submit" className="btn-primary btn-primary-full" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                      Запросить консультацию <span className="animate-bounce-arrow">→</span>
+                    <motion.button
+                      key="submit"
+                      type="submit"
+                      className="dev-btn-primary dev-btn-full"
+                      whileHover={{ scale: 1.02, y: -2 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      Запросить консультацию
                     </motion.button>
                   )}
-                </div>
+                </AnimatePresence>
               </form>
-            </AnimatedSection>
-            <AnimatedSection delay={0.3}>
-              <div className="cta-contacts" style={{ marginTop: "2rem" }}>
-                <a href="tel:+78412461415" className="cta-contact-item">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  <span>+7 (841) 246-14-15</span>
-                </a>
-                <a href="mailto:info@re-activno.ru" className="cta-contact-item">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                  <span>info@re-activno.ru</span>
-                </a>
-                <div className="cta-contact-item">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                  <span>г. Пенза, ул. Красная, 9</span>
-                </div>
+            </FadeIn>
+            <FadeIn delay={0.25}>
+              <div className="dev-cta-contacts">
+                <a href="tel:+78412461415">+7 (841) 246-14-15</a>
+                <a href="mailto:info@re-activno.ru">info@re-activno.ru</a>
+                <span>г. Пенза, ул. Красная, 9</span>
               </div>
-            </AnimatedSection>
+            </FadeIn>
           </div>
         </section>
       </main>
@@ -570,22 +602,14 @@ const DevelopmentPage = () => {
         "@context": "https://schema.org",
         "@type": "Service",
         name: "Веб-разработка",
-        provider: {
-          "@type": "Organization",
-          name: "Re:activno",
-          url: "https://econo-scale-engine.lovable.app",
-        },
-        description: "Проектируем и разрабатываем сайты, которые обеспечивают рост продаж. Корпоративные сайты, интернет-магазины, landing pages.",
+        provider: { "@type": "Organization", name: "Re:activno", url: "https://econo-scale-engine.lovable.app" },
+        description: "Проектируем и разрабатываем сайты, которые обеспечивают рост продаж.",
         areaServed: "RU",
       }) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: faqData.map(f => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
+        mainEntity: faqData.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       }) }} />
     </div>
   );
