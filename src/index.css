@@ -2648,6 +2648,35 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 .seo-header-tg:hover { color: hsl(var(--primary)); }
 
+/* Case detail grid */
+.seo-case-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) { .seo-case-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
+
+.seo-case-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: hsl(var(--primary));
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.seo-form-success {
+  text-align: center;
+  padding: 1rem;
+  color: hsl(var(--primary));
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.seo-hero-under-cta {
+  margin-top: 0.5rem;
+}
+
 /* ═══════════════════════════════════════════
    TAILWIND LAYERS (for shadcn compatibility)
    ═══════════════════════════════════════════ */
