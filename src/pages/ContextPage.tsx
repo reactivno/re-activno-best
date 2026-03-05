@@ -734,7 +734,7 @@ const ContextPage = () => {
             <AnimatedSection>
               <h2 className="heading-lg">Как строится <span className="gradient-text">работа</span></h2>
             </AnimatedSection>
-            <StaggerChildren className="grid-2col" style={{ maxWidth: "56rem", margin: "0 auto" }}>
+            <StaggerChildren className="grid-2col" style={{ maxWidth: "56rem", margin: "0 auto" } as any}>
               {workFormat.map((w, i) => (
                 <StaggerItem key={i}>
                   <div className="glass-card card-padding" style={{ textAlign: "center" }}>
