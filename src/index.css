@@ -505,10 +505,10 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 20px 50px hsl(28, 100%, 50%, 0.25), 0 4px 16px hsl(230, 75%, 5%, 0.2);
 }
 
-.glass-card.card-padding:nth-child(even):hover .cause-title,
-.glass-card.card-padding:nth-child(even):hover .text-body,
-.glass-card.card-padding:nth-child(even):hover .cause-desc,
-.glass-card.card-padding:nth-child(even):hover .cause-number,
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover .cause-title,
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover .text-body,
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover .cause-desc,
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover .cause-number,
 .icon-card:nth-child(even):hover .icon-card-title,
 .icon-card:nth-child(even):hover .icon-card-desc {
   color: hsl(var(--primary-foreground));
