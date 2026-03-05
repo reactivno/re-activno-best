@@ -616,7 +616,8 @@ h1, h2, h3, h4, h5, h6 {
   gap: 1rem;
   grid-template-columns: 1fr;
 }
-@media (min-width: 768px) { .hero-features-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 640px) { .hero-features-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .hero-features-grid { grid-template-columns: repeat(4, 1fr); } }
 
 .hero-feature-card {
   background: hsl(var(--card));
@@ -2688,12 +2689,6 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   overflow-x: hidden;
 }
 
-/* 4 columns for hero features on dev page */
-.dev-hero .hero-features-grid {
-  grid-template-columns: 1fr;
-}
-@media (min-width: 640px) { .dev-hero .hero-features-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .dev-hero .hero-features-grid { grid-template-columns: repeat(4, 1fr); } }
 
 /* ── Hero ── */
 .dev-hero {
