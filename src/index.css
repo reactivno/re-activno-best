@@ -498,7 +498,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Every other glass-card gets orange fill on hover */
-.glass-card.card-padding:nth-child(even):hover,
+.glass-card.card-padding:not(.case-carousel-card):nth-child(even):hover,
 .icon-card:nth-child(even):hover {
   background: hsl(var(--primary));
   border-color: hsl(var(--primary));
