@@ -334,7 +334,7 @@ const DevelopmentPage = () => {
                 <FadeIn key={i} delay={i * 0.12} className="dev-approach-card">
                   <motion.div
                     className="dev-approach-card-inner"
-                    whileHover={{ y: -8, boxShadow: "0 30px 60px rgba(0,0,0,0.12)" }}
+                    whileHover={{ y: -8, boxShadow: "0 30px 60px hsl(230, 75%, 5%, 0.4), 0 0 30px hsl(28, 100%, 50%, 0.1)" }}
                     transition={{ duration: 0.4 }}
                   >
                     <div className="dev-approach-icon">{item.icon}</div>

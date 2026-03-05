@@ -2678,12 +2678,12 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 /* ═══════════════════════════════════════════
-   DEVELOPMENT PAGE — Light, clean Liqium-inspired
+   DEVELOPMENT PAGE — Dark theme matching site
    ═══════════════════════════════════════════ */
 
 .dev-page {
-  background: #fafafa;
-  color: #1a1a1a;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -2705,9 +2705,9 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   position: absolute;
   inset: 0;
   background: 
-    radial-gradient(ellipse 80% 60% at 70% 30%, hsl(28, 100%, 50%, 0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 80% at 20% 80%, hsl(220, 80%, 60%, 0.05) 0%, transparent 70%),
-    linear-gradient(180deg, #ffffff 0%, #f5f5f5 100%);
+    radial-gradient(ellipse 80% 60% at 70% 30%, hsl(28, 100%, 50%, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 20% 80%, hsl(230, 80%, 60%, 0.08) 0%, transparent 70%),
+    hsl(var(--background));
   z-index: 0;
 }
 
@@ -2723,11 +2723,11 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1.25rem;
-  border: 1px solid hsl(28, 100%, 50%, 0.3);
+  border: 1px solid hsl(var(--primary) / 0.3);
   border-radius: 100px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: hsl(28, 100%, 45%);
+  color: hsl(var(--primary));
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 2rem;
@@ -2738,7 +2738,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.03em;
-  color: #0a0a0a;
+  color: hsl(var(--foreground));
   margin-bottom: 1.5rem;
 }
 
@@ -2751,7 +2751,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 
 .dev-hero-sub {
   font-size: clamp(1.1rem, 1.8vw, 1.4rem);
-  color: #555;
+  color: hsl(var(--muted-foreground));
   line-height: 1.7;
   max-width: 52rem;
   margin-bottom: 2.5rem;
@@ -2769,14 +2769,14 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   align-items: center;
   gap: 0.75rem;
   font-size: 1.05rem;
-  color: #333;
+  color: hsl(var(--foreground) / 0.85);
 }
 
 .dev-bullet-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: hsl(28, 100%, 50%);
+  background: hsl(var(--primary));
   flex-shrink: 0;
 }
 
@@ -2789,7 +2789,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 
 .dev-hero-micro {
   font-size: 0.9rem;
-  color: #888;
+  color: hsl(var(--muted-foreground));
 }
 
 /* ── Buttons ── */
@@ -2799,8 +2799,8 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   justify-content: center;
   gap: 0.5rem;
   padding: 1rem 2.5rem;
-  background: hsl(28, 100%, 50%);
-  color: #fff;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
   font-weight: 700;
   font-size: 1.05rem;
   border: none;
@@ -2823,18 +2823,18 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   gap: 0.5rem;
   padding: 0.9rem 2.25rem;
   background: transparent;
-  color: #1a1a1a;
+  color: hsl(var(--foreground));
   font-weight: 600;
   font-size: 1rem;
-  border: 2px solid #ddd;
+  border: 2px solid hsl(var(--border));
   border-radius: 100px;
   cursor: pointer;
   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
 }
 .dev-btn-outline:hover {
-  border-color: hsl(28, 100%, 50%);
-  color: hsl(28, 100%, 50%);
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary));
 }
 
 .dev-btn-outline-light {
@@ -2842,8 +2842,8 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   border-color: hsl(0 0% 100% / 0.3);
 }
 .dev-btn-outline-light:hover {
-  background: hsl(28, 100%, 50%);
-  border-color: hsl(28, 100%, 50%);
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
   color: #fff;
 }
 
@@ -2857,7 +2857,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   align-items: center;
   gap: 0.5rem;
   font-size: 0.8rem;
-  color: #aaa;
+  color: hsl(var(--muted-foreground));
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
@@ -2865,7 +2865,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .dev-scroll-line {
   width: 1px;
   height: 40px;
-  background: linear-gradient(180deg, hsl(28, 100%, 50%), transparent);
+  background: linear-gradient(180deg, hsl(var(--primary)), transparent);
 }
 
 /* ── Sections ── */
@@ -2885,7 +2885,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 .dev-section-alt {
-  background: #f0f0f0;
+  background: hsl(var(--section-alt));
 }
 
 .dev-section-dark {
@@ -2894,8 +2894,8 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 .dev-section-cta {
-  background: #0a0a0a;
-  color: #fff;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
 }
 
 .dev-section-tag {
@@ -2903,7 +2903,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: hsl(28, 100%, 50%);
+  color: hsl(var(--primary));
   margin-bottom: 1.5rem;
 }
 
@@ -2916,7 +2916,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.03em;
-  color: #0a0a0a;
+  color: hsl(var(--foreground));
   margin-bottom: 1.5rem;
 }
 
@@ -2933,7 +2933,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 
 .dev-text-lead {
   font-size: clamp(1.05rem, 1.5vw, 1.3rem);
-  color: #666;
+  color: hsl(var(--muted-foreground));
   line-height: 1.7;
   max-width: 52rem;
   margin-bottom: 3rem;
@@ -2958,8 +2958,8 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 @media (min-width: 768px) { .dev-approach-grid { grid-template-columns: repeat(3, 1fr); } }
 
 .dev-approach-card-inner {
-  background: #fff;
-  border: 1px solid #eee;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border) / 0.6);
   border-radius: 1.5rem;
   padding: 2.5rem 2rem;
   height: 100%;
@@ -2969,7 +2969,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .dev-approach-icon {
   width: 56px;
   height: 56px;
-  color: hsl(28, 100%, 50%);
+  color: hsl(var(--primary));
   margin-bottom: 1.5rem;
 }
 
@@ -2981,18 +2981,18 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .dev-approach-title {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #0a0a0a;
+  color: hsl(var(--foreground));
   margin-bottom: 0.75rem;
   letter-spacing: -0.02em;
 }
 
 .dev-approach-desc {
   font-size: 1rem;
-  color: #777;
+  color: hsl(var(--muted-foreground));
   line-height: 1.6;
 }
 
-/* ── Project cards — LARGE ── */
+/* ── Project cards — LARGE (stays black) ── */
 .dev-projects-list {
   display: grid;
   gap: 2rem;
@@ -3038,7 +3038,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .dev-project-tag {
   display: inline-block;
   padding: 0.35rem 1rem;
-  background: hsl(28, 100%, 50%);
+  background: hsl(var(--primary));
   color: #fff;
   font-size: 0.8rem;
   font-weight: 600;
@@ -3083,7 +3083,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   display: grid;
   gap: 0;
   margin-top: 3rem;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid hsl(var(--border));
 }
 
 .dev-process-step {
@@ -3091,7 +3091,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   grid-template-columns: 80px 1fr;
   gap: 2rem;
   padding: 2.5rem 0;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid hsl(var(--border));
   align-items: start;
 }
 @media (min-width: 768px) {
@@ -3105,7 +3105,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .dev-process-num {
   font-size: 3rem;
   font-weight: 900;
-  color: hsl(28, 100%, 50%, 0.15);
+  color: hsl(var(--primary) / 0.2);
   line-height: 1;
   letter-spacing: -0.05em;
 }
@@ -3120,20 +3120,20 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .dev-process-title {
   font-size: 1.35rem;
   font-weight: 800;
-  color: #0a0a0a;
+  color: hsl(var(--foreground));
   letter-spacing: -0.02em;
 }
 
 .dev-process-desc {
   font-size: 1.05rem;
-  color: #666;
+  color: hsl(var(--muted-foreground));
   line-height: 1.6;
 }
 
 .dev-process-result {
   font-size: 0.95rem;
   font-weight: 600;
-  color: hsl(28, 100%, 50%);
+  color: hsl(var(--primary));
   margin-top: 0.25rem;
 }
 
@@ -3147,8 +3147,8 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 @media (min-width: 768px) { .dev-results-grid { grid-template-columns: repeat(3, 1fr); } }
 
 .dev-result-card {
-  background: #fff;
-  border: 1px solid #e8e8e8;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border) / 0.6);
   border-radius: 1.5rem;
   padding: 2.5rem 2rem;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -3163,13 +3163,13 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .dev-result-title {
   font-size: 1.2rem;
   font-weight: 800;
-  color: #0a0a0a;
+  color: hsl(var(--foreground));
   margin-bottom: 0.5rem;
 }
 
 .dev-result-desc {
   font-size: 1rem;
-  color: #777;
+  color: hsl(var(--muted-foreground));
   line-height: 1.6;
 }
 
@@ -3183,8 +3183,8 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 @media (min-width: 768px) { .dev-trust-grid { grid-template-columns: repeat(2, 1fr); } }
 
 .dev-trust-card {
-  background: #fff;
-  border: 1px solid #eee;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border) / 0.6);
   border-radius: 1.25rem;
   padding: 2rem;
   transition: all 0.35s ease;
@@ -3193,7 +3193,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .dev-trust-num {
   font-size: 2.5rem;
   font-weight: 900;
-  color: hsl(28, 100%, 50%, 0.12);
+  color: hsl(var(--primary) / 0.2);
   line-height: 1;
   margin-bottom: 1rem;
   letter-spacing: -0.05em;
@@ -3202,13 +3202,13 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .dev-trust-title {
   font-size: 1.15rem;
   font-weight: 800;
-  color: #0a0a0a;
+  color: hsl(var(--foreground));
   margin-bottom: 0.5rem;
 }
 
 .dev-trust-desc {
   font-size: 0.95rem;
-  color: #777;
+  color: hsl(var(--muted-foreground));
   line-height: 1.6;
 }
 
@@ -3220,8 +3220,8 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 .dev-faq-item {
-  background: #fff;
-  border: 1px solid #eee !important;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border) / 0.6) !important;
   border-radius: 1rem !important;
   overflow: hidden;
 }
@@ -3230,16 +3230,16 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   padding: 1.25rem 1.5rem !important;
   font-size: 1.05rem !important;
   font-weight: 700 !important;
-  color: #1a1a1a !important;
+  color: hsl(var(--foreground)) !important;
 }
 .dev-faq-trigger:hover {
   text-decoration: none !important;
-  color: hsl(28, 100%, 50%) !important;
+  color: hsl(var(--primary)) !important;
 }
 
 .dev-faq-content {
   padding: 0 1.5rem 1.25rem !important;
-  color: #666;
+  color: hsl(var(--muted-foreground));
   line-height: 1.7;
 }
 
@@ -3256,25 +3256,25 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .dev-input {
   width: 100%;
   padding: 1rem 1.25rem;
-  background: hsl(0 0% 100% / 0.08);
-  border: 1px solid hsl(0 0% 100% / 0.15);
+  background: hsl(var(--secondary));
+  border: 1px solid hsl(var(--border));
   border-radius: 0.75rem;
-  color: #fff;
+  color: hsl(var(--foreground));
   font-size: 1rem;
   outline: none;
   transition: border-color 0.3s;
 }
 .dev-input::placeholder {
-  color: hsl(0 0% 100% / 0.4);
+  color: hsl(var(--muted-foreground));
 }
 .dev-input:focus {
-  border-color: hsl(28, 100%, 50%);
+  border-color: hsl(var(--primary));
 }
 
 .dev-form-success {
   text-align: center;
   padding: 1rem;
-  color: hsl(28, 100%, 55%);
+  color: hsl(var(--primary));
   font-weight: 700;
   font-size: 1.05rem;
 }
@@ -3290,12 +3290,12 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .dev-cta-contacts a,
 .dev-cta-contacts span {
   font-size: 0.9rem;
-  color: hsl(0 0% 100% / 0.5);
+  color: hsl(var(--muted-foreground));
   text-decoration: none;
   transition: color 0.3s;
 }
 .dev-cta-contacts a:hover {
-  color: hsl(28, 100%, 55%);
+  color: hsl(var(--primary));
 }
 
 /* ── Parallax image ── */
