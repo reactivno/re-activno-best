@@ -1,14 +1,75 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { AnimatedSection, StaggerChildren, StaggerItem } from "@/components/AnimatedSection";
+import { GlowOrb, FloatingParticles } from "@/components/LightEffects";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+
+/* ─── Reusable SVG Icons ─── */
+
+const CheckSvg = () => (
+  <svg viewBox="0 0 24 24" fill="none" className="branded-check-icon">
+    <circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/>
+    <path d="M8 12L11 15L16 9" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+const problemIcons = [
+  // Empty inbox
+  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="16" width="20" height="16" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M14 22H34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="28" r="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.4"/></svg>,
+  // Money down
+  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M24 14V34" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round"/><path d="M18 28L24 34L30 28" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="24" cy="20" r="6" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="3 3"/></svg>,
+  // Single channel
+  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="20" r="6" stroke="hsl(28,100%,50%)" strokeWidth="2"/><circle cx="14" cy="34" r="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><circle cx="34" cy="34" r="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><line x1="21" y1="25" x2="16" y2="31" stroke="hsl(28,100%,50%)" strokeWidth="1" strokeDasharray="3 3" opacity="0.3"/><line x1="27" y1="25" x2="32" y2="31" stroke="hsl(28,100%,50%)" strokeWidth="1" strokeDasharray="3 3" opacity="0.3"/></svg>,
+  // Clipboard checklist
+  <svg key="3" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="16" y="14" width="16" height="20" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="20" x2="28" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.5"/><line x1="20" y1="24" x2="28" y2="24" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.5"/><line x1="20" y1="28" x2="25" y2="28" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.5"/></svg>,
+  // Broken site
+  <svg key="4" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="14" width="20" height="20" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M14 20H34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M20 26L28 30M28 26L20 30" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" opacity="0.6"/></svg>,
+  // Rising bars competitor
+  <svg key="5" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="13" y="28" width="4" height="8" rx="1" fill="hsl(28,100%,50%)" opacity="0.3"/><rect x="20" y="22" width="4" height="14" rx="1" fill="hsl(28,100%,50%)" opacity="0.5"/><rect x="27" y="16" width="4" height="20" rx="1" fill="hsl(28,100%,50%)" opacity="0.7"/><path d="M34 12L36 14L34 16" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><line x1="28" y1="14" x2="36" y2="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
+];
+
+const whyIcons = [
+  // No structure
+  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="14" width="20" height="20" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M14 22H34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M22 14V34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
+  // Tech errors
+  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M16 16L32 32M32 16L16 32" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round"/><circle cx="24" cy="24" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="4 3"/></svg>,
+  // No analytics
+  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="30" width="4" height="6" rx="1" fill="hsl(28,100%,50%)" opacity="0.3"/><rect x="21" y="24" width="4" height="12" rx="1" fill="hsl(28,100%,50%)" opacity="0.4"/><rect x="28" y="18" width="4" height="18" rx="1" fill="hsl(28,100%,50%)" opacity="0.3"/><path d="M14 16H36" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.3"/></svg>,
+  // Leaking funnel
+  <svg key="3" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M14 14H34L28 24V34L20 34V24L14 14Z" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="30" cy="30" r="1.5" fill="hsl(28,100%,50%)" opacity="0.6"/><circle cx="33" cy="34" r="1" fill="hsl(28,100%,50%)" opacity="0.4"/></svg>,
+];
+
+const approachIcons = [
+  // Target/diagnostics
+  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="4 3"/><circle cx="24" cy="24" r="6" stroke="hsl(28,100%,50%)" strokeWidth="2"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
+  // Foundation/build
+  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="14" width="20" height="20" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M14 22H34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M22 14V34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
+  // Growth chart
+  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M12 34L18 26L24 30L30 18L36 14" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="36" cy="14" r="2.5" fill="hsl(28,100%,50%)"/></svg>,
+];
+
+const deliverableIcons = [
+  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M14 34L20 26L26 30L34 16" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="34" cy="16" r="2.5" fill="hsl(28,100%,50%)"/></svg>,
+  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M18 18L30 30M30 18L18 30" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round"/><circle cx="24" cy="24" r="8" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
+  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="14" width="20" height="20" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M14 22H34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M22 14V34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
+  <svg key="3" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="16" y="14" width="16" height="20" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="20" x2="28" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="24" x2="28" y2="24" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="28" x2="25" y2="28" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
+  <svg key="4" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="30" width="4" height="6" rx="1" fill="hsl(28,100%,50%)" opacity="0.4"/><rect x="21" y="24" width="4" height="12" rx="1" fill="hsl(28,100%,50%)" opacity="0.6"/><rect x="28" y="16" width="4" height="20" rx="1" fill="hsl(28,100%,50%)" opacity="0.8"/></svg>,
+  <svg key="5" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M24 12V24L32 28" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
+];
+
+const trustIcons = [
+  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M14 34L20 26L26 30L34 16" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="34" cy="16" r="2.5" fill="hsl(28,100%,50%)"/><line x1="14" y1="14" x2="14" y2="36" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/><line x1="14" y1="36" x2="36" y2="36" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
+  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="14" width="20" height="20" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="14" y1="20" x2="34" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="28" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="28" r="1.5" fill="hsl(28,100%,50%)"/></svg>,
+  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="4 3"/><circle cx="24" cy="24" r="6" stroke="hsl(28,100%,50%)" strokeWidth="2"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
+  <svg key="3" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="18" cy="18" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="30" cy="18" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="32" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="21" y1="20" x2="27" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="21" x2="22" y2="29" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="28" y1="21" x2="26" y2="29" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
+];
 
 /* ─── Data ─── */
 
@@ -24,7 +85,7 @@ const problems = [
   { title: "Лидов мало", desc: "Сайт есть, SEO вроде делается, но заявок почти нет." },
   { title: "Лиды дорогие", desc: "Трафик растёт, но экономика канала не сходится." },
   { title: "Работает только один канал", desc: "Контекст или Авито дают заявки, но для роста этого недостаточно." },
-  { title: "Подрядчик делает \"по списку\"", desc: "Работы ведутся, но роста бизнеса не происходит." },
+  { title: "Подрядчик делает «по списку»", desc: "Работы ведутся, но роста бизнеса не происходит." },
   { title: "Сайт не приносит клиентов", desc: "Красивый сайт есть, но поисковый трафик не растёт." },
   { title: "Конкуренты растут быстрее", desc: "Они получают заявки из поиска, а ваш сайт остаётся внизу выдачи." },
 ];
@@ -38,20 +99,19 @@ const whyReasons = [
 
 const approachSteps = [
   {
-    step: "Шаг 1", title: "Диагностика",
+    title: "Диагностика",
     desc: "Анализируем нишу, спрос, конкурентов, структуру сайта и аналитику.",
-    items: ["Потенциал трафика", "Возможное количество заявок", "Ограничения роста"],
-    itemsLabel: "Определяем:",
+    result: "Вы видите реальную картину: потенциал трафика, возможное количество заявок и ограничения роста.",
   },
   {
-    step: "Шаг 2", title: "Фундамент",
-    desc: "Готовим сайт к росту:",
-    items: ["Исправляем технические ошибки", "Создаём структуру страниц под спрос", "Внедряем аналитику и цели"],
+    title: "Фундамент",
+    desc: "Готовим сайт к росту: исправляем технические ошибки, создаём структуру страниц под спрос, внедряем аналитику и цели.",
+    result: "Сайт технически готов к росту трафика и конверсии.",
   },
   {
-    step: "Шаг 3", title: "Рост",
-    desc: "Развиваем сайт как канал продаж:",
-    items: ["Расширяем семантику", "Создаём новые страницы", "Усиливаем коммерческие факторы", "Наращиваем авторитет сайта"],
+    title: "Рост",
+    desc: "Развиваем сайт как канал продаж: расширяем семантику, создаём новые страницы, усиливаем коммерческие факторы, наращиваем авторитет сайта.",
+    result: "SEO становится управляемым каналом привлечения клиентов.",
   },
 ];
 
@@ -66,25 +126,28 @@ const deliverables = [
 
 const cases = [
   {
-    name: "Производство видеорегистраторов",
+    context: "Производство видеорегистраторов",
     task: "Перевести продажи с выставок в управляемый канал привлечения клиентов.",
-    found: "Каналы были настроены, но стратегия распределения бюджета и структура сайта не позволяли получать дешёвые лиды.",
-    did: ["Переработали структуру сайта", "Изменили стратегию продвижения", "Перераспределили бюджеты каналов"],
+    diagnosis: "Каналы были настроены, но стратегия распределения бюджета и структура сайта не позволяли получать дешёвые лиды.",
+    actions: ["Переработали структуру сайта", "Изменили стратегию продвижения", "Перераспределили бюджеты каналов"],
     result: "Тот же объём лидов при бюджете в 1,5 раза меньше, после чего масштабировали канал.",
+    metrics: { before: "Бюджет ×1.5 на тот же результат", after: "−33% расходы, рост лидов" },
   },
   {
-    name: "Аренда кабинок",
+    context: "Аренда кабинок",
     task: "Получать крупных клиентов, а не мелкие заказы.",
-    found: "Основной поток клиентов приходил с Авито. Крупные компании уходили к конкурентам через сайты.",
-    did: ["Внедрили сквозную аналитику", "Запустили рекламу и SEO", "Усилили сайт"],
+    diagnosis: "Основной поток клиентов приходил с Авито. Крупные компании уходили к конкурентам через сайты.",
+    actions: ["Внедрили сквозную аналитику", "Запустили рекламу и SEO", "Усилили сайт"],
     result: "Начали получать крупные заказы и заявки даже вне сезона.",
+    metrics: { before: "Только Авито, сезонность", after: "Крупные клиенты круглый год" },
   },
   {
-    name: "Производство медицинской одежды",
+    context: "Производство медицинской одежды",
     task: "Начать SEO-продвижение.",
-    found: "Сайт был красивым, но технически не готовым к SEO. Каталог реализован через GET-параметры и не индексировался.",
-    did: ["Переделали структуру каталога", "Внедрили SEO-архитектуру страниц", "Подготовили сайт к продвижению"],
+    diagnosis: "Сайт был красивым, но технически не готовым к SEO. Каталог реализован через GET-параметры и не индексировался.",
+    actions: ["Переделали структуру каталога", "Внедрили SEO-архитектуру страниц", "Подготовили сайт к продвижению"],
     result: "Сайт стал технически готовым к масштабируемому SEO.",
+    metrics: { before: "0 органического трафика", after: "Платформа готова к SEO-росту" },
   },
 ];
 
@@ -114,12 +177,136 @@ const faqData = [
   { q: "Сколько стоит SEO?", a: "Стоимость зависит от ниши, конкуренции и состояния сайта. Точная оценка делается после диагностики." },
 ];
 
+/* ─── Roadmap helpers (same as main page) ─── */
+
+function ScrollDrawnLine() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start center", "end center"] });
+  const pathLength = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  return (
+    <div ref={containerRef} className="roadmap-scroll-line-container">
+      <svg className="roadmap-scroll-svg" preserveAspectRatio="none" viewBox="0 0 4 100" fill="none">
+        <line x1="2" y1="0" x2="2" y2="100" stroke="hsl(28,100%,50%)" strokeWidth="0.5" opacity="0.15" />
+        <motion.line x1="2" y1="0" x2="2" y2="100" stroke="hsl(28,100%,50%)" strokeWidth="1.5" style={{ pathLength }} strokeLinecap="round" />
+      </svg>
+      <motion.div className="roadmap-scroll-dot" style={{ top: useTransform(scrollYProgress, [0, 1], ["0%", "100%"]) }} />
+    </div>
+  );
+}
+
+function RoadmapStep({ step, index }: { step: typeof approachSteps[0]; index: number; }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  return (
+    <motion.div ref={ref} initial={{ opacity: 0, x: -30 }} animate={isInView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.6, delay: index * 0.12 }} className="roadmap-step">
+      <div className="roadmap-rail">
+        <motion.div className="roadmap-circle" initial={{ scale: 0 }} animate={isInView ? { scale: 1 } : {}} transition={{ duration: 0.4, delay: index * 0.12 + 0.1, type: "spring" }}>
+          <div className="roadmap-step-icon">{approachIcons[index]}</div>
+        </motion.div>
+      </div>
+      <div className="roadmap-content">
+        <div className="glass-card card-padding">
+          <div className="roadmap-step-number">0{index + 1}</div>
+          <h3 className="roadmap-card-title">{step.title}</h3>
+          <p className="roadmap-card-desc">{step.desc}</p>
+          <p className="roadmap-card-result">↳ {step.result}</p>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+/* ─── Cases carousel helpers (same as main page) ─── */
+
+function CaseCard({ c, index }: { c: typeof cases[0]; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  return (
+    <motion.div ref={ref} initial={{ opacity: 0, y: 40 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: index * 0.08 }} className="glass-card case-card case-carousel-card">
+      <div className="card-padding">
+        <div className="case-header">
+          <span className="case-label">Кейс {index + 1}</span>
+          <div className="case-divider" />
+        </div>
+        <h3 className="case-title">{c.context}</h3>
+        <p className="case-task">{c.task}</p>
+        <div style={{ marginBottom: "1.25rem" }}>
+          <p className="case-block-label">Что обнаружили:</p>
+          <p className="case-task">{c.diagnosis}</p>
+        </div>
+        <div style={{ marginBottom: "1.25rem" }}>
+          <p className="case-block-label" style={{ marginBottom: "0.5rem" }}>Что сделали:</p>
+          <ul className="case-actions-list">
+            {c.actions.map((a, i) => (
+              <li key={i} className="case-action">
+                <span className="case-action-arrow">→</span>
+                <span>{a}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="metrics-grid">
+          <div className="metric-before">
+            <p className="metric-label metric-label-before">Было</p>
+            <p className="metric-value">{c.metrics.before}</p>
+          </div>
+          <div className="metric-after">
+            <p className="metric-label metric-label-after">Стало</p>
+            <p className="metric-value">{c.metrics.after}</p>
+          </div>
+        </div>
+        <div className="case-result-box">
+          <p className="case-block-label">Результат:</p>
+          <p className="case-result-text">{c.result}</p>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+const NavArrows = ({ trackRef }: { trackRef: React.RefObject<HTMLDivElement> }) => {
+  const scroll = (dir: "left" | "right") => {
+    const el = trackRef.current;
+    if (!el) return;
+    const cardWidth = el.querySelector(".case-carousel-card")?.clientWidth || el.clientWidth * 0.3;
+    const step = cardWidth + 24;
+    if (dir === "right") {
+      if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 20) el.scrollTo({ left: 0, behavior: "smooth" });
+      else el.scrollBy({ left: step, behavior: "smooth" });
+    } else {
+      if (el.scrollLeft < 20) el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+      else el.scrollBy({ left: -step, behavior: "smooth" });
+    }
+  };
+  return (
+    <div className="cases-nav-arrows">
+      <button className="cases-arrow" onClick={() => scroll("left")} aria-label="Назад">←</button>
+      <button className="cases-arrow" onClick={() => scroll("right")} aria-label="Вперёд">→</button>
+    </div>
+  );
+};
+
+/* ─── Hero bullets (same as main page feature cards) ─── */
+
+const heroBullets = [
+  "Рассчитываем, сколько заявок может приносить SEO",
+  "Находим, где сайт теряет трафик и клиентов",
+  "Дорабатываем сайт под SEO и конверсию",
+];
+
+const heroBulletIcons = [
+  <svg key="0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 16L12 8L16 16" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><line x1="9.5" y1="13" x2="14.5" y2="13" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
+  <svg key="1" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M7 17L10 10L14 14L17 7" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="17" cy="7" r="1.5" fill="hsl(28,100%,50%)"/></svg>,
+  <svg key="2" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><rect x="8" y="8" width="8" height="8" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="12" cy="12" r="2" fill="hsl(28,100%,50%)"/></svg>,
+];
+
 /* ─── Component ─── */
 
 const SeoPage = () => {
   const [scrolled, setScrolled] = useState(false);
   const [formData, setFormData] = useState({ name: "", phone: "", site: "" });
   const [formSent, setFormSent] = useState(false);
+  const casesTrackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.title = "SEO-продвижение, которое приносит заявки и продажи | Re:activno";
@@ -151,33 +338,48 @@ const SeoPage = () => {
 
       <main>
         {/* ── 1. Hero ── */}
-        <section className="seo-hero section-padding" id="hero">
+        <section className="seo-hero section-padding section-relative" id="hero">
+          <GlowOrb color="28 100% 50%" size={800} position="center-right" />
           <div className="section-inner">
+            <AnimatedSection>
+              <div className="section-label">
+                <div className="section-label-line" />
+                <span className="section-label-text">SEO-продвижение</span>
+              </div>
+            </AnimatedSection>
             <AnimatedSection>
               <h1 className="seo-hero-title">
                 SEO-продвижение, которое приносит <span className="gradient-text">заявки и продажи</span>
               </h1>
-              <p className="text-sub" style={{ marginBottom: "2rem", maxWidth: "48rem" }}>
+            </AnimatedSection>
+            <AnimatedSection delay={0.1}>
+              <p className="text-sub" style={{ marginBottom: "2rem", maxWidth: "52rem" }}>
                 Выстраиваем SEO как канал продаж для производства, e-commerce и компаний услуг.
                 Сначала считаем экономику и потенциал спроса, потом строим стратегию роста.
               </p>
-              <ul className="seo-hero-bullets">
-                <li>Рассчитываем, сколько заявок может приносить SEO</li>
-                <li>Находим, где сайт теряет трафик и клиентов</li>
-                <li>Дорабатываем сайт под SEO и конверсию</li>
-                <li>Настраиваем аналитику и управляем ростом</li>
-              </ul>
-              <div className="seo-hero-ctas" style={{ marginBottom: "1.5rem" }}>
-                <button onClick={() => scrollTo("cta-final")} className="btn-primary seo-btn-lg">
-                  Получить диагностику SEO и план роста
-                </button>
+            </AnimatedSection>
+            <AnimatedSection delay={0.2}>
+              <div className="hero-features-grid" style={{ marginBottom: "2rem" }}>
+                {heroBullets.map((b, i) => (
+                  <motion.div key={i} className="hero-feature-card" whileHover={{ y: -4, borderColor: "hsl(28, 100%, 50%)" }}>
+                    <span className="hero-feature-icon-svg">{heroBulletIcons[i]}</span>
+                    <p className="hero-feature-text">{b}</p>
+                  </motion.div>
+                ))}
               </div>
-              <div className="seo-hero-under-cta">
-                <p className="text-muted" style={{ fontSize: "0.95rem", lineHeight: 1.7 }}>
-                  За 15–20 минут покажем:<br />
-                  — есть ли потенциал SEO в вашей нише<br />
-                  — что мешает получать заявки сейчас<br />
-                  — какие шаги дадут рост
+            </AnimatedSection>
+            <AnimatedSection delay={0.25}>
+              <p className="text-body text-muted" style={{ marginBottom: "1.5rem" }}>
+                • Настраиваем аналитику и управляем ростом
+              </p>
+            </AnimatedSection>
+            <AnimatedSection delay={0.3}>
+              <div className="hero-cta-group">
+                <motion.button onClick={() => scrollTo("cta-final")} className="btn-primary" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                  Получить диагностику SEO и план роста <span className="animate-bounce-arrow">→</span>
+                </motion.button>
+                <p className="text-muted" style={{ fontSize: "0.9rem", lineHeight: 1.7, maxWidth: "28rem" }}>
+                  За 15–20 минут покажем: есть ли потенциал SEO в вашей нише, что мешает получать заявки сейчас и какие шаги дадут рост.
                 </p>
               </div>
             </AnimatedSection>
@@ -185,112 +387,114 @@ const SeoPage = () => {
         </section>
 
         {/* ── 2. Узнавание проблемы ── */}
-        <section className="section-padding section-alt-bg" id="problems">
+        <section className="section-padding section-alt-bg section-relative" id="problems">
+          <GlowOrb color="28 100% 50%" size={600} position="top-right" />
           <div className="section-inner">
             <AnimatedSection>
               <div className="section-label">
                 <div className="section-label-line" />
-                <span className="section-label-text">Проблемы</span>
+                <span className="section-label-text">Узнаёте себя?</span>
               </div>
+            </AnimatedSection>
+            <AnimatedSection>
               <h2 className="heading-lg">Если у вас так — SEO <span className="gradient-text">не будет приносить заявки</span></h2>
             </AnimatedSection>
-            <StaggerChildren className="grid-3col">
+            <StaggerChildren className="grid-2col">
               {problems.map((p, i) => (
                 <StaggerItem key={i}>
-                  <div className="glass-card card-padding">
-                    <h3 className="cause-title">{p.title}</h3>
-                    <p className="cause-desc">{p.desc}</p>
+                  <div className="icon-card">
+                    <div className="problem-icon-svg">{problemIcons[i]}</div>
+                    <h3 className="icon-card-title">{p.title}</h3>
+                    <p className="icon-card-desc">{p.desc}</p>
                   </div>
                 </StaggerItem>
               ))}
             </StaggerChildren>
+            <AnimatedSection delay={0.3}>
+              <p className="problems-footer">Знакомо? Тогда проблема не в SEO — а в подходе.</p>
+            </AnimatedSection>
           </div>
         </section>
 
         {/* ── 3. Почему SEO не работает ── */}
-        <section className="section-padding" id="why">
+        <section className="section-padding section-relative" id="why">
+          <GlowOrb color="230 70% 50%" size={500} position="center-left" />
           <div className="section-inner">
             <AnimatedSection>
               <div className="section-label">
                 <div className="section-label-line" />
                 <span className="section-label-text">Почему не работает</span>
               </div>
+            </AnimatedSection>
+            <AnimatedSection>
               <h2 className="heading-lg">В большинстве случаев <span className="gradient-text">проблема не в SEO</span></h2>
               <p className="text-sub" style={{ marginBottom: "2.5rem" }}>Рост трафика и заявок блокируют фундаментальные ошибки.</p>
             </AnimatedSection>
-            <StaggerChildren className="stack stack-6">
+            <StaggerChildren className="grid-2col">
               {whyReasons.map((r, i) => (
                 <StaggerItem key={i}>
-                  <div className="glass-card card-padding">
-                    <div className="card-row">
-                      <span className="cause-number">0{i + 1}</span>
-                      <div>
-                        <h3 className="cause-title">{r.title}</h3>
-                        <p className="cause-desc">{r.desc}</p>
-                      </div>
-                    </div>
+                  <div className="icon-card">
+                    <div className="problem-icon-svg">{whyIcons[i]}</div>
+                    <h3 className="icon-card-title">{r.title}</h3>
+                    <p className="icon-card-desc">{r.desc}</p>
                   </div>
                 </StaggerItem>
               ))}
             </StaggerChildren>
-            <AnimatedSection>
+            <AnimatedSection delay={0.3}>
               <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
-                <button onClick={() => scrollTo("cta-final")} className="btn-primary">Получить диагностику SEO</button>
+                <motion.button onClick={() => scrollTo("cta-final")} className="btn-primary" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                  Получить диагностику SEO <span className="animate-bounce-arrow">→</span>
+                </motion.button>
               </div>
             </AnimatedSection>
           </div>
         </section>
 
-        {/* ── 4. Наш подход ── */}
-        <section className="section-padding section-alt-bg" id="approach">
+        {/* ── 4. Наш подход (Roadmap) ── */}
+        <section className="section-padding section-alt-bg section-relative" id="approach">
+          <GlowOrb color="28 100% 50%" size={600} position="center-right" />
           <div className="section-inner">
             <AnimatedSection>
               <div className="section-label">
                 <div className="section-label-line" />
-                <span className="section-label-text">Подход</span>
+                <span className="section-label-text">Наш подход</span>
               </div>
+            </AnimatedSection>
+            <AnimatedSection>
               <h2 className="heading-lg">Как мы строим SEO, которое <span className="gradient-text">приносит продажи</span></h2>
             </AnimatedSection>
-            <StaggerChildren className="stack stack-6">
-              {approachSteps.map((s, i) => (
-                <StaggerItem key={i}>
-                  <div className="glass-card card-padding">
-                    <div className="card-row">
-                      <span className="cause-number" style={{ minWidth: "3rem" }}>{s.step}</span>
-                      <div>
-                        <h3 className="cause-title">{s.title}</h3>
-                        <p className="cause-desc">{s.desc}</p>
-                        {s.itemsLabel && <p className="cause-desc" style={{ marginTop: "0.5rem", color: "hsl(var(--foreground))" }}>{s.itemsLabel}</p>}
-                        <ul className="seo-step-items" style={{ marginTop: "0.5rem" }}>
-                          {s.items.map((item, j) => (
-                            <li key={j}><span className="seo-step-dot">·</span>{item}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </StaggerItem>
-              ))}
-            </StaggerChildren>
+            <div className="roadmap-wrapper" style={{ marginTop: "2.5rem" }}>
+              <ScrollDrawnLine />
+              <div className="roadmap-steps-list">
+                {approachSteps.map((step, i) => (
+                  <RoadmapStep key={i} step={step} index={i} />
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
         {/* ── 5. Что получает клиент ── */}
-        <section className="section-padding">
+        <section className="section-padding section-relative">
+          <GlowOrb color="230 70% 50%" size={500} position="center-left" />
           <div className="section-inner">
             <AnimatedSection>
               <div className="section-label">
                 <div className="section-label-line" />
                 <span className="section-label-text">Результат</span>
               </div>
+            </AnimatedSection>
+            <AnimatedSection>
               <h2 className="heading-lg">Что вы получаете <span className="gradient-text">в работе с нами</span></h2>
             </AnimatedSection>
             <StaggerChildren className="grid-3col">
               {deliverables.map((d, i) => (
                 <StaggerItem key={i}>
-                  <div className="glass-card card-padding">
-                    <h3 className="cause-title">{d.title}</h3>
-                    <p className="cause-desc">{d.desc}</p>
+                  <div className="icon-card">
+                    <div className="problem-icon-svg">{deliverableIcons[i]}</div>
+                    <h3 className="icon-card-title">{d.title}</h3>
+                    <p className="icon-card-desc">{d.desc}</p>
                   </div>
                 </StaggerItem>
               ))}
@@ -298,94 +502,99 @@ const SeoPage = () => {
           </div>
         </section>
 
-        {/* ── 6. Кейсы ── */}
-        <section className="section-padding section-alt-bg" id="cases">
+        {/* ── 6. Кейсы (Carousel like main page) ── */}
+        <section className="section-padding section-alt-bg section-relative" id="cases">
+          <GlowOrb color="28 100% 50%" size={500} position="top-left" />
           <div className="section-inner">
             <AnimatedSection>
               <div className="section-label">
                 <div className="section-label-line" />
                 <span className="section-label-text">Кейсы</span>
               </div>
-              <h2 className="heading-lg">Результаты <span className="gradient-text">клиентов</span></h2>
             </AnimatedSection>
-            <StaggerChildren className="stack stack-6">
+            <AnimatedSection>
+              <div className="cases-header-row">
+                <h2 className="heading-lg">Результаты <span className="gradient-text">клиентов</span></h2>
+                <NavArrows trackRef={casesTrackRef} />
+              </div>
+            </AnimatedSection>
+            <div className="cases-carousel-track" ref={casesTrackRef}>
               {cases.map((c, i) => (
-                <StaggerItem key={i}>
-                  <div className="glass-card card-padding">
-                    <h3 className="cause-title" style={{ fontSize: "1.25rem", marginBottom: "1rem" }}>{c.name}</h3>
-                    <div className="seo-case-grid">
-                      <div>
-                        <p className="seo-case-label">Задача</p>
-                        <p className="cause-desc">{c.task}</p>
-                      </div>
-                      <div>
-                        <p className="seo-case-label">Что обнаружили</p>
-                        <p className="cause-desc">{c.found}</p>
-                      </div>
-                      <div>
-                        <p className="seo-case-label">Что сделали</p>
-                        <ul className="seo-step-items">
-                          {c.did.map((item, j) => (
-                            <li key={j}><span className="seo-step-dot">·</span>{item}</li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <p className="seo-case-label">Результат</p>
-                        <p className="cause-desc" style={{ color: "hsl(var(--primary))", fontWeight: 600 }}>{c.result}</p>
-                      </div>
-                    </div>
-                  </div>
-                </StaggerItem>
+                <CaseCard key={i} c={c} index={i} />
               ))}
-            </StaggerChildren>
+            </div>
+            <div className="cases-bottom-arrows">
+              <NavArrows trackRef={casesTrackRef} />
+            </div>
           </div>
         </section>
 
         {/* ── 7. Для кого подходит ── */}
-        <section className="section-padding">
+        <section className="section-padding section-relative">
+          <GlowOrb color="230 70% 50%" size={400} position="bottom-right" />
           <div className="section-inner">
             <AnimatedSection>
               <div className="section-label">
                 <div className="section-label-line" />
                 <span className="section-label-text">Для кого</span>
               </div>
+            </AnimatedSection>
+            <AnimatedSection>
               <h2 className="heading-lg">Кому подходит <span className="gradient-text">наше SEO</span></h2>
+              <p className="text-sub" style={{ marginBottom: "1.5rem" }}>Лучше всего работаем с компаниями, которым нужен рост через поисковый трафик:</p>
+            </AnimatedSection>
+            <AnimatedSection delay={0.1}>
+              <div className="industry-tags">
+                {["Производство", "E-commerce", "Сфера услуг"].map((ind, i) => (
+                  <span key={i} className="industry-tag">{ind}</span>
+                ))}
+              </div>
             </AnimatedSection>
             <StaggerChildren className="grid-3col">
               {forWhom.map((f, i) => (
                 <StaggerItem key={i}>
                   <div className="glass-card card-padding">
-                    <h3 className="cause-title">{f.title}</h3>
-                    <p className="cause-desc">{f.desc}</p>
+                    <div className="card-row">
+                      <CheckSvg />
+                      <div>
+                        <h3 className="cause-title">{f.title}</h3>
+                        <p className="text-body text-muted">{f.desc}</p>
+                      </div>
+                    </div>
                   </div>
                 </StaggerItem>
               ))}
             </StaggerChildren>
-            <AnimatedSection>
+            <AnimatedSection delay={0.3}>
               <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
-                <button onClick={() => scrollTo("cta-final")} className="btn-primary">Обсудить ваш проект</button>
+                <motion.button onClick={() => scrollTo("cta-final")} className="btn-primary" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                  Обсудить ваш проект <span className="animate-bounce-arrow">→</span>
+                </motion.button>
               </div>
             </AnimatedSection>
           </div>
         </section>
 
         {/* ── 8. Почему нам доверяют ── */}
-        <section className="section-padding section-alt-bg">
+        <section className="section-padding section-alt-bg section-relative">
+          <GlowOrb color="230 70% 50%" size={500} position="center-right" />
           <div className="section-inner">
             <AnimatedSection>
               <div className="section-label">
                 <div className="section-label-line" />
-                <span className="section-label-text">Доверие</span>
+                <span className="section-label-text">Почему мы</span>
               </div>
+            </AnimatedSection>
+            <AnimatedSection>
               <h2 className="heading-lg">Почему компании <span className="gradient-text">выбирают нас</span></h2>
             </AnimatedSection>
             <StaggerChildren className="grid-2col">
               {trustReasons.map((t, i) => (
                 <StaggerItem key={i}>
-                  <div className="glass-card card-padding">
-                    <h3 className="cause-title">{t.title}</h3>
-                    <p className="cause-desc">{t.desc}</p>
+                  <div className="icon-card">
+                    <div className="problem-icon-svg">{trustIcons[i]}</div>
+                    <h3 className="icon-card-title">{t.title}</h3>
+                    <p className="icon-card-desc">{t.desc}</p>
                   </div>
                 </StaggerItem>
               ))}
@@ -393,22 +602,26 @@ const SeoPage = () => {
           </div>
         </section>
 
-        {/* ── 9. Формат работы ── */}
-        <section className="section-padding">
+        {/* ── 9. Формат работы (Timeline) ── */}
+        <section className="section-padding section-relative">
+          <GlowOrb color="28 100% 50%" size={400} position="center-left" />
           <div className="section-inner">
             <AnimatedSection>
               <div className="section-label">
                 <div className="section-label-line" />
                 <span className="section-label-text">Формат</span>
               </div>
+            </AnimatedSection>
+            <AnimatedSection>
               <h2 className="heading-lg">Как строится <span className="gradient-text">работа</span></h2>
             </AnimatedSection>
             <StaggerChildren className="grid-3col">
               {workFormat.map((w, i) => (
                 <StaggerItem key={i}>
                   <div className="glass-card card-padding" style={{ textAlign: "center" }}>
-                    <h3 className="cause-title gradient-text" style={{ fontSize: "1.5rem", marginBottom: "0.75rem" }}>{w.period}</h3>
-                    <p className="cause-desc">{w.desc}</p>
+                    <div className="roadmap-step-number" style={{ fontSize: "0.8rem", marginBottom: "0.75rem" }}>Этап {i + 1}</div>
+                    <h3 className="icon-card-title gradient-text" style={{ fontSize: "1.5rem", marginBottom: "0.75rem" }}>{w.period}</h3>
+                    <p className="icon-card-desc">{w.desc}</p>
                   </div>
                 </StaggerItem>
               ))}
@@ -417,7 +630,8 @@ const SeoPage = () => {
         </section>
 
         {/* ── 10. FAQ ── */}
-        <section className="section-padding section-alt-bg" id="faq">
+        <section className="section-padding section-alt-bg section-relative" id="faq">
+          <GlowOrb color="230 70% 50%" size={400} position="bottom-left" />
           <div className="section-inner" style={{ maxWidth: "48rem" }}>
             <AnimatedSection>
               <div className="section-label">
@@ -445,44 +659,35 @@ const SeoPage = () => {
 
         {/* ── 11. Финальный CTA ── */}
         <section className="section-padding section-relative" id="cta-final">
+          <GlowOrb color="28 100% 50%" size={700} position="center" />
+          <FloatingParticles count={15} color="230 80% 60%" />
           <div className="section-inner" style={{ maxWidth: "48rem", textAlign: "center" }}>
             <AnimatedSection>
+              <div className="section-label" style={{ justifyContent: "center" }}>
+                <div className="section-label-line" />
+                <span className="section-label-text">Следующий шаг</span>
+                <div className="section-label-line" />
+              </div>
+            </AnimatedSection>
+            <AnimatedSection>
               <h2 className="heading-lg">Получите диагностику SEO <span className="gradient-text">и план роста</span></h2>
-              <p className="text-sub" style={{ marginBottom: "2rem" }}>
-                Покажем:
-              </p>
-              <ul className="seo-hero-bullets" style={{ textAlign: "left", display: "inline-block", marginBottom: "2.5rem" }}>
-                <li>Потенциал SEO в вашей нише</li>
-                <li>Главное ограничение роста</li>
-                <li>План развития канала</li>
-              </ul>
+            </AnimatedSection>
+            <AnimatedSection delay={0.1}>
+              <div className="cta-checklist" style={{ textAlign: "left", display: "inline-block", marginBottom: "2.5rem" }}>
+                {["Потенциал SEO в вашей нише", "Главное ограничение роста", "План развития канала"].map((item, i) => (
+                  <div key={i} className="cta-check-item">
+                    <svg viewBox="0 0 24 24" fill="none" className="cta-check-svg"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 12L11 15L16 9" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                    <span className="cta-check-text">{item}</span>
+                  </div>
+                ))}
+              </div>
             </AnimatedSection>
             <AnimatedSection delay={0.2}>
               <form onSubmit={handleSubmit} className="glass-card card-padding">
                 <div className="form-stack">
-                  <input
-                    type="text"
-                    placeholder="Ваше имя"
-                    value={formData.name}
-                    onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                    className="form-input"
-                    required
-                  />
-                  <input
-                    type="text"
-                    placeholder="Телефон или Telegram"
-                    value={formData.phone}
-                    onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                    className="form-input"
-                    required
-                  />
-                  <input
-                    type="text"
-                    placeholder="Сайт"
-                    value={formData.site}
-                    onChange={(e) => setFormData(prev => ({ ...prev, site: e.target.value }))}
-                    className="form-input"
-                  />
+                  <input type="text" placeholder="Ваше имя" value={formData.name} onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))} className="form-input" required />
+                  <input type="text" placeholder="Телефон или Telegram" value={formData.phone} onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))} className="form-input" required />
+                  <input type="text" placeholder="Сайт" value={formData.site} onChange={(e) => setFormData(prev => ({ ...prev, site: e.target.value }))} className="form-input" />
                   {formSent ? (
                     <div className="seo-form-success">Спасибо! Мы свяжемся с вами.</div>
                   ) : (
@@ -493,11 +698,49 @@ const SeoPage = () => {
                 </div>
               </form>
             </AnimatedSection>
+            <AnimatedSection delay={0.3}>
+              <div className="cta-contacts" style={{ marginTop: "2rem" }}>
+                <a href="tel:+78412461415" className="cta-contact-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>+7 (841) 246-14-15</span>
+                </a>
+                <a href="mailto:info@re-activno.ru" className="cta-contact-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <span>info@re-activno.ru</span>
+                </a>
+                <div className="cta-contact-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>г. Пенза, ул. Красная, 9</span>
+                </div>
+              </div>
+            </AnimatedSection>
           </div>
         </section>
       </main>
 
       <SiteFooter />
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: "SEO-продвижение",
+        provider: {
+          "@type": "Organization",
+          name: "Re:activno",
+          url: "https://econo-scale-engine.lovable.app",
+        },
+        description: "SEO-продвижение для производства, e-commerce и компаний услуг. Выстраиваем SEO как канал продаж с прогнозируемой прибылью.",
+        areaServed: "RU",
+      }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqData.map(f => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }) }} />
     </div>
   );
 };
