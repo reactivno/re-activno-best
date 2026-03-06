@@ -1,8 +1,6 @@
 import { motion, useInView } from "framer-motion";
-import { useRef, useState, useEffect, lazy, Suspense } from "react";
+import { useRef, useState, useEffect } from "react";
 import { GlowOrb, FloatingParticles } from "../LightEffects";
-
-const HeroScene = lazy(() => import("../HeroScene"));
 
 const CheckSvg = () => (
   <svg viewBox="0 0 24 24" fill="none" className="cta-check-svg">
