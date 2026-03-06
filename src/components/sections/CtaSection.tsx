@@ -1,8 +1,6 @@
 import { motion, useInView } from "framer-motion";
-import { useRef, useState, useEffect, lazy, Suspense } from "react";
+import { useRef, useState, useEffect } from "react";
 import { GlowOrb, FloatingParticles } from "../LightEffects";
-
-const HeroScene = lazy(() => import("../HeroScene"));
 
 const CheckSvg = () => (
   <svg viewBox="0 0 24 24" fill="none" className="cta-check-svg">
@@ -32,11 +30,7 @@ const CtaSection = () => {
 
   return (
     <section ref={ref} id="cta" className="section-padding section-divider section-relative">
-      <div className="cta-3d-bg">
-        <Suspense fallback={null}>
-          <HeroScene mouse={{ x: 0, y: 0 }} scrollProgress={0} />
-        </Suspense>
-      </div>
+      <div className="cta-3d-bg" />
       <GlowOrb color="28 100% 50%" size={700} position="center" />
       <FloatingParticles count={15} color="230 80% 60%" />
       <div className="cta-inner">
