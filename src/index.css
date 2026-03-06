@@ -3314,6 +3314,190 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 /* ═══════════════════════════════════════════
+   ANIMATED PROJECT CARDS (liqium-style)
+   ═══════════════════════════════════════════ */
+
+.anim-projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+@media (min-width: 768px) { .anim-projects-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.anim-project-card {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: hsl(230 55% 14%);
+  border: 1px solid hsl(var(--border) / 0.5);
+  cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s;
+}
+.anim-project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px -12px hsl(28 100% 50% / 0.15);
+  border-color: hsl(var(--primary) / 0.3);
+}
+
+/* Browser mockup */
+.anim-browser-frame {
+  border-radius: 1.25rem 1.25rem 0 0;
+  overflow: hidden;
+}
+
+.anim-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: hsl(230 60% 10%);
+  border-bottom: 1px solid hsl(var(--border) / 0.4);
+}
+
+.anim-browser-dots {
+  display: flex;
+  gap: 5px;
+}
+.anim-browser-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.anim-browser-dots span:nth-child(1) { background: #ff5f57; }
+.anim-browser-dots span:nth-child(2) { background: #ffbd2e; }
+.anim-browser-dots span:nth-child(3) { background: #28c840; }
+
+.anim-browser-url {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1;
+  padding: 0.3rem 0.75rem;
+  background: hsl(230 50% 16%);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  font-family: 'JetBrains Mono', monospace;
+}
+.anim-browser-url svg {
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+/* Screenshot viewport */
+.anim-viewport {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: hsl(230 70% 8%);
+}
+
+.anim-screenshot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+/* Slide indicators */
+.anim-indicators {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 20;
+}
+
+.anim-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsl(0 0% 100% / 0.25);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s, transform 0.3s;
+}
+.anim-indicator.active {
+  background: hsl(var(--primary));
+  transform: scale(1.25);
+}
+
+/* Hover overlay */
+.anim-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, hsl(230 75% 12% / 0.3) 0%, hsl(230 75% 8% / 0.92) 100%);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.anim-overlay-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.anim-tag {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 100px;
+  width: fit-content;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.anim-task {
+  font-size: 0.95rem;
+  color: hsl(0 0% 100% / 0.8);
+  line-height: 1.5;
+}
+
+.anim-result {
+  font-size: 1rem;
+  font-weight: 700;
+  color: hsl(28 100% 55%);
+}
+
+/* Card footer */
+.anim-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+}
+
+.anim-card-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: hsl(var(--foreground));
+  letter-spacing: -0.02em;
+  margin-bottom: 0.15rem;
+}
+
+.anim-card-industry {
+  font-size: 0.85rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.anim-card-arrow {
+  color: hsl(var(--primary));
+}
+
+/* ═══════════════════════════════════════════
    TAILWIND LAYERS (for shadcn compatibility)
    ═══════════════════════════════════════════ */
 
