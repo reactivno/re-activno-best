@@ -370,18 +370,13 @@ const SeoPage = () => {
                 ))}
               </div>
             </AnimatedSection>
-            <AnimatedSection delay={0.25}>
-              <p className="text-body text-muted" style={{ marginBottom: "1.5rem" }}>
-                • Настраиваем аналитику и управляем ростом
-              </p>
-            </AnimatedSection>
             <AnimatedSection delay={0.3}>
               <div className="hero-cta-group">
                 <motion.button onClick={() => scrollTo("cta-final")} className="btn-primary" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
                   Получить диагностику SEO и план роста <span className="animate-bounce-arrow">→</span>
                 </motion.button>
                 <p className="text-muted" style={{ fontSize: "0.9rem", lineHeight: 1.7, maxWidth: "28rem" }}>
-                  За 15–20 минут покажем: есть ли потенциал SEO в вашей нише, что мешает получать заявки сейчас и какие шаги дадут рост.
+                  Покажем: есть ли потенциал SEO в вашей нише, что мешает получать заявки сейчас и какие шаги дадут рост.
                 </p>
               </div>
             </AnimatedSection>
