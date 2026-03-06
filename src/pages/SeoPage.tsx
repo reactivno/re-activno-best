@@ -549,13 +549,6 @@ const SeoPage = () => {
               <h2 className="heading-lg">Кому подходит <span className="gradient-text">наше SEO</span></h2>
               <p className="text-sub" style={{ marginBottom: "1.5rem" }}>Лучше всего работаем с компаниями, которым нужен рост через поисковый трафик:</p>
             </AnimatedSection>
-            <AnimatedSection delay={0.1}>
-              <div className="industry-tags">
-                {["Производство", "E-commerce", "Сфера услуг"].map((ind, i) => (
-                  <span key={i} className="industry-tag">{ind}</span>
-                ))}
-              </div>
-            </AnimatedSection>
             <StaggerChildren className="grid-3col">
               {forWhom.map((f, i) => (
                 <StaggerItem key={i}>
