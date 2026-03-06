@@ -602,33 +602,6 @@ const SeoPage = () => {
           </div>
         </section>
 
-        {/* ── 9. Формат работы (Timeline) ── */}
-        <section className="section-padding section-relative">
-          <GlowOrb color="28 100% 50%" size={400} position="center-left" />
-          <div className="section-inner">
-            <AnimatedSection>
-              <div className="section-label">
-                <div className="section-label-line" />
-                <span className="section-label-text">Формат</span>
-              </div>
-            </AnimatedSection>
-            <AnimatedSection>
-              <h2 className="heading-lg">Как строится <span className="gradient-text">работа</span></h2>
-            </AnimatedSection>
-            <StaggerChildren className="grid-3col">
-              {workFormat.map((w, i) => (
-                <StaggerItem key={i}>
-                  <div className="glass-card card-padding" style={{ textAlign: "center" }}>
-                    <div className="roadmap-step-number" style={{ fontSize: "0.8rem", marginBottom: "0.75rem" }}>Этап {i + 1}</div>
-                    <h3 className="icon-card-title gradient-text" style={{ fontSize: "1.5rem", marginBottom: "0.75rem" }}>{w.period}</h3>
-                    <p className="icon-card-desc">{w.desc}</p>
-                  </div>
-                </StaggerItem>
-              ))}
-            </StaggerChildren>
-          </div>
-        </section>
-
         {/* ── 10. FAQ ── */}
         <section className="section-padding section-alt-bg section-relative" id="faq">
           <GlowOrb color="230 70% 50%" size={400} position="bottom-left" />
