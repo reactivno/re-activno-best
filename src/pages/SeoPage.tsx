@@ -221,7 +221,7 @@ function RoadmapStep({ step, index }: { step: typeof approachSteps[0]; index: nu
       </div>
       <div className="roadmap-content">
         <div className="glass-card card-padding">
-          <div className="roadmap-step-number">0{index + 1}</div>
+          <div className="roadmap-step-number">0{index}</div>
           <h3 className="roadmap-card-title">{step.title}</h3>
           <p className="roadmap-card-desc">{step.desc}</p>
           <p className="roadmap-card-result">↳ {step.result}</p>
