@@ -1,4 +1,4 @@
-import { useRef, useMemo, useState, useEffect } from "react";
+import { useRef, useMemo, useState, useEffect, Component, type ReactNode } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Float } from "@react-three/drei";
 import * as THREE from "three";
@@ -10,6 +10,19 @@ function isWebGLAvailable() {
     return !!(window.WebGLRenderingContext && (canvas.getContext("webgl") || canvas.getContext("webgl2")));
   } catch {
     return false;
+  }
+}
+
+const GradientFallback = () => (
+  <div style={{ width: "100%", height: "100%", background: "radial-gradient(circle at 50% 50%, hsl(230 80% 30% / 0.3), transparent 70%)" }} />
+);
+
+class WebGLErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false };
+  static getDerivedStateFromError() { return { hasError: true }; }
+  render() {
+    if (this.state.hasError) return <GradientFallback />;
+    return this.props.children;
   }
 }
 
