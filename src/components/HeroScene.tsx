@@ -1,8 +1,17 @@
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, useState, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Float } from "@react-three/drei";
 import * as THREE from "three";
 import { useIsMobile } from "@/hooks/use-mobile";
+
+function isWebGLAvailable() {
+  try {
+    const canvas = document.createElement("canvas");
+    return !!(window.WebGLRenderingContext && (canvas.getContext("webgl") || canvas.getContext("webgl2")));
+  } catch {
+    return false;
+  }
+}
 
 function GlassCore({ scrollProgress }: { mouse: { x: number; y: number }; scrollProgress: number }) {
   const groupRef = useRef<THREE.Group>(null);
