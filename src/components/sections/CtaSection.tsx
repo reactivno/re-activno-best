@@ -30,11 +30,7 @@ const CtaSection = () => {
 
   return (
     <section ref={ref} id="cta" className="section-padding section-divider section-relative">
-      <div className="cta-3d-bg">
-        <Suspense fallback={null}>
-          <HeroScene mouse={{ x: 0, y: 0 }} scrollProgress={0} />
-        </Suspense>
-      </div>
+      <div className="cta-3d-bg" />
       <GlowOrb color="28 100% 50%" size={700} position="center" />
       <FloatingParticles count={15} color="230 80% 60%" />
       <div className="cta-inner">
