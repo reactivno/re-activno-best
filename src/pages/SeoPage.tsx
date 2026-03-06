@@ -47,6 +47,8 @@ const whyIcons = [
 ];
 
 const approachIcons = [
+  // Calculator/forecast
+  <svg key="calc" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="12" width="20" height="24" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><rect x="18" y="16" width="12" height="5" rx="1" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.6"/><circle cx="20" cy="26" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="24" cy="26" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="28" cy="26" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="20" cy="31" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="24" cy="31" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="28" cy="31" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/></svg>,
   // Target/diagnostics
   <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="4 3"/><circle cx="24" cy="24" r="6" stroke="hsl(28,100%,50%)" strokeWidth="2"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
   // Foundation/build
