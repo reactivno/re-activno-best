@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="icon" type="image/png" sizes="16x16" href="/local/includes/img/favicons/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/local/includes/img/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/local/includes/img/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="/local/includes/site.webmanifest">
+  <link rel="preload" href="/local/includes/fonts/manrope-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/local/includes/fonts/manrope-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="robots" content="index, follow" />
+<meta name="description" content="Gaoksa – оптовое производство туристических товаров: накладок, чехлов для лодок и моторов, сертифицированных спасательных жилетов. Товары для рыбалки, туризма и активного отдыха." />
+<link href="/bitrix/cache/css/s1/gaoksa-design/page_b9eb75f79cf4f7da022760a6ea3d2078/page_b9eb75f79cf4f7da022760a6ea3d2078_v1.css?17727847927872" type="text/css"  rel="stylesheet" />
+<link href="/bitrix/cache/css/s1/gaoksa-design/template_57b37c1be139a7444c38568cfc56deaa/template_57b37c1be139a7444c38568cfc56deaa_v1.css?1772784625201659" type="text/css"  data-template-style="true" rel="stylesheet" />
+    <title>Оптовое производство туристических товаров | Gaoksa</title>
+
+
+
+</head>
+
+<body class="indent-reset site">
+
+
+  <div id="panel"></div>
+  <div class="preloader preloader--init" aria-hidden="true">
+    <div class="preloader__content">
+        <div class="preloader__logo">
+            <div class="preloader__logo-img"></div>
+            <div class="preloader__conic-effect"></div>
+        </div>
+        <div class="preloader__text-wrapper">
+            <div class="preloader__text"></div>
+        </div>
+    </div>
+</div>  <div inert="" id="site-top"></div>
+  <div class="site__container">
+  <header class="site__header site-header">
+    <div class="container">
+      <div class="row no-gutters site-header__inner">
+        <div class="site-header__left col-auto col-xl-2">
+        <span class="is-round site-header__logo">          <img src="/local/includes/img/logo.svg" alt="Гаокса">
+        </span>        </div>
+        <div class="site-header__right col-auto col-xl-10">
+                    <a class="is-round site-header__phone" href="tel:88412500398">
+          8 (8412) 500-398          </a>
+          <button class="is-round site-header__burger burger" type="button" aria-label="Меню">
+            <span class="burger__line burger__line--top"></span>
+            <span class="burger__line burger__line--middle"></span>
+            <span class="burger__line burger__line--bottom"></span>
+          </button>
+          <div class="site-header__menu header-menu header-menu--standby-default">
+            <div class="header-menu__content">
+              
+<form class="is-round header-search" action="/search/">
+  <input class="form-input header-search__input" name="q" value="" type="search" placeholder="Поиск">
+  <button class="header-search__submit" type="submit" aria-label="Найти"></button>
+</form>              
+<nav class="header-menu__nav">
+  <ul class="header-menu__list">
+
+			<li><a href="/catalog/">Каталог</a></li>
+		
+			<li><a href="/services/">Услуги</a></li>
+		
+			<li><a href="/about/">О нас</a></li>
+		
+			<li><a href="/partnership/">Стать партнером</a></li>
+		
+			<li><a href="/contacts/">Контакты</a></li>
+		
+
+  </ul>
+</nav>
+
+              <button class="d-none d-xl-inline-flex header-menu__search-trigger" type="button" aria-label="Меню поиска"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="site__content"><div class="main-hero">
+  <section class="main-hero__about">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-xl-10 offset-xl-2">
+          <h1 class="h1 main-hero__title" data-aos="fade-right">Оптовое производство товаров для туризма и активного отдыха</h1>
+          <div class="row">
+            <div class="col-12 col-xl-6">
+              <p class="h3 main-hero__descr" data-aos="fade-right" data-aos-duration="400">
+              Производство накладок и чехлов для лодок, моторов, весел и других принадлежностей для рыбалки и туризма. А также пошив сертифицированных спасательных жилетов.              </p>
+            </div>
+            <div class="col-12 col-xl-6">
+              <span data-aos="fade" data-aos-delay="300">
+                <a class="btn btn-green main-hero__link" href="/catalog/">в каталог</a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+<section class="advantages">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-xl-2">
+        <h2 class="h-title advantages__title" data-aos="fade">Преимущества</h2>
+      </div>
+      <div class="col-12 col-xl-10">
+        <ul class="advantages__list">
+                          <li class="advantage-item" data-aos="fade-right" data-aos-delay="150">
+            <span class="advantage-item__icon">
+              <img src="/upload/iblock/24d/pgtb1f9w9a4q6l6liiaftqoz9bukc2a8.png" width="50" height="50" alt="" aria-hidden="true">
+            </span>
+            <p class="advantage-item__text">Собственное региональное производство, что дает преимущество низкой цены</p>
+          </li>
+                          <li class="advantage-item" data-aos="fade-right" data-aos-delay="300">
+            <span class="advantage-item__icon">
+              <img src="/upload/iblock/5a3/4181flaw2cstr6a6bi1nzmccpx9l00ds.png" width="50" height="50" alt="" aria-hidden="true">
+            </span>
+            <p class="advantage-item__text">Большое разнообразие расцветок</p>
+          </li>
+                          <li class="advantage-item" data-aos="fade-right" data-aos-delay="450">
+            <span class="advantage-item__icon">
+              <img src="/upload/iblock/0c2/1cfq0x0w9hhxaoer7ldnpeixy2r6b1i0.png" width="50" height="50" alt="" aria-hidden="true">
+            </span>
+            <p class="advantage-item__text">Возможность нанесения логотипа вашей организации</p>
+          </li>
+                          <li class="advantage-item" data-aos="fade-right" data-aos-delay="600">
+            <span class="advantage-item__icon">
+              <img src="/upload/iblock/9d7/wplimeqrx9smypllzabob45rftyjtmyc.png" width="50" height="50" alt="" aria-hidden="true">
+            </span>
+            <p class="advantage-item__text">Возможность бесплатной доставки по России</p>
+          </li>
+                </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<section class="site-slider">
+  <div class="one-side-container one-side-container--left">
+    <div class="one-side-container__row">
+      <div class="one-side-container__col one-side-container__col--fix">
+        <h2 class="h-title h-title--linked site-slider__title" data-aos="fade" data-aos-delay="300">
+          <a href="/catalog/">Каталог <br class="d-none d-xl-inline">товаров</a>
+        </h2>
+      </div>
+      <div class="one-side-container__col">
+        <div class="slider" id="category-slider">
+          <div class="swiper-wrapper slider__wrapper">
+                      <div class="swiper-slide">
+              <section class="section-card" data-aos="fade-right" data-aos-delay="150">
+                <div class="section-card__container">
+                  <div class="section-card__text">
+                    <h3 class="h3 section-card__title">Новинки</h3>
+                                      </div>
+                  <div class="section-card__images">
+                                      <img class="section-card__img section-card__img--cover" src="/upload/iblock/d00/92ppy6s2jx9zhxs4w98eyw84or1hb0f1.png" alt="" aria-hidden="true">
+                                                        <img class="section-card__img section-card__img--photo" src="/upload/iblock/5b1/zy7zgt9a7icsh6ydzsfqrdb84tk9tknh.png" alt="">
+                                    </div>
+                  <a class="section-card__link" href="/catalog/novinki/"><span class="visually-hidden">Подробнее</span></a>
+                </div>
+              </section>
+            </div>
+                      <div class="swiper-slide">
+              <section class="section-card" data-aos="fade-right" data-aos-delay="150">
+                <div class="section-card__container">
+                  <div class="section-card__text">
+                    <h3 class="h3 section-card__title">Одежда и аксессуары</h3>
+                                        <div class="section-card__descr">
+                      Многоразовые защитные костюмы оптом от российского производителя по цене от 1150 руб./шт. и минимальной партией заказа от 10 шт.<br />
+                    </div>
+                                      </div>
+                  <div class="section-card__images">
+                                      <img class="section-card__img section-card__img--cover" src="/upload/iblock/09d/kiw8jx1qz2kdda58gb0udk3c1iuhm6s1.png" alt="" aria-hidden="true">
+                                                        <img class="section-card__img section-card__img--photo" src="/upload/iblock/cb4/ye3sh4593qpyqa9m1lvzs3qwwsnkj3rz.png" alt="">
+                                    </div>
+                  <a class="section-card__link" href="/catalog/odezhda-i-aksessuary/"><span class="visually-hidden">Подробнее</span></a>
+                </div>
+              </section>
+            </div>
+                      <div class="swiper-slide">
+              <section class="section-card" data-aos="fade-right" data-aos-delay="150">
+                <div class="section-card__container">
+                  <div class="section-card__text">
+                    <h3 class="h3 section-card__title">Туристические товары оптом</h3>
+                                        <div class="section-card__descr">
+                      <p>Наше швейно-печатное предприятие полного цикла, Гаокса, предлагает высококачественные туристические товары оптом. Мы гордимся тем, что можем удовлетворить все потребности наших клиентов, представляя широкий ассортимент продукции для туризма и активного отдыха. От палаток и спальных мешков до разнообразного туристического снаряжения — у нас вы найдете все необходимое. Туристические товары для туризма, представленные на нашем сайте, соответствуют высоким стандартам качества и разработаны с учетом новейших технологий, что позволяет обеспечивать максимальный комфорт и безопасность на природе.</p>
+<p>Мы понимаем, что цена является важным фактором при закупке товаров, особенно в больших объемах. Поэтому наше предприятие предлагает конкурентоспособные цены на все туристические товары оптом. Благодаря эффективному производственному процессу и прямым поставкам от производителей, мы способны обеспечить лучшие условия для наших клиентов. Независимо от того, покупаете ли вы товары для туристического отдыха для своего магазина, организации туристических мероприятий или частных нужд, у нас всегда найдется подходящее предложение.</p>
+<p>Компания Гаокса стремится к тому, чтобы каждому клиенту было удобно и выгодно купить туристические товары. Наша команда профессионалов всегда готова предложить персонализированное обслуживание и помочь вам выбрать необходимые спортивно туристические товары, которые идеально подойдут для ваших нужд. Мы постоянно обновляем ассортимент и следим за трендами в мире туризма, чтобы вы всегда имели доступ к самым современным и востребованным продуктам. Доверяйте вашему бизнесу только лучшим — выбирайте туристические товары компании Гаокса.</p>
+<p>Спальные мешки, чехлы, накладки для лодок/моторов и пр. оптом от российского производителя с минимальной партией заказа от 10 шт.</p>                    </div>
+                                      </div>
+                  <div class="section-card__images">
+                                      <img class="section-card__img section-card__img--cover" src="/upload/iblock/15f/wwp2v7d0b26djupzvz3j6fbmudwf1vpz.png" alt="" aria-hidden="true">
+                                                        <img class="section-card__img section-card__img--photo" src="/upload/iblock/4b2/mpprhjhgcsd6xfpja9rqeax8ch09oh9n.png" alt="">
+                                    </div>
+                  <a class="section-card__link" href="/catalog/turisticheskie-tovary/"><span class="visually-hidden">Подробнее</span></a>
+                </div>
+              </section>
+            </div>
+                      <div class="swiper-slide">
+              <section class="section-card" data-aos="fade-right" data-aos-delay="150">
+                <div class="section-card__container">
+                  <div class="section-card__text">
+                    <h3 class="h3 section-card__title">Гермопродукция</h3>
+                                      </div>
+                  <div class="section-card__images">
+                                      <img class="section-card__img section-card__img--cover" src="/upload/iblock/15f/wwp2v7d0b26djupzvz3j6fbmudwf1vpz.png" alt="" aria-hidden="true">
+                                                        <img class="section-card__img section-card__img--photo" src="/upload/iblock/1d3/4m2sk8dzmeehsh63ndkvr4k0njqwlz36.png" alt="">
+                                    </div>
+                  <a class="section-card__link" href="/catalog/germoproduktsiya/"><span class="visually-hidden">Подробнее</span></a>
+                </div>
+              </section>
+            </div>
+                      <div class="swiper-slide">
+              <section class="section-card" data-aos="fade-right" data-aos-delay="150">
+                <div class="section-card__container">
+                  <div class="section-card__text">
+                    <h3 class="h3 section-card__title">Кресла для лодок и комплектующие</h3>
+                                        <div class="section-card__descr">
+                      Это кресло для лодки идеально подходит для любителей рыбалки и туризма, обеспечивая комфорт и удобство во время пребывания на воде.                     </div>
+                                      </div>
+                  <div class="section-card__images">
+                                      <img class="section-card__img section-card__img--cover" src="/upload/iblock/4f4/sfqcb5qbppaaqcvf02l9qp0lbj6qqqv7.png" alt="" aria-hidden="true">
+                                                        <img class="section-card__img section-card__img--photo" src="/upload/iblock/6ca/aep8j37c42c4z3qy8yjy931ov5leiyip.png" alt="">
+                                    </div>
+                  <a class="section-card__link" href="/catalog/kresla-dlya-lodok-i-komplektuyushchee/"><span class="visually-hidden">Подробнее</span></a>
+                </div>
+              </section>
+            </div>
+                      <div class="swiper-slide">
+              <section class="section-card" data-aos="fade-right" data-aos-delay="150">
+                <div class="section-card__container">
+                  <div class="section-card__text">
+                    <h3 class="h3 section-card__title">Тюбинги оптом</h3>
+                                        <div class="section-card__descr">
+                      <p>Тюбинги и ледянки оптом от российского производителя по цене от 1080 руб./шт. и минимальной партией заказа от 30 штук.</p>
+<h2>Характеристики и отличия тюбингов Gaoksa</h2>
+<p>Тюбинг (или ватрушка) — это надувной круг, предназначенный для катания по снежным склонам. Он востребован в сферах зимнего отдыха, проката, корпоративных мероприятий, активного семейного досуга. Такие товары не теряют популярности даже в условиях нестабильного сезона, поскольку обеспечивают универсальность использования и низкие эксплуатационные риски.<.p>
+<p>Тюбинги от Gaoksa производятся в широком диапазоне диаметров — от компактных 60 см для малых детей до 120 см для взрослых или двухместного катания. Материалы подобраны с приоритетом прочности — основное полотно выполнено из ткани Oxford с плотностью от 600D до 1200D с полиуретановой пропиткой. Это обеспечивает высокую устойчивость к влаге, истиранию, порезам и многократным нагрузкам.<.p>
+<p>Внутренняя камера напоминает автопокрышку, но сконструирована специально под надувные санки, благодаря чему сохраняет стабильную форму, упругость и амортизационные свойства при температуре -30 °C и падениях нагрузки до 150 кг.<.p>
+<p>Вся продукция делится на категории:</p>
+<ul>
+<li>базовые тюбинги для любительского катания;</li>
+<li>усиленные тюбинги для горнолыжных трасс и прокатов;</li>
+<li>детские модели с анатомичной посадкой и малым диаметром;</li>
+<li>тюбинги для экстремальных трасс с двойным армированием дна и боковых швов.</li>
+</ul>
+<p>Все варианты оснащаются двумя ручками из многослойного неопрена с усиленной прошивкой и ременной лентой. Яркая печать и цветовые сочетания подбираются с учетом видимости на трассе. Уплотнённая молния, защищённая клапаном, обеспечивает быструю замену камеры и герметичность фиксации. Заказчику доступны как нейтральные, так и брендированные решения.</p>
+<p>В отличие от массовых аналогов, тюбинг ватрушка оптом от Gaoksa — это не просто надувной круг, а продуманный, прочный и впечатляющий инвентарь. Мы проектируем модели, адаптированные под условия эксплуатации: будь то продолжительная работа в прокате, прогулки с детьми или коммерческий отдых с нагрузкой на подъёмники. Продавая тюбинги оптом, мы закладываем запас по прочности, достаточный для многочасового катания на ледяной трассе — без деформации, разрывов и потери внешнего вида.</p>
+<h2>Почему выгодно покупать тюбинг оптом от производителя</h2>
+<p>Покупка тюбинга оптом от производителя — это не просто экономия, а управляемость проекта. В отличие от дистрибьюторов, мы обеспечиваем прямую коммуникацию, контроль цикла и гибкость в деталях. Задачи оптовых клиентов отличаются: нужно в срок открыть трассу, загрузить пункт проката, обеспечить безопасность пользователей и соблюдать нормы, а не просто купить «штуки». С Gaoksa эти задачи решаются проще — за счёт комплексов поставки и производственной модели full-cycle.</p>
+<p>Цены без посредников означают отсутствие наценок, и здесь счёт идёт не в рубли, а в десятки процентов от бюджета. Например, предприниматель из Вологды закупил у нас 100 тюбингов весной по оптовому тарифу — при расчёте с аналогичными по характеристикам изделиями с маркетплейсов (через 2-3 «прокладки»), его экономия составила 32%. Эти средства он вложил в освещение трассы и рекламу в соцсетях.</p>
+<p>Кроме цены, ключевой плюс — скорость. Зачем тянуть коммуникации через сеть дилеров, когда можно напрямую обсудить:</p>
+<ul>
+<li>необходимый диаметр или под посадку под конкретную камеру;</li>
+<li>особую прошивку ручек (например, с двойной усиливающей лентой);</li>
+<li>брендинг, логотип, или QR-код для интеграции в маркетинговую кампанию;</li>
+<li>нестандартную упаковку с подкладкой и индивидуальным пакетом для каждого изделия.</li>
+</ul>
+<p>Дополнительно предоставляем весь пакет сопроводительной документации, включая сертификаты, паспорта изделий и лицензии — всё официально и без задержек. Поддерживаем все правовые формы клиентов: ИП, ООО, самозанятые. Доставка организуется под ключ: выезд логиста, распределение по городам, складская подготовка для совместных отгрузок.</p>                    </div>
+                                      </div>
+                  <div class="section-card__images">
+                                      <img class="section-card__img section-card__img--cover" src="/upload/iblock/4f4/sfqcb5qbppaaqcvf02l9qp0lbj6qqqv7.png" alt="" aria-hidden="true">
+                                                        <img class="section-card__img section-card__img--photo" src="/upload/iblock/7f6/firbgqfb0x4u1q5cg3iso11i3ljrb6yq.png" alt="">
+                                    </div>
+                  <a class="section-card__link" href="/catalog/tyubingi/"><span class="visually-hidden">Подробнее</span></a>
+                </div>
+              </section>
+            </div>
+                    </div>
+          <div class="site-slider__controls" data-aos="fade" data-aos-delay="300" data-aos-anchor="#category-slider">
+            <button class="slider-control slider-control--prev" type="button" data-to-slide="prev"
+                    aria-label="Предыдущий слайд">
+            </button>
+            <button class="slider-control slider-control--next" type="button" data-to-slide="next"
+                    aria-label="Следующий слайд">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="marketplaces">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-xl-2">
+        <h2 class="h-title marketplaces__title" data-aos="fade">Розница</h2>
+      </div>
+      <div class="col-12 col-xl-10">
+        <p class="h2 marketplaces__text" data-aos="fade-right">На маркетплейсах вы можете приобрести наши товары в розницу</p>
+        
+<ul class="marketplaces__list" data-aos="fade-right" data-aos-delay="300">
+    <li>
+    <a class="marketplaces__link" style="--link-bg: #005BFF" href="https://www.ozon.ru/brand/gaoksa-100427115/" aria-label="Перейти на Ozon">
+      <img class="marketplaces__logo" src="/upload/iblock/072/l5bibxk1bymattut6oyz61ktncbdm5cq.png" width="125" height="50"
+           alt="Логотип Ozon">
+      <img class="marketplaces__qr" src="/upload/iblock/a2a/j59voxv58tv7ia1hc5a9zfoksc3sg920.png" width="80" height="80" alt=""
+           aria-hidden="true">
+    </a>
+  </li>
+    <li>
+    <a class="marketplaces__link" style="--link-bg: #B89BCF" href="https://www.wildberries.ru/brands/gaoksa?sort=popular&page=2&fsupplier=414322" aria-label="Перейти на Wildberries">
+      <img class="marketplaces__logo" src="/upload/iblock/d22/uve7tas7o3ci8ia507hw4qogfrrez7gv.png" width="125" height="50"
+           alt="Логотип Wildberries">
+      <img class="marketplaces__qr" src="/upload/iblock/897/pjilsi1xfmhdncuxua0vw736z02ph402.png" width="80" height="80" alt=""
+           aria-hidden="true">
+    </a>
+  </li>
+    <li>
+    <a class="marketplaces__link" style="--link-bg: #FED32A" href="https://market.yandex.ru/business--gaoksa/3191802" aria-label="Перейти на Яндекс Маркет">
+      <img class="marketplaces__logo" src="/upload/iblock/469/bnuycdkggnmgo0rpcnpa1w78zsw8ib0h.png" width="125" height="50"
+           alt="Логотип Яндекс Маркет">
+      <img class="marketplaces__qr" src="/upload/iblock/b10/3i42msglqan6qndidos8r6vwckbcum7o.png" width="80" height="80" alt=""
+           aria-hidden="true">
+    </a>
+  </li>
+  </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-xl-2">
+        <h2 class="h-title h-title--linked services__title" data-aos="fade" data-aos-delay="300">
+          <a href="/services/">Услуги</a>
+        </h2>
+      </div>
+      <div class="col-12 col-xl-10">
+        <ul class="services__list">
+                  <li data-aos="fade-right" data-aos-delay="150">
+            <section class="service-item" id="bx_1373509569_45">
+              <div class="service-item__img">
+                              <img src="/upload/iblock/af3/kt17w52aa1vu7nt2zc289vgwg2qrmu5n.jpeg" alt="Услуги по трансферной печати текстиля и тканей фото">
+                            </div>
+              <h3 class="h3 service-item__title">Услуги по трансферной печати текстиля и тканей</h3>
+                            <div class="service-item__descr"><p>
+	 Трансферная печать — это метод непрямого нанесения. Предполагает перенос рисунка на изделие с подложки (из бумаги, пленки или других материалов) под воздействием нагрева и давления.
+</p></div>
+                                          <a class="service-item__link" href="/services/termotransfernaya-pechat/"><span class="visually-hidden">Подробнее</span></a>
+                          </section>
+          </li>
+                  <li data-aos="fade-right" data-aos-delay="300">
+            <section class="service-item" id="bx_1373509569_46">
+              <div class="service-item__img">
+                              <img src="/upload/iblock/fa6/pf2tiz3zv77j48fp20422bfu557mhgfo.jpeg" alt="Шелкография: печать и нанесение фото">
+                            </div>
+              <h3 class="h3 service-item__title">Шелкография: печать и нанесение</h3>
+                            <div class="service-item__descr"><p>
+	 Шелкография — это традиционная технология нанесения принта, в основе которой процесс «продавливания» краски через трафаретную сетку на поверхность изделия.&nbsp;Этим способом можно наносить принты на любых материалах, включая пластик, стекло, керамику и текстиль.
+</p>
+ <br></div>
+                                          <a class="service-item__link" href="/services/shelkografiya/"><span class="visually-hidden">Подробнее</span></a>
+                          </section>
+          </li>
+                  <li data-aos="fade-right" data-aos-delay="450">
+            <section class="service-item" id="bx_1373509569_222">
+              <div class="service-item__img">
+                              <img src="/upload/iblock/fdd/xi0g00o8l253fjftkwn9jwfxjkkt8vs8.jpeg" alt="Изготовление трафаретов для печати фото">
+                            </div>
+              <h3 class="h3 service-item__title">Изготовление трафаретов для печати</h3>
+                            <div class="service-item__descr"><p>
+	 Трафарет – это&nbsp;шаблон, с помощью которой можно наносить различные изображения.
+</p>
+ </div>
+                                          <a class="service-item__link" href="/services/izgotovlenie-trafaretov-dlya-pechati/"><span class="visually-hidden">Подробнее</span></a>
+                          </section>
+          </li>
+                </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="main-advantages">
+  <h2 class="visually-hidden">Почему выбирают нас?</h2>
+  <div class="container">
+    <div class="numeric-advantages" data-aos="fade">
+  <img data-aos="fade-down" data-aos-delay="400" class="numeric-advantages__logo"
+       src="/local/includes/img/logo.svg" alt="Гаокса">
+  <ul class="numeric-advantages__list" data-aos="fade-up" data-aos-delay="400"
+      data-aos-anchor=".numeric-advantages__logo">
+    <li class="numeric-advantages__item">
+      <span class="h1 numeric-advantages__item-num">
+        <span class="animate-counter" data-delay="80" data-step="33" data-max="600">
+        600        </span>
+      </span>
+      <span>
+        постоянных партнеров      </span>
+    </li>
+    <li class="numeric-advantages__item">
+      <span class="h1 numeric-advantages__item-num">
+        <span class="animate-counter" data-delay="80" data-step="1" data-max="1.5">
+        1.5        </span>
+      </span>
+      <span>
+        млн товаров продали за все время      </span>
+    </li>
+    <li class="numeric-advantages__item">
+      <span class="h1 numeric-advantages__item-num">
+        <span class="animate-counter" data-delay="80" data-step="1" data-max="9">
+        9        </span>
+      </span>
+      <span>
+        лет на рынке      </span>
+    </li>
+  </ul>
+</div>  </div>
+</section>
+<section class="feedback-action" data-aos="fade" id="feedback-section">
+  <div class="container">
+    <div class="row align-items-lg-center">
+      <div class="col-12 col-lg-5 col-xl-6 col-xxl-5">
+        <div data-aos="zoom-in" data-aos-delay="400">
+          <img class="feedback-action__img" src="/local/includes/img/covers/feedback-img.png" alt=""
+               aria-hidden="true">
+        </div>
+      </div>
+      <div class="col-12 col-lg-7 col-xl-6 col-xxl-7">
+        <h2 class="feedback-action__title" data-aos="fade-right" data-aos-delay="400">Хотите сделать оптовую
+          закупку?</h2>
+        <p class="feedback-action__descr" data-aos="fade-right" data-aos-delay="500">Оставьте свой номер телефона, и мы
+          подробно расскажем про условия, а также покажем сам товар.</p>
+        <form id="feedback-action-form" data-aos="fade-right" data-aos-delay="600" data-validate>
+          <input type="hidden" name="Страница" value="https://gaoksa.ru/">
+          <input type="hidden" name="Форма" value="Хотите сделать оптовую закупку?">
+          <div class="row">
+            <div class="col-12 col-md-6 mb-4">
+              <input class="form-input" type="text" name="Имя" placeholder="Ваше имя" data-validate="name" required>
+            </div>
+            <div class="col-12 col-md-6 mb-4">
+              <input class="form-input" type="tel" name="Телефон" placeholder="Ваш телефон" data-validate="phone"
+                     required>
+            </div>
+            <div class="col-12 col-md-6 mb-3 mb-md-0">
+              <button class="btn btn-green btn--fullsize" type="submit">Отправить заявку</button>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-checkbox t-sm">
+    <input type="checkbox" data-validate="confirm" required>
+    <span>Я согласен(на) с <a href="/privacy-policy" target="_blank" rel="nofollow noreferer noopener">Политикой Конфиденциальности</a> сайта</span>
+</label>            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="site-slider">
+  <div class="one-side-container one-side-container--left">
+    <div class="one-side-container__row">
+      <div class="one-side-container__col one-side-container__col--fix">
+        <h2 class="h-title h-title--linked site-slider__title" data-aos="fade">Фотогалерея</h2>
+      </div>
+      <div class="one-side-container__col">
+        <div class="slider" id="gallery-slider" data-aos="fade-right" data-gallery>
+          <div class="swiper-wrapper slider__wrapper">
+                        <div class="swiper-slide site-slider__gallery-slide">
+              <a href="/upload/iblock/0d4/zfddmsig1mg2jotr94yn6fkv1o2jetii.jpg">
+                <img src="/upload/iblock/0d4/zfddmsig1mg2jotr94yn6fkv1o2jetii.jpg" alt="жилет шьют 2">
+              </a>
+            </div>
+                        <div class="swiper-slide site-slider__gallery-slide">
+              <a href="/upload/iblock/b12/d58k1kgy2po7x3wczld3ws7fcp6c7cl4.jpg">
+                <img src="/upload/iblock/b12/d58k1kgy2po7x3wczld3ws7fcp6c7cl4.jpg" alt="Лента жилетов">
+              </a>
+            </div>
+                        <div class="swiper-slide site-slider__gallery-slide">
+              <a href="/upload/iblock/0f2/ow6noryj5d3y6y9l9515dvwuyknh4bs0.jpg">
+                <img src="/upload/iblock/0f2/ow6noryj5d3y6y9l9515dvwuyknh4bs0.jpg" alt="печать">
+              </a>
+            </div>
+                        <div class="swiper-slide site-slider__gallery-slide">
+              <a href="/upload/iblock/4cf/itmgww888zi89ft197jvxgqevdxe2oxs.jpg">
+                <img src="/upload/iblock/4cf/itmgww888zi89ft197jvxgqevdxe2oxs.jpg" alt="Печать 1">
+              </a>
+            </div>
+                        <div class="swiper-slide site-slider__gallery-slide">
+              <a href="/upload/iblock/3a1/5s46edj320j0918seymlu91ndf1xi70k.jpg">
+                <img src="/upload/iblock/3a1/5s46edj320j0918seymlu91ndf1xi70k.jpg" alt="Вырезаем 2">
+              </a>
+            </div>
+                        <div class="swiper-slide site-slider__gallery-slide">
+              <a href="/upload/iblock/d0d/t6dr1w3c0lzayvcnq7f0t6wzt9gsvmff.jpg">
+                <img src="/upload/iblock/d0d/t6dr1w3c0lzayvcnq7f0t6wzt9gsvmff.jpg" alt="Жилет шьют">
+              </a>
+            </div>
+                        <div class="swiper-slide site-slider__gallery-slide">
+              <a href="/upload/iblock/314/5kaqexa2f7h3qvpjup97hjj9oslnvnuv.jpg">
+                <img src="/upload/iblock/314/5kaqexa2f7h3qvpjup97hjj9oslnvnuv.jpg" alt="Печать 2">
+              </a>
+            </div>
+                        <div class="swiper-slide site-slider__gallery-slide">
+              <a href="/upload/iblock/fd3/zd7ddf6wavl6wtfnm6micfp5tlgemc7j.jpg">
+                <img src="/upload/iblock/fd3/zd7ddf6wavl6wtfnm6micfp5tlgemc7j.jpg" alt="Жилет">
+              </a>
+            </div>
+                        <div class="swiper-slide site-slider__gallery-slide">
+              <a href="/upload/iblock/68c/4gb1hnikflzx75mwgxxuh1q0b0g2givf.jpg">
+                <img src="/upload/iblock/68c/4gb1hnikflzx75mwgxxuh1q0b0g2givf.jpg" alt="Процесс">
+              </a>
+            </div>
+                        <div class="swiper-slide site-slider__gallery-slide">
+              <a href="/upload/iblock/6e3/i33sz4cgxxbuw4nba9iu90pzdo64cy7e.jpg">
+                <img src="/upload/iblock/6e3/i33sz4cgxxbuw4nba9iu90pzdo64cy7e.jpg" alt="режут пеноблоки">
+              </a>
+            </div>
+                        <div class="swiper-slide site-slider__gallery-slide">
+              <a href="/upload/iblock/e6c/8l2bvgcqnzyu0kectsvp54u79zdzfi6x.jpg">
+                <img src="/upload/iblock/e6c/8l2bvgcqnzyu0kectsvp54u79zdzfi6x.jpg" alt="Производство">
+              </a>
+            </div>
+                        <div class="swiper-slide site-slider__gallery-slide">
+              <a href="/upload/iblock/f93/x98cgzd5r453g8ch7asduny1gyzbzt3q.jpg">
+                <img src="/upload/iblock/f93/x98cgzd5r453g8ch7asduny1gyzbzt3q.jpg" alt="Упаковка">
+              </a>
+            </div>
+                        <div class="swiper-slide site-slider__gallery-slide">
+              <a href="/upload/iblock/99f/h2a8a34mcxvdornwnunf5bq9mfh1ubg4.jpg">
+                <img src="/upload/iblock/99f/h2a8a34mcxvdornwnunf5bq9mfh1ubg4.jpg" alt="Вырезаем">
+              </a>
+            </div>
+                      </div>
+          <div class="site-slider__controls">
+            <button class="slider-control slider-control--prev" type="button" data-to-slide="prev"
+                    aria-label="Предыдущий слайд">
+            </button>
+            <button class="slider-control slider-control--next" type="button" data-to-slide="next"
+                    aria-label="Следующий слайд">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    </main>
+    <footer class="site__footer site-footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-6 mb-5">
+            <section class="footer-contacts">
+              <h2 class="h-title h-title--linked footer-contacts__title">
+                <a href="/contacts/">Контакты</a>
+              </h2>
+              <div class="row">
+                  <div class="col-12 col-xl-6">
+    <dl class="footer-contacts__list">
+      <div class="footer-contacts__item">
+        <dt class="footer-contacts__label">Офис:</dt>
+        <dd class="footer-contacts__value">г. Пенза, ул. Совхозная, 15а, оф.203</dd>
+      </div>
+      <div class="footer-contacts__item">
+        <dt class="footer-contacts__label">Телефон:</dt>
+        <dd class="footer-contacts__value">
+          <ul class="footer-contacts__value-list">
+                      <li><a href="tel:88412500398">8 (8412) 500-398</a></li>
+                      <li><a href="tel:88412238148">8 (8412) 238-148</a></li>
+                    </ul>
+        </dd>
+      </div>
+      <div class="footer-contacts__item">
+        <dt class="footer-contacts__label">E-mail:</dt>
+        <dd class="footer-contacts__value">
+          <ul class="footer-contacts__value-list">
+                      <li><a href="mailto:info@gaoksa.ru">info@gaoksa.ru</a></li>
+                    </ul>
+        </dd>
+      </div>
+    </dl>
+  </div>
+  <div class="col-12 col-xl-6">
+    <dl class="footer-contacts__list">
+      <div class="footer-contacts__item">
+        <dt class="footer-contacts__label">Производство:</dt>
+        <dd class="footer-contacts__value">Ульяновская обл., р.п. Сурское, ул.Ленина,37</dd>
+      </div>
+      <div class="footer-contacts__item">
+        <dt class="footer-contacts__label">Телефон:</dt>
+        <dd class="footer-contacts__value">
+          <ul class="footer-contacts__value-list">
+                      <li><a href="tel:89374505622">8 (937) 450-56-22</a></li>
+                    </ul>
+        </dd>
+      </div>
+      <div class="footer-contacts__item">
+        <dt class="footer-contacts__label">E-mail:</dt>
+        <dd class="footer-contacts__value">
+          <ul class="footer-contacts__value-list">
+                      <li><a href="mailto:katok07_07@mail.ru">katok07_07@mail.ru</a></li>
+                    </ul>
+        </dd>
+      </div>
+    </dl>
+  </div>
+              </div>
+            </section>
+          </div>
+          <div class="col-12 col-lg-6 mb-5">
+            <nav class="site-footer__nav footer-nav">
+              <section class="footer-nav__item">
+                <h3 class="h-title footer-nav__title">Каталог</h3>
+                
+<ul class="footer-nav__menu">
+
+			<li><a class="footer-nav__link" href="/catalog/odezhda-i-aksessuary/">Одежда и аксессуары</a></li>
+		
+			<li><a class="footer-nav__link" href="/catalog/turisticheskie-tovary/">Туристическое направление</a></li>
+		
+			<li><a class="footer-nav__link" href="/catalog/tyubingi/">Тюбинги</a></li>
+		
+			<li><a class="footer-nav__link" href="/catalog/odezhda-i-aksessuary/termobele/muzhskoe-termobele/">Мужское термобелье</a></li>
+		
+			<li><a class="footer-nav__link" href="/catalog/odezhda-i-aksessuary/termobele/zhenskoe-termobele/">Женское термобелье</a></li>
+		
+			<li><a class="footer-nav__link" href="/catalog/odezhda-i-aksessuary/varezhki/">Варежки</a></li>
+		
+			<li><a class="footer-nav__link" href="/catalog/turisticheskie-tovary/palatki/">Палатки</a></li>
+		
+			<li><a class="footer-nav__link" href="/catalog/odezhda-i-aksessuary/balaklavy/">Балаклавы</a></li>
+		
+			<li><a class="footer-nav__link" href="/catalog/odezhda-i-aksessuary/termobele/">Термобелье</a></li>
+		
+
+</ul>
+              </section>
+              <section class="footer-nav__item">
+                <h3 class="h-title footer-nav__title">Компания</h3>
+                
+<ul class="footer-nav__menu">
+
+			<li><a class="footer-nav__link" href="/about/">О нас</a></li>
+		
+			<li><a class="footer-nav__link" href="/partnership/">Стать партнером</a></li>
+		
+			<li><a class="footer-nav__link" href="/contacts/">Контакты</a></li>
+		
+			<li><a class="footer-nav__link" href="/services/">Услуги</a></li>
+		
+
+</ul>
+              </section>
+            </nav>
+          </div>
+          <div class="col-12">
+            <div class="site-footer__meta">
+              <span class="order-md-3 order-xl-1">&copy; 2021-2026 Все права защищены</span>
+              <a class="order-md-1 order-xl-2" href="/privacy-policy/">Политика конфиденциальности</a>
+              <a class="order-md-2 order-xl-3" href="/user-terms/">Согласие на обработку ПД</a>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div class="scroll-top" id="scroll-top">
+      <a class="scroll-top__link" href="#site-top" aria-label="Наверх страницы">
+        <svg width="10" height="10" aria-hidden="true">
+          <use xlink:href="/local/includes/img/sprite.svg#arrow-up"></use>
+        </svg>
+      </a>
+    </div>
+    <div class="hystmodal hystmodal-reset" id="callback-modal" aria-hidden="true">
+      <div class="hystmodal__wrap">
+        <div class="hystmodal__window" role="dialog" aria-modal="true">
+          <div class="modal">
+            <button class="modal__close" type="button" aria-label="Закрыть окно" data-hystclose>
+              <svg class="modal__close-icon" width="20" height="20" aria-hidden="true">
+                <use xlink:href="/local/includes/img/sprite.svg#cross"></use>
+              </svg>
+            </button>
+            <section>
+              <div class="container">
+                <div class="row">
+                  <div class="col-12">
+                    <h2 class="h1 m-0 mb-4 mb-xl-5 mb-2xl-6">Заказать звонок</h2>
+                  </div>
+                  <div class="col-12 col-xl-4">
+                    <p class="h3 m-0 mb-5 mb-xl-0 is-gray-color">Оставьте свой номер телефона, и мы перезвоним</p>
+                  </div>
+                  <div class="col-12 col-xl-7 offset-xl-1">
+                    <form id="feedback-action-modal-form" data-validate>
+                                            <input type="hidden" name="Страница" value="https://gaoksa.ru/">
+                      <input type="hidden" name="Форма" value="Заказать звонок">
+                      <div class="row">
+                        <div class="col-12 col-md-6 mb-4">
+                          <input class="form-input" name="Имя" type="text" placeholder="Ваше имя" data-validate="name" required>
+                        </div>
+                        <div class="col-12 col-md-6 mb-4">
+                          <input class="form-input" type="tel" name="Телефон" placeholder="Ваш телефон" data-validate="phone" required>
+                        </div>
+                        <div class="col-12 col-md-6 mb-3 mb-md-0">
+                          <button class="btn btn-green btn--fullsize" type="submit">Отправить</button>
+                        </div>
+                        <div class="col-12 col-md-6">
+                          <label class="form-checkbox t-sm">
+                            <input type="checkbox" data-validate="confirm" required>
+                            <span>Я согласен(на) с <a href="/privacy-policy/" target="_blank" rel="nofollow noreferer noopener">Политикой Конфиденциальности</a> сайта</span>
+                          </label>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Yandex.Metrika counter -->
+<noscript><div><img src="https://mc.yandex.ru/watch/69327259" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->  </div>
+<script  src="/bitrix/cache/js/s1/gaoksa-design/template_f41fbcb3f4310e715aac6e56acafd300/template_f41fbcb3f4310e715aac6e56acafd300_v1.js?1772784625342247"></script>
+<script>var _ba = _ba || []; _ba.push(["aid", "dc873b56aeb0c7d983bfab1d9e53efbd"]); _ba.push(["host", "gaoksa.ru"]); (function() {var ba = document.createElement("script"); ba.type = "text/javascript"; ba.async = true;ba.src = (document.location.protocol == "https:" ? "https://" : "http://") + "bitrix.info/ba.js";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(ba, s);})();</script>
+
+
+<script>
+    new AcceptCookiePopup({
+      siteName: 'Gaoksa'
+    });
+  </script>
+<script type="text/javascript" >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(69327259, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+</body>
+
+</html>
