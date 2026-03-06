@@ -1,5 +1,4 @@
-import { useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { GlowOrb } from "@/components/LightEffects";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -10,13 +9,21 @@ const projects = [
   {
     name: "Gaoksa",
     industry: "Туристические товары",
-    task: "Сайт-каталог производителя туристических товаров с SEO-оптимизацией.",
+    task: "Оптовое производство товаров для туризма и активного отдыха. Каталог с акцентом на ассортимент, собственное производство и брендирование.",
     result: "Каталог с удобной навигацией и ростом органического трафика.",
     url: "gaoksa.ru",
     screenshots: [
       "/images/cases/gaoksa-home.png",
       "/images/cases/gaoksa-catalog.png",
       "/images/cases/gaoksa-about.png",
+    ],
+    tags: ["Туризм", "E-commerce", "Оптовое производство"],
+    tickerItems: ["Gaoksa", "Оптовое производство", "Товары для туризма", "Спасательные жилеты", "Брендирование", "Доставка по России"],
+    highlightTicker: "Оптовое производство",
+    metrics: [
+      { label: "Направление", value: "B2B", text: "Оптовые туристические товары и аксессуары." },
+      { label: "Ассортимент", value: "4", text: "Туртовары, гермопродукция, одежда, комплектующие." },
+      { label: "УТП", value: "OEM", text: "Собственное производство и кастомизация." },
     ],
   },
   {
@@ -25,13 +32,15 @@ const projects = [
     task: "Создать современный интернет-магазин с автоматизацией каталога и синхронизацией заказов.",
     result: "Полностью интегрированный интернет-магазин с 1С.",
     screenshots: ["/images/cases/svetocenter.jpg"],
+    tags: ["Интернет-магазин", "1С интеграция"],
   },
   {
     name: "Артмари",
-    industry: "Медицина, стоматология",
+    industry: "Стоматология",
     task: "Разработать сайт, который подчёркивает профессионализм и генерирует онлайн-записи.",
     result: "Рост онлайн-записей на приём.",
     screenshots: ["/images/cases/artmari-stom.jpg"],
+    tags: ["Медицина", "Лидогенерация"],
   },
   {
     name: "DIAMARE",
@@ -39,6 +48,7 @@ const projects = [
     task: "Интернет-магазин для розничной и оптовой продажи ювелирных изделий.",
     result: "Запуск розничного и оптового магазина на одном ядре.",
     screenshots: ["/images/cases/diamare.jpg"],
+    tags: ["Ювелирка", "E-commerce"],
   },
   {
     name: "Сокруз",
@@ -46,6 +56,7 @@ const projects = [
     task: "Сделать новый сайт для оптовых продаж с удобным администрированием.",
     result: "Аккуратный и лаконичный сайт для оптовых продаж.",
     screenshots: ["/images/cases/sokruz.jpg"],
+    tags: ["Мебель", "B2B"],
   },
   {
     name: "КМК-Сервис",
@@ -53,6 +64,7 @@ const projects = [
     task: "Корпоративный сайт с акцентом на услуги и доверие.",
     result: "Увеличение заявок с сайта.",
     screenshots: ["/images/cases/kmk-servis.jpg"],
+    tags: ["Сервис", "Корпоративный сайт"],
   },
   {
     name: "Быстромебель",
@@ -60,6 +72,7 @@ const projects = [
     task: "Сайт-каталог с удобной структурой и интеграцией с CRM.",
     result: "Рост конверсии и удобная работа с каталогом.",
     screenshots: ["/images/cases/bystromebel.jpg"],
+    tags: ["Мебель", "CRM"],
   },
   {
     name: "Костагрупп",
@@ -67,6 +80,7 @@ const projects = [
     task: "Сайт-каталог для производства и оптовой продажи металлических мебельных опор.",
     result: "Каталог продукции с удобной навигацией для оптовых клиентов.",
     screenshots: ["/images/cases/kostagrupp.jpg"],
+    tags: ["Производство", "Каталог"],
   },
 ];
 
