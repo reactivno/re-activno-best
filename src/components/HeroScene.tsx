@@ -135,27 +135,24 @@ const HeroScene = ({ mouse, scrollProgress }: HeroSceneProps) => {
     if (!isWebGLAvailable()) setWebglSupported(false);
   }, []);
 
-  if (!webglSupported) {
-    return (
-      <div style={{ width: "100%", height: "100%", background: "radial-gradient(circle at 50% 50%, hsl(230 80% 30% / 0.3), transparent 70%)" }} />
-    );
-  }
+  if (!webglSupported) return <GradientFallback />;
 
   return (
-    <Canvas
-      dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
-      gl={{ antialias: true, alpha: true, failIfMajorPerformanceCaveat: true }}
-      camera={{ position: [0, 0, 5], fov: 45 }}
-      style={{ pointerEvents: "none" }}
-      onCreated={() => {}}
-    >
-      <ambientLight intensity={0.3} />
-      <directionalLight position={[5, 5, 5]} intensity={0.5} />
-      <Float speed={1} rotationIntensity={0.1} floatIntensity={0.2} floatingRange={[-0.08, 0.08]}>
-        <GlassCore mouse={mouse} scrollProgress={scrollProgress} />
-      </Float>
-      <Environment preset="city" />
-    </Canvas>
+    <WebGLErrorBoundary>
+      <Canvas
+        dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
+        gl={{ antialias: true, alpha: true, failIfMajorPerformanceCaveat: true }}
+        camera={{ position: [0, 0, 5], fov: 45 }}
+        style={{ pointerEvents: "none" }}
+      >
+        <ambientLight intensity={0.3} />
+        <directionalLight position={[5, 5, 5]} intensity={0.5} />
+        <Float speed={1} rotationIntensity={0.1} floatIntensity={0.2} floatingRange={[-0.08, 0.08]}>
+          <GlassCore mouse={mouse} scrollProgress={scrollProgress} />
+        </Float>
+        <Environment preset="city" />
+      </Canvas>
+    </WebGLErrorBoundary>
   );
 };
 
