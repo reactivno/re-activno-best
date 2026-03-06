@@ -47,6 +47,8 @@ const whyIcons = [
 ];
 
 const approachIcons = [
+  // Calculator/forecast
+  <svg key="calc" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="12" width="20" height="24" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><rect x="18" y="16" width="12" height="5" rx="1" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.6"/><circle cx="20" cy="26" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="24" cy="26" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="28" cy="26" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="20" cy="31" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="24" cy="31" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="28" cy="31" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/></svg>,
   // Target/diagnostics
   <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="4 3"/><circle cx="24" cy="24" r="6" stroke="hsl(28,100%,50%)" strokeWidth="2"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
   // Foundation/build
@@ -62,6 +64,8 @@ const deliverableIcons = [
   <svg key="3" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="16" y="14" width="16" height="20" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="20" x2="28" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="24" x2="28" y2="24" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="28" x2="25" y2="28" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
   <svg key="4" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="30" width="4" height="6" rx="1" fill="hsl(28,100%,50%)" opacity="0.4"/><rect x="21" y="24" width="4" height="12" rx="1" fill="hsl(28,100%,50%)" opacity="0.6"/><rect x="28" y="16" width="4" height="20" rx="1" fill="hsl(28,100%,50%)" opacity="0.8"/></svg>,
   <svg key="5" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M24 12V24L32 28" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
+  <svg key="6" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="20" cy="20" r="5" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="28" cy="20" r="5" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="28" r="5" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M24 14V34" stroke="hsl(28,100%,50%)" strokeWidth="1" opacity="0.3"/></svg>,
+  <svg key="7" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M16 32L24 16L32 32" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><line x1="19" y1="26" x2="29" y2="26" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/><circle cx="24" cy="20" r="2" fill="hsl(28,100%,50%)"/></svg>,
 ];
 
 const trustIcons = [
@@ -69,6 +73,7 @@ const trustIcons = [
   <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="14" width="20" height="20" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="14" y1="20" x2="34" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="28" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="28" r="1.5" fill="hsl(28,100%,50%)"/></svg>,
   <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="4 3"/><circle cx="24" cy="24" r="6" stroke="hsl(28,100%,50%)" strokeWidth="2"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
   <svg key="3" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="18" cy="18" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="30" cy="18" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="32" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="21" y1="20" x2="27" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="21" x2="22" y2="29" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="28" y1="21" x2="26" y2="29" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
+  <svg key="4" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M24 12L30 20H18L24 12Z" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinejoin="round"/><rect x="16" y="24" width="16" height="12" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M20 28L22 30L28 26" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>,
 ];
 
 /* ─── Data ─── */
@@ -99,6 +104,11 @@ const whyReasons = [
 
 const approachSteps = [
   {
+    title: "Расчёт прогноза трафика и юнит-экономики",
+    desc: "Считаем потенциальный трафик, прогноз заявок и стоимость лида. Строим модель окупаемости SEO для вашей ниши.",
+    result: "Вы понимаете, сколько клиентов может приносить SEO и когда окупятся вложения.",
+  },
+  {
     title: "Диагностика",
     desc: "Анализируем нишу, спрос, конкурентов, структуру сайта и аналитику.",
     result: "Вы видите реальную картину: потенциал трафика, возможное количество заявок и ограничения роста.",
@@ -122,6 +132,8 @@ const deliverables = [
   { title: "Контент и страницы", desc: "Категории, услуги, статьи и посадочные страницы." },
   { title: "Аналитику", desc: "Отслеживаем трафик, заявки и эффективность канала." },
   { title: "Рост заявок", desc: "SEO становится управляемым каналом привлечения клиентов." },
+  { title: "Прогноз клиентов с SEO", desc: "Сколько клиентов получите с SEO, когда ждать первые заявки и в какие сроки." },
+  { title: "Понимание окупаемости", desc: "Через сколько окупятся вложения в SEO — расчёт на основе вашей ниши и юнит-экономики." },
 ];
 
 const cases = [
@@ -154,7 +166,7 @@ const cases = [
 const forWhom = [
   { title: "Производственным компаниям", desc: "Чтобы получать заявки из поиска и не зависеть только от выставок." },
   { title: "E-commerce", desc: "Чтобы увеличивать продажи через категории и карточки товаров." },
-  { title: "Компании услуг", desc: "Чтобы получать стабильный поток заявок." },
+  { title: "Сфера услуг", desc: "Чтобы получать стабильный поток заявок." },
 ];
 
 const trustReasons = [
@@ -162,6 +174,7 @@ const trustReasons = [
   { title: "Делаем сайт под SEO", desc: "Мы не только продвигаем, но и дорабатываем сайт." },
   { title: "Работаем на результат", desc: "Фокус на заявках и продажах, а не только на позициях." },
   { title: "Прозрачная аналитика", desc: "Клиент понимает, какой результат приносит SEO." },
+  { title: "Даём гарантии в договоре", desc: "Бонусную часть оплачиваете только если SEO приносит целевые лиды и продажи." },
 ];
 
 const workFormat = [
@@ -171,10 +184,14 @@ const workFormat = [
 ];
 
 const faqData = [
-  { q: "Когда ждать первые результаты SEO?", a: "Обычно первые результаты появляются через 3–4 месяца, но точные сроки зависят от ниши и состояния сайта." },
-  { q: "Что если сайт не готов к SEO?", a: "Мы дорабатываем структуру сайта и техническую часть." },
-  { q: "Есть ли кейсы в моей нише?", a: "Даже если нет прямого кейса, мы анализируем конкурентов и спрос." },
-  { q: "Сколько стоит SEO?", a: "Стоимость зависит от ниши, конкуренции и состояния сайта. Точная оценка делается после диагностики." },
+  { q: "Почему наши клиенты говорят, что заказать SEO у нас дешевле, чем не делать его?", a: "Потому что дешево = нерабочее. Мы экономим вам 300 000–500 000 ₽ в год за счёт точного трафика и аналитики. Наша цена окупается уже в первые 3–4 месяца работы." },
+  { q: "Почему именно вы, а не другие агентства?", a: "Мы не обещаем «позиции». Мы считаем деньги. И работаем с производствами по всей России — знаем ваш рынок, конкурентов и специфику продвижения по РФ." },
+  { q: "Когда будут первые результаты?", a: "Первые заявки — через 2–3 месяца. Стабильный поток лидов — через 4–6 месяцев. SEO — это не быстрая реклама, но эффект накапливается и работает долгосрочно." },
+  { q: "Что, если не будет результата?", a: "С 4 месяца работы мы переходим на оплату за фактические лиды. Получили 50 заявок — платите за 50. Получили 10 — за 10. Нет лидов — нет оплаты. Это наша гарантия результата." },
+  { q: "Сколько времени займёт продвижение?", a: "SEO — долгосрочная стратегия. Минимальный срок работы — 6 месяцев. Оптимальный — 12 месяцев. За это время мы выведем вас в ТОП и настроим стабильный поток клиентов." },
+  { q: "Можно ли совмещать SEO с контекстной рекламой?", a: "Не только можно, но и нужно! SEO даёт качественный долгосрочный трафик, а реклама — быстрые результаты. Вместе они дают синергетический эффект и максимальную прибыль." },
+  { q: "Что входит в стоимость продвижения?", a: "Полный комплекс: технический аудит, устранение ошибок, оптимизация контента, наращивание ссылочной массы, аналитика и отчёты. Никаких скрытых платежей — всё прозрачно." },
+  { q: "Работаете ли вы с конкурентными нишами?", a: "Да, у нас есть опыт работы в самых конкурентных сферах: медицина, юриспруденция, строительство, автобизнес. Конкуренция — это вызов, который мы принимаем." },
 ];
 
 /* ─── Roadmap helpers (same as main page) ─── */
@@ -206,7 +223,7 @@ function RoadmapStep({ step, index }: { step: typeof approachSteps[0]; index: nu
       </div>
       <div className="roadmap-content">
         <div className="glass-card card-padding">
-          <div className="roadmap-step-number">0{index + 1}</div>
+          <div className="roadmap-step-number">0{index}</div>
           <h3 className="roadmap-card-title">{step.title}</h3>
           <p className="roadmap-card-desc">{step.desc}</p>
           <p className="roadmap-card-result">↳ {step.result}</p>
@@ -292,12 +309,14 @@ const heroBullets = [
   "Рассчитываем, сколько заявок может приносить SEO",
   "Находим, где сайт теряет трафик и клиентов",
   "Дорабатываем сайт под SEO и конверсию",
+  "Настраиваем аналитику и управляем ростом",
 ];
 
 const heroBulletIcons = [
   <svg key="0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 16L12 8L16 16" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><line x1="9.5" y1="13" x2="14.5" y2="13" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
   <svg key="1" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M7 17L10 10L14 14L17 7" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="17" cy="7" r="1.5" fill="hsl(28,100%,50%)"/></svg>,
   <svg key="2" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><rect x="8" y="8" width="8" height="8" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="12" cy="12" r="2" fill="hsl(28,100%,50%)"/></svg>,
+  <svg key="3" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><rect x="7" y="14" width="3" height="4" rx="0.5" fill="hsl(28,100%,50%)" opacity="0.4"/><rect x="11" y="11" width="3" height="7" rx="0.5" fill="hsl(28,100%,50%)" opacity="0.6"/><rect x="15" y="8" width="3" height="10" rx="0.5" fill="hsl(28,100%,50%)" opacity="0.8"/></svg>,
 ];
 
 /* ─── Component ─── */
@@ -368,18 +387,13 @@ const SeoPage = () => {
                 ))}
               </div>
             </AnimatedSection>
-            <AnimatedSection delay={0.25}>
-              <p className="text-body text-muted" style={{ marginBottom: "1.5rem" }}>
-                • Настраиваем аналитику и управляем ростом
-              </p>
-            </AnimatedSection>
             <AnimatedSection delay={0.3}>
               <div className="hero-cta-group">
                 <motion.button onClick={() => scrollTo("cta-final")} className="btn-primary" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
                   Получить диагностику SEO и план роста <span className="animate-bounce-arrow">→</span>
                 </motion.button>
                 <p className="text-muted" style={{ fontSize: "0.9rem", lineHeight: 1.7, maxWidth: "28rem" }}>
-                  За 15–20 минут покажем: есть ли потенциал SEO в вашей нише, что мешает получать заявки сейчас и какие шаги дадут рост.
+                  Покажем: есть ли потенциал SEO в вашей нише, что мешает получать заявки сейчас и какие шаги дадут рост.
                 </p>
               </div>
             </AnimatedSection>
@@ -543,13 +557,6 @@ const SeoPage = () => {
               <h2 className="heading-lg">Кому подходит <span className="gradient-text">наше SEO</span></h2>
               <p className="text-sub" style={{ marginBottom: "1.5rem" }}>Лучше всего работаем с компаниями, которым нужен рост через поисковый трафик:</p>
             </AnimatedSection>
-            <AnimatedSection delay={0.1}>
-              <div className="industry-tags">
-                {["Производство", "E-commerce", "Сфера услуг"].map((ind, i) => (
-                  <span key={i} className="industry-tag">{ind}</span>
-                ))}
-              </div>
-            </AnimatedSection>
             <StaggerChildren className="grid-3col">
               {forWhom.map((f, i) => (
                 <StaggerItem key={i}>
@@ -595,33 +602,6 @@ const SeoPage = () => {
                     <div className="problem-icon-svg">{trustIcons[i]}</div>
                     <h3 className="icon-card-title">{t.title}</h3>
                     <p className="icon-card-desc">{t.desc}</p>
-                  </div>
-                </StaggerItem>
-              ))}
-            </StaggerChildren>
-          </div>
-        </section>
-
-        {/* ── 9. Формат работы (Timeline) ── */}
-        <section className="section-padding section-relative">
-          <GlowOrb color="28 100% 50%" size={400} position="center-left" />
-          <div className="section-inner">
-            <AnimatedSection>
-              <div className="section-label">
-                <div className="section-label-line" />
-                <span className="section-label-text">Формат</span>
-              </div>
-            </AnimatedSection>
-            <AnimatedSection>
-              <h2 className="heading-lg">Как строится <span className="gradient-text">работа</span></h2>
-            </AnimatedSection>
-            <StaggerChildren className="grid-3col">
-              {workFormat.map((w, i) => (
-                <StaggerItem key={i}>
-                  <div className="glass-card card-padding" style={{ textAlign: "center" }}>
-                    <div className="roadmap-step-number" style={{ fontSize: "0.8rem", marginBottom: "0.75rem" }}>Этап {i + 1}</div>
-                    <h3 className="icon-card-title gradient-text" style={{ fontSize: "1.5rem", marginBottom: "0.75rem" }}>{w.period}</h3>
-                    <p className="icon-card-desc">{w.desc}</p>
                   </div>
                 </StaggerItem>
               ))}
