@@ -141,7 +141,7 @@ const HeroScene = ({ mouse, scrollProgress }: HeroSceneProps) => {
     <WebGLErrorBoundary>
       <Canvas
         dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
-        gl={{ antialias: true, alpha: true, failIfMajorPerformanceCaveat: true }}
+        gl={{ antialias: true, alpha: true }}
         camera={{ position: [0, 0, 5], fov: 45 }}
         style={{ pointerEvents: "none" }}
       >
