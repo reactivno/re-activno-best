@@ -848,7 +848,7 @@ const ContextPage = () => {
           name: "Re:activno",
           url: "https://econo-scale-engine.lovable.app",
         },
-        description: "Запуск и масштабирование контекстной рекламы в Яндекс Директ и Google Ads для производства, e-commerce и компаний услуг.",
+        description: "Запуск и масштабирование контекстной рекламы в Яндекс Директ для производства, e-commerce и компаний услуг.",
         areaServed: "RU",
       }) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
