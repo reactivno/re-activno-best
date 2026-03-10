@@ -420,7 +420,7 @@ const ContextPage = () => {
             </AnimatedSection>
             <AnimatedSection delay={0.1}>
               <p className="text-sub" style={{ marginBottom: "2rem", maxWidth: "52rem" }}>
-                Запускаем и масштабируем рекламу в Яндекс Директ и Google Ads
+                Запускаем и масштабируем рекламу в Яндекс Директ
                 для производства, e-commerce и компаний услуг.
                 Сначала считаем экономику канала, потом запускаем рекламу.
               </p>
