@@ -383,7 +383,7 @@ const ContextPage = () => {
   useEffect(() => {
     document.title = "Контекстная реклама, которая приносит заявки и окупается | Re:activno";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Запускаем и масштабируем рекламу в Яндекс Директ и Google Ads для производства, e-commerce и компаний услуг. Считаем экономику канала.");
+    if (meta) meta.setAttribute("content", "Запускаем и масштабируем рекламу в Яндекс Директ для производства, e-commerce и компаний услуг. Считаем экономику канала.");
   }, []);
 
   const scrollTo = (id: string) => {
