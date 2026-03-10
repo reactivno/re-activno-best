@@ -383,7 +383,7 @@ const ContextPage = () => {
   useEffect(() => {
     document.title = "Контекстная реклама, которая приносит заявки и окупается | Re:activno";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Запускаем и масштабируем рекламу в Яндекс Директ и Google Ads для производства, e-commerce и компаний услуг. Считаем экономику канала.");
+    if (meta) meta.setAttribute("content", "Запускаем и масштабируем рекламу в Яндекс Директ для производства, e-commerce и компаний услуг. Считаем экономику канала.");
   }, []);
 
   const scrollTo = (id: string) => {
@@ -420,7 +420,7 @@ const ContextPage = () => {
             </AnimatedSection>
             <AnimatedSection delay={0.1}>
               <p className="text-sub" style={{ marginBottom: "2rem", maxWidth: "52rem" }}>
-                Запускаем и масштабируем рекламу в Яндекс Директ и Google Ads
+                Запускаем и масштабируем рекламу в Яндекс Директ
                 для производства, e-commerce и компаний услуг.
                 Сначала считаем экономику канала, потом запускаем рекламу.
               </p>
@@ -848,7 +848,7 @@ const ContextPage = () => {
           name: "Re:activno",
           url: "https://econo-scale-engine.lovable.app",
         },
-        description: "Запуск и масштабирование контекстной рекламы в Яндекс Директ и Google Ads для производства, e-commerce и компаний услуг.",
+        description: "Запуск и масштабирование контекстной рекламы в Яндекс Директ для производства, e-commerce и компаний услуг.",
         areaServed: "RU",
       }) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
