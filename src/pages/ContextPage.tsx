@@ -428,7 +428,7 @@ const ContextPage = () => {
               </p>
             </AnimatedSection>
             <AnimatedSection delay={0.2}>
-              <div className="hero-features-grid" style={{ marginBottom: "2rem" }}>
+              <div className="hero-features-grid" style={{ marginBottom: "2rem", gridTemplateColumns: "repeat(4, 1fr)" }}>
                 {heroBullets.map((b, i) => (
                   <motion.div key={i} className="hero-feature-card" whileHover={{ y: -4, borderColor: "hsl(28, 100%, 50%)" }}>
                     <span className="hero-feature-icon-svg">{heroBulletIcons[i]}</span>
@@ -436,11 +436,6 @@ const ContextPage = () => {
                   </motion.div>
                 ))}
               </div>
-            </AnimatedSection>
-            <AnimatedSection delay={0.25}>
-              <p className="text-body text-muted" style={{ marginBottom: "1.5rem" }}>
-                • Управляем рекламой по данным аналитики
-              </p>
             </AnimatedSection>
             <AnimatedSection delay={0.3}>
               <div className="hero-cta-group">
