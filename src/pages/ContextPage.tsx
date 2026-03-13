@@ -428,7 +428,7 @@ const ContextPage = () => {
               </p>
             </AnimatedSection>
             <AnimatedSection delay={0.2}>
-              <div className="hero-features-grid" style={{ marginBottom: "2rem", gridTemplateColumns: "repeat(4, 1fr)" }}>
+              <div className="hero-features-grid" style={{ marginBottom: "2rem" }}>
                 {heroBullets.map((b, i) => (
                   <motion.div key={i} className="hero-feature-card" whileHover={{ y: -4, borderColor: "hsl(28, 100%, 50%)" }}>
                     <span className="hero-feature-icon-svg">{heroBulletIcons[i]}</span>
