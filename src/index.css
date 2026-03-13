@@ -1347,20 +1347,20 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .case-carousel-card {
-  flex: 0 0 85%;
-  max-width: 420px;
+  flex: 0 0 90%;
+  max-width: 600px;
   scroll-snap-align: start;
 }
 @media (min-width: 768px) {
   .case-carousel-card {
-    flex: 0 0 42%;
-    max-width: 480px;
+    flex: 0 0 70%;
+    max-width: 750px;
   }
 }
 @media (min-width: 1200px) {
   .case-carousel-card {
-    flex: 0 0 30%;
-    max-width: 440px;
+    flex: 0 0 55%;
+    max-width: 800px;
   }
 }
 
