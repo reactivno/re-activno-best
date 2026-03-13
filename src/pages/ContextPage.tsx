@@ -365,12 +365,14 @@ const heroBullets = [
   "Рассчитываем допустимую стоимость лида",
   "Настраиваем рекламу под реальные запросы",
   "Дорабатываем сайт под конверсию",
+  "Управляем рекламой по данным аналитики",
 ];
 
 const heroBulletIcons = [
   <svg key="0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 16L12 8L16 16" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><line x1="9.5" y1="13" x2="14.5" y2="13" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
   <svg key="1" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><circle cx="12" cy="12" r="6" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="3 3"/><circle cx="12" cy="12" r="2" fill="hsl(28,100%,50%)"/></svg>,
   <svg key="2" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><rect x="8" y="8" width="8" height="8" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="12" cy="12" r="2" fill="hsl(28,100%,50%)"/></svg>,
+  <svg key="3" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M7 17L10 10L14 14L17 7" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="17" cy="7" r="1.5" fill="hsl(28,100%,50%)"/></svg>,
 ];
 
 /* ─── Component ─── */
@@ -434,11 +436,6 @@ const ContextPage = () => {
                   </motion.div>
                 ))}
               </div>
-            </AnimatedSection>
-            <AnimatedSection delay={0.25}>
-              <p className="text-body text-muted" style={{ marginBottom: "1.5rem" }}>
-                • Управляем рекламой по данным аналитики
-              </p>
             </AnimatedSection>
             <AnimatedSection delay={0.3}>
               <div className="hero-cta-group">
