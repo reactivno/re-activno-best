@@ -270,7 +270,17 @@ function RoadmapStep({ step, index }: { step: typeof approachSteps[0]; index: nu
           <div className="roadmap-step-number">0{index}</div>
           <h3 className="roadmap-card-title">{step.title}</h3>
           <p className="roadmap-card-desc">{step.desc}</p>
-          <p className="roadmap-card-result">↳ {step.result}</p>
+          <p className="roadmap-card-result" style={{ marginBottom: "0.5rem" }}>Вы получаете:</p>
+          <ul className="checklist" style={{ marginTop: 0 }}>
+            {step.bullets.map((b, i) => (
+              <li key={i} className="checklist-item">
+                <span className="checklist-icon-svg">
+                  <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 12L11 15L16 9" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                </span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </motion.div>
