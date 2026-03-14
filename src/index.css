@@ -1352,6 +1352,7 @@ h1, h2, h3, h4, h5, h6 {
   flex: 0 0 90%;
   max-width: 600px;
   scroll-snap-align: start;
+  height: auto;
 }
 @media (min-width: 768px) {
   .case-carousel-card {
