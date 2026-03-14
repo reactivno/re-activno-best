@@ -489,6 +489,7 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 1.25rem;
   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 2px 12px hsl(230, 75%, 5%, 0.15);
+  height: 100%;
 }
 
 .glass-card:hover {
