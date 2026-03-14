@@ -67,6 +67,7 @@ export const StaggerItem = ({ children, className = "" }: { children: ReactNode;
       visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
     }}
     className={className}
+    style={{ height: "100%" }}
   >
     {children}
   </motion.div>
