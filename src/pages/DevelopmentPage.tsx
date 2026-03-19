@@ -21,25 +21,28 @@ const navAnchors = [
 
 const projects = [
   {
-    name: "LUMFER",
+    name: "LumFer",
     industry: "Производство светильников",
     task: "Создать каталог с фильтрацией и интеграцией с 1С.",
     result: "Рост органического трафика на 180% за 6 месяцев.",
     image: "/images/cases/lumfer.webp",
+    url: "lumfer.ru",
   },
   {
-    name: "Ренессанс",
-    industry: "Строительная компания",
-    task: "Корпоративный сайт с акцентом на портфолио и доверие.",
-    result: "Увеличение заявок с сайта в 2.5 раза.",
-    image: "/images/cases/renessans.webp",
+    name: "Артмари",
+    industry: "Стоматология",
+    task: "Увеличить конверсию в онлайн-запись на приём.",
+    result: "Рост онлайн-записей на приём.",
+    image: "/images/cases/artmari-stom.jpg",
+    url: "artmari-stom.ru",
   },
   {
-    name: "ARTMARI",
-    industry: "E-commerce — мебель",
-    task: "Интернет-магазин с каталогом и онлайн-оплатой.",
-    result: "Запуск продаж через сайт с нуля.",
-    image: "/images/cases/artmari.webp",
+    name: "DIAMARE",
+    industry: "Ювелирные изделия",
+    task: "Запустить розничный и оптовый интернет-магазин.",
+    result: "Единая платформа для розницы и опта.",
+    image: "/images/cases/diamare.jpg",
+    url: "diamare.ru",
   },
 ];
 
