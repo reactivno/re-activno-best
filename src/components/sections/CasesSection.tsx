@@ -218,7 +218,10 @@ const CasesSection = () => {
         <AnimatedSection>
           <div className="cases-header-row" style={{ marginTop: "3rem" }}>
             <h3 className="heading-md" style={{ fontSize: "1.35rem", opacity: 0.9 }}>Контекстная реклама</h3>
-            <NavArrows onLeft={() => scroll(ctxTrackRef, "left")} onRight={() => scroll(ctxTrackRef, "right")} />
+            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+              <Link to="/context" className="btn-primary" style={{ fontSize: "0.85rem", padding: "0.5rem 1.2rem" }}>Все кейсы →</Link>
+              <NavArrows onLeft={() => scroll(ctxTrackRef, "left")} onRight={() => scroll(ctxTrackRef, "right")} />
+            </div>
           </div>
         </AnimatedSection>
         <div className="cases-carousel-track" ref={ctxTrackRef}>
