@@ -469,7 +469,7 @@ const ContextPage = () => {
                   Получить диагностику рекламных кампаний <span className="animate-bounce-arrow">→</span>
                 </motion.button>
                 <p className="text-muted" style={{ fontSize: "0.9rem", lineHeight: 1.7, maxWidth: "28rem" }}>
-                  За 15–20 минут покажем: сколько заявок может давать реклама, где сейчас теряется бюджет и какие изменения дадут рост.
+                  Покажем: сколько заявок может давать реклама, где сейчас теряется бюджет и какие изменения дадут рост.
                 </p>
               </div>
             </AnimatedSection>
