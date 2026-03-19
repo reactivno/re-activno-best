@@ -1,92 +1,60 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatedSection } from "../AnimatedSection";
 import { GlowOrb } from "../LightEffects";
 
-const cases = [
+const seoCases = [
   {
-    context: "Производство видеорегистраторов",
-    task: "Основной источник клиентов — выставки. Нужен управляемый digital-канал.",
-    diagnosis: "Каналы были запущены, но стратегия и распределение бюджета не сходились по экономике.",
-    actions: ["Доработали сайт под трафик", "Перестроили стратегию каналов", "Перераспределили бюджет по экономике"],
-    result: "Снизили бюджет в 1,5 раза при сохранении объёма, затем масштабировали до целевых показателей",
-    metrics: { before: "Бюджет ×1.5 на тот же результат", after: "−33% расходы, рост лидов до KPI" },
+    context: "Производитель персональных видеорегистраторов",
+    task: "Выйти на 1 место по ВЧ-запросам и обогнать ключевого конкурента.",
+    actions: ["Исправили 244 грубые технические ошибки", "Оптимизировали метатеги и контент", "Разместили 135 ссылок"],
+    result: "Органический трафик вырос на 120%, заявки из SEO — на 82%.",
+    metrics: { before: "1 529 визитов, 33 заявки", after: "3 370 визитов, 60 заявок" },
   },
   {
-    context: "Аренда кабинок",
-    task: "Работали только с Авито, считали бизнес сезонным.",
-    diagnosis: "С Авито приходили мелкие клиенты. Крупные уходили к конкурентам с сайтами.",
-    actions: ["Внедрили сквозную аналитику и коллтрекинг", "Настроили рекламу по экономике", "Запустили кампании вне сезона"],
-    result: "Появились крупные клиенты и заявки вне сезонного периода",
-    metrics: { before: "Только Авито, сезонность", after: "Крупные клиенты круглый год" },
+    context: "Корпоративный мерч и бизнес-подарки",
+    task: "Остановить спад SEO-трафика, увеличить заявки минимум на 30%.",
+    actions: ["Провели техническую оптимизацию", "Оптимизировали метатеги для 30 страниц", "Усилили ссылочную массу"],
+    result: "Трафик вырос на 26%, заявки — на 28%, +39 запросов в ТОП-3.",
+    metrics: { before: "20 837 визитов, 232 заявки", after: "26 400 визитов, 298 заявок" },
   },
   {
-    context: "Производство медодежды (SEO)",
-    task: "Пришли за SEO, был «красивый» сайт.",
-    diagnosis: "Сайт технически не готов к SEO: неправильная структура каталога, отсутствие посадочных страниц.",
-    actions: ["Переделали структуру каталога", "Доработали функционал", "Подготовили платформу к масштабированию SEO"],
-    result: "Сайт переведён из «красивого» в «готовый к росту трафика»",
-    metrics: { before: "0 органического трафика", after: "Платформа готова к SEO-росту" },
-  },
-  {
-    context: "Интернет-магазин мебели",
-    task: "Контекстная реклама не окупалась, высокая стоимость заявки.",
-    diagnosis: "Посадочные страницы не соответствовали запросам, конверсия была ниже 1%.",
-    actions: ["Переработали посадочные под ключевые запросы", "Настроили A/B-тестирование", "Оптимизировали ставки по экономике"],
-    result: "Стоимость заявки снизилась в 2,5 раза, конверсия выросла до 3,8%",
-    metrics: { before: "CPL 3 200 ₽, CR 0.9%", after: "CPL 1 280 ₽, CR 3.8%" },
-  },
-  {
-    context: "Стоматологическая клиника",
-    task: "Нужен стабильный поток первичных пациентов из интернета.",
-    diagnosis: "Сайт не адаптирован под мобильные, реклама вела на главную страницу.",
-    actions: ["Сделали мобильную версию", "Создали отдельные лендинги под услуги", "Настроили коллтрекинг"],
-    result: "Поток первичных пациентов вырос в 3 раза за 4 месяца",
-    metrics: { before: "12 заявок/мес", after: "38 заявок/мес" },
-  },
-  {
-    context: "Оптовая компания стройматериалов",
-    task: "Продажи шли только через менеджеров, digital-канал отсутствовал.",
-    diagnosis: "Не было сайта с каталогом, клиенты не могли найти компанию в поиске.",
-    actions: ["Разработали каталог с фильтрацией", "Запустили SEO-продвижение", "Настроили контекстную рекламу"],
-    result: "Digital-канал стал приносить 30% от общего объёма заявок",
-    metrics: { before: "0 заявок из интернета", after: "30% заявок из digital" },
-  },
-  {
-    context: "Сеть автосервисов",
-    task: "Реклама работала, но непонятно какие каналы окупаются.",
-    diagnosis: "Не было сквозной аналитики, бюджет распределялся интуитивно.",
-    actions: ["Внедрили сквозную аналитику", "Связали CRM с рекламными кабинетами", "Перераспределили бюджет по данным"],
-    result: "При том же бюджете количество записей выросло на 45%",
-    metrics: { before: "Бюджет вслепую", after: "+45% записей, тот же бюджет" },
-  },
-  {
-    context: "Производство упаковки",
-    task: "SEO не давало результатов, подрядчик менялся 3 раза.",
-    diagnosis: "Техническое состояние сайта блокировало индексацию, контент дублировался.",
-    actions: ["Провели технический аудит", "Устранили ошибки индексации", "Создали уникальный контент под запросы"],
-    result: "Органический трафик вырос в 4 раза за 6 месяцев",
-    metrics: { before: "800 визитов/мес", after: "3 200 визитов/мес" },
-  },
-  {
-    context: "Логистическая компания",
-    task: "Нужно выйти в новые регионы через интернет.",
-    diagnosis: "Сайт не был оптимизирован под региональные запросы, реклама шла только на Москву.",
-    actions: ["Создали региональные поддомены", "Настроили гео-таргетинг в рекламе", "Оптимизировали под локальные запросы"],
-    result: "Запущены 5 новых регионов, заявки пошли в первый месяц",
-    metrics: { before: "1 регион", after: "6 регионов, +120 заявок/мес" },
-  },
-  {
-    context: "Франшиза фитнес-студий",
-    task: "Каждая точка запускала рекламу сама, результаты были нестабильны.",
-    diagnosis: "Отсутствовала единая система управления, каждый филиал тратил по-своему.",
-    actions: ["Централизовали управление рекламой", "Создали шаблоны лендингов", "Внедрили единую аналитику"],
-    result: "Средняя стоимость лида снизилась на 40% по всей сети",
-    metrics: { before: "CPL разный по точкам", after: "−40% CPL, единая система" },
+    context: "Запчасти для сельскохозяйственной техники",
+    task: "Построить стабильный поток заявок из органического поиска.",
+    actions: ["Сформировали ссылочную массу", "Очистили индекс от дублей", "Разработали скрипт для Яндекс.Товаров"],
+    result: "Рост трафика в 18,7 раз, заявки выросли в 25 раз.",
+    metrics: { before: "193 визита, 6 заявок", after: "3 612 визитов, 150 заявок" },
   },
 ];
 
-function CaseCard({ c, index }: { c: typeof cases[0]; index: number }) {
+const contextCases = [
+  {
+    context: "Производитель промышленных видеорегистраторов",
+    task: "Увеличить количество заявок с 1 до 838 в год.",
+    actions: ["Разделили аудиторию на сегменты", "Запустили поисковые кампании под B2B", "Настроили ретаргетинг и РСЯ"],
+    result: "Заявки выросли в 838 раз, стоимость лида снизилась в 4 раза.",
+    metrics: { before: "1 заявка, CPL — 6 901 ₽", after: "838 заявок, CPL — 1 745 ₽" },
+  },
+  {
+    context: "Ремонт и приемка квартир в Пензе",
+    task: "Увеличить заявки в 4,6 раза и снизить стоимость лида.",
+    actions: ["Перестроили структуру рекламы", "Создали отдельные посадочные", "Настроили аналитику и автостратегии"],
+    result: "Заявки выросли в 4,6 раза, CPL снизился на 77%.",
+    metrics: { before: "106 заявок, CPL — 2 766 ₽", after: "491 заявка, CPL — 642 ₽" },
+  },
+  {
+    context: "Производство мебельных опор и каркасов",
+    task: "Получить B2B-заявки из контекстной рекламы с нуля.",
+    actions: ["Разработали структуру сайта", "Собрали семантику под B2B-запросы", "Запустили поисковые кампании и РСЯ"],
+    result: "Контекстная реклама стала стабильным источником оптовых заказов.",
+    metrics: { before: "0 заявок из рекламы", after: "164 B2B-заявки, CPL — 1 286 ₽" },
+  },
+];
+
+type CaseType = typeof seoCases[0];
+
+function CaseCard({ c, index, tag }: { c: CaseType; index: number; tag: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
@@ -97,7 +65,9 @@ function CaseCard({ c, index }: { c: typeof cases[0]; index: number }) {
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.08 }}
       className="glass-card case-card case-carousel-card"
+      style={{ position: "relative" }}
     >
+      <div className="case-service-badge">{tag}</div>
       <div className="card-padding">
         <div className="case-header">
           <span className="case-label">Кейс {index + 1}</span>
@@ -105,10 +75,6 @@ function CaseCard({ c, index }: { c: typeof cases[0]; index: number }) {
         </div>
         <h3 className="case-title">{c.context}</h3>
         <p className="case-task">{c.task}</p>
-        <div style={{ marginBottom: "1.25rem" }}>
-          <p className="case-block-label">Что нашли:</p>
-          <p className="case-task">{c.diagnosis}</p>
-        </div>
         <div style={{ marginBottom: "1.25rem" }}>
           <p className="case-block-label" style={{ marginBottom: "0.5rem" }}>Что сделали:</p>
           <ul className="case-actions-list">
@@ -146,25 +112,72 @@ const NavArrows = ({ onLeft, onRight }: { onLeft: () => void; onRight: () => voi
   </div>
 );
 
-const CasesSection = () => {
-  const trackRef = useRef<HTMLDivElement>(null);
+/* ─── Development project card (LumFer style) ─── */
+function DevProjectCard() {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [hovered, setHovered] = useState(false);
 
-  const scroll = (dir: "left" | "right") => {
-    const el = trackRef.current;
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 50 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.7 }}
+      className="dev-hero-project-card"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <div className="dev-hero-project-bg">
+        <motion.img
+          src="/images/cases/lumfer-hero.png"
+          alt="LumFer — производство светильников"
+          animate={{ scale: hovered ? 1.08 : 1, filter: hovered ? "brightness(0.3)" : "brightness(0.5)" }}
+          transition={{ duration: 0.5 }}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
+      </div>
+      <div className="dev-hero-project-overlay">
+        <div className="dev-hero-project-badge">Разработка сайтов</div>
+        <motion.div
+          className="dev-hero-project-content"
+          animate={{ opacity: hovered ? 0 : 1 }}
+          transition={{ duration: 0.3 }}
+        >
+          <h3 className="dev-hero-project-title">LumFer</h3>
+          <p className="dev-hero-project-industry">Производство светильников</p>
+          <p className="dev-hero-project-result">Рост органического трафика на 180% за 6 месяцев</p>
+        </motion.div>
+        <motion.div
+          className="dev-hero-project-cta-wrap"
+          animate={{ opacity: hovered ? 1 : 0, scale: hovered ? 1 : 0.8 }}
+          transition={{ duration: 0.3 }}
+        >
+          <div className="dev-project-cta-sphere">
+            <span>Подробнее</span>
+          </div>
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+}
+
+const CasesSection = () => {
+  const seoTrackRef = useRef<HTMLDivElement>(null);
+  const ctxTrackRef = useRef<HTMLDivElement>(null);
+
+  const scroll = (ref: React.RefObject<HTMLDivElement>, dir: "left" | "right") => {
+    const el = ref.current;
     if (!el) return;
     const cardWidth = el.querySelector(".case-carousel-card")?.clientWidth || el.clientWidth * 0.3;
-    const gap = 24;
-    const step = cardWidth + gap;
-
+    const step = cardWidth + 24;
     if (dir === "right") {
-      // If near end, loop to start
       if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 20) {
         el.scrollTo({ left: 0, behavior: "smooth" });
       } else {
         el.scrollBy({ left: step, behavior: "smooth" });
       }
     } else {
-      // If at start, loop to end
       if (el.scrollLeft < 20) {
         el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
       } else {
@@ -172,9 +185,6 @@ const CasesSection = () => {
       }
     }
   };
-
-  const onLeft = () => scroll("left");
-  const onRight = () => scroll("right");
 
   return (
     <section id="cases" className="section-padding section-alt-bg section-relative">
@@ -187,22 +197,49 @@ const CasesSection = () => {
           </div>
         </AnimatedSection>
         <AnimatedSection>
-          <div className="cases-header-row">
-            <h2 className="heading-lg">Как это работает <span className="gradient-text">на практике</span></h2>
-            <NavArrows onLeft={onLeft} onRight={onRight} />
+          <h2 className="heading-lg">Как это работает <span className="gradient-text">на практике</span></h2>
+        </AnimatedSection>
+
+        {/* SEO Cases */}
+        <AnimatedSection>
+          <div className="cases-header-row" style={{ marginTop: "2.5rem" }}>
+            <h3 className="heading-md" style={{ fontSize: "1.35rem", opacity: 0.9 }}>Поисковая оптимизация (SEO)</h3>
+            <NavArrows onLeft={() => scroll(seoTrackRef, "left")} onRight={() => scroll(seoTrackRef, "right")} />
           </div>
         </AnimatedSection>
-        <div
-          className="cases-carousel-track"
-          ref={trackRef}
-        >
-          {cases.map((c, i) => (
-            <CaseCard key={i} c={c} index={i} />
+        <div className="cases-carousel-track" ref={seoTrackRef}>
+          {seoCases.map((c, i) => (
+            <CaseCard key={i} c={c} index={i} tag="SEO" />
           ))}
         </div>
-        <div className="cases-bottom-arrows">
-          <NavArrows onLeft={onLeft} onRight={onRight} />
+
+        {/* Context Cases */}
+        <AnimatedSection>
+          <div className="cases-header-row" style={{ marginTop: "3rem" }}>
+            <h3 className="heading-md" style={{ fontSize: "1.35rem", opacity: 0.9 }}>Контекстная реклама</h3>
+            <NavArrows onLeft={() => scroll(ctxTrackRef, "left")} onRight={() => scroll(ctxTrackRef, "right")} />
+          </div>
+        </AnimatedSection>
+        <div className="cases-carousel-track" ref={ctxTrackRef}>
+          {contextCases.map((c, i) => (
+            <CaseCard key={i} c={c} index={i} tag="Контекст" />
+          ))}
         </div>
+
+        {/* Development project */}
+        <AnimatedSection>
+          <h3 className="heading-md" style={{ fontSize: "1.35rem", opacity: 0.9, marginTop: "3rem", marginBottom: "1.5rem" }}>Разработка сайтов</h3>
+        </AnimatedSection>
+        <DevProjectCard />
+
+        {/* CTA button */}
+        <AnimatedSection>
+          <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
+            <Link to="/cases" className="btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+              Смотреть все проекты <span className="animate-bounce-arrow">→</span>
+            </Link>
+          </div>
+        </AnimatedSection>
       </div>
     </section>
   );
