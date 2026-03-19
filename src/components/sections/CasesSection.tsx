@@ -132,7 +132,7 @@ function DevProjectCard() {
         <motion.img
           src="/images/cases/lumfer-hero.png"
           alt="LumFer — производство светильников"
-          animate={{ scale: hovered ? 1.08 : 1, filter: hovered ? "brightness(0.3)" : "brightness(0.5)" }}
+          animate={{ scale: hovered ? 1.08 : 1, filter: hovered ? "brightness(0.15)" : "brightness(0.3)" }}
           transition={{ duration: 0.5 }}
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
         />
