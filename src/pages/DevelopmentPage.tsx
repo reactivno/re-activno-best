@@ -25,7 +25,7 @@ const projects = [
     industry: "Производство светильников",
     task: "Создать каталог с фильтрацией и интеграцией с 1С.",
     result: "Рост органического трафика на 180% за 6 месяцев.",
-    image: "/images/cases/lumfer.webp",
+    image: "/images/cases/lumfer-hero.png",
     url: "lumfer.ru",
   },
   {
@@ -41,7 +41,7 @@ const projects = [
     industry: "Ювелирные изделия",
     task: "Запустить розничный и оптовый интернет-магазин.",
     result: "Единая платформа для розницы и опта.",
-    image: "/images/cases/diamare.jpg",
+    image: "/images/cases/diamare-hero.png",
     url: "diamare.ru",
   },
 ];
