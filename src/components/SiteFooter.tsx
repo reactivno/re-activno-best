@@ -26,6 +26,9 @@ export default function SiteFooter() {
           <a href="https://t.me/+79630986135" target="_blank" rel="noopener noreferrer" className="footer-tg-btn" aria-label="Telegram">
             <TelegramIcon />
           </a>
+          <a href="https://max.ru/u/f9LHodD0cOJb0KkRi0EEVFmUMrYAgYQLqb_5jP3x0uOwbNX6Cspg_RO1UR8" target="_blank" rel="noopener noreferrer" className="footer-tg-btn" aria-label="Max">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="12"/><text x="12" y="16.5" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#1a1a2e" fontFamily="Arial,sans-serif">M</text></svg>
+          </a>
           <a href="#cta" className="footer-cta">Обсудить проект →</a>
         </div>
       </div>
