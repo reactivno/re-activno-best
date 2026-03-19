@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import logoSvg from "@/assets/logo-reactivno.svg";
 
 const burgerLinks = [
   { to: "/seo", label: "Поисковая оптимизация (SEO)", letter: "S" },
@@ -89,7 +90,7 @@ export default function SiteHeader({ navLinks, onCtaClick, variant = "default" }
               </AnimatePresence>
             </div>
             <Link to="/" className="seo-header-logo">
-              <span className="seo-header-logo-accent">Re:</span>activno
+              <img src={logoSvg} alt="Re:activno" className="header-logo-img" />
             </Link>
           </div>
           {navLinks && (
@@ -145,7 +146,7 @@ export default function SiteHeader({ navLinks, onCtaClick, variant = "default" }
                 )}
               </AnimatePresence>
             </div>
-            <Link to="/" className="header-logo">Re:activno</Link>
+            <Link to="/" className="header-logo"><img src={logoSvg} alt="Re:activno" className="header-logo-img" /></Link>
           </div>
           <div className="header-actions">
             <a href="https://t.me/+79630986135" target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="Telegram">

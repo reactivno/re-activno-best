@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import logoSvg from "@/assets/logo-reactivno.svg";
 import HeroSection from "@/components/sections/HeroSection";
 import ProblemsSection from "@/components/sections/ProblemsSection";
 import WhyNotGrowingSection from "@/components/sections/WhyNotGrowingSection";
@@ -103,7 +104,7 @@ const Index = () => {
                 </div>
               )}
             </div>
-            <a href="#hero" className="header-logo">Re:activno</a>
+            <a href="#hero" className="header-logo"><img src={logoSvg} alt="Re:activno" className="header-logo-img" /></a>
           </div>
           <nav className="header-nav">
             {navLinks.map((link) => (
