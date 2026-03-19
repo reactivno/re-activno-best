@@ -156,62 +156,90 @@ function RoadmapStep({ step, index }: { step: typeof processSteps[0]; index: num
   );
 }
 
-/* ─── Full-screen project card ─── */
+/* ─── Full-screen project card — hero style ─── */
 
 function FullProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
   const [hovered, setHovered] = useState(false);
-  const cardRef = useRef<HTMLDivElement>(null);
 
   return (
     <FadeIn delay={index * 0.15}>
       <motion.div
-        ref={cardRef}
         className="dev-project-card"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        whileHover={{ y: -8 }}
+        whileHover={{ y: -6 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="dev-project-image-wrap">
+          {/* Background screenshot */}
           <motion.img
             src={project.image}
             alt={project.name}
             loading="eager"
-            animate={{ scale: hovered ? 1.08 : 1, filter: hovered ? "brightness(1.1)" : "brightness(1)" }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            animate={{
+              scale: hovered ? 1.12 : 1.02,
+              filter: hovered ? "brightness(0.35) saturate(1.2)" : "brightness(0.45) saturate(0.9)",
+            }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="dev-project-image"
           />
+
+          {/* Gradient overlay always visible */}
+          <div className="dev-project-gradient-always" />
+
+          {/* Logo / Brand name — centered, large */}
+          <motion.div
+            className="dev-project-logo-center"
+            animate={{
+              opacity: hovered ? 0 : 1,
+              scale: hovered ? 0.9 : 1,
+              y: hovered ? -20 : 0,
+            }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <span className="dev-project-logo-text">{project.name}</span>
+            <span className="dev-project-logo-sub">{project.industry}</span>
+          </motion.div>
+
           {/* Shine sweep on hover */}
           <motion.div
             className="dev-project-shine"
             animate={{ x: hovered ? "200%" : "-100%" }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
           />
-          <motion.div
-            className="dev-project-overlay"
-            animate={{ opacity: hovered ? 1 : 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <motion.div
-              className="dev-project-overlay-content"
-              animate={{ y: hovered ? 0 : 20 }}
-              transition={{ duration: 0.5, delay: 0.05 }}
-            >
-              <span className="dev-project-tag">{project.industry}</span>
-              <p className="dev-project-task">{project.task}</p>
-              <p className="dev-project-result">{project.result}</p>
-            </motion.div>
-          </motion.div>
+
+          {/* Hover: only orange CTA button */}
+          <AnimatePresence>
+            {hovered && (
+              <motion.div
+                className="dev-project-hover-cta"
+                initial={{ opacity: 0, scale: 0.7 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.7 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <a
+                  href={`https://${project.url}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="dev-project-cta-sphere"
+                >
+                  <span className="dev-project-cta-sphere-inner">
+                    <span>Смотреть<br/>сайт</span>
+                  </span>
+                  <span className="dev-project-cta-sphere-ring" />
+                  <span className="dev-project-cta-sphere-ring dev-project-cta-sphere-ring-2" />
+                </a>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
+
+        {/* Bottom info bar */}
         <div className="dev-project-info">
           <h3 className="dev-project-name">{project.name}</h3>
           <div className="dev-project-info-right">
             <span className="dev-project-industry">{project.industry}</span>
-            {project.url && (
-              <a href={`https://${project.url}`} target="_blank" rel="noreferrer" className="dev-project-link">
-                {project.url} ↗
-              </a>
-            )}
           </div>
         </div>
       </motion.div>
