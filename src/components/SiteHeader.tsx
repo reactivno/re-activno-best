@@ -146,7 +146,7 @@ export default function SiteHeader({ navLinks, onCtaClick, variant = "default" }
                 )}
               </AnimatePresence>
             </div>
-            <Link to="/" className="header-logo">Re:activno</Link>
+            <Link to="/" className="header-logo"><img src={logoSvg} alt="Re:activno" className="header-logo-img" /></Link>
           </div>
           <div className="header-actions">
             <a href="https://t.me/+79630986135" target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="Telegram">
