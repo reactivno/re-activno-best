@@ -3346,7 +3346,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   position: relative;
   isolation: isolate;
   width: 100%;
-  max-width: 1180px;
+  max-width: none;
   margin: 0 auto;
   overflow: hidden;
   border-radius: 34px;

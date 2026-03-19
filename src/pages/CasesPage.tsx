@@ -146,9 +146,9 @@ const CasesPage = () => {
       <SiteHeader variant="subpage" onCtaClick={() => window.dispatchEvent(new CustomEvent("open-modal-form", { detail: { buttonLabel: "Обсудить проект" } }))} />
 
       <main className="pt-32">
-        <section className="section-padding section-relative">
+        <section className="section-relative" style={{ padding: "4rem 1rem" }}>
           <GlowOrb color="28 100% 50%" size={800} position="center-right" />
-          <div className="section-inner">
+          <div style={{ maxWidth: "1440px", margin: "0 auto" }}>
             <AnimatedSection>
               <div className="section-label">
                 <div className="section-label-line" />
