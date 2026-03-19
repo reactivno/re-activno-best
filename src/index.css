@@ -136,11 +136,13 @@ h1, h2, h3, h4, h5, h6 {
 @media (min-width: 1280px) { .header-inner { padding: 1rem 8rem; } }
 
 .header-logo {
-  color: hsl(var(--foreground));
-  font-weight: 800;
-  font-size: 1.35rem;
-  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
   text-decoration: none;
+}
+.header-logo-img {
+  height: 2.2rem;
+  width: auto;
 }
 
 .header-tg-icon {
