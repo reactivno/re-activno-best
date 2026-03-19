@@ -3012,13 +3012,13 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   border-radius: 1.5rem;
   overflow: hidden;
   cursor: pointer;
-  background: #111;
+  background: #0a0a0a;
   border: 1px solid hsl(0 0% 100% / 0.06);
   transition: border-color 0.4s, box-shadow 0.4s;
 }
 .dev-project-card:hover {
-  border-color: hsl(28 100% 50% / 0.3);
-  box-shadow: 0 30px 80px hsl(28 100% 50% / 0.08), 0 0 0 1px hsl(28 100% 50% / 0.15);
+  border-color: hsl(28 100% 50% / 0.35);
+  box-shadow: 0 30px 80px hsl(28 100% 50% / 0.1), 0 0 0 1px hsl(28 100% 50% / 0.2);
 }
 
 .dev-project-image-wrap {
@@ -3037,61 +3037,132 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   backface-visibility: hidden;
 }
 
+.dev-project-gradient-always {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, hsl(0 0% 0% / 0.6) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .dev-project-shine {
   position: absolute;
   inset: 0;
   width: 60%;
-  background: linear-gradient(105deg, transparent 40%, hsl(0 0% 100% / 0.12) 50%, transparent 60%);
+  background: linear-gradient(105deg, transparent 40%, hsl(0 0% 100% / 0.1) 50%, transparent 60%);
   pointer-events: none;
+  z-index: 4;
+}
+
+/* Logo / Brand name centered */
+.dev-project-logo-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  pointer-events: none;
+  gap: 0.75rem;
+}
+
+.dev-project-logo-text {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 4px 40px hsl(0 0% 0% / 0.6), 0 0 80px hsl(0 0% 0% / 0.4);
+  line-height: 1;
+}
+
+.dev-project-logo-sub {
+  font-size: 0.9rem;
+  color: hsl(0 0% 100% / 0.6);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  text-shadow: 0 2px 20px hsl(0 0% 0% / 0.5);
+}
+
+/* Hover CTA — orange sphere */
+.dev-project-hover-cta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.dev-project-cta-sphere {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dev-project-cta-sphere-inner {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, hsl(28 100% 60%), hsl(28 100% 45%) 70%, hsl(20 100% 35%));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+  box-shadow:
+    0 0 40px hsl(28 100% 50% / 0.5),
+    0 0 80px hsl(28 100% 50% / 0.2),
+    inset 0 -4px 12px hsl(20 100% 30% / 0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
   z-index: 2;
 }
 
-.dev-project-overlay {
+.dev-project-cta-sphere:hover .dev-project-cta-sphere-inner {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 60px hsl(28 100% 50% / 0.7),
+    0 0 120px hsl(28 100% 50% / 0.3),
+    inset 0 -4px 12px hsl(20 100% 30% / 0.4);
+}
+
+.dev-project-cta-sphere-ring {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 20%, hsl(0 0% 0% / 0.9) 100%);
-  display: flex;
-  align-items: flex-end;
-  padding: 2.5rem;
-  opacity: 0;
-  z-index: 3;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1.5px solid hsl(28 100% 50% / 0.4);
+  animation: dev-cta-ring-pulse 2s ease-in-out infinite;
 }
 
-.dev-project-overlay-content {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+.dev-project-cta-sphere-ring-2 {
+  width: 140px;
+  height: 140px;
+  border-color: hsl(28 100% 50% / 0.2);
+  animation-delay: 0.6s;
 }
 
-.dev-project-tag {
-  display: inline-block;
-  padding: 0.35rem 1rem;
-  background: hsl(var(--primary));
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  border-radius: 100px;
-  width: fit-content;
-  margin-bottom: 0.25rem;
-}
-
-.dev-project-task {
-  font-size: 1rem;
-  color: hsl(0 0% 100% / 0.8);
-  line-height: 1.5;
-}
-
-.dev-project-result {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: hsl(28, 100%, 55%);
+@keyframes dev-cta-ring-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 1; }
 }
 
 .dev-project-info {
-  padding: 1.5rem 2rem;
+  padding: 1.25rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background: hsl(0 0% 5%);
 }
 
 .dev-project-info-right {
@@ -3101,26 +3172,16 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 .dev-project-name {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 800;
   color: #fff;
   letter-spacing: -0.02em;
 }
 
 .dev-project-industry {
-  font-size: 0.9rem;
-  color: hsl(0 0% 100% / 0.5);
-}
-
-.dev-project-link {
   font-size: 0.85rem;
-  color: hsl(28 100% 55%);
-  text-decoration: none;
-  opacity: 0.7;
-  transition: opacity 0.3s;
-}
-.dev-project-link:hover {
-  opacity: 1;
+  color: hsl(0 0% 100% / 0.45);
+  letter-spacing: 0.03em;
 }
 
 /* ── Process steps ── */
