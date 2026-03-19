@@ -3013,6 +3013,12 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   overflow: hidden;
   cursor: pointer;
   background: #111;
+  border: 1px solid hsl(0 0% 100% / 0.06);
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+.dev-project-card:hover {
+  border-color: hsl(28 100% 50% / 0.3);
+  box-shadow: 0 30px 80px hsl(28 100% 50% / 0.08), 0 0 0 1px hsl(28 100% 50% / 0.15);
 }
 
 .dev-project-image-wrap {
@@ -3026,22 +3032,35 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   height: 100%;
   object-fit: cover;
   display: block;
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.dev-project-shine {
+  position: absolute;
+  inset: 0;
+  width: 60%;
+  background: linear-gradient(105deg, transparent 40%, hsl(0 0% 100% / 0.12) 50%, transparent 60%);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .dev-project-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 30%, hsl(0 0% 0% / 0.85) 100%);
+  background: linear-gradient(180deg, transparent 20%, hsl(0 0% 0% / 0.9) 100%);
   display: flex;
   align-items: flex-end;
-  padding: 2rem;
+  padding: 2.5rem;
   opacity: 0;
+  z-index: 3;
 }
 
 .dev-project-overlay-content {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
 .dev-project-tag {
@@ -3075,6 +3094,12 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   justify-content: space-between;
 }
 
+.dev-project-info-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
 .dev-project-name {
   font-size: 1.5rem;
   font-weight: 800;
@@ -3085,6 +3110,17 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .dev-project-industry {
   font-size: 0.9rem;
   color: hsl(0 0% 100% / 0.5);
+}
+
+.dev-project-link {
+  font-size: 0.85rem;
+  color: hsl(28 100% 55%);
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+.dev-project-link:hover {
+  opacity: 1;
 }
 
 /* ── Process steps ── */

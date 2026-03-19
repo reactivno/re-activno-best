@@ -160,37 +160,59 @@ function RoadmapStep({ step, index }: { step: typeof processSteps[0]; index: num
 
 function FullProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
   const [hovered, setHovered] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+
   return (
-    <FadeIn delay={index * 0.1}>
+    <FadeIn delay={index * 0.15}>
       <motion.div
+        ref={cardRef}
         className="dev-project-card"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
+        whileHover={{ y: -8 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="dev-project-image-wrap">
           <motion.img
             src={project.image}
             alt={project.name}
-            loading="lazy"
-            animate={{ scale: hovered ? 1.05 : 1 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            loading="eager"
+            animate={{ scale: hovered ? 1.08 : 1, filter: hovered ? "brightness(1.1)" : "brightness(1)" }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="dev-project-image"
+          />
+          {/* Shine sweep on hover */}
+          <motion.div
+            className="dev-project-shine"
+            animate={{ x: hovered ? "200%" : "-100%" }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
           />
           <motion.div
             className="dev-project-overlay"
             animate={{ opacity: hovered ? 1 : 0 }}
             transition={{ duration: 0.4 }}
           >
-            <div className="dev-project-overlay-content">
+            <motion.div
+              className="dev-project-overlay-content"
+              animate={{ y: hovered ? 0 : 20 }}
+              transition={{ duration: 0.5, delay: 0.05 }}
+            >
               <span className="dev-project-tag">{project.industry}</span>
               <p className="dev-project-task">{project.task}</p>
               <p className="dev-project-result">{project.result}</p>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
         <div className="dev-project-info">
           <h3 className="dev-project-name">{project.name}</h3>
-          <span className="dev-project-industry">{project.industry}</span>
+          <div className="dev-project-info-right">
+            <span className="dev-project-industry">{project.industry}</span>
+            {project.url && (
+              <a href={`https://${project.url}`} target="_blank" rel="noreferrer" className="dev-project-link">
+                {project.url} ↗
+              </a>
+            )}
+          </div>
         </div>
       </motion.div>
     </FadeIn>
