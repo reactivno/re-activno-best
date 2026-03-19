@@ -41,7 +41,7 @@ const projects = [
     industry: "Ювелирные изделия",
     task: "Запустить розничный и оптовый интернет-магазин.",
     result: "Единая платформа для розницы и опта.",
-    image: "/images/cases/diamare.jpg",
+    image: "/images/cases/diamare-hero.png",
     url: "diamare.ru",
   },
 ];
