@@ -11,7 +11,7 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-inner">
         <div>
-          <p className="footer-copy">© 2025 Re:activno. Digital-продвижение, которое окупается.</p>
+          <p className="footer-copy">© 2026 Re:activno. Digital-продвижение, которое окупается.</p>
           <p className="footer-address">г. Пенза, ул. Красная, 9</p>
           <div className="footer-contacts">
             <a href="tel:+78412461415" className="footer-contact-link">+7 (841) 246-14-15</a>
