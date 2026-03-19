@@ -202,7 +202,10 @@ const CasesSection = () => {
         <AnimatedSection>
           <div className="cases-header-row" style={{ marginTop: "2.5rem" }}>
             <h3 className="heading-md" style={{ fontSize: "1.35rem", opacity: 0.9 }}>Поисковая оптимизация (SEO)</h3>
-            <NavArrows onLeft={() => scroll(seoTrackRef, "left")} onRight={() => scroll(seoTrackRef, "right")} />
+            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+              <Link to="/seo" className="btn-primary" style={{ fontSize: "0.85rem", padding: "0.5rem 1.2rem" }}>Все кейсы →</Link>
+              <NavArrows onLeft={() => scroll(seoTrackRef, "left")} onRight={() => scroll(seoTrackRef, "right")} />
+            </div>
           </div>
         </AnimatedSection>
         <div className="cases-carousel-track" ref={seoTrackRef}>
