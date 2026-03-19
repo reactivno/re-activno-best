@@ -90,7 +90,7 @@ export default function SiteHeader({ navLinks, onCtaClick, variant = "default" }
               </AnimatePresence>
             </div>
             <Link to="/" className="seo-header-logo">
-              <span className="seo-header-logo-accent">Re:</span>activno
+              <img src={logoSvg} alt="Re:activno" className="header-logo-img" />
             </Link>
           </div>
           {navLinks && (
