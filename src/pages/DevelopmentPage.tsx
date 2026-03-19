@@ -25,7 +25,7 @@ const projects = [
     industry: "Производство светильников",
     task: "Создать каталог с фильтрацией и интеграцией с 1С.",
     result: "Рост органического трафика на 180% за 6 месяцев.",
-    image: "/images/cases/lumfer.webp",
+    image: "/images/cases/lumfer-hero.png",
     url: "lumfer.ru",
   },
   {
