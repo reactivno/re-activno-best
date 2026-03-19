@@ -145,8 +145,6 @@ function DevProjectCard() {
           transition={{ duration: 0.3 }}
         >
           <h3 className="dev-hero-project-title">LumFer</h3>
-          <p className="dev-hero-project-industry">Производство светильников</p>
-          <p className="dev-hero-project-result">Рост органического трафика на 180% за 6 месяцев</p>
         </motion.div>
         <motion.div
           className="dev-hero-project-cta-wrap"
