@@ -1,15 +1,64 @@
 /**
  * Opens the Bitrix24 CRM form (click type).
- * The loader script is injected in index.html.
+ * Loads the script dynamically if not yet loaded, then triggers the form.
  */
+
+let scriptLoaded = false;
+
+function ensureBitrix24Script(): Promise<void> {
+  return new Promise((resolve) => {
+    if (scriptLoaded) {
+      resolve();
+      return;
+    }
+
+    // Check if already in DOM
+    const existing = document.querySelector('script[src*="bitrix24.ru"]');
+    if (existing) {
+      scriptLoaded = true;
+      resolve();
+      return;
+    }
+
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_148.js?' + (Date.now() / 180000 | 0);
+    s.onload = () => {
+      scriptLoaded = true;
+      resolve();
+    };
+    s.onerror = () => {
+      // Script may be blocked in preview iframe, still resolve
+      scriptLoaded = true;
+      resolve();
+    };
+    document.head.appendChild(s);
+  });
+}
+
 export function openBitrix24Form() {
-  // Bitrix24 click forms register on the global b24form array
-  const w = window as Window & { b24form?: (params: Record<string, string>) => void };
-  if (typeof w.b24form === "function") {
-    w.b24form({ id: "148", lang: "ru", sec: "49t3ui" });
-  } else {
-    // Fallback: scroll to CTA section if script hasn't loaded yet
-    const el = document.getElementById("cta");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+  // Try to find and click existing B24 trigger
+  const existing = document.querySelector('[data-b24-form="click/148/49t3ui"]') as HTMLElement | null;
+  if (existing && existing.tagName !== 'SCRIPT') {
+    existing.click();
+    return;
   }
+
+  // Ensure script is loaded, then create a trigger element
+  ensureBitrix24Script().then(() => {
+    // Create a temporary clickable trigger
+    let trigger = document.querySelector('div[data-b24-form="click/148/49t3ui"]') as HTMLElement | null;
+    if (!trigger) {
+      trigger = document.createElement('div');
+      trigger.setAttribute('data-b24-form', 'click/148/49t3ui');
+      trigger.setAttribute('data-skip-moving', 'true');
+      trigger.style.display = 'none';
+      document.body.appendChild(trigger);
+    }
+
+    // Give B24 a moment to attach handlers, then click
+    setTimeout(() => {
+      trigger!.click();
+    }, 500);
+  });
 }
