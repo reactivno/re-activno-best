@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { GlowOrb, FloatingParticles } from "../LightEffects";
+import { openBitrix24Form } from "@/lib/bitrix24";
 
 const CheckSvg = () => (
   <svg viewBox="0 0 24 24" fill="none" className="cta-check-svg">
@@ -25,7 +26,7 @@ const CtaSection = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert("Спасибо! Мы свяжемся с вами в ближайшее время.");
+    openBitrix24Form();
   };
 
   return (
