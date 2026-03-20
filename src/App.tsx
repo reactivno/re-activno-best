@@ -28,6 +28,7 @@ const App = () => (
             <Route path="/context" element={<ContextPage />} />
             <Route path="/development" element={<DevelopmentPage />} />
             <Route path="/cases" element={<CasesPage />} />
+            <Route path="/thanks" element={<ThanksPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
