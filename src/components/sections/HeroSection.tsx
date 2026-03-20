@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { lazy, Suspense, useState, useEffect } from "react";
 import { GlowOrb } from "../LightEffects";
+import { openBitrix24Form } from "@/lib/bitrix24";
 
 const HeroScene = lazy(() => import("../HeroScene"));
 
