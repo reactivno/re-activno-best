@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import BitrixForm from './BitrixForm';
+import AcceptCookiePopup from 'accept-cookie-popup';
 
 const TelegramIcon = () => (
   <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -12,6 +13,10 @@ const TelegramIcon = () => (
 export default function SiteFooter() {
   const [modalOpen, setModalOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
+
+  new AcceptCookiePopup({
+    linkCookiePage: '/docs/cookie-policy.pdf'
+  });
   
   return (
     <>
@@ -23,6 +28,10 @@ export default function SiteFooter() {
             <div className="footer-contacts">
               <a href="tel:+78412461415" className="footer-contact-link">+7 (841) 246-14-15</a>
               <a href="mailto:info@re-activno.ru" className="footer-contact-link">info@re-activno.ru</a>
+            </div>
+            <div className="footer-contacts">
+              <p className="footer-copy"><a href="/docs/privacy-policy.pdf" target="_blank" rel="nofollow noreferer noopener">Политика конфиденциальности</a></p>
+              <p className="footer-copy"><a href="/docs/user-agreement.pdf" target="_blank" rel="nofollow noreferer noopener">Соглашение об обработке ПД</a></p>
             </div>
           </div>
           <div className="footer-links">
