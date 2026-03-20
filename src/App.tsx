@@ -11,6 +11,7 @@ const SeoPage = lazy(() => import("./pages/SeoPage"));
 const ContextPage = lazy(() => import("./pages/ContextPage"));
 const DevelopmentPage = lazy(() => import("./pages/DevelopmentPage"));
 const CasesPage = lazy(() => import("./pages/CasesPage"));
+const ThanksPage = lazy(() => import("./pages/ThanksPage"));
 
 const queryClient = new QueryClient();
 
