@@ -1,5 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { GlowOrb, FloatingParticles } from "../LightEffects";
 import { openBitrix24Form } from "@/lib/bitrix24";
 
