@@ -180,7 +180,7 @@ const CasesPage = () => {
                 Давайте обсудим ваш проект и найдём лучшее решение.
               </p>
               <motion.button
-                onClick={() => window.dispatchEvent(new CustomEvent("open-modal-form", { detail: { buttonLabel: "Обсудить проект" } }))}
+                onClick={() => openBitrix24Form()}
                 className="btn-primary"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
