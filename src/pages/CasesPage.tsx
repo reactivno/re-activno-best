@@ -144,7 +144,7 @@ const projects = [
 const CasesPage = () => {
   return (
     <div className="page-wrapper">
-      <SiteHeader variant="subpage" onCtaClick={() => window.dispatchEvent(new CustomEvent("open-modal-form", { detail: { buttonLabel: "Обсудить проект" } }))} />
+      <SiteHeader variant="subpage" onCtaClick={() => openBitrix24Form()} />
 
       <main className="pt-32">
         <section className="section-relative" style={{ padding: "4rem 1rem" }}>

@@ -35,7 +35,7 @@ const altCtas = [
 ];
 
 const handleCtaClick = (requestType: string, eventName: string, buttonLabel: string) => {
-  window.dispatchEvent(new CustomEvent("open-modal-form", { detail: { requestType, buttonLabel } }));
+  openBitrix24Form();
   const w = window as Window & { gtag?: (...args: unknown[]) => void };
   if (typeof w.gtag === "function") {
     w.gtag("event", eventName);
