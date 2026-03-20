@@ -28,7 +28,7 @@ const CtaSection = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    openBitrix24Form();
+    openBitrix24Form(() => navigate("/thanks"));
   };
 
   return (
