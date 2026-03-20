@@ -11,6 +11,7 @@ const SeoPage = lazy(() => import("./pages/SeoPage"));
 const ContextPage = lazy(() => import("./pages/ContextPage"));
 const DevelopmentPage = lazy(() => import("./pages/DevelopmentPage"));
 const CasesPage = lazy(() => import("./pages/CasesPage"));
+const ThanksPage = lazy(() => import("./pages/ThanksPage"));
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ const App = () => (
             <Route path="/context" element={<ContextPage />} />
             <Route path="/development" element={<DevelopmentPage />} />
             <Route path="/cases" element={<CasesPage />} />
+            <Route path="/thanks" element={<ThanksPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
