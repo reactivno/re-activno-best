@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { openBitrix24Form } from "@/lib/bitrix24";
 import { GlowOrb } from "@/components/LightEffects";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
