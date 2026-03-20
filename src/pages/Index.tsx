@@ -11,6 +11,7 @@ import CasesSection from "@/components/sections/CasesSection";
 import TrustSection from "@/components/sections/TrustSection";
 import TeamSection from "@/components/sections/TeamSection";
 import CtaSection from "@/components/sections/CtaSection";
+import BitrixForm from '@/components/BitrixForm';
 
 const navLinks = [
   { href: "#problems", label: "Проблемы" },
@@ -48,7 +49,7 @@ const Index = () => {
         setMenuOpen(false);
       }
       if (modalRef.current && !modalRef.current.contains(e.target as Node)) {
-        setModalOpen(false);
+        // setModalOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClick);
@@ -151,13 +152,8 @@ const Index = () => {
                     <span className="cta-check-text">{item}</span>
                   </div>
                 ))}
-              </div>
-              <form onSubmit={handleFormSubmit} className="form-stack">
-                <input type="text" placeholder="Ваше имя" value={formData.name} onChange={(e) => setFormData(p => ({ ...p, name: e.target.value }))} className="form-input" required />
-                <input type="text" placeholder="Телефон или Telegram" value={formData.contact} onChange={(e) => setFormData(p => ({ ...p, contact: e.target.value }))} className="form-input" required />
-                <input type="text" placeholder="Сайт или ниша" value={formData.niche} onChange={(e) => setFormData(p => ({ ...p, niche: e.target.value }))} className="form-input" />
-                <button type="submit" className="btn-primary btn-primary-full">{modalButtonLabel} <span className="animate-bounce-arrow">→</span></button>
-              </form>
+              </div>              
+              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_150.js" data="inline/150/phobwd"/>
             </motion.div>
           </motion.div>
         )}

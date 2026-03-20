@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { GlowOrb, FloatingParticles } from "../LightEffects";
+import BitrixForm from '../BitrixForm';
 
 const CheckSvg = () => (
   <svg viewBox="0 0 24 24" fill="none" className="cta-check-svg">
@@ -53,22 +54,10 @@ const CtaSection = () => {
             </div>
           ))}
         </motion.div>
-        <motion.form onSubmit={handleSubmit} initial={{ opacity: 0, scale: 0.96 }} animate={isInView ? { opacity: 1, scale: 1 } : {}} transition={{ duration: 0.6, delay: 0.6 }} className="glass-card card-padding">
-          <div className="form-stack">
-            <input type="text" placeholder="Ваше имя" value={formData.name} onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))} className="form-input" required />
-            <input type="text" placeholder="Телефон или Telegram" value={formData.contact} onChange={(e) => setFormData(prev => ({ ...prev, contact: e.target.value }))} className="form-input" required />
-            <input type="text" placeholder="Сайт или ниша" value={formData.niche} onChange={(e) => setFormData(prev => ({ ...prev, niche: e.target.value }))} className="form-input" />
-            {formData.requestType && (
-              <div className="form-request-type-badge">
-                <span className="form-request-type-label">Цель:</span> {formData.requestType}
-              </div>
-            )}
-            <input type="hidden" name="requestType" value={formData.requestType} />
-            <motion.button type="submit" className="btn-primary btn-primary-full" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              Обсудить ваш проект <span className="animate-bounce-arrow">→</span>
-            </motion.button>
-          </div>
-        </motion.form>
+        
+        <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={isInView ? { opacity: 1, scale: 1 } : {}} transition={{ duration: 0.6, delay: 0.6 }} className="glass-card card-padding">
+        <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_150.js" data="inline/150/phobwd"/>
+        </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 0.8 }} className="cta-contacts">
           <a href="tel:+78412461415" className="cta-contact-item">
