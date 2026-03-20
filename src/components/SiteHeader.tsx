@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import logoSvg from "@/assets/logo-reactivno.svg";
+import BitrixForm from './BitrixForm';
 
 const burgerLinks = [
   { to: "/seo", label: "Поисковая оптимизация (SEO)", letter: "S" },
@@ -30,10 +31,12 @@ const TelegramIcon = ({ size = 20 }: { size?: number }) => (
   </svg>
 );
 
-export default function SiteHeader({ navLinks, onCtaClick, variant = "default" }: SiteHeaderProps) {
+export default function SiteHeader({ navLinks, variant = "default" }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 60);
@@ -51,72 +54,103 @@ export default function SiteHeader({ navLinks, onCtaClick, variant = "default" }
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
-  const handleCta = () => {
-    if (onCtaClick) {
-      onCtaClick();
-    }
-  };
-
   // For seo variant, use existing seo-header classes
   if (variant === "seo") {
     return (
-      <header className={`seo-header ${scrolled ? "seo-header--scrolled" : ""}`}>
-        <div className="seo-header-inner">
-          <div className="header-left">
-            <div className="burger-wrapper" ref={menuRef}>
-              <button className="burger-btn" onClick={() => setMenuOpen(!menuOpen)} aria-label="Меню разделов">
-                <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
-                <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
-                <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
-              </button>
-              <AnimatePresence>
-                {menuOpen && (
-                  <motion.div
-                    className="burger-dropdown burger-dropdown--left"
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <button className="burger-close" onClick={() => setMenuOpen(false)} aria-label="Закрыть меню">✕</button>
-                    {burgerLinks.map((link) => (
-                      <Link key={link.to} to={link.to} className="burger-dropdown-link" onClick={() => setMenuOpen(false)}>
-                        <span className="burger-link-icon">{link.letter}</span>
-                        <span>{link.label}</span>
-                      </Link>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+      <>
+        <header className={`seo-header ${scrolled ? "seo-header--scrolled" : ""}`}>
+          <div className="seo-header-inner">
+            <div className="header-left">
+              <div className="burger-wrapper" ref={menuRef}>
+                <button className="burger-btn" onClick={() => setMenuOpen(!menuOpen)} aria-label="Меню разделов">
+                  <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
+                  <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
+                  <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
+                </button>
+                <AnimatePresence>
+                  {menuOpen && (
+                    <motion.div
+                      className="burger-dropdown burger-dropdown--left"
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <button className="burger-close" onClick={() => setMenuOpen(false)} aria-label="Закрыть меню">✕</button>
+                      {burgerLinks.map((link) => (
+                        <Link key={link.to} to={link.to} className="burger-dropdown-link" onClick={() => setMenuOpen(false)}>
+                          <span className="burger-link-icon">{link.letter}</span>
+                          <span>{link.label}</span>
+                        </Link>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+              <Link to="/" className="seo-header-logo">
+                <img src={logoSvg} alt="Re:activno" className="header-logo-img" />
+              </Link>
             </div>
-            <Link to="/" className="seo-header-logo">
-              <img src={logoSvg} alt="Re:activno" className="header-logo-img" />
-            </Link>
+            {navLinks && (
+              <nav className="seo-header-nav">
+                {navLinks.map(n => (
+                  <button key={n.href} onClick={() => {
+                    const el = document.getElementById(n.href.replace("#", ""));
+                    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }} className="seo-header-nav-link">{n.label}</button>
+                ))}
+              </nav>
+            )}
+            <div className="seo-header-actions">
+              <a href="https://t.me/Reactivno_am" target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="Telegram">
+                <TelegramIcon size={40} />
+              </a>
+              <button onClick={ () => setModalOpen(true) } className="btn-primary seo-btn-sm">Обсудить проект</button>
+            </div>
           </div>
-          {navLinks && (
-            <nav className="seo-header-nav">
-              {navLinks.map(n => (
-                <button key={n.href} onClick={() => {
-                  const el = document.getElementById(n.href.replace("#", ""));
-                  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                }} className="seo-header-nav-link">{n.label}</button>
-              ))}
-            </nav>
+        </header>
+        {/* Modal form */}
+        <AnimatePresence>
+          {modalOpen && (
+            <motion.div
+              className="modal-overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <motion.div
+                ref={modalRef}
+                className="modal-card"
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                transition={{ duration: 0.25 }}
+              >
+                <button className="modal-close" onClick={() => setModalOpen(false)} aria-label="Закрыть">✕</button>
+                <h3 className="modal-heading">Обсудить <span className="gradient-text">ваш проект</span></h3>
+                <p className="modal-subtitle">Покажем, где теряются деньги и что реально окупится.</p>
+                <div className="cta-checklist modal-checklist">
+                  {["Найдём главное ограничение роста", "Оценим канал по экономике", "Предложим сценарий масштабирования"].map((item, i) => (
+                    <div key={i} className="cta-check-item">
+                      <svg viewBox="0 0 24 24" fill="none" className="cta-check-svg"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 12L11 15L16 9" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                      <span className="cta-check-text">{item}</span>
+                    </div>
+                  ))}
+                </div>              
+                <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_150.js" data="inline/150/phobwd"/>
+              </motion.div>
+            </motion.div>
           )}
-          <div className="seo-header-actions">
-            <a href="https://t.me/Reactivno_am" target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="Telegram">
-              <TelegramIcon size={40} />
-            </a>
-            <button onClick={handleCta} className="btn-primary seo-btn-sm">Обсудить проект</button>
-          </div>
-        </div>
-      </header>
+        </AnimatePresence>
+      </>
     );
   }
 
   // For subpage variant (Context, Development, Cases)
   if (variant === "subpage") {
     return (
+      <>
       <header className={`site-header ${scrolled ? "site-header--scrolled" : "site-header--transparent"}`}>
         <div className="header-inner">
           <div className="header-left">
@@ -152,10 +186,45 @@ export default function SiteHeader({ navLinks, onCtaClick, variant = "default" }
             <a href="https://t.me/+79630986135" target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="Telegram">
               <TelegramIcon size={40} />
             </a>
-            <button onClick={handleCta} className="header-cta">Обсудить проект</button>
+            <button onClick={ () => setModalOpen(true) } className="header-cta">Обсудить проект</button>
           </div>
         </div>
       </header>
+      {/* Modal form */}
+      <AnimatePresence>
+        {modalOpen && (
+          <motion.div
+            className="modal-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <motion.div
+              ref={modalRef}
+              className="modal-card"
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.25 }}
+            >
+              <button className="modal-close" onClick={() => setModalOpen(false)} aria-label="Закрыть">✕</button>
+              <h3 className="modal-heading">Обсудить <span className="gradient-text">ваш проект</span></h3>
+              <p className="modal-subtitle">Покажем, где теряются деньги и что реально окупится.</p>
+              <div className="cta-checklist modal-checklist">
+                {["Найдём главное ограничение роста", "Оценим канал по экономике", "Предложим сценарий масштабирования"].map((item, i) => (
+                  <div key={i} className="cta-check-item">
+                    <svg viewBox="0 0 24 24" fill="none" className="cta-check-svg"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 12L11 15L16 9" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                    <span className="cta-check-text">{item}</span>
+                  </div>
+                ))}
+              </div>              
+              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_150.js" data="inline/150/phobwd"/>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      </>
     );
   }
 

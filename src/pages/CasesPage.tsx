@@ -1,9 +1,11 @@
-import { motion } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { GlowOrb } from "@/components/LightEffects";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { AnimatedProjectCard } from "@/components/AnimatedProjectCard";
+import BitrixForm from '@/components/BitrixForm';
 
 const projects = [
   {
@@ -141,9 +143,11 @@ const projects = [
 ];
 
 const CasesPage = () => {
+  const [modalOpen, setModalOpen] = useState(false);
+  const modalRef = useRef<HTMLDivElement>(null);
   return (
     <div className="page-wrapper">
-      <SiteHeader variant="subpage" onCtaClick={()=>{}} />
+      <SiteHeader variant="subpage" />
 
       <main className="pt-32">
         <section className="section-relative" style={{ padding: "4rem 1rem" }}>
@@ -179,19 +183,53 @@ const CasesPage = () => {
                 Давайте обсудим ваш проект и найдём лучшее решение.
               </p>
               <motion.button
-                onClick={() => {}}
+                onClick={ () => setModalOpen(true) }
                 className="btn-primary"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
               >
                 Обсудить проект <span className="animate-bounce-arrow">→</span>
               </motion.button>
-            </AnimatedSection>
+            </AnimatedSection>            
           </div>
         </section>
       </main>
 
       <SiteFooter />
+      {/* Modal form */}
+      <AnimatePresence>
+        {modalOpen && (
+          <motion.div
+            className="modal-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <motion.div
+              ref={modalRef}
+              className="modal-card"
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.25 }}
+            >
+              <button className="modal-close" onClick={() => setModalOpen(false)} aria-label="Закрыть">✕</button>
+              <h3 className="modal-heading">Обсудить <span className="gradient-text">ваш проект</span></h3>
+              <p className="modal-subtitle">Покажем, где теряются деньги и что реально окупится.</p>
+              <div className="cta-checklist modal-checklist">
+                {["Найдём главное ограничение роста", "Оценим канал по экономике", "Предложим сценарий масштабирования"].map((item, i) => (
+                  <div key={i} className="cta-check-item">
+                    <svg viewBox="0 0 24 24" fill="none" className="cta-check-svg"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 12L11 15L16 9" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                    <span className="cta-check-text">{item}</span>
+                  </div>
+                ))}
+              </div>              
+              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_150.js" data="inline/150/phobwd"/>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

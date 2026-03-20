@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { AnimatedSection, StaggerChildren, StaggerItem } from "@/components/AnimatedSection";
@@ -10,6 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import BitrixForm from '@/components/BitrixForm';
 
 /* ─── Reusable SVG Icons ─── */
 
@@ -380,6 +381,10 @@ const SeoPage = () => {
   const [formData, setFormData] = useState({ name: "", phone: "", site: "" });
   const [formSent, setFormSent] = useState(false);
   const casesTrackRef = useRef<HTMLDivElement>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     document.title = "SEO-продвижение, которое приносит заявки и продажи | Re:activno";
@@ -393,21 +398,61 @@ const SeoPage = () => {
     return () => window.removeEventListener("scroll", h);
   }, []);
 
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+      if (modalRef.current && !modalRef.current.contains(e.target as Node)) {
+        // setModalOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, []);
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormSent(true);
-    setTimeout(() => setFormSent(false), 4000);
-    setFormData({ name: "", phone: "", site: "" });
-  };
 
   return (
     <div className="page-wrapper seo-page">
-      <SiteHeader variant="seo" navLinks={navAnchors} onCtaClick={() => scrollTo("cta-final")} />
+      <SiteHeader variant="seo" navLinks={navAnchors} />
+         {/* Modal form */}
+      <AnimatePresence>
+        {modalOpen && (
+          <motion.div
+            className="modal-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <motion.div
+              ref={modalRef}
+              className="modal-card"
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.25 }}
+            >
+              <button className="modal-close" onClick={() => setModalOpen(false)} aria-label="Закрыть">✕</button>
+              <h3 className="modal-heading">Получите диагностику SEO <span className="gradient-text">и план роста</span></h3>
+              <div className="cta-checklist modal-checklist">
+                {["Потенциал SEO в вашей нише", "Главное ограничение роста", "План развития канала"].map((item, i) => (
+                  <div key={i} className="cta-check-item">
+                    <svg viewBox="0 0 24 24" fill="none" className="cta-check-svg"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 12L11 15L16 9" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                    <span className="cta-check-text">{item}</span>
+                  </div>
+                ))}
+              </div>              
+              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_128.js" data="inline/128/gw8kwn"/>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <main>
         {/* ── 1. Hero ── */}
@@ -443,7 +488,7 @@ const SeoPage = () => {
             </AnimatedSection>
             <AnimatedSection delay={0.3}>
               <div className="hero-cta-group">
-                <motion.button onClick={() => scrollTo("cta-final")} className="btn-primary" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                <motion.button onClick={() => { setModalOpen(true); }} className="btn-primary" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
                   Получить диагностику SEO и план роста <span className="animate-bounce-arrow">→</span>
                 </motion.button>
                 <p className="text-muted" style={{ fontSize: "0.9rem", lineHeight: 1.7, maxWidth: "28rem" }}>
@@ -716,21 +761,10 @@ const SeoPage = () => {
                 ))}
               </div>
             </AnimatedSection>
-            <AnimatedSection delay={0.2}>
-              <form onSubmit={handleSubmit} className="glass-card card-padding">
-                <div className="form-stack">
-                  <input type="text" placeholder="Ваше имя" value={formData.name} onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))} className="form-input" required />
-                  <input type="text" placeholder="Телефон или Telegram" value={formData.phone} onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))} className="form-input" required />
-                  <input type="text" placeholder="Сайт" value={formData.site} onChange={(e) => setFormData(prev => ({ ...prev, site: e.target.value }))} className="form-input" />
-                  {formSent ? (
-                    <div className="seo-form-success">Спасибо! Мы свяжемся с вами.</div>
-                  ) : (
-                    <motion.button type="submit" className="btn-primary btn-primary-full" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                      Получить диагностику <span className="animate-bounce-arrow">→</span>
-                    </motion.button>
-                  )}
-                </div>
-              </form>
+            <AnimatedSection delay={0.2}>              
+              <div className="glass-card card-padding">
+                <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_128.js" data="inline/128/gw8kwn" />
+              </div>
             </AnimatedSection>
             <AnimatedSection delay={0.3}>
               <div className="cta-contacts" style={{ marginTop: "2rem" }}>

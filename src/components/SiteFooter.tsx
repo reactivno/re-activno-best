@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import BitrixForm from './BitrixForm';
 
 const TelegramIcon = () => (
   <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -7,31 +10,70 @@ const TelegramIcon = () => (
 );
 
 export default function SiteFooter() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const modalRef = useRef<HTMLDivElement>(null);
+  
   return (
-    <footer className="site-footer">
-      <div className="footer-inner">
-        <div>
-          <p className="footer-copy">© 2026 Re:activno. Digital-продвижение, которое окупается.</p>
-          <p className="footer-address">г. Пенза, ул. Красная, 9</p>
-          <div className="footer-contacts">
-            <a href="tel:+78412461415" className="footer-contact-link">+7 (841) 246-14-15</a>
-            <a href="mailto:info@re-activno.ru" className="footer-contact-link">info@re-activno.ru</a>
+    <>
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <div>
+            <p className="footer-copy">© 2026 Re:activno. Digital-продвижение, которое окупается.</p>
+            <p className="footer-address">г. Пенза, ул. Красная, 9</p>
+            <div className="footer-contacts">
+              <a href="tel:+78412461415" className="footer-contact-link">+7 (841) 246-14-15</a>
+              <a href="mailto:info@re-activno.ru" className="footer-contact-link">info@re-activno.ru</a>
+            </div>
+          </div>
+          <div className="footer-links">
+            <Link to="/seo" className="footer-link">SEO</Link>
+            <Link to="/context" className="footer-link">Контекст</Link>
+            <Link to="/development" className="footer-link">Разработка</Link>
+            <Link to="/cases" className="footer-link">Проекты</Link>
+            <a href="https://t.me/+79630986135" target="_blank" rel="noopener noreferrer" className="footer-tg-btn" aria-label="Telegram">
+              <TelegramIcon />
+            </a>
+            <a href="https://max.ru/u/f9LHodD0cOJb0KkRi0EEVFmUMrYAgYQLqb_5jP3x0uOwbNX6Cspg_RO1UR8" target="_blank" rel="noopener noreferrer" className="footer-tg-btn" aria-label="Max">
+              <svg width="40" height="40" viewBox="0 0 720 720" fill="currentColor"><path d="M350.4,9.6C141.8,20.5,4.1,184.1,12.8,390.4c3.8,90.3,40.1,168,48.7,253.7,2.2,22.2-4.2,49.6,21.4,59.3,31.5,11.9,79.8-8.1,106.2-26.4,9-6.1,17.6-13.2,24.2-22,27.3,18.1,53.2,35.6,85.7,43.4,143.1,34.3,299.9-44.2,369.6-170.3C799.6,291.2,622.5-4.6,350.4,9.6h0ZM269.4,504c-11.3,8.8-22.2,20.8-34.7,27.7-18.1,9.7-23.7-.4-30.5-16.4-21.4-50.9-24-137.6-11.5-190.9,16.8-72.5,72.9-136.3,150-143.1,78-6.9,150.4,32.7,183.1,104.2,72.4,159.1-112.9,316.2-256.4,218.6h0Z"/></svg>
+            </a>
+            <button onClick={ () => setModalOpen(true) } className="footer-cta" type="button">Обсудить проект →</button>
           </div>
         </div>
-        <div className="footer-links">
-          <Link to="/seo" className="footer-link">SEO</Link>
-          <Link to="/context" className="footer-link">Контекст</Link>
-          <Link to="/development" className="footer-link">Разработка</Link>
-          <Link to="/cases" className="footer-link">Проекты</Link>
-          <a href="https://t.me/+79630986135" target="_blank" rel="noopener noreferrer" className="footer-tg-btn" aria-label="Telegram">
-            <TelegramIcon />
-          </a>
-          <a href="https://max.ru/u/f9LHodD0cOJb0KkRi0EEVFmUMrYAgYQLqb_5jP3x0uOwbNX6Cspg_RO1UR8" target="_blank" rel="noopener noreferrer" className="footer-tg-btn" aria-label="Max">
-            <svg width="40" height="40" viewBox="0 0 720 720" fill="currentColor"><path d="M350.4,9.6C141.8,20.5,4.1,184.1,12.8,390.4c3.8,90.3,40.1,168,48.7,253.7,2.2,22.2-4.2,49.6,21.4,59.3,31.5,11.9,79.8-8.1,106.2-26.4,9-6.1,17.6-13.2,24.2-22,27.3,18.1,53.2,35.6,85.7,43.4,143.1,34.3,299.9-44.2,369.6-170.3C799.6,291.2,622.5-4.6,350.4,9.6h0ZM269.4,504c-11.3,8.8-22.2,20.8-34.7,27.7-18.1,9.7-23.7-.4-30.5-16.4-21.4-50.9-24-137.6-11.5-190.9,16.8-72.5,72.9-136.3,150-143.1,78-6.9,150.4,32.7,183.1,104.2,72.4,159.1-112.9,316.2-256.4,218.6h0Z"/></svg>
-          </a>
-          <button className="footer-cta" type="button">Обсудить проект →</button>
-        </div>
-      </div>
-    </footer>
+      </footer>
+      {/* Modal form */}
+      <AnimatePresence>
+        {modalOpen && (
+          <motion.div
+            className="modal-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <motion.div
+              ref={modalRef}
+              className="modal-card"
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.25 }}
+            >
+              <button className="modal-close" onClick={() => setModalOpen(false)} aria-label="Закрыть">✕</button>
+              <h3 className="modal-heading">Обсудить <span className="gradient-text">ваш проект</span></h3>
+              <p className="modal-subtitle">Покажем, где теряются деньги и что реально окупится.</p>
+              <div className="cta-checklist modal-checklist">
+                {["Найдём главное ограничение роста", "Оценим канал по экономике", "Предложим сценарий масштабирования"].map((item, i) => (
+                  <div key={i} className="cta-check-item">
+                    <svg viewBox="0 0 24 24" fill="none" className="cta-check-svg"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 12L11 15L16 9" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                    <span className="cta-check-text">{item}</span>
+                  </div>
+                ))}
+              </div>              
+              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_150.js" data="inline/150/phobwd"/>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

@@ -3,12 +3,14 @@ import { motion, useScroll, useTransform, useInView, AnimatePresence } from "fra
 import { Link } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { AnimatedSection } from "@/components/AnimatedSection";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import BitrixForm from '@/components/BitrixForm';
 
 /* ─── Data ─── */
 
@@ -252,6 +254,8 @@ function FullProjectCard({ project, index }: { project: typeof projects[0]; inde
 const DevelopmentPage = () => {
   const [formData, setFormData] = useState({ name: "", contact: "", site: "" });
   const [formSent, setFormSent] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.title = "Веб-разработка, которая растит бизнес | Re:activno";
@@ -273,7 +277,34 @@ const DevelopmentPage = () => {
 
   return (
     <div className="dev-page">
-      <SiteHeader variant="seo" navLinks={navAnchors} onCtaClick={() => scrollTo("cta-final")} />
+      <SiteHeader variant="seo" navLinks={navAnchors} />
+
+      {/* Modal form */}
+      <AnimatePresence>
+        {modalOpen && (
+          <motion.div
+            className="modal-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <motion.div
+              ref={modalRef}
+              className="modal-card"
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.25 }}
+            >
+              <button className="modal-close" onClick={() => setModalOpen(false)} aria-label="Закрыть">✕</button>
+              <h3 className="modal-heading">Готовы начать?</h3>
+              <p className="modal-subtitle">Давайте обсудим, какой сайт подойдёт именно вашему бизнесу</p>             
+              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_114.js" data="inline/114/z063q5"/>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <main>
         {/* ═══ 1. HERO ═══ */}
@@ -356,7 +387,7 @@ const DevelopmentPage = () => {
               className="dev-hero-cta-wrap"
             >
               <motion.button
-                onClick={() => scrollTo("cta-final")}
+                onClick={() => { setModalOpen(true); }}
                 className="dev-btn-primary"
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.98 }}
@@ -649,56 +680,11 @@ const DevelopmentPage = () => {
                 Давайте обсудим, какой сайт подойдёт именно вашему бизнесу.
               </p>
             </FadeIn>
-            <FadeIn delay={0.15}>
-              <form onSubmit={handleSubmit} className="dev-cta-form">
-                <input
-                  type="text"
-                  placeholder="Ваше имя"
-                  value={formData.name}
-                  onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                  className="dev-input"
-                  required
-                />
-                <input
-                  type="text"
-                  placeholder="Телефон или Email"
-                  value={formData.contact}
-                  onChange={(e) => setFormData(prev => ({ ...prev, contact: e.target.value }))}
-                  className="dev-input"
-                  required
-                />
-                <input
-                  type="text"
-                  placeholder="Сайт (если есть)"
-                  value={formData.site}
-                  onChange={(e) => setFormData(prev => ({ ...prev, site: e.target.value }))}
-                  className="dev-input"
-                />
-                <AnimatePresence mode="wait">
-                  {formSent ? (
-                    <motion.div
-                      key="success"
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="dev-form-success"
-                    >
-                      ✓ Спасибо! Мы свяжемся с вами.
-                    </motion.div>
-                  ) : (
-                    <motion.button
-                      key="submit"
-                      type="submit"
-                      className="dev-btn-primary dev-btn-full"
-                      whileHover={{ scale: 1.02, y: -2 }}
-                      whileTap={{ scale: 0.98 }}
-                    >
-                      Запросить консультацию
-                    </motion.button>
-                  )}
-                </AnimatePresence>
-              </form>
-            </FadeIn>
+            <AnimatedSection delay={0.2}>
+              <div className="glass-card card-padding">
+                <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_114.js" data="inline/114/z063q5" />
+              </div>
+            </AnimatedSection>
             <FadeIn delay={0.25}>
               <div className="dev-cta-contacts">
                 <a href="tel:+78412461415">+7 (841) 246-14-15</a>
