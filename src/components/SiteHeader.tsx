@@ -53,9 +53,7 @@ export default function SiteHeader({ navLinks, onCtaClick, variant = "default" }
   }, []);
 
   const handleCta = () => {
-    if (onCtaClick) {
-      onCtaClick();
-    }
+    openBitrix24Form();
   };
 
   // For seo variant, use existing seo-header classes
