@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import logoSvg from "@/assets/logo-reactivno.svg";
+import { openBitrix24Form } from "@/lib/bitrix24";
 
 const burgerLinks = [
   { to: "/seo", label: "Поисковая оптимизация (SEO)", letter: "S" },
