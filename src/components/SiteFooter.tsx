@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { openBitrix24Form } from "@/lib/bitrix24";
 
 const TelegramIcon = () => (
   <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
