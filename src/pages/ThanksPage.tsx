@@ -24,10 +24,10 @@ const ThanksPage = () => {
 
       <main className="flex-1 flex flex-col items-center justify-center px-4 text-center pt-24 pb-16">
         {/* Animated value icons in an arc/orbit */}
-        <div className="relative w-[320px] h-[320px] md:w-[420px] md:h-[420px] mb-8">
+        <div className="relative w-[280px] h-[280px] sm:w-[380px] sm:h-[380px] md:w-[480px] md:h-[480px] mb-8">
           {/* Center glow */}
           <motion.div
-            className="absolute inset-0 m-auto w-24 h-24 md:w-32 md:h-32 rounded-full"
+            className="absolute inset-0 m-auto w-28 h-28 md:w-36 md:h-36 rounded-full"
             style={{
               background: "radial-gradient(circle, hsl(28 100% 50% / 0.3) 0%, transparent 70%)",
             }}
@@ -39,14 +39,14 @@ const ThanksPage = () => {
           {values.map((v, i) => {
             const angle = (i * 360) / values.length - 90;
             const rad = (angle * Math.PI) / 180;
-            const radius = 42; // % from center
+            const radius = 40;
             const x = 50 + radius * Math.cos(rad);
             const y = 50 + radius * Math.sin(rad);
 
             return (
               <motion.div
                 key={v.label}
-                className="absolute flex flex-col items-center gap-2"
+                className="absolute"
                 style={{
                   left: `${x}%`,
                   top: `${y}%`,
@@ -64,8 +64,8 @@ const ThanksPage = () => {
                 <motion.img
                   src={v.icon}
                   alt={v.label}
-                  className="w-14 h-14 md:w-20 md:h-20 drop-shadow-[0_0_12px_hsl(28,100%,50%,0.4)]"
-                  animate={{ y: [0, -6, 0] }}
+                  className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 drop-shadow-[0_0_16px_hsl(28,100%,50%,0.4)]"
+                  animate={{ y: [0, -8, 0] }}
                   transition={{
                     duration: 2.5 + i * 0.3,
                     repeat: Infinity,
@@ -73,21 +73,18 @@ const ThanksPage = () => {
                     delay: i * 0.2,
                   }}
                 />
-                <span className="text-xs md:text-sm font-medium text-muted-foreground whitespace-nowrap">
-                  {v.label}
-                </span>
               </motion.div>
             );
           })}
 
           {/* Center checkmark */}
           <motion.div
-            className="absolute inset-0 m-auto w-16 h-16 md:w-20 md:h-20 rounded-full bg-primary/20 flex items-center justify-center backdrop-blur-sm border border-primary/30"
+            className="absolute inset-0 m-auto w-14 h-14 md:w-20 md:h-20 rounded-full bg-primary/20 flex items-center justify-center backdrop-blur-sm border border-primary/30"
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 1, type: "spring", stiffness: 180, damping: 12 }}
           >
-            <svg className="w-8 h-8 md:w-10 md:h-10 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <svg className="w-7 h-7 md:w-10 md:h-10 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </motion.div>
