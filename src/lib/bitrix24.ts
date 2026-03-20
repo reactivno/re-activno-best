@@ -36,17 +36,17 @@ function ensureBitrix24Script(): Promise<void> {
   });
 }
 
-export function openBitrix24Form() {
+export function openBitrix24Form(navigateToThanks?: () => void) {
   // Try to find and click existing B24 trigger
   const existing = document.querySelector('[data-b24-form="click/148/49t3ui"]') as HTMLElement | null;
   if (existing && existing.tagName !== 'SCRIPT') {
     existing.click();
+    if (navigateToThanks) setTimeout(navigateToThanks, 1000);
     return;
   }
 
   // Ensure script is loaded, then create a trigger element
   ensureBitrix24Script().then(() => {
-    // Create a temporary clickable trigger
     let trigger = document.querySelector('div[data-b24-form="click/148/49t3ui"]') as HTMLElement | null;
     if (!trigger) {
       trigger = document.createElement('div');
@@ -56,9 +56,9 @@ export function openBitrix24Form() {
       document.body.appendChild(trigger);
     }
 
-    // Give B24 a moment to attach handlers, then click
     setTimeout(() => {
       trigger!.click();
+      if (navigateToThanks) setTimeout(navigateToThanks, 1000);
     }, 500);
   });
 }

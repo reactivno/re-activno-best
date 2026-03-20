@@ -1,5 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { GlowOrb, FloatingParticles } from "../LightEffects";
 import { openBitrix24Form } from "@/lib/bitrix24";
 
@@ -13,6 +14,7 @@ const CheckSvg = () => (
 const CtaSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({ name: "", contact: "", niche: "", requestType: "" });
 
   useEffect(() => {
@@ -26,7 +28,7 @@ const CtaSection = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    openBitrix24Form();
+    openBitrix24Form(() => navigate("/thanks"));
   };
 
   return (
