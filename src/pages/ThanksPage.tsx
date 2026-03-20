@@ -3,121 +3,111 @@ import { motion } from "framer-motion";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
-import iconTrust from "@/assets/icon-trust.png";
-import iconHonesty from "@/assets/icon-honesty.png";
-import iconGoals from "@/assets/icon-goals.png";
-import iconCommunication from "@/assets/icon-communication.png";
-import iconSupport from "@/assets/icon-support.png";
+const letterVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: 0.5 + i * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
 
-const values = [
-  { icon: iconTrust, label: "Доверие" },
-  { icon: iconHonesty, label: "Честность" },
-  { icon: iconGoals, label: "Общие цели" },
-  { icon: iconCommunication, label: "Коммуникация" },
-  { icon: iconSupport, label: "Поддержка" },
-];
+const AnimatedWord = ({ text, startIndex = 0 }: { text: string; startIndex?: number }) => (
+  <span className="inline-block">
+    {text.split("").map((char, i) => (
+      <motion.span
+        key={i}
+        custom={startIndex + i}
+        variants={letterVariants}
+        initial="hidden"
+        animate="visible"
+        className="inline-block"
+        style={{ minWidth: char === " " ? "0.3em" : undefined }}
+      >
+        {char === " " ? "\u00A0" : char}
+      </motion.span>
+    ))}
+  </span>
+);
 
 const ThanksPage = () => {
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col overflow-hidden">
       <SiteHeader variant="subpage" />
 
-      <main className="flex-1 flex flex-col items-center justify-center px-4 text-center pt-24 pb-16">
-        {/* Animated value icons in an arc/orbit */}
-        <div className="relative w-[280px] h-[280px] sm:w-[380px] sm:h-[380px] md:w-[480px] md:h-[480px] mb-8">
-          {/* Center glow */}
-          <motion.div
-            className="absolute inset-0 m-auto w-28 h-28 md:w-36 md:h-36 rounded-full"
-            style={{
-              background: "radial-gradient(circle, hsl(28 100% 50% / 0.3) 0%, transparent 70%)",
-            }}
-            animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0.8, 0.5] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          />
-
-          {/* Orbiting icons */}
-          {values.map((v, i) => {
-            const angle = (i * 360) / values.length - 90;
-            const rad = (angle * Math.PI) / 180;
-            const radius = 40;
-            const x = 50 + radius * Math.cos(rad);
-            const y = 50 + radius * Math.sin(rad);
-
-            return (
-              <motion.div
-                key={v.label}
-                className="absolute"
-                style={{
-                  left: `${x}%`,
-                  top: `${y}%`,
-                  transform: "translate(-50%, -50%)",
-                }}
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{
-                  delay: 0.2 + i * 0.15,
-                  type: "spring",
-                  stiffness: 200,
-                  damping: 15,
-                }}
-              >
-                <motion.img
-                  src={v.icon}
-                  alt={v.label}
-                  className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 drop-shadow-[0_0_16px_hsl(28,100%,50%,0.4)]"
-                  animate={{ y: [0, -8, 0] }}
-                  transition={{
-                    duration: 2.5 + i * 0.3,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: i * 0.2,
-                  }}
-                />
-              </motion.div>
-            );
-          })}
-
-          {/* Center checkmark */}
-          <motion.div
-            className="absolute inset-0 m-auto w-14 h-14 md:w-20 md:h-20 rounded-full bg-primary/20 flex items-center justify-center backdrop-blur-sm border border-primary/30"
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 1, type: "spring", stiffness: 180, damping: 12 }}
-          >
-            <svg className="w-7 h-7 md:w-10 md:h-10 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-          </motion.div>
-        </div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.6 }}
-          className="heading-lg"
-        >
-          Спасибо!
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-          className="text-muted-foreground text-lg md:text-xl max-w-md mt-4"
-        >
-          Мы получили ваш запрос. Наш менеджер свяжется с вами сегодня в ближайшее время.
-        </motion.p>
-
+      <main className="flex-1 flex flex-col items-center justify-center relative px-4 pt-24 pb-16">
+        {/* Background cinematic gradient */}
         <motion.div
+          className="absolute inset-0 z-0"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.1 }}
-          className="mt-8"
-        >
-          <Link to="/" className="btn-primary inline-flex items-center gap-2">
-            ← На главную
-          </Link>
-        </motion.div>
+          transition={{ duration: 2 }}
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 60% at 50% 40%, hsl(var(--primary) / 0.12) 0%, transparent 70%)",
+          }}
+        />
+
+        {/* Subtle moving light streak */}
+        <motion.div
+          className="absolute top-1/3 left-0 w-full h-px z-0"
+          style={{
+            background: "linear-gradient(90deg, transparent, hsl(var(--primary) / 0.3), transparent)",
+          }}
+          initial={{ x: "-100%" }}
+          animate={{ x: "100%" }}
+          transition={{ duration: 3, delay: 1.5, ease: "easeInOut" }}
+        />
+
+        <div className="relative z-10 text-center max-w-3xl mx-auto">
+          {/* Main heading */}
+          <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-tight leading-none mb-8">
+            <AnimatedWord text="Спасибо." />
+          </h1>
+
+          {/* Subtext appearing letter by letter */}
+          <motion.p
+            className="text-muted-foreground text-lg sm:text-xl md:text-2xl leading-relaxed max-w-xl mx-auto"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.8, duration: 0.8, ease: "easeOut" }}
+          >
+            Мы уже обсуждаем ваш проект.{" "}
+            <motion.span
+              className="text-primary"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 2.8, duration: 0.6 }}
+            >
+              Ну почти.
+            </motion.span>
+          </motion.p>
+
+          {/* Secondary message */}
+          <motion.p
+            className="text-muted-foreground/60 text-sm md:text-base mt-4 max-w-md mx-auto"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 3.4, duration: 0.8 }}
+          >
+            Наш менеджер свяжется с вами сегодня — быстрее, чем остынет ваш кофе.
+          </motion.p>
+
+          {/* CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 4, duration: 0.6 }}
+            className="mt-12"
+          >
+            <Link
+              to="/"
+              className="btn-primary inline-flex items-center gap-2 text-base"
+            >
+              ← На главную
+            </Link>
+          </motion.div>
+        </div>
       </main>
 
       <SiteFooter />
