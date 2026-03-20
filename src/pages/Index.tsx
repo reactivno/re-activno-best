@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import logoSvg from "@/assets/logo-reactivno.svg";
+import { openBitrix24Form } from "@/lib/bitrix24";
 import HeroSection from "@/components/sections/HeroSection";
 import ProblemsSection from "@/components/sections/ProblemsSection";
 import WhyNotGrowingSection from "@/components/sections/WhyNotGrowingSection";
