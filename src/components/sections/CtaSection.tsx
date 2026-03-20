@@ -14,6 +14,7 @@ const CheckSvg = () => (
 const CtaSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({ name: "", contact: "", niche: "", requestType: "" });
 
   useEffect(() => {
