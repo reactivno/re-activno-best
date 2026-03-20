@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { openBitrix24Form } from "@/lib/bitrix24";
 import { GlowOrb } from "@/components/LightEffects";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -144,7 +143,7 @@ const projects = [
 const CasesPage = () => {
   return (
     <div className="page-wrapper">
-      <SiteHeader variant="subpage" onCtaClick={() => openBitrix24Form()} />
+      <SiteHeader variant="subpage" onCtaClick={()=>{}} />
 
       <main className="pt-32">
         <section className="section-relative" style={{ padding: "4rem 1rem" }}>
@@ -180,7 +179,7 @@ const CasesPage = () => {
                 Давайте обсудим ваш проект и найдём лучшее решение.
               </p>
               <motion.button
-                onClick={() => openBitrix24Form()}
+                onClick={() => {}}
                 className="btn-primary"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}

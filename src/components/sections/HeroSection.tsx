@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { lazy, Suspense, useState, useEffect } from "react";
 import { GlowOrb } from "../LightEffects";
-import { openBitrix24Form } from "@/lib/bitrix24";
 
 const HeroScene = lazy(() => import("../HeroScene"));
 
@@ -35,7 +34,6 @@ const altCtas = [
 ];
 
 const handleCtaClick = (requestType: string, eventName: string, buttonLabel: string) => {
-  openBitrix24Form();
   const w = window as Window & { gtag?: (...args: unknown[]) => void };
   if (typeof w.gtag === "function") {
     w.gtag("event", eventName);

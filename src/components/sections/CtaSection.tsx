@@ -26,11 +26,6 @@ const CtaSection = () => {
     return () => window.removeEventListener("cta-request-type", handler);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    openBitrix24Form(() => navigate("/thanks"));
-  };
-
   return (
     <section ref={ref} id="cta" className="section-padding section-divider section-relative">
       <div className="cta-3d-bg" />
