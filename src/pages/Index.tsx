@@ -168,7 +168,7 @@ const Index = () => {
       <TeamSection />
       <CtaSection />
 
-      <SiteFooter onCtaClick={() => setModalOpen(true) } />
+      <SiteFooter />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
