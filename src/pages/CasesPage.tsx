@@ -1,156 +1,169 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { GlowOrb } from "@/components/LightEffects";
+import { useState, useRef } from "react";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { AnimatedSection } from "@/components/AnimatedSection";
-import { AnimatedProjectCard } from "@/components/AnimatedProjectCard";
-import BitrixForm from '@/components/BitrixForm';
+import { GlowOrb } from "@/components/LightEffects";
+import BitrixForm from "@/components/BitrixForm";
 
 const projects = [
   {
     name: "LumFer",
-    industry: "Производство профильных систем",
+    direction: "Разработка корпоративного сайта для производителя профильных систем",
     task: "Увеличить конверсию сайта и повысить узнаваемость бренда среди дилеров и монтажников натяжных потолков.",
-    result: "Современный сайт с высокой конверсией и удобной навигацией по продукции.",
     url: "lumfer.ru",
-    screenshots: ["/images/cases/lumfer.webp"],
-    tags: ["Производство", "B2B", "Потолочные системы"],
-    tickerItems: ["LumFer", "Профильные системы", "Натяжные потолки", "Освещение", "Дилерская сеть", "Производство"],
-    highlightTicker: "Профильные системы",
-    metrics: [
-      { label: "Направление", value: "B2B", text: "Профильные системы и освещение для потолков." },
-      { label: "Задача", value: "↑CR", text: "Увеличить конверсию и привлечь дилеров." },
-      { label: "Результат", value: "✓", text: "Рост заявок от дилеров и монтажников." },
-    ],
+    image: "/images/cases/lumfer.webp",
+    accent: "28 100% 50%",
   },
   {
     name: "Артмари",
-    industry: "Стоматология",
+    direction: "Разработка сайта стоматологической клиники с онлайн-записью",
     task: "Увеличить конверсию в онлайн-запись на приём и повысить доверие к клинике через сайт.",
-    result: "Рост онлайн-записей на приём.",
     url: "artmari-stom.ru",
-    screenshots: ["/images/cases/artmari-stom.jpg"],
-    tags: ["Медицина", "Лидогенерация"],
-    tickerItems: ["Артмари", "Стоматология", "Онлайн-запись", "Лидогенерация"],
-    highlightTicker: "Стоматология",
-    metrics: [
-      { label: "Направление", value: "B2C", text: "Стоматологическая клиника." },
-      { label: "Задача", value: "↑CR", text: "Увеличить конверсию в онлайн-запись." },
-      { label: "Результат", value: "✓", text: "Рост онлайн-записей на приём." },
-    ],
+    image: "/images/cases/artmari-stom.jpg",
+    accent: "200 90% 55%",
   },
   {
     name: "Gaoksa",
-    industry: "Туристические товары",
+    direction: "Разработка каталога для оптового производителя туристических товаров",
     task: "Увеличить конверсию каталога и органический трафик для оптового производителя товаров для туризма.",
-    result: "Каталог с удобной навигацией и ростом органического трафика.",
     url: "gaoksa.ru",
-    screenshots: [
-      "/images/cases/gaoksa-home.png",
-      "/images/cases/gaoksa-catalog.png",
-      "/images/cases/gaoksa-about.png",
-    ],
-    tags: ["Туризм", "E-commerce", "Оптовое производство"],
-    tickerItems: ["Gaoksa", "Оптовое производство", "Товары для туризма", "Спасательные жилеты", "Брендирование", "Доставка по России"],
-    highlightTicker: "Оптовое производство",
-    metrics: [
-      { label: "Направление", value: "B2B", text: "Оптовые туристические товары и аксессуары." },
-      { label: "Задача", value: "↑CR", text: "Увеличить конверсию каталога и трафик." },
-      { label: "Результат", value: "✓", text: "Рост органического трафика и заявок." },
-    ],
+    image: "/images/cases/gaoksa-home.png",
+    accent: "150 70% 45%",
   },
   {
     name: "Светоцентр",
-    industry: "Торговля светотехникой",
+    direction: "Разработка интернет-магазина светотехники с интеграцией 1С",
     task: "Увеличить конверсию интернет-магазина и автоматизировать обработку заказов через интеграцию с 1С.",
-    result: "Полностью интегрированный интернет-магазин с 1С.",
     url: "svetocenter.ru",
-    screenshots: ["/images/cases/svetocenter.jpg"],
-    tags: ["Интернет-магазин", "1С интеграция"],
-    tickerItems: ["Светоцентр", "Светотехника", "Интернет-магазин", "1С интеграция"],
-    highlightTicker: "Интернет-магазин",
-    metrics: [
-      { label: "Направление", value: "B2C", text: "Розничная торговля светотехникой." },
-      { label: "Задача", value: "↑CR", text: "Увеличить конверсию и автоматизировать заказы." },
-      { label: "Результат", value: "✓", text: "Интеграция с 1С и рост продаж." },
-    ],
+    image: "/images/cases/svetocenter.jpg",
+    accent: "45 100% 55%",
   },
   {
     name: "DIAMARE",
-    industry: "Ювелирные изделия",
+    direction: "Разработка ювелирного интернет-магазина — розница и опт на одном ядре",
     task: "Увеличить конверсию и запустить розничный и оптовый интернет-магазин ювелирных изделий на одном ядре.",
-    result: "Запуск розничного и оптового магазина на одном ядре.",
     url: "diamare.ru",
-    screenshots: ["/images/cases/diamare.jpg"],
-    tags: ["Ювелирка", "E-commerce"],
-    tickerItems: ["DIAMARE", "Ювелирные изделия", "E-commerce", "Розница и опт"],
-    highlightTicker: "Ювелирные изделия",
-    metrics: [
-      { label: "Направление", value: "B2B/B2C", text: "Розничная и оптовая продажа ювелирных изделий." },
-      { label: "Задача", value: "↑CR", text: "Увеличить конверсию в покупку." },
-      { label: "Результат", value: "✓", text: "Единая платформа для розницы и опта." },
-    ],
+    image: "/images/cases/diamare.jpg",
+    accent: "320 70% 55%",
   },
   {
     name: "Сокруз",
-    industry: "Производство мебели",
+    direction: "Разработка B2B-сайта для производителя мебели",
     task: "Увеличить конверсию сайта для оптовых продаж и упростить администрирование каталога.",
-    result: "Аккуратный и лаконичный сайт для оптовых продаж.",
     url: "sokruz.ru",
-    screenshots: ["/images/cases/sokruz.jpg"],
-    tags: ["Мебель", "B2B"],
-    tickerItems: ["Сокруз", "Производство мебели", "B2B", "Оптовые продажи"],
-    highlightTicker: "Производство мебели",
-    metrics: [
-      { label: "Направление", value: "B2B", text: "Оптовое производство мебели." },
-      { label: "Задача", value: "↑CR", text: "Увеличить конверсию оптовых заявок." },
-      { label: "Результат", value: "✓", text: "Рост конверсии и удобное администрирование." },
-    ],
+    image: "/images/cases/sokruz.jpg",
+    accent: "20 80% 50%",
   },
   {
     name: "КМК-Сервис",
-    industry: "Сервисное обслуживание",
+    direction: "Разработка корпоративного сайта сервисной компании",
     task: "Увеличить конверсию в заявки и повысить доверие к компании через корпоративный сайт.",
-    result: "Увеличение заявок с сайта.",
     url: "kmk-servis.ru",
-    screenshots: ["/images/cases/kmk-servis.jpg"],
-    tags: ["Сервис", "Корпоративный сайт"],
-    tickerItems: ["КМК-Сервис", "Сервисное обслуживание", "Корпоративный сайт"],
-    highlightTicker: "Сервисное обслуживание",
-    metrics: [
-      { label: "Направление", value: "B2B", text: "Сервисная компания." },
-      { label: "Задача", value: "↑CR", text: "Увеличить конверсию в заявки." },
-      { label: "Результат", value: "✓", text: "Рост заявок и доверия к компании." },
-    ],
+    image: "/images/cases/kmk-servis.jpg",
+    accent: "210 80% 55%",
   },
   {
     name: "Быстромебель",
-    industry: "Мебельная компания",
+    direction: "Разработка сайта-каталога мебельной компании с CRM-интеграцией",
     task: "Увеличить конверсию сайта-каталога и интегрировать с CRM для автоматизации продаж.",
-    result: "Рост конверсии и удобная работа с каталогом.",
     url: "xn--90aalb4acnpik1hva.xn--p1ai",
-    screenshots: ["/images/cases/bystromebel.jpg"],
-    tags: ["Мебель", "CRM"],
-    tickerItems: ["Быстромебель", "Мебельная компания", "CRM", "Каталог"],
-    highlightTicker: "Мебельная компания",
-    metrics: [
-      { label: "Направление", value: "B2C", text: "Розничная продажа мебели." },
-      { label: "Задача", value: "↑CR", text: "Увеличить конверсию каталога." },
-      { label: "Результат", value: "✓", text: "Рост конверсии и интеграция с CRM." },
-    ],
+    image: "/images/cases/bystromebel.jpg",
+    accent: "28 100% 50%",
   },
 ];
+
+type Project = typeof projects[0];
+
+function CaseFullScreen({ p, index }: { p: Project; index: number }) {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.15, 1.05, 1.15]);
+  const textY = useTransform(scrollYProgress, [0, 1], ["20%", "-20%"]);
+
+  return (
+    <section
+      ref={ref}
+      className="case-fullscreen"
+      style={{ ["--case-accent" as string]: p.accent }}
+    >
+      <motion.div className="case-fs-bg" style={{ y, scale }}>
+        <img src={p.image} alt={p.name} loading={index === 0 ? "eager" : "lazy"} />
+      </motion.div>
+      <div className="case-fs-overlay" />
+      <div className="case-fs-grain" />
+
+      <motion.div className="case-fs-content" style={{ y: textY }}>
+        <div className="case-fs-inner">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-150px" }}
+            transition={{ duration: 0.7 }}
+            className="case-fs-direction"
+          >
+            <span className="case-fs-num">{String(index + 1).padStart(2, "0")}</span>
+            <span className="case-fs-direction-text">{p.direction}</span>
+          </motion.div>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-150px" }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="case-fs-title"
+          >
+            {p.name}
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-150px" }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="case-fs-task"
+          >
+            {p.task}
+          </motion.p>
+
+          <motion.a
+            href={`https://${p.url}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, scale: 0.7 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-150px" }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            className="case-fs-arrow"
+            aria-label={`Открыть ${p.url}`}
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </motion.a>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
 
 const CasesPage = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
+
   return (
     <div className="page-wrapper">
       <SiteHeader variant="subpage" />
 
-      <main className="pt-32">
-        <section className="section-relative" style={{ padding: "4rem 1rem" }}>
+      <main>
+        {/* Hero intro */}
+        <section className="section-relative" style={{ padding: "10rem 1rem 4rem" }}>
           <GlowOrb color="28 100% 50%" size={800} position="center-right" />
           <div style={{ maxWidth: "1440px", margin: "0 auto" }}>
             <AnimatedSection>
@@ -161,42 +174,46 @@ const CasesPage = () => {
               <h1 className="heading-lg">
                 Наши <span className="gradient-text">проекты</span>
               </h1>
-              <p className="text-sub" style={{ marginBottom: "3rem" }}>
+              <p className="text-sub" style={{ maxWidth: "640px" }}>
                 Разработка, продвижение и комплексный digital-маркетинг для компаний разных отраслей.
               </p>
             </AnimatedSection>
-
-            <div className="anim-projects-grid">
-              {projects.map((p, i) => (
-                <AnimatedProjectCard key={i} index={i} {...p} />
-              ))}
-            </div>
           </div>
         </section>
 
+        {/* Fullscreen cases */}
+        <div className="case-fs-stack">
+          {projects.map((p, i) => (
+            <CaseFullScreen key={p.name} p={p} index={i} />
+          ))}
+        </div>
+
+        {/* CTA */}
         <section className="section-padding section-alt-bg section-relative">
           <GlowOrb color="28 100% 50%" size={600} position="center" />
           <div className="section-inner" style={{ maxWidth: "48rem", textAlign: "center" }}>
             <AnimatedSection>
-              <h2 className="heading-lg">Хотите <span className="gradient-text">такой же результат?</span></h2>
+              <h2 className="heading-lg">
+                Хотите <span className="gradient-text">такой же результат?</span>
+              </h2>
               <p className="text-sub" style={{ marginBottom: "2rem", marginLeft: "auto", marginRight: "auto" }}>
                 Давайте обсудим ваш проект и найдём лучшее решение.
               </p>
               <motion.button
-                onClick={ () => setModalOpen(true) }
+                onClick={() => setModalOpen(true)}
                 className="btn-primary"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
               >
                 Обсудить проект <span className="animate-bounce-arrow">→</span>
               </motion.button>
-            </AnimatedSection>            
+            </AnimatedSection>
           </div>
         </section>
       </main>
 
       <SiteFooter />
-      {/* Modal form */}
+
       <AnimatePresence>
         {modalOpen && (
           <motion.div
@@ -217,15 +234,7 @@ const CasesPage = () => {
               <button className="modal-close" onClick={() => setModalOpen(false)} aria-label="Закрыть">✕</button>
               <h3 className="modal-heading">Обсудить <span className="gradient-text">ваш проект</span></h3>
               <p className="modal-subtitle">Покажем, где теряются деньги и что реально окупится.</p>
-              <div className="cta-checklist modal-checklist">
-                {["Найдём главное ограничение роста", "Оценим канал по экономике", "Предложим сценарий масштабирования"].map((item, i) => (
-                  <div key={i} className="cta-check-item">
-                    <svg viewBox="0 0 24 24" fill="none" className="cta-check-svg"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 12L11 15L16 9" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                    <span className="cta-check-text">{item}</span>
-                  </div>
-                ))}
-              </div>              
-              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_150.js" data="inline/150/phobwd"/>
+              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_150.js" data="inline/150/phobwd" />
             </motion.div>
           </motion.div>
         )}
