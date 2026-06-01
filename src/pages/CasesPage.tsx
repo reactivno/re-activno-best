@@ -5,6 +5,13 @@ import SiteFooter from "@/components/SiteFooter";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { GlowOrb } from "@/components/LightEffects";
 import BitrixForm from "@/components/BitrixForm";
+import lumferImg from "@/assets/cases/lumfer.jpg.asset.json";
+import artmariImg from "@/assets/cases/frtmari.jpg.asset.json";
+import gaoksaImg from "@/assets/cases/gaoksa.jpg.asset.json";
+import svetocenterImg from "@/assets/cases/svetocenter.jpg.asset.json";
+import diamareImg from "@/assets/cases/diamare.png.asset.json";
+import sokruzImg from "@/assets/cases/sokruz.jpg.asset.json";
+import kmkImg from "@/assets/cases/kmk.jpg.asset.json";
 
 const projects = [
   {
@@ -12,7 +19,7 @@ const projects = [
     direction: "Разработка корпоративного сайта для производителя профильных систем",
     task: "Увеличить конверсию сайта и повысить узнаваемость бренда среди дилеров и монтажников натяжных потолков.",
     url: "lumfer.ru",
-    image: "/images/cases/lumfer.webp",
+    image: lumferImg.url,
     accent: "28 100% 50%",
   },
   {
@@ -20,7 +27,7 @@ const projects = [
     direction: "Разработка сайта стоматологической клиники с онлайн-записью",
     task: "Увеличить конверсию в онлайн-запись на приём и повысить доверие к клинике через сайт.",
     url: "artmari-stom.ru",
-    image: "/images/cases/artmari-stom.jpg",
+    image: artmariImg.url,
     accent: "200 90% 55%",
   },
   {
@@ -28,7 +35,7 @@ const projects = [
     direction: "Разработка каталога для оптового производителя туристических товаров",
     task: "Увеличить конверсию каталога и органический трафик для оптового производителя товаров для туризма.",
     url: "gaoksa.ru",
-    image: "/images/cases/gaoksa-home.png",
+    image: gaoksaImg.url,
     accent: "150 70% 45%",
   },
   {
@@ -36,7 +43,7 @@ const projects = [
     direction: "Разработка интернет-магазина светотехники с интеграцией 1С",
     task: "Увеличить конверсию интернет-магазина и автоматизировать обработку заказов через интеграцию с 1С.",
     url: "svetocenter.ru",
-    image: "/images/cases/svetocenter.jpg",
+    image: svetocenterImg.url,
     accent: "45 100% 55%",
   },
   {
@@ -44,7 +51,7 @@ const projects = [
     direction: "Разработка ювелирного интернет-магазина — розница и опт на одном ядре",
     task: "Увеличить конверсию и запустить розничный и оптовый интернет-магазин ювелирных изделий на одном ядре.",
     url: "diamare.ru",
-    image: "/images/cases/diamare.jpg",
+    image: diamareImg.url,
     accent: "320 70% 55%",
   },
   {
@@ -52,7 +59,7 @@ const projects = [
     direction: "Разработка B2B-сайта для производителя мебели",
     task: "Увеличить конверсию сайта для оптовых продаж и упростить администрирование каталога.",
     url: "sokruz.ru",
-    image: "/images/cases/sokruz.jpg",
+    image: sokruzImg.url,
     accent: "20 80% 50%",
   },
   {
@@ -60,7 +67,7 @@ const projects = [
     direction: "Разработка корпоративного сайта сервисной компании",
     task: "Увеличить конверсию в заявки и повысить доверие к компании через корпоративный сайт.",
     url: "kmk-servis.ru",
-    image: "/images/cases/kmk-servis.jpg",
+    image: kmkImg.url,
     accent: "210 80% 55%",
   },
   {
@@ -68,7 +75,7 @@ const projects = [
     direction: "Разработка сайта-каталога мебельной компании с CRM-интеграцией",
     task: "Увеличить конверсию сайта-каталога и интегрировать с CRM для автоматизации продаж.",
     url: "xn--90aalb4acnpik1hva.xn--p1ai",
-    image: "/images/cases/bystromebel.jpg",
+    image: sokruzImg.url,
     accent: "28 100% 50%",
   },
 ];
