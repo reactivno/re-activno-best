@@ -4,9 +4,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import logoSvg from "@/assets/logo-reactivno.svg";
 import BitrixForm from './BitrixForm';
 
-const burgerLinks = [
+interface BurgerLink {
+  to: string;
+  label: string;
+  letter: string;
+  sub?: boolean;
+}
+
+const burgerLinks: BurgerLink[] = [
   { to: "/seo", label: "Поисковая оптимизация (SEO)", letter: "S" },
-  { to: "/seo/water-treatment", label: "SEO для водоочистки", letter: "В" },
+  { to: "/seo/water-treatment", label: "SEO для водоочистки", letter: "В", sub: true },
   { to: "/context", label: "Контекстная реклама", letter: "К" },
   { to: "/development", label: "Разработка сайтов", letter: "Р" },
   { to: "/cases", label: "Портфолио", letter: "П" },
@@ -80,7 +87,7 @@ export default function SiteHeader({ navLinks, variant = "default" }: SiteHeader
                     >
                       <button className="burger-close" onClick={() => setMenuOpen(false)} aria-label="Закрыть меню">✕</button>
                       {burgerLinks.map((link) => (
-                        <Link key={link.to} to={link.to} className="burger-dropdown-link" onClick={() => setMenuOpen(false)}>
+                        <Link key={link.to} to={link.to} className={`burger-dropdown-link${link.sub ? ' burger-dropdown-link--sub' : ''}`} onClick={() => setMenuOpen(false)}>
                           <span className="burger-link-icon">{link.letter}</span>
                           <span>{link.label}</span>
                         </Link>
@@ -173,7 +180,7 @@ export default function SiteHeader({ navLinks, variant = "default" }: SiteHeader
                   >
                     <button className="burger-close" onClick={() => setMenuOpen(false)} aria-label="Закрыть меню">✕</button>
                     {burgerLinks.map((link) => (
-                      <Link key={link.to} to={link.to} className="burger-dropdown-link" onClick={() => setMenuOpen(false)}>
+                      <Link key={link.to} to={link.to} className={`burger-dropdown-link${link.sub ? ' burger-dropdown-link--sub' : ''}`} onClick={() => setMenuOpen(false)}>
                         <span className="burger-link-icon">{link.letter}</span>
                         <span>{link.label}</span>
                       </Link>

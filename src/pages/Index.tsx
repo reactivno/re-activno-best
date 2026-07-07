@@ -24,6 +24,7 @@ const navLinks = [
 
 const burgerLinks = [
   { to: "/seo", label: "Поисковая оптимизация (SEO)", letter: "S" },
+  { to: "/seo/water-treatment", label: "SEO для водоочистки", letter: "В", sub: true },
   { to: "/context", label: "Контекстная реклама", letter: "К" },
   { to: "/development", label: "Разработка сайтов", letter: "Р" },
   { to: "/cases", label: "Портфолио", letter: "П" },
@@ -97,7 +98,7 @@ const Index = () => {
                 <div className="burger-dropdown burger-dropdown--left">
                   <button className="burger-close" onClick={() => setMenuOpen(false)} aria-label="Закрыть меню">✕</button>
                   {burgerLinks.map((link) => (
-                    <Link key={link.to} to={link.to} className="burger-dropdown-link" onClick={() => setMenuOpen(false)}>
+                    <Link key={link.to} to={link.to} className={`burger-dropdown-link${link.sub ? ' burger-dropdown-link--sub' : ''}`} onClick={() => setMenuOpen(false)}>
                       <span className="burger-link-icon">{link.letter}</span>
                       <span>{link.label}</span>
                     </Link>
