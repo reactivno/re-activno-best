@@ -4011,3 +4011,27 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   .case-fs-inner { margin-left: 0; }
   .case-fs-title { font-size: clamp(2.5rem, 12vw, 4rem); }
 }
+
+/* ============ Water-treatment landing utilities ============ */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.btn-orange {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 1.05rem 2.5rem; border-radius: 14px;
+  background-color: #ff7700; color: #ffffff;
+  font-weight: 700; font-size: 1rem; letter-spacing: -0.01em;
+  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 12px 32px -14px rgba(255,119,0,0.6);
+}
+.btn-orange:hover {
+  background-color: #e66b00; transform: translateY(-1px);
+  box-shadow: 0 18px 40px -14px rgba(255,119,0,0.75);
+}
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1); }
+.reveal-in { opacity: 1; transform: translateY(0); }
+@keyframes draw-line { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+.draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw-line 1600ms cubic-bezier(0.16,1,0.3,1) forwards; }
