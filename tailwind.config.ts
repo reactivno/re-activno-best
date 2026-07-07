@@ -18,6 +18,18 @@ export default {
         mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
+        navy: "#080f36",
+        "navy-deep": "#050a28",
+        surface: "#151d47",
+        "surface-2": "#1b2453",
+        line: "#293156",
+        "muted-ink": "#9cabc9",
+        orange: {
+          DEFAULT: "#ff7700",
+          soft: "#ff9233",
+          deep: "#e66b00",
+        },
+        offwhite: "#f7f7f7",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
