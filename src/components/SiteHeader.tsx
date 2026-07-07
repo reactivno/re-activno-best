@@ -4,9 +4,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import logoSvg from "@/assets/logo-reactivno.svg";
 import BitrixForm from './BitrixForm';
 
-const burgerLinks = [
+interface BurgerLink {
+  to: string;
+  label: string;
+  letter: string;
+  sub?: boolean;
+}
+
+const burgerLinks: BurgerLink[] = [
   { to: "/seo", label: "Поисковая оптимизация (SEO)", letter: "S" },
-  { to: "/seo/water-treatment", label: "SEO для водоочистки", letter: "В" },
+  { to: "/seo/water-treatment", label: "SEO для водоочистки", letter: "В", sub: true },
   { to: "/context", label: "Контекстная реклама", letter: "К" },
   { to: "/development", label: "Разработка сайтов", letter: "Р" },
   { to: "/cases", label: "Портфолио", letter: "П" },
