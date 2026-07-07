@@ -98,7 +98,7 @@ const Index = () => {
                 <div className="burger-dropdown burger-dropdown--left">
                   <button className="burger-close" onClick={() => setMenuOpen(false)} aria-label="Закрыть меню">✕</button>
                   {burgerLinks.map((link) => (
-                    <Link key={link.to} to={link.to} className="burger-dropdown-link" onClick={() => setMenuOpen(false)}>
+                    <Link key={link.to} to={link.to} className={`burger-dropdown-link${link.sub ? ' burger-dropdown-link--sub' : ''}`} onClick={() => setMenuOpen(false)}>
                       <span className="burger-link-icon">{link.letter}</span>
                       <span>{link.label}</span>
                     </Link>
