@@ -6,6 +6,7 @@ import BitrixForm from './BitrixForm';
 
 const burgerLinks = [
   { to: "/seo", label: "Поисковая оптимизация (SEO)", letter: "S" },
+  { to: "/seo/water-treatment", label: "SEO для водоочистки", letter: "💧" },
   { to: "/context", label: "Контекстная реклама", letter: "К" },
   { to: "/development", label: "Разработка сайтов", letter: "Р" },
   { to: "/cases", label: "Портфолио", letter: "П" },

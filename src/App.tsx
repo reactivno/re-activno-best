@@ -13,6 +13,9 @@ const DevelopmentPage = lazy(() => import("./pages/DevelopmentPage"));
 const CasesPage = lazy(() => import("./pages/CasesPage"));
 const ThanksPage = lazy(() => import("./pages/ThanksPage"));
 const ArticlesPage = lazy(() => import("./pages/ArticlesPage"));
+const SeoWaterTreatmentPage = lazy(() => import("./pages/SeoWaterTreatmentPage"));
+const SeoWaterCasePage = lazy(() => import("./pages/SeoWaterCasePage"));
+const SeoWaterArticlePage = lazy(() => import("./pages/SeoWaterArticlePage"));
 
 const queryClient = new QueryClient();
 
@@ -31,6 +34,9 @@ const App = () => (
             <Route path="/cases" element={<CasesPage />} />
             <Route path="/thanks" element={<ThanksPage />} />
             <Route path="/articles" element={<ArticlesPage />} />
+            <Route path="/seo/water-treatment" element={<SeoWaterTreatmentPage />} />
+            <Route path="/seo/water-treatment/cases/:slug" element={<SeoWaterCasePage />} />
+            <Route path="/seo/water-treatment/blog/:slug" element={<SeoWaterArticlePage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
