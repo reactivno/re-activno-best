@@ -350,6 +350,21 @@ h1, h2, h3, h4, h5, h6 {
   overflow: hidden;
 }
 
+.burger-dropdown-link--sub {
+  padding: 0.85rem 1.5rem 0.85rem 3rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground) / 0.85);
+}
+
+.burger-dropdown-link--sub .burger-link-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1rem;
+  border-color: hsl(var(--primary) / 0.25);
+  background: hsl(var(--primary) / 0.05);
+}
+
 .burger-link-icon {
   display: flex;
   align-items: center;
