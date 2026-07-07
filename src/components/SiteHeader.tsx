@@ -9,6 +9,7 @@ const burgerLinks = [
   { to: "/context", label: "Контекстная реклама", letter: "К" },
   { to: "/development", label: "Разработка сайтов", letter: "Р" },
   { to: "/cases", label: "Портфолио", letter: "П" },
+  { to: "/articles", label: "Статьи и блог", letter: "С" },
 ];
 
 interface NavAnchor {
