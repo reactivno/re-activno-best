@@ -137,7 +137,7 @@ export default function ArticlesPage() {
 
       {/* Hero */}
       <section className="relative overflow-hidden pt-40 pb-20 md:pt-48 md:pb-28">
-        <GlowOrb className="absolute -top-24 -left-24 w-[520px] h-[520px] opacity-40" />
+        <GlowOrb position="top-left" />
         <FloatingParticles />
         <div className="relative z-10 mx-auto px-6 max-w-[90rem]">
           <motion.div
