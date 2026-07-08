@@ -240,6 +240,16 @@ export default function SeoWaterCasePage() {
 
         <section>
           <SectionHeader kicker="05" title="Результаты" />
+          {c.resultsHighlights && c.resultsHighlights.length > 0 && (
+            <div className="mb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+              {c.resultsHighlights.map((h, i) => (
+                <div key={i} className="bg-surface ring-1 ring-orange/25 hover:ring-orange/60 transition-all rounded-2xl p-6 md:p-7">
+                  <div className="text-4xl md:text-5xl font-extrabold text-orange tabular-nums tracking-tighter leading-none whitespace-nowrap">{h.value}</div>
+                  <div className="text-sm md:text-base text-offwhite/80 mt-4 leading-snug">{h.label}</div>
+                </div>
+              ))}
+            </div>
+          )}
           <SectionBlock items={c.sections.results} />
         </section>
       </article>
