@@ -773,14 +773,54 @@ function Articles() {
 
 /* ============ Breadcrumb ============ */
 function Breadcrumbs() {
+  const navigate = useNavigate();
   return (
-    <nav aria-label="breadcrumb" className="max-w-[1600px] mx-auto px-6 pt-6 text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2 bg-navy">
-      <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
-      <span className="text-offwhite/30">/</span>
-      <Link to="/seo" className="hover:text-orange transition-colors">SEO</Link>
-      <span className="text-offwhite/30">/</span>
-      <span className="text-offwhite/80">SEO для водоочистки</span>
-    </nav>
+    <div className="bg-navy border-b border-white/5">
+      <div className="max-w-[1600px] mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
+          <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
+          <span className="text-offwhite/30">/</span>
+          <Link to="/seo" className="hover:text-orange transition-colors">SEO</Link>
+          <span className="text-offwhite/30">/</span>
+          <span className="text-offwhite/80">SEO для водоочистки</span>
+        </nav>
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border border-white/10 hover:border-orange/40 rounded-md px-3 py-1.5"
+        >
+          <span aria-hidden>←</span> Назад
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ============ Inline lead form section (after Calculator) ============ */
+function CalculatorLeadForm() {
+  return (
+    <section id="ЭкспертныйРазбор" className="px-6 py-20 md:py-28 bg-navy">
+      <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 rounded-2xl p-8 md:p-12 relative overflow-hidden">
+        <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-80 h-80 bg-orange/10 blur-3xl pointer-events-none" />
+        <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <Reveal>
+            <div>
+              <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-orange mb-5">// Что дальше</div>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tighter leading-[1.05] text-balance">
+                Мы рассчитали предварительный потенциал вашего проекта. Теперь давайте проверим эти показатели именно для вашей компании.
+              </h2>
+              <p className="mt-6 text-sm md:text-base text-offwhite/60 max-w-[52ch]">
+                На экспертном разборе учтём региональный спрос, текущий сайт, конкурентов и историю кампаний.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={150}>
+            <Bitrix24InlineForm />
+          </Reveal>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -789,6 +829,7 @@ export default function SeoWaterTreatmentPage() {
   useBitrix24FormLoader();
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     const prevTitle = document.title;
     document.title = "SEO для компаний по водоочистке | Re:активно";
     return () => { document.title = prevTitle; };
@@ -804,6 +845,7 @@ export default function SeoWaterTreatmentPage() {
       <ForWhom />
       <HowWeFix />
       <Calculator />
+      <CalculatorLeadForm />
       <Cases />
       <Team />
       <FAQ />
