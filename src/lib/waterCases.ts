@@ -42,7 +42,7 @@ export type CaseData = CaseCardData & {
   };
   mediaPlan?: MediaPlan;
   sections: {
-    situation: [] | CaseSection[];
+    situation: CaseSection[];
     tasks?: CaseSection[];
     preAnalytics?: CaseSection[];
     whatWeDid: CaseSection[];
