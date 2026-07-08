@@ -138,10 +138,14 @@ function heroTitleClass(len: number) {
 
 export default function SeoWaterCasePage() {
   const { slug = "" } = useParams();
+  const navigate = useNavigate();
   const c = getCase(slug);
   const nav = getCaseNav(slug);
 
-  useEffect(() => { if (c) document.title = c.seo.title; }, [c]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (c) document.title = c.seo.title;
+  }, [c]);
 
   if (!c) {
     return (
