@@ -1951,7 +1951,8 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   box-shadow: 0 4px 30px hsl(var(--background) / 0.5);
 }
 .seo-header-inner {
-  max-width: 90rem;
+  max-width: none;
+
   margin: 0 auto;
   padding: 1rem 1.25rem;
   display: flex;
