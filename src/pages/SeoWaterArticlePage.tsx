@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useEffect } from "react";
 import { ARTICLES, getArticle } from "@/lib/waterArticles";
 import SiteHeader from "@/components/SiteHeader";
@@ -6,9 +6,11 @@ import SiteFooter from "@/components/SiteFooter";
 
 export default function SeoWaterArticlePage() {
   const { slug = "" } = useParams();
+  const navigate = useNavigate();
   const article = getArticle(slug);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     if (article) document.title = `${article.title} — Re:активно`;
   }, [article]);
 
