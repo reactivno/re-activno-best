@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useReveal, useCountUp } from "@/hooks/use-reveal";
-import { ARTICLES } from "@/lib/waterArticles";
+import { BLOG_ARTICLES } from "@/lib/blogArticles";
 import { CASES } from "@/lib/waterCases";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
