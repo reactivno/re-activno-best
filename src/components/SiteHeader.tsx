@@ -40,6 +40,15 @@ const TelegramIcon = ({ size = 20 }: { size?: number }) => (
   </svg>
 );
 
+const MaxIcon = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="20" cy="20" r="20" fill="currentColor" />
+    <path d="M11 27V13h3.2l4.3 8.1h.2l4.3-8.1H26v14h-3v-8.6h-.2l-3.6 6.7h-1.4l-3.6-6.7H14V27h-3z" fill="#0B1737" />
+  </svg>
+);
+
+const MAX_URL = "https://max.ru/u/f9LHodD0cOJb0KkRi0EEVFmUMrYAgYQLqb_5jP3x0uOwbNX6Cspg_RO1UR8";
+
 export default function SiteHeader({ navLinks, variant = "default" }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -113,6 +122,9 @@ export default function SiteHeader({ navLinks, variant = "default" }: SiteHeader
             <div className="seo-header-actions">
               <a href="https://t.me/Reactivno_am" target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="Telegram">
                 <TelegramIcon size={40} />
+              </a>
+              <a href={MAX_URL} target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="MAX">
+                <MaxIcon size={40} />
               </a>
               <button onClick={ () => setModalOpen(true) } className="btn-primary seo-btn-sm">Обсудить проект</button>
             </div>
@@ -194,6 +206,9 @@ export default function SiteHeader({ navLinks, variant = "default" }: SiteHeader
           <div className="header-actions">
             <a href="https://t.me/+79630986135" target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="Telegram">
               <TelegramIcon size={40} />
+            </a>
+            <a href={MAX_URL} target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="MAX">
+              <MaxIcon size={40} />
             </a>
             <button onClick={ () => setModalOpen(true) } className="header-cta">Обсудить проект</button>
           </div>

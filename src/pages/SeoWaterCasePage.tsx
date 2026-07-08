@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
@@ -138,10 +138,14 @@ function heroTitleClass(len: number) {
 
 export default function SeoWaterCasePage() {
   const { slug = "" } = useParams();
+  const navigate = useNavigate();
   const c = getCase(slug);
   const nav = getCaseNav(slug);
 
-  useEffect(() => { if (c) document.title = c.seo.title; }, [c]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (c) document.title = c.seo.title;
+  }, [c]);
 
   if (!c) {
     return (
@@ -165,18 +169,27 @@ export default function SeoWaterCasePage() {
     <div className="min-h-screen bg-navy text-offwhite">
       <SiteHeader variant="subpage" />
 
-      <div className="max-w-[1600px] mx-auto px-6 pt-8">
-        <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
-          <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
-          <span className="text-offwhite/30">/</span>
-          <Link to="/seo" className="hover:text-orange transition-colors">SEO</Link>
-          <span className="text-offwhite/30">/</span>
-          <Link to="/seo/water-treatment" className="hover:text-orange transition-colors">Водоочистка</Link>
-          <span className="text-offwhite/30">/</span>
-          <Link to="/seo/water-treatment#Кейсы" className="hover:text-orange transition-colors">Кейсы</Link>
-          <span className="text-offwhite/30">/</span>
-          <span className="text-offwhite/80">{c.tag}</span>
-        </nav>
+      <div className="bg-navy border-b border-white/5">
+        <div className="max-w-[1600px] mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
+            <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
+            <span className="text-offwhite/30">/</span>
+            <Link to="/seo" className="hover:text-orange transition-colors">SEO</Link>
+            <span className="text-offwhite/30">/</span>
+            <Link to="/seo/water-treatment" className="hover:text-orange transition-colors">Водоочистка</Link>
+            <span className="text-offwhite/30">/</span>
+            <Link to="/seo/water-treatment#Кейсы" className="hover:text-orange transition-colors">Кейсы</Link>
+            <span className="text-offwhite/30">/</span>
+            <span className="text-offwhite/80">{c.tag}</span>
+          </nav>
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border border-white/10 hover:border-orange/40 rounded-md px-3 py-1.5"
+          >
+            <span aria-hidden>←</span> Назад
+          </button>
+        </div>
       </div>
 
       <section className="max-w-[1600px] mx-auto px-6 pt-10 pb-20 md:pt-16 md:pb-28">
@@ -227,6 +240,16 @@ export default function SeoWaterCasePage() {
 
         <section>
           <SectionHeader kicker="05" title="Результаты" />
+          {c.resultsHighlights && c.resultsHighlights.length > 0 && (
+            <div className="mb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+              {c.resultsHighlights.map((h, i) => (
+                <div key={i} className="bg-surface ring-1 ring-orange/25 hover:ring-orange/60 transition-all rounded-2xl p-6 md:p-7">
+                  <div className="text-4xl md:text-5xl font-extrabold text-orange tabular-nums tracking-tighter leading-none whitespace-nowrap">{h.value}</div>
+                  <div className="text-sm md:text-base text-offwhite/80 mt-4 leading-snug">{h.label}</div>
+                </div>
+              ))}
+            </div>
+          )}
           <SectionBlock items={c.sections.results} />
         </section>
       </article>
