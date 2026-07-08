@@ -848,27 +848,45 @@ function Breadcrumbs() {
   );
 }
 
-/* ============ Inline lead form section (after Calculator) ============ */
+/* ============ CTA section after Calculator — opens Bitrix24 popup form ============ */
 function CalculatorLeadForm() {
+  useEffect(() => {
+    const SRC_BASE = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
+    // Avoid double injection
+    if (document.querySelector('script[data-b24-loader="238"]')) return;
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-b24-loader", "238");
+    s.src = SRC_BASE + "?" + ((Date.now() / 180000) | 0);
+    document.body.appendChild(s);
+  }, []);
+
   return (
     <section id="ЭкспертныйРазбор" className="px-6 py-20 md:py-28 bg-navy">
       <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 rounded-2xl p-8 md:p-12 relative overflow-hidden">
         <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
         <div className="absolute -top-24 -right-24 w-80 h-80 bg-orange/10 blur-3xl pointer-events-none" />
-        <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+        <div className="relative grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 items-center">
           <Reveal>
             <div>
               <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-orange mb-5">// Что дальше</div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tighter leading-[1.05] text-balance">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-black uppercase tracking-tighter leading-[1.1] text-balance">
                 Мы рассчитали предварительный потенциал вашего проекта. Теперь давайте проверим эти показатели именно для вашей компании.
               </h2>
-              <p className="mt-6 text-sm md:text-base text-offwhite/60 max-w-[52ch]">
+              <p className="mt-5 text-sm md:text-base text-offwhite/60 max-w-[60ch]">
                 На экспертном разборе учтём региональный спрос, текущий сайт, конкурентов и историю кампаний.
               </p>
             </div>
           </Reveal>
           <Reveal delay={150}>
-            <Bitrix24InlineForm />
+            <button
+              type="button"
+              data-b24-form="click/238/whhdbh"
+              data-skip-moving="true"
+              className="inline-flex items-center justify-center gap-2 bg-orange hover:bg-orange/90 text-white font-semibold text-base md:text-lg px-8 py-5 rounded-lg transition-all shadow-lg shadow-orange/20 hover:shadow-orange/40 hover:-translate-y-0.5 whitespace-nowrap"
+            >
+              Записаться на экспертный разбор <span aria-hidden>→</span>
+            </button>
           </Reveal>
         </div>
       </div>
