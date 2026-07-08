@@ -37,7 +37,7 @@ export default function ArticlesPage() {
       <section className="relative overflow-hidden pt-40 pb-16 md:pt-48 md:pb-20">
         <GlowOrb position="top-left" />
         <FloatingParticles />
-        <div className="relative z-10 mx-auto px-6 max-w-[90rem]">
+        <div className="relative z-10 mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -95,7 +95,7 @@ export default function ArticlesPage() {
 
       {/* Grid */}
       <section className="relative pb-32">
-        <div className="mx-auto px-6 max-w-[90rem]">
+        <div className="mx-auto px-6">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((a, i) => (
               <motion.div

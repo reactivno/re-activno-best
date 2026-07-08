@@ -121,7 +121,7 @@ export default function BlogArticlePage() {
 
       {/* Breadcrumbs */}
       <div className="pt-[92px] border-b border-border/50">
-        <div className="max-w-[90rem] mx-auto px-6 py-4 flex flex-wrap items-center gap-3 md:gap-5">
+        <div className="mx-auto px-6 py-4 flex flex-wrap items-center gap-3 md:gap-5">
           <nav
             aria-label="breadcrumb"
             className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground flex flex-wrap items-center gap-2"
@@ -185,7 +185,7 @@ export default function BlogArticlePage() {
       {/* Related */}
       {related.length > 0 && (
         <section className="pb-24">
-          <div className="max-w-[90rem] mx-auto px-6">
+          <div className="mx-auto px-6">
             <div className="mono-text text-primary text-sm font-semibold mb-6">
               // Читать дальше
             </div>
