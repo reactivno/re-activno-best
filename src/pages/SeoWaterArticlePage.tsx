@@ -35,21 +35,21 @@ export default function SeoWaterArticlePage() {
   return (
     <div className="min-h-screen bg-navy text-offwhite">
       <SiteHeader variant="subpage" />
-      <div className="bg-navy border-b border-white/5">
-        <div className="max-w-[1600px] mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="pt-[72px] bg-navy border-b border-white/5">
+        <div className="max-w-[1600px] mx-auto px-6 py-4 flex flex-wrap items-center gap-3 md:gap-5">
           <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
             <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
             <span className="text-offwhite/30">/</span>
             <Link to="/seo" className="hover:text-orange transition-colors">SEO</Link>
             <span className="text-offwhite/30">/</span>
-            <Link to="/seo/water-treatment" className="hover:text-orange transition-colors">Водоочистка</Link>
+            <Link to="/seo/water-treatment" className="hover:text-orange transition-colors">SEO для водоочистки</Link>
             <span className="text-offwhite/30">/</span>
-            <span className="text-offwhite/80">Статья</span>
+            <Link to={`/seo/water-treatment/blog/${article.slug}`} className="text-offwhite/80 hover:text-orange transition-colors">Статья</Link>
           </nav>
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border border-white/10 hover:border-orange/40 rounded-md px-3 py-1.5"
+            className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border-l border-white/10 pl-4"
           >
             <span aria-hidden>←</span> Назад
           </button>
