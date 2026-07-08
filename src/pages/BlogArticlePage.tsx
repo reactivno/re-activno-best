@@ -149,7 +149,7 @@ export default function BlogArticlePage() {
       </div>
 
       {/* Article */}
-      <article className="max-w-3xl mx-auto px-6 py-16 md:py-24">
+      <article className="w-full px-6 md:px-12 lg:px-20 py-16 md:py-24">
         <div className="mono-text text-primary text-sm font-semibold mb-6">
           // {article.category}
         </div>
