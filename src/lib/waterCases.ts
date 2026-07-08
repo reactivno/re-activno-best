@@ -207,6 +207,14 @@ export const CASES: CaseData[] = [
           ],
         },
       ],
+    },
+    resultsHighlights: [
+      { value: "40", label: "заявок в месяц из SEO" },
+      { value: "1 287", label: "органических посетителей / мес" },
+      { value: "100", label: "запросов в ТОП-10" },
+      { value: "×8", label: "рост целевых обращений" },
+    ],
+    __PATCH_MARKER_1: true,
       influence: [
         {
           heading: "Что особенно повлияло на результат",
