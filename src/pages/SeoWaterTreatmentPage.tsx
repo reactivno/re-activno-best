@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useReveal, useCountUp } from "@/hooks/use-reveal";
 import { ARTICLES } from "@/lib/waterArticles";
