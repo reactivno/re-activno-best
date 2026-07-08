@@ -2901,9 +2901,10 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 @media (min-width: 1280px) { .dev-section { padding: 10rem 8rem; } }
 
 .dev-section-inner {
-  max-width: 90rem;
+  max-width: none;
   margin: 0 auto;
 }
+
 
 .dev-narrow {
   max-width: 48rem;
