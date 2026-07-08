@@ -35,15 +35,26 @@ export default function SeoWaterArticlePage() {
   return (
     <div className="min-h-screen bg-navy text-offwhite">
       <SiteHeader variant="subpage" />
-      <nav aria-label="breadcrumb" className="max-w-[1600px] mx-auto px-6 pt-6 text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
-        <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
-        <span className="text-offwhite/30">/</span>
-        <Link to="/seo" className="hover:text-orange transition-colors">SEO</Link>
-        <span className="text-offwhite/30">/</span>
-        <Link to="/seo/water-treatment" className="hover:text-orange transition-colors">Водоочистка</Link>
-        <span className="text-offwhite/30">/</span>
-        <span className="text-offwhite/80">Статья</span>
-      </nav>
+      <div className="bg-navy border-b border-white/5">
+        <div className="max-w-[1600px] mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
+            <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
+            <span className="text-offwhite/30">/</span>
+            <Link to="/seo" className="hover:text-orange transition-colors">SEO</Link>
+            <span className="text-offwhite/30">/</span>
+            <Link to="/seo/water-treatment" className="hover:text-orange transition-colors">Водоочистка</Link>
+            <span className="text-offwhite/30">/</span>
+            <span className="text-offwhite/80">Статья</span>
+          </nav>
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border border-white/10 hover:border-orange/40 rounded-md px-3 py-1.5"
+          >
+            <span aria-hidden>←</span> Назад
+          </button>
+        </div>
+      </div>
 
       <article className="max-w-[1600px] mx-auto px-6 py-16 md:py-24">
         <div className="flex items-center gap-3 mb-6 text-[10px] font-mono uppercase tracking-widest">
