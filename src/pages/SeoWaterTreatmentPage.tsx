@@ -5,14 +5,15 @@ import { ARTICLES } from "@/lib/waterArticles";
 import { CASES } from "@/lib/waterCases";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import BitrixForm from "@/components/BitrixForm";
 import anastasiyaPhoto from "@/assets/team/anastasiya.webp.asset.json";
 import natalyaPhoto from "@/assets/team/natalya.webp.asset.json";
 import antonPhoto from "@/assets/team/anton.jpg.asset.json";
 import elenaPhoto from "@/assets/team/elena.png.asset.json";
 import yaroslavPhoto from "@/assets/team/yaroslav.webp.asset.json";
 
-const B24_FORM_ID = "click/238/whhdbh";
-const B24_LOADER_URL = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
+const B24_FORM_ID = "click/150/phobwd";
+const B24_LOADER_URL = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_150.js";
 
 function useBitrix24FormLoader() {
   useEffect(() => {
@@ -35,24 +36,10 @@ function Bitrix24Button({ children, className }: { children: ReactNode; classNam
 }
 
 function Bitrix24InlineForm() {
-  const ref = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    if (!ref.current) return;
-    ref.current.innerHTML = "";
-    const anchor = document.createElement("script");
-    anchor.setAttribute("data-b24-form", "inline/238/whhdbh");
-    anchor.setAttribute("data-skip-moving", "true");
-    ref.current.appendChild(anchor);
-    const loader = document.createElement("script");
-    loader.async = true;
-    loader.src = `${B24_LOADER_URL}?${Math.floor(Date.now() / 180000)}`;
-    ref.current.appendChild(loader);
-  }, []);
   return (
-    <div
-      ref={ref}
-      className="w-full min-h-[520px] bg-navy/40 ring-1 ring-white/10 rounded-2xl p-2 md:p-3"
-    />
+    <div className="w-full min-h-[520px] bg-navy/40 ring-1 ring-white/10 rounded-2xl p-2 md:p-3">
+      <BitrixForm src={B24_LOADER_URL} data="inline/150/phobwd" />
+    </div>
   );
 }
 
@@ -775,19 +762,19 @@ function Articles() {
 function Breadcrumbs() {
   const navigate = useNavigate();
   return (
-    <div className="bg-navy border-b border-white/5">
-      <div className="max-w-[1600px] mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+    <div className="pt-[72px] bg-navy border-b border-white/5">
+      <div className="max-w-[1600px] mx-auto px-6 py-4 flex flex-wrap items-center gap-3 md:gap-5">
         <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
           <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
           <span className="text-offwhite/30">/</span>
           <Link to="/seo" className="hover:text-orange transition-colors">SEO</Link>
           <span className="text-offwhite/30">/</span>
-          <span className="text-offwhite/80">SEO для водоочистки</span>
+          <Link to="/seo/water-treatment" className="text-offwhite/80 hover:text-orange transition-colors">SEO для водоочистки</Link>
         </nav>
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border border-white/10 hover:border-orange/40 rounded-md px-3 py-1.5"
+          className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border-l border-white/10 pl-4"
         >
           <span aria-hidden>←</span> Назад
         </button>
@@ -803,7 +790,7 @@ function CalculatorLeadForm() {
       <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 rounded-2xl p-8 md:p-12 relative overflow-hidden">
         <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
         <div className="absolute -top-24 -right-24 w-80 h-80 bg-orange/10 blur-3xl pointer-events-none" />
-        <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
           <Reveal>
             <div>
               <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-orange mb-5">// Что дальше</div>
