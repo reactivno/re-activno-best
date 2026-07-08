@@ -207,6 +207,9 @@ export default function SiteHeader({ navLinks, variant = "default" }: SiteHeader
             <a href="https://t.me/+79630986135" target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="Telegram">
               <TelegramIcon size={40} />
             </a>
+            <a href={MAX_URL} target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="MAX">
+              <MaxIcon size={40} />
+            </a>
             <button onClick={ () => setModalOpen(true) } className="header-cta">Обсудить проект</button>
           </div>
         </div>
