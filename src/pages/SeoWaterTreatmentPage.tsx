@@ -538,19 +538,25 @@ function Calculator() {
               <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">
                 Текущий органический трафик, визитов / мес
               </label>
-              <input
-                type="number"
-                inputMode="numeric"
-                min={0}
-                step={1}
-                value={currentTraffic}
-                onChange={(e) => {
-                  const v = e.target.value === "" ? 0 : Math.max(0, Math.floor(Number(e.target.value)));
-                  setCurrentTraffic(Number.isFinite(v) ? v : 0);
-                }}
-                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm tabular-nums focus:ring-orange outline-none"
-                placeholder="например, 300"
-              />
+              <div className="flex items-center gap-4 mb-3">
+                <input
+                  type="range"
+                  min={0}
+                  max={5000}
+                  step={50}
+                  value={currentTraffic}
+                  onChange={(e) => setCurrentTraffic(Number(e.target.value))}
+                  className="w-full accent-orange"
+                />
+                <span className="text-sm font-mono tabular-nums text-offwhite min-w-[4.5rem] text-right">
+                  {currentTraffic.toLocaleString("ru-RU")}
+                </span>
+              </div>
+              <div className="flex justify-between text-[10px] font-mono text-offwhite/30">
+                <span>0</span>
+                <span>2 500</span>
+                <span>5 000</span>
+              </div>
             </div>
 
 
