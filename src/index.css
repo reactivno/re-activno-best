@@ -1910,17 +1910,27 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   .site-footer { padding: 2rem 1rem; }
   .footer-inner { gap: 1.5rem; text-align: center; }
   .footer-links {
-    gap: 0.75rem 1rem;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
     justify-content: center;
-    row-gap: 1rem;
+    align-items: center;
+    gap: 0.85rem 1rem;
+    width: 100%;
   }
-  .footer-tg-btn { width: 2.4rem; height: 2.4rem; }
-  .footer-tg-btn svg { width: 32px; height: 32px; }
+  /* Icons row (5th and 6th children) */
+  .footer-links > .footer-tg-btn {
+    grid-column: span 2;
+    justify-self: center;
+  }
+  .footer-tg-btn { width: 2.6rem; height: 2.6rem; }
+  .footer-tg-btn svg { width: 34px; height: 34px; }
+  /* CTA full-width */
   .footer-cta {
+    grid-column: 1 / -1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.7rem 1.4rem;
+    padding: 0.75rem 1.4rem;
     background: hsl(var(--primary));
     color: hsl(var(--primary-foreground));
     border-radius: 0.75rem;
@@ -1928,9 +1938,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
     font-weight: 600;
     border: none;
     cursor: pointer;
-    order: 10;
     width: 100%;
-    max-width: 22rem;
   }
   .footer-cta:hover { text-decoration: none; opacity: 0.92; }
   .footer-contacts { justify-content: center; }
