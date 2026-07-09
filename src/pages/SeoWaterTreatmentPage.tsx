@@ -536,18 +536,23 @@ function Calculator() {
             </div>
             <div>
               <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">
-                Текущий органический трафик · <span className="text-orange tabular-nums">{currentTraffic.toLocaleString("ru-RU")}</span> / мес
+                Текущий органический трафик, визитов / мес
               </label>
               <input
-                type="range"
-                className="w-full accent-orange"
+                type="number"
+                inputMode="numeric"
                 min={0}
-                max={10000}
-                step={100}
+                step={1}
                 value={currentTraffic}
-                onChange={(e) => setCurrentTraffic(Number(e.target.value))}
+                onChange={(e) => {
+                  const v = e.target.value === "" ? 0 : Math.max(0, Math.floor(Number(e.target.value)));
+                  setCurrentTraffic(Number.isFinite(v) ? v : 0);
+                }}
+                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm tabular-nums focus:ring-orange outline-none"
+                placeholder="например, 300"
               />
             </div>
+
 
             <button
               type="button"
