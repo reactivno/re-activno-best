@@ -827,8 +827,8 @@ function Articles() {
 function Breadcrumbs() {
   const navigate = useNavigate();
   return (
-    <div className="pt-[72px] bg-navy border-b border-white/5">
-      <div className="max-w-[1600px] mx-auto px-6 py-4 flex flex-wrap items-center gap-3 md:gap-5">
+    <div className="pt-[64px] md:pt-[72px] bg-navy border-b border-white/5">
+      <div className="max-w-[1600px] mx-auto px-4 md:px-6 py-3 md:py-4 flex flex-wrap items-center gap-3 md:gap-5">
         <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
           <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
           <span className="text-offwhite/30">/</span>
@@ -839,7 +839,7 @@ function Breadcrumbs() {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border-l border-white/10 pl-4"
+          className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border-l border-white/10 pl-3 md:pl-4"
         >
           <span aria-hidden>←</span> Назад
         </button>
