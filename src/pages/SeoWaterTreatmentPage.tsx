@@ -862,18 +862,18 @@ function CalculatorLeadForm() {
   }, []);
 
   return (
-    <section id="ЭкспертныйРазбор" className="px-6 py-20 md:py-28 bg-navy">
-      <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 rounded-2xl p-8 md:p-12 relative overflow-hidden">
+    <section id="ЭкспертныйРазбор" className="px-4 sm:px-6 py-16 md:py-28 bg-navy">
+      <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 rounded-2xl p-5 sm:p-8 md:p-12 relative overflow-hidden">
         <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
         <div className="absolute -top-24 -right-24 w-80 h-80 bg-orange/10 blur-3xl pointer-events-none" />
-        <div className="relative grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 items-center">
+        <div className="relative grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 lg:gap-10 items-center">
           <Reveal>
             <div>
-              <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-orange mb-5">// Что дальше</div>
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-black uppercase tracking-tighter leading-[1.1] text-balance">
+              <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-orange mb-4">// Что дальше</div>
+              <h2 className="text-[1.35rem] sm:text-2xl md:text-3xl lg:text-4xl font-black uppercase tracking-tight sm:tracking-tighter leading-[1.15] text-balance">
                 Мы рассчитали предварительный потенциал вашего проекта. Теперь давайте проверим эти показатели именно для вашей компании.
               </h2>
-              <p className="mt-5 text-sm md:text-base text-offwhite/60 max-w-[60ch]">
+              <p className="mt-4 text-sm md:text-base text-offwhite/60 max-w-[60ch]">
                 На экспертном разборе учтём региональный спрос, текущий сайт, конкурентов и историю кампаний.
               </p>
             </div>
@@ -883,9 +883,9 @@ function CalculatorLeadForm() {
               type="button"
               data-b24-form="click/238/whhdbh"
               data-skip-moving="true"
-              className="inline-flex items-center justify-center gap-2 bg-orange hover:bg-orange/90 text-white font-semibold text-base md:text-lg px-8 py-5 rounded-lg transition-all shadow-lg shadow-orange/20 hover:shadow-orange/40 hover:-translate-y-0.5 whitespace-nowrap"
+              className="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-orange hover:bg-orange/90 text-white font-semibold text-sm sm:text-base md:text-lg px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 md:py-5 rounded-lg transition-all shadow-lg shadow-orange/20 hover:shadow-orange/40 hover:-translate-y-0.5 text-center leading-tight break-words"
             >
-              Записаться на экспертный разбор <span aria-hidden>→</span>
+              <span>Записаться на экспертный разбор</span> <span aria-hidden>→</span>
             </button>
           </Reveal>
         </div>
