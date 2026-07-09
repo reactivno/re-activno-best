@@ -173,7 +173,7 @@ function HeroRow({ l, v, unit, spark, color, accent, delay }: { l: string; v: nu
           />
         </svg>
       </div>
-      <div className={`col-span-3 text-right tabular-nums font-mono ${accent ? "text-orange" : "text-offwhite"} text-base`}>
+      <div className={`col-span-3 text-right tabular-nums font-mono ${accent ? "text-orange" : "text-offwhite"} text-sm md:text-base`}>
         {Math.round(val).toLocaleString("ru-RU")}
       </div>
     </div>
