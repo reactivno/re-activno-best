@@ -1,35 +1,48 @@
-## Интеграция калькулятора с Wordstat Forecast API
+# Перенос всех статических файлов в `public/`
 
-Согласно присланной документации endpoint уже развёрнут:
-`POST https://iothxdwmhifhukujqerh.supabase.co/functions/v1/wordstat-forecast`
-с авторизацией `Bearer sb_publishable_...`.
+## Цель
+Убрать все ссылки на CDN (`/__l5e/assets-v1/...`, `*.asset.json`) и бандлерные импорты из `src/assets/`. Все изображения, иконки, логотипы, фото — только `public/images/...`, ссылки в коде — обычные строковые пути (`/images/...`).
 
-Правки минимальные — весь UI (селекты, слайдер, карточки, состояния loading/error/success) уже готов под этот контракт. Нужно только переключить фронт с mock/переменной окружения на реальный endpoint и подстроить типы под фактический формат ответа.
+## Что сейчас есть
 
-### Что меняется в `src/pages/SeoWaterTreatmentPage.tsx` (компонент `Calculator`)
+**В `public/images/` уже лежат** (используются напрямую): большинство фото команды, кейсов, логотипы клиентов — 45 файлов.
 
-1. **`cityId` → строка.** В доке параметр типизирован как `string` (`"47"`, `"1"`, `"10174"`). Меняю тип в state и в body запроса с `number` на `string`. Значения `<option value>` уже строки — правки только в типах и в теле fetch.
+**В `src/assets/` через CDN (`.asset.json`) — нужно перенести:**
+- `cases/`: `diamare.png`, `frtmari.jpg`, `gaoksa.jpg`, `kmk.jpg`, `lumfer.jpg`, `sokruz.jpg`, `svetocenter.jpg` — используются в `src/pages/CasesPage.tsx`
+- `team/`: `anastasiya.webp`, `anton.jpg`, `elena.png`, `elena-liliana.png`, `elena-liliana-new.png`, `natalya.webp`, `yaroslav.webp` — используются в `src/pages/SeoWaterTreatmentPage.tsx` и `src/components/sections/TeamSection.tsx`
 
-2. **URL и авторизация.** Хардкодить публичные ключи в код можно (это publishable-ключ Supabase). Но чище — через `import.meta.env`:
-   - `VITE_WORDSTAT_API_URL` = `https://iothxdwmhifhukujqerh.supabase.co/functions/v1/wordstat-forecast`
-   - `VITE_WORDSTAT_API_KEY` = `sb_publishable_vzLf54ALveRnULiQGe6-hQ_rBCwmco_`
-   с fallback-константами в коде на случай отсутствия env. Добавляю заголовок `Authorization: Bearer ${key}`.
+**В `src/assets/` как бандлерные импорты (бинарники в репозитории) — нужно перенести:**
+- `src/assets/blog/*.jpg` (10 файлов) → `public/images/blog/` — используются в `src/lib/blogArticles.ts`
+- `src/assets/logo-reactivno.svg`, `logo.svg` → `public/images/` — используются в `src/pages/Index.tsx`, `src/components/SiteHeader.tsx`
+- `src/assets/icon-*.png` (5 файлов) → `public/images/` — проверить использование, перенести если есть
 
-3. **Формат ответа.** Успех = `{ success: true, metrics, config, meta, updatedAt, input, source }`. Ошибка = `{ success: false, error: { code, message } }`. Обновляю обработчик:
-   - Если `res.ok && json.success === true` → success state, берём `json.metrics`, `json.config`, `json.meta`, `json.updatedAt`.
-   - Иначе → маппим `json.error.code` на русский текст (таблица §3.8 уже реализована; добавлю недостающие: `invalid_object_type`, `invalid_traffic`, `unauthorized`).
-   - Учитываю HTTP-статусы (401 / 429 / 5xx) как отдельные фолбэки, если тело не пришло.
+**Inline CDN-ссылка:** в `TeamSection.tsx` фото Елены-Лилианы стоит как `/__l5e/assets-v1/452a96ee.../elena-liliana-new.png` — тоже заменить.
 
-4. **Метрики.** Сейчас рендерятся 6 карточек — оставляю; из ответа теперь приходит ещё `commercialDemand`, `commercialTraffic`, `infoTraffic` (не отображаются в UI, но сохраняются в `data` для возможного расширения). Подпись под сеткой продолжает читать `config.ctr / infoShare / conversionRate`.
+## Шаги
 
-5. **Бейдж кэша.** `meta.cacheHit` + `meta.cachedAt` (опционально) + `updatedAt` — уже отображается, только подставляю новые пути к полям.
+1. **Скачать CDN-ассеты** (14 файлов через `curl` по URL из `.asset.json`) и разложить:
+   - `cases/*` → `public/images/cases/`
+   - `team/*` → `public/images/team/`
+   - Elena-Liliana-new → `public/images/team/elena-liliana-new.png`
 
-### Что НЕ трогаем
+2. **Переместить локальные бинарники** через `mv`:
+   - `src/assets/blog/` → `public/images/blog/`
+   - `src/assets/logo-reactivno.svg`, `logo.svg` → `public/images/`
+   - `src/assets/icon-*.png` → `public/images/` (после проверки использования)
 
-- UI/вёрстка калькулятора, слайдер трафика, селекты, состояния loading/idle/error.
-- Остальные секции страницы, шапка, подвал, Bitrix24 popup.
-- Единый ТЗ-документ (`ТЗ_Калькулятор_SEO_Wordstat_единый.md`) — при желании обновлю отдельным шагом.
+3. **Переписать импорты и ссылки** на строковые пути `/images/...`:
+   - `src/pages/CasesPage.tsx` — убрать 7 импортов `*.asset.json`, заменить обращения `xxxImg.url` на `"/images/cases/xxx.jpg"`
+   - `src/pages/SeoWaterTreatmentPage.tsx` — убрать 5 импортов `.asset.json`, заменить на строки
+   - `src/lib/blogArticles.ts` — убрать 10 `import ... from "@/assets/blog/..."`, заменить на строки `/images/blog/...`
+   - `src/pages/Index.tsx`, `src/components/SiteHeader.tsx` — заменить `import logoSvg from "@/assets/logo-reactivno.svg"` на `const logoSvg = "/images/logo-reactivno.svg"`
+   - `src/components/sections/TeamSection.tsx` — заменить `/__l5e/assets-v1/.../elena-liliana-new.png` на `/images/team/elena-liliana-new.png`
 
-### Открытый вопрос
+4. **Удалить старое:**
+   - Все `.asset.json` файлы через `lovable-assets delete` (чтобы не оставлять сирот на CDN — либо оставить пойнтеры, если хотите сохранить возможность отката; уточните)
+   - Пустую папку `src/assets/` (кроме случаев, если она используется чем-то ещё)
 
-Publishable-ключ `sb_publishable_...` безопасно хранить в коде (это публичный ключ, как anon key). Хочешь через `.env` (`VITE_WORDSTAT_API_KEY`) или зашить константой прямо в файле?
+5. **Проверка:** `bun run build`, визуальная проверка страниц `/`, `/cases`, `/articles`, `/seo/water-treatment`.
+
+## Уточнение
+
+По CDN-ассетам (`.asset.json`): **удалить их с CDN** после переноса (`lovable-assets delete`) или **оставить как резерв** (просто перестать ссылаться)? По умолчанию удалю, чтобы не платить за неиспользуемое хранилище — скажите, если нужно оставить.
