@@ -60,12 +60,12 @@ function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; 
 /* ============ HERO ============ */
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-16 md:pt-24 pb-16 md:pb-24 px-6 bg-navy">
+    <section id="top" className="relative overflow-hidden pt-8 md:pt-16 lg:pt-24 pb-12 md:pb-20 px-4 md:px-6 bg-navy">
       <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
       <div className="absolute -top-40 -right-40 w-[520px] h-[520px] bg-orange/10 blur-[120px] pointer-events-none" />
       <div className="max-w-[1600px] mx-auto relative">
         <Reveal>
-          <div className="flex items-center gap-3 mb-8 flex-wrap">
+          <div className="flex items-center gap-2 md:gap-3 mb-5 md:mb-8 flex-wrap">
             <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-offwhite/40">— КОНТЕКСТ</span>
             <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-orange">· SEO</span>
             <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-offwhite/40">· САЙТЫ</span>
@@ -73,28 +73,28 @@ function Hero() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
           <div className="lg:col-span-7">
             <Reveal delay={80}>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold uppercase leading-[0.95] tracking-tighter text-balance">
+              <h1 className="text-[2rem] sm:text-[2.25rem] md:text-5xl lg:text-6xl font-bold uppercase leading-[1.05] tracking-tight text-balance">
                 Прогнозируемый канал заявок для компаний по{" "}
                 <span className="text-orange">водоочистке</span>
               </h1>
             </Reveal>
             <Reveal delay={180}>
-              <p className="mt-8 text-base md:text-lg text-offwhite/60 leading-relaxed max-w-[52ch]">
+              <p className="mt-5 md:mt-8 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed max-w-[52ch]">
                 Строим систему привлечения через поисковый спрос: анализ воды, обезжелезивание,
                 умягчение, промышленная водоподготовка. До начала работ считаем потенциал,
                 фиксируем KPI в договоре и берём на себя ответственность за результат.
               </p>
             </Reveal>
             <Reveal delay={280}>
-              <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                <Bitrix24Button className="group inline-flex items-center gap-3 bg-orange text-white text-base font-bold px-8 py-4 rounded-xl hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(255,107,26,0.35)] shadow-[0_4px_20px_rgba(255,107,26,0.3)] transition-all">
+              <div className="mt-8 md:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <Bitrix24Button className="group inline-flex items-center justify-center gap-3 bg-orange text-white text-sm sm:text-base font-bold px-5 sm:px-8 py-3 sm:py-4 rounded-xl w-full sm:w-auto hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(255,107,26,0.35)] shadow-[0_4px_20px_rgba(255,107,26,0.3)] transition-all">
                   Рассчитать потенциал проекта
                   <span className="transition-transform group-hover:translate-x-1">→</span>
                 </Bitrix24Button>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 text-center sm:text-left">
                   Без обязательств · 3 минуты
                 </span>
               </div>
@@ -122,8 +122,8 @@ function HeroDashboard() {
   ];
 
   return (
-    <div className="bg-surface ring-1 ring-white/10 rounded-md p-5 shadow-2xl shadow-black/40">
-      <div className="flex items-center justify-between mb-5">
+    <div className="bg-surface ring-1 ring-white/10 rounded-md p-4 md:p-5 shadow-2xl shadow-black/40">
+      <div className="flex items-center justify-between mb-4 md:mb-5">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 bg-orange rounded-full animate-pulse" />
           <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/50">
@@ -137,7 +137,7 @@ function HeroDashboard() {
           <HeroRow key={r.l} {...r} delay={i * 120} />
         ))}
       </div>
-      <div className="mt-5 pt-5 border-t border-white/5 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest">
+      <div className="mt-4 md:mt-5 pt-4 md:pt-5 border-t border-white/5 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest">
         <span className="text-offwhite/40">Модель на 40+ проектов ниши</span>
         <span className="text-orange">→ детальный расчёт</span>
       </div>
@@ -173,7 +173,7 @@ function HeroRow({ l, v, unit, spark, color, accent, delay }: { l: string; v: nu
           />
         </svg>
       </div>
-      <div className={`col-span-3 text-right tabular-nums font-mono ${accent ? "text-orange" : "text-offwhite"} text-base`}>
+      <div className={`col-span-3 text-right tabular-nums font-mono ${accent ? "text-orange" : "text-offwhite"} text-sm md:text-base`}>
         {Math.round(val).toLocaleString("ru-RU")}
       </div>
     </div>
@@ -827,8 +827,8 @@ function Articles() {
 function Breadcrumbs() {
   const navigate = useNavigate();
   return (
-    <div className="pt-[72px] bg-navy border-b border-white/5">
-      <div className="max-w-[1600px] mx-auto px-6 py-4 flex flex-wrap items-center gap-3 md:gap-5">
+    <div className="pt-[64px] md:pt-[72px] bg-navy border-b border-white/5">
+      <div className="max-w-[1600px] mx-auto px-4 md:px-6 py-3 md:py-4 flex flex-wrap items-center gap-3 md:gap-5">
         <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
           <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
           <span className="text-offwhite/30">/</span>
@@ -839,7 +839,7 @@ function Breadcrumbs() {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border-l border-white/10 pl-4"
+          className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border-l border-white/10 pl-3 md:pl-4"
         >
           <span aria-hidden>←</span> Назад
         </button>
