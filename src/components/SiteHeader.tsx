@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import logoSvg from "@/assets/logo-reactivno.svg";
+const logoSvg = "/images/logo-reactivno.svg";
 import BitrixForm from './BitrixForm';
 
 interface BurgerLink {
