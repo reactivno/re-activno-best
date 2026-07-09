@@ -424,7 +424,7 @@ type WordstatSuccess = {
   success: true;
   source?: string;
   updatedAt?: string;
-  input?: { cityId?: number; city?: string; currentTraffic?: number; objectType?: ObjectType };
+  input?: { cityId?: string; currentTraffic?: number; objectType?: ObjectType };
   metrics: WordstatMetrics;
   config?: { ctr?: number; infoShare?: number; conversionRate?: number };
   meta?: { cacheHit?: boolean; cachedAt?: string };
@@ -447,10 +447,15 @@ const ERROR_MESSAGES: Record<string, string> = {
 };
 
 const WORDSTAT_API_URL =
-  (import.meta.env.VITE_WORDSTAT_API_URL as string | undefined) ?? "/api/seo/wordstat-forecast";
+  (import.meta.env.VITE_WORDSTAT_API_URL as string | undefined) ??
+  "https://iothxdwmhifhukujqerh.supabase.co/functions/v1/wordstat-forecast";
+
+const WORDSTAT_API_KEY =
+  (import.meta.env.VITE_WORDSTAT_API_KEY as string | undefined) ??
+  "sb_publishable_vzLf54ALveRnULiQGe6-hQ_rBCwmco_";
 
 function Calculator() {
-  const [cityId, setCityId] = useState<number>(43);
+  const [cityId, setCityId] = useState<string>("43");
   const [objectType, setObjectType] = useState<ObjectType>("houses_apartments");
   const [currentTraffic, setCurrentTraffic] = useState(600);
 
@@ -469,13 +474,33 @@ function Calculator() {
     try {
       const res = await fetch(WORDSTAT_API_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${WORDSTAT_API_KEY}`,
+          apikey: WORDSTAT_API_KEY,
+        },
         body: JSON.stringify({ cityId, currentTraffic, objectType }),
       });
-      const json = (await res.json()) as WordstatSuccess | WordstatError;
-      if (!res.ok || !json.success) {
-        const code = (json as WordstatError).error?.code ?? "internal_error";
-        const msg = ERROR_MESSAGES[code] ?? (json as WordstatError).error?.message ?? "Ошибка расчёта.";
+      let json: WordstatSuccess | WordstatError | null = null;
+      try {
+        json = (await res.json()) as WordstatSuccess | WordstatError;
+      } catch {
+        json = null;
+      }
+      if (!res.ok || !json || json.success !== true) {
+        const code =
+          (json as WordstatError | null)?.error?.code ??
+          (res.status === 401
+            ? "unauthorized"
+            : res.status === 429
+              ? "wordstat_rate_limit"
+              : res.status >= 500
+                ? "wordstat_unavailable"
+                : "internal_error");
+        const msg =
+          ERROR_MESSAGES[code] ??
+          (json as WordstatError | null)?.error?.message ??
+          "Ошибка расчёта.";
         setErrorMsg(msg);
         setStatus("error");
         return;
