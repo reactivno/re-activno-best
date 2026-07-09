@@ -122,8 +122,8 @@ function HeroDashboard() {
   ];
 
   return (
-    <div className="bg-surface ring-1 ring-white/10 rounded-md p-5 shadow-2xl shadow-black/40">
-      <div className="flex items-center justify-between mb-5">
+    <div className="bg-surface ring-1 ring-white/10 rounded-md p-4 md:p-5 shadow-2xl shadow-black/40">
+      <div className="flex items-center justify-between mb-4 md:mb-5">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 bg-orange rounded-full animate-pulse" />
           <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/50">
@@ -137,7 +137,7 @@ function HeroDashboard() {
           <HeroRow key={r.l} {...r} delay={i * 120} />
         ))}
       </div>
-      <div className="mt-5 pt-5 border-t border-white/5 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest">
+      <div className="mt-4 md:mt-5 pt-4 md:pt-5 border-t border-white/5 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest">
         <span className="text-offwhite/40">Модель на 40+ проектов ниши</span>
         <span className="text-orange">→ детальный расчёт</span>
       </div>
