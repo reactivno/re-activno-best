@@ -539,7 +539,7 @@ function Calculator() {
               <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Город</label>
               <select
                 value={cityId}
-                onChange={(e) => setCityId(Number(e.target.value))}
+                onChange={(e) => setCityId(e.target.value)}
                 className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none"
               >
                 {CITIES.map((c) => (
