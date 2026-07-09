@@ -136,14 +136,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 767px) {
-  .header-inner { padding: 0.75rem 1rem; }
-  .header-logo-img { height: 1.75rem; }
-  .header-tg-icon svg { width: 28px; height: 28px; }
-  .header-actions { gap: 0.5rem; }
+  .header-inner { padding: 0.6rem 0.75rem; }
+  .header-logo-img { height: 1.5rem; }
+  .header-tg-icon svg { width: 22px; height: 22px; }
+  .header-actions { gap: 0.3rem; }
+  .burger-btn { width: 2rem; height: 2rem; }
   .header-cta {
-    padding: 0.5rem 0.875rem;
-    font-size: 0.75rem;
-    border-radius: 0.625rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.7rem;
+    border-radius: 0.5rem;
+    white-space: nowrap;
+    line-height: 1.1;
+    letter-spacing: 0;
   }
 }
 
