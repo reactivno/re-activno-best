@@ -477,7 +477,6 @@ function Calculator() {
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${WORDSTAT_API_KEY}`,
-          apikey: WORDSTAT_API_KEY,
         },
         body: JSON.stringify({ cityId, currentTraffic, objectType }),
       });
