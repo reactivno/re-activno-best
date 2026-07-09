@@ -382,44 +382,128 @@ function HowWeFix() {
 }
 
 /* ============ Calculator ============ */
-const REGIONS: Record<string, number> = {
-  "Москва и МО": 1.0,
-  "СПб и ЛО": 0.72,
-  "Города-миллионники": 0.55,
-  "Регионы (500К+)": 0.32,
+const CITIES: { id: number; name: string }[] = [
+  { id: 1, name: "Москва и Московская область" },
+  { id: 10174, name: "Санкт-Петербург и Ленинградская область" },
+  { id: 10995, name: "Краснодар и Краснодарский край" },
+  { id: 11176, name: "Тюмень и Тюменская область" },
+  { id: 11029, name: "Ростов-на-Дону и Ростовская область" },
+  { id: 43, name: "Казань" },
+  { id: 54, name: "Екатеринбург" },
+  { id: 47, name: "Нижний Новгород" },
+  { id: 65, name: "Новосибирск" },
+  { id: 172, name: "Уфа" },
+  { id: 56, name: "Челябинск" },
+  { id: 51, name: "Самара" },
+  { id: 50, name: "Пермь" },
+  { id: 193, name: "Воронеж" },
+  { id: 21, name: "Волгоград" },
+  { id: 15, name: "Тула" },
+];
+
+const OBJECT_TYPES: { value: "houses" | "apartments" | "houses_apartments"; label: string }[] = [
+  { value: "houses", label: "Частные дома / коттеджи" },
+  { value: "apartments", label: "Квартиры" },
+  { value: "houses_apartments", label: "Дома + квартиры" },
+];
+
+type ObjectType = (typeof OBJECT_TYPES)[number]["value"];
+
+type WordstatMetrics = {
+  commercialDemand: number;
+  commercialTraffic: number;
+  infoTraffic: number;
+  potentialTraffic: number;
+  additionalTraffic: number;
+  currentLeads: number;
+  additionalLeads: number;
+  forecastLeads: number;
 };
-const DIRECTIONS: Record<string, number> = {
-  "Частные дома / коттеджи": 1.0,
-  "Квартиры": 0.85,
-  "Скважины": 0.9,
-  "Промышленная водоподготовка": 0.6,
-  "Монтаж и сервис": 0.7,
+
+type WordstatSuccess = {
+  success: true;
+  source?: string;
+  updatedAt?: string;
+  input?: { cityId?: number; city?: string; currentTraffic?: number; objectType?: ObjectType };
+  metrics: WordstatMetrics;
+  config?: { ctr?: number; infoShare?: number; conversionRate?: number };
+  meta?: { cacheHit?: boolean; cachedAt?: string };
 };
+
+type WordstatError = {
+  success: false;
+  error: { code: string; message?: string };
+};
+
+const ERROR_MESSAGES: Record<string, string> = {
+  invalid_city: "Такого города нет в справочнике. Выберите другой.",
+  invalid_object_type: "Некорректный тип объекта.",
+  invalid_traffic: "Укажите корректное значение текущего трафика.",
+  unauthorized: "Ошибка авторизации сервиса. Мы уже разбираемся.",
+  wordstat_rate_limit: "Wordstat временно ограничивает запросы. Попробуйте через минуту.",
+  wordstat_unavailable: "Wordstat недоступен. Попробуйте позже.",
+  internal_error: "Внутренняя ошибка сервиса. Попробуйте ещё раз.",
+  network_error: "Не удалось связаться с сервером. Проверьте соединение.",
+};
+
+const WORDSTAT_API_URL =
+  (import.meta.env.VITE_WORDSTAT_API_URL as string | undefined) ?? "/api/seo/wordstat-forecast";
 
 function Calculator() {
-  const [region, setRegion] = useState("Москва и МО");
-  const [direction, setDirection] = useState("Частные дома / коттеджи");
+  const [cityId, setCityId] = useState<number>(43);
+  const [objectType, setObjectType] = useState<ObjectType>("houses_apartments");
   const [currentTraffic, setCurrentTraffic] = useState(600);
 
-  const result = useMemo(() => {
-    const baseDemand = 18000 * REGIONS[region] * DIRECTIONS[direction];
-    const potentialTraffic = Math.round(baseDemand * 0.35);
-    const cvr = 0.024;
-    const leadsMin = Math.round(potentialTraffic * cvr * 0.75);
-    const leadsMax = Math.round(potentialTraffic * cvr * 1.25);
-    const growth = Math.max(1, potentialTraffic / Math.max(currentTraffic, 50));
-    return { demand: Math.round(baseDemand), potentialTraffic, leadsMin, leadsMax, growth };
-  }, [region, direction, currentTraffic]);
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [data, setData] = useState<WordstatSuccess | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const lastClickRef = useRef(0);
+
+  async function handleCalculate() {
+    const now = Date.now();
+    if (now - lastClickRef.current < 400) return; // debounce
+    lastClickRef.current = now;
+
+    setStatus("loading");
+    setErrorMsg(null);
+    try {
+      const res = await fetch(WORDSTAT_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cityId, currentTraffic, objectType }),
+      });
+      const json = (await res.json()) as WordstatSuccess | WordstatError;
+      if (!res.ok || !json.success) {
+        const code = (json as WordstatError).error?.code ?? "internal_error";
+        const msg = ERROR_MESSAGES[code] ?? (json as WordstatError).error?.message ?? "Ошибка расчёта.";
+        setErrorMsg(msg);
+        setStatus("error");
+        return;
+      }
+      setData(json);
+      setStatus("success");
+    } catch (e) {
+      setErrorMsg(ERROR_MESSAGES.network_error);
+      setStatus("error");
+    }
+  }
+
+  const metrics = data?.metrics;
+  const cfg = data?.config;
 
   const forecast = useMemo(() => {
-    const target = result.potentialTraffic;
+    const target = metrics?.potentialTraffic ?? 0;
     const start = currentTraffic;
     return Array.from({ length: 12 }, (_, i) => {
       const p = i / 11;
       const eased = 1 - Math.pow(1 - p, 2.2);
       return Math.round(start + (target - start) * eased);
     });
-  }, [result.potentialTraffic, currentTraffic]);
+  }, [metrics?.potentialTraffic, currentTraffic]);
+
+  const configLine = cfg
+    ? `CTR ${Math.round((cfg.ctr ?? 0) * 100)}% · инфо-трафик +${Math.round((cfg.infoShare ?? 0) * 100)}% · конверсия ${((cfg.conversionRate ?? 0) * 100).toFixed(1)}%`
+    : "Расчёт по данным Яндекс Wordstat";
 
   return (
     <Section id="Калькулятор" tag="Калькулятор" title="Рассчитайте потенциал SEO для вашей компании">
@@ -427,38 +511,83 @@ function Calculator() {
         <Reveal className="lg:col-span-4">
           <div className="bg-surface ring-1 ring-white/10 p-8 space-y-6 h-full">
             <div>
-              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Регион</label>
-              <select value={region} onChange={(e) => setRegion(e.target.value)}
-                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
-                {Object.keys(REGIONS).map((r) => <option key={r}>{r}</option>)}
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Город</label>
+              <select
+                value={cityId}
+                onChange={(e) => setCityId(Number(e.target.value))}
+                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none"
+              >
+                {CITIES.map((c) => (
+                  <option key={c.id} value={c.id}>{c.name}</option>
+                ))}
               </select>
             </div>
             <div>
-              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Направление</label>
-              <select value={direction} onChange={(e) => setDirection(e.target.value)}
-                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
-                {Object.keys(DIRECTIONS).map((d) => <option key={d}>{d}</option>)}
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Тип объекта</label>
+              <select
+                value={objectType}
+                onChange={(e) => setObjectType(e.target.value as ObjectType)}
+                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none"
+              >
+                {OBJECT_TYPES.map((o) => (
+                  <option key={o.value} value={o.value}>{o.label}</option>
+                ))}
               </select>
             </div>
             <div>
               <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">
                 Текущий органический трафик · <span className="text-orange tabular-nums">{currentTraffic.toLocaleString("ru-RU")}</span> / мес
               </label>
-              <input type="range" className="w-full accent-orange" min={0} max={10000} step={100} value={currentTraffic}
-                onChange={(e) => setCurrentTraffic(Number(e.target.value))} />
+              <input
+                type="range"
+                className="w-full accent-orange"
+                min={0}
+                max={10000}
+                step={100}
+                value={currentTraffic}
+                onChange={(e) => setCurrentTraffic(Number(e.target.value))}
+              />
             </div>
+
+            <button
+              type="button"
+              onClick={handleCalculate}
+              disabled={status === "loading"}
+              className="w-full bg-orange text-navy font-medium tracking-tight py-4 px-6 hover:bg-orange/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {status === "loading" ? "Считаем…" : "Рассчитать"}
+            </button>
+
+            {status === "error" && errorMsg && (
+              <div className="text-xs text-orange bg-orange/10 ring-1 ring-orange/30 px-3 py-2">
+                {errorMsg}
+              </div>
+            )}
+
             <div className="pt-6 border-t border-white/10 text-[10px] font-mono uppercase tracking-widest text-orange">
-              → Модель на данных 40+ проектов в нише
+              → Данные Яндекс Wordstat · обновляются ежемесячно
             </div>
           </div>
         </Reveal>
 
         <div className="lg:col-span-8 space-y-4">
-          <div className="grid grid-cols-2 gap-px bg-white/10 ring-1 ring-white/10">
-            <AnimatedResult label="Коммерческий поисковый спрос" value={result.demand} note="запросов / мес по нише в регионе" />
-            <AnimatedResult label="Потенциал органического трафика" value={result.potentialTraffic} note="целевых визитов / мес на плато" />
-            <AnimatedResult label="Прогнозируемый диапазон заявок" value={result.leadsMax} valueDisplay={`${result.leadsMin}–${result.leadsMax}`} note="целевых обращений / мес" accent />
-            <AnimatedResult label="Рост × к текущему" value={0} valueDisplay={`×${result.growth.toFixed(1)}`} note="во сколько раз больше трафика" />
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
+            <AnimatedResult label="Потенциальный трафик" value={metrics?.potentialTraffic ?? 0} note="целевых визитов / мес" placeholder={status !== "success"} />
+            <AnimatedResult label="Дополнительный трафик" value={metrics?.additionalTraffic ?? 0} note="сверх текущего / мес" placeholder={status !== "success"} />
+            <AnimatedResult label="Коммерческий спрос" value={metrics?.commercialDemand ?? 0} note="запросов / мес по нише" placeholder={status !== "success"} />
+            <AnimatedResult label="Текущие заявки" value={metrics?.currentLeads ?? 0} note="из текущего трафика / мес" placeholder={status !== "success"} />
+            <AnimatedResult label="Дополнительные заявки" value={metrics?.additionalLeads ?? 0} note="за счёт роста / мес" placeholder={status !== "success"} />
+            <AnimatedResult label="Итого заявок / мес" value={metrics?.forecastLeads ?? 0} note="прогноз на плато SEO" accent placeholder={status !== "success"} />
+          </div>
+
+          <div className="bg-surface ring-1 ring-white/10 p-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">{configLine}</span>
+            {data?.meta && (
+              <span className="text-[10px] font-mono uppercase tracking-widest text-orange">
+                {data.meta.cacheHit ? "из кэша" : "свежий расчёт"}
+                {data.updatedAt ? ` · ${new Date(data.updatedAt).toLocaleDateString("ru-RU")}` : ""}
+              </span>
+            )}
           </div>
 
           <div className="bg-surface ring-1 ring-white/10 p-6">
@@ -469,25 +598,20 @@ function Calculator() {
             <ForecastChart data={forecast} />
           </div>
 
-          <div className="bg-surface ring-1 ring-white/10 p-6">
-            <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-3">Рекомендации</div>
-            <p className="text-sm text-offwhite/80 leading-relaxed">
-              {result.growth > 5
-                ? "Потенциал в 5+ раз выше текущего. Приоритет — быстрое перепроектирование структуры и запуск экспертного контента под топ-кластеры (обезжелезивание, умягчение, анализ воды)."
-                : result.growth > 2
-                ? "Устойчивый резерв роста. Рекомендуем поэтапный план на 6 месяцев с фокусом на коммерческие кластеры и сервисное обслуживание."
-                : "Вы близко к потолку по нише в регионе. Разбираем смежные направления, промышленную водоподготовку и расширение географии."}
-            </p>
-          </div>
+          {status === "idle" && (
+            <div className="bg-surface ring-1 ring-white/10 p-6 text-sm text-offwhite/60">
+              Заполните поля слева и нажмите «Рассчитать» — прогноз строится на реальных данных Яндекс Wordstat.
+            </div>
+          )}
         </div>
       </div>
     </Section>
   );
 }
 
-function AnimatedResult({ label, value, valueDisplay, note, accent }: { label: string; value: number; valueDisplay?: string; note: string; accent?: boolean }) {
+function AnimatedResult({ label, value, valueDisplay, note, accent, placeholder }: { label: string; value: number; valueDisplay?: string; note: string; accent?: boolean; placeholder?: boolean }) {
   const animated = useCountUp(value, { duration: 900 });
-  const rendered = valueDisplay ?? Math.round(animated).toLocaleString("ru-RU");
+  const rendered = placeholder ? "—" : valueDisplay ?? Math.round(animated).toLocaleString("ru-RU");
   return (
     <div className={`bg-navy p-6 relative overflow-hidden ${accent ? "ring-1 ring-orange/40" : ""}`}>
       {accent && <div className="absolute top-0 left-0 right-0 h-0.5 bg-orange" />}
@@ -499,6 +623,7 @@ function AnimatedResult({ label, value, valueDisplay, note, accent }: { label: s
     </div>
   );
 }
+
 
 function ForecastChart({ data }: { data: number[] }) {
   const max = Math.max(...data);
