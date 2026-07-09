@@ -1,13 +1,13 @@
-import directDependency from "@/assets/blog/direct-dependency.jpg";
-import seoPotential from "@/assets/blog/seo-potential.jpg";
-import siteStructure from "@/assets/blog/site-structure.jpg";
-import clientProblem from "@/assets/blog/client-problem.jpg";
-import noLeads from "@/assets/blog/no-leads.jpg";
-import seoPayback from "@/assets/blog/seo-payback.jpg";
-import leadsGrowth from "@/assets/blog/leads-growth.jpg";
-import expertContent from "@/assets/blog/expert-content.jpg";
-import siteMistakes from "@/assets/blog/site-mistakes.jpg";
-import customerJourney from "@/assets/blog/customer-journey.jpg";
+const directDependency = "/images/blog/direct-dependency.jpg";
+const seoPotential = "/images/blog/seo-potential.jpg";
+const siteStructure = "/images/blog/site-structure.jpg";
+const clientProblem = "/images/blog/client-problem.jpg";
+const noLeads = "/images/blog/no-leads.jpg";
+const seoPayback = "/images/blog/seo-payback.jpg";
+const leadsGrowth = "/images/blog/leads-growth.jpg";
+const expertContent = "/images/blog/expert-content.jpg";
+const siteMistakes = "/images/blog/site-mistakes.jpg";
+const customerJourney = "/images/blog/customer-journey.jpg";
 
 export type Block =
   | { type: "h2"; text: string }

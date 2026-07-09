@@ -5,13 +5,13 @@ import SiteFooter from "@/components/SiteFooter";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { GlowOrb } from "@/components/LightEffects";
 import BitrixForm from "@/components/BitrixForm";
-import lumferImg from "@/assets/cases/lumfer.jpg.asset.json";
-import artmariImg from "@/assets/cases/frtmari.jpg.asset.json";
-import gaoksaImg from "@/assets/cases/gaoksa.jpg.asset.json";
-import svetocenterImg from "@/assets/cases/svetocenter.jpg.asset.json";
-import diamareImg from "@/assets/cases/diamare.png.asset.json";
-import sokruzImg from "@/assets/cases/sokruz.jpg.asset.json";
-import kmkImg from "@/assets/cases/kmk.jpg.asset.json";
+const lumferImg = { url: "/images/cases/lumfer.jpg" };
+const artmariImg = { url: "/images/cases/frtmari.jpg" };
+const gaoksaImg = { url: "/images/cases/gaoksa.jpg" };
+const svetocenterImg = { url: "/images/cases/svetocenter.jpg" };
+const diamareImg = { url: "/images/cases/diamare.png" };
+const sokruzImg = { url: "/images/cases/sokruz.jpg" };
+const kmkImg = { url: "/images/cases/kmk.jpg" };
 
 const projects = [
   {

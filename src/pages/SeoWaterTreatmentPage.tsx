@@ -6,11 +6,11 @@ import { CASES } from "@/lib/waterCases";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BitrixForm from "@/components/BitrixForm";
-import anastasiyaPhoto from "@/assets/team/anastasiya.webp.asset.json";
-import natalyaPhoto from "@/assets/team/natalya.webp.asset.json";
-import antonPhoto from "@/assets/team/anton.jpg.asset.json";
-import elenaPhoto from "@/assets/team/elena.png.asset.json";
-import yaroslavPhoto from "@/assets/team/yaroslav.webp.asset.json";
+const anastasiyaPhoto = { url: "/images/team/anastasiya.webp" };
+const natalyaPhoto = { url: "/images/team/natalya.webp" };
+const antonPhoto = { url: "/images/team/anton.jpg" };
+const elenaPhoto = { url: "/images/team/elena.png" };
+const yaroslavPhoto = { url: "/images/team/yaroslav.webp" };
 
 const B24_FORM_ID = "click/150/phobwd";
 const B24_LOADER_URL = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_150.js";
