@@ -382,23 +382,23 @@ function HowWeFix() {
 }
 
 /* ============ Calculator ============ */
-const CITIES: { id: number; name: string }[] = [
-  { id: 1, name: "Москва и Московская область" },
-  { id: 10174, name: "Санкт-Петербург и Ленинградская область" },
-  { id: 10995, name: "Краснодар и Краснодарский край" },
-  { id: 11176, name: "Тюмень и Тюменская область" },
-  { id: 11029, name: "Ростов-на-Дону и Ростовская область" },
-  { id: 43, name: "Казань" },
-  { id: 54, name: "Екатеринбург" },
-  { id: 47, name: "Нижний Новгород" },
-  { id: 65, name: "Новосибирск" },
-  { id: 172, name: "Уфа" },
-  { id: 56, name: "Челябинск" },
-  { id: 51, name: "Самара" },
-  { id: 50, name: "Пермь" },
-  { id: 193, name: "Воронеж" },
-  { id: 21, name: "Волгоград" },
-  { id: 15, name: "Тула" },
+const CITIES: { id: string; name: string }[] = [
+  { id: "1", name: "Москва и Московская область" },
+  { id: "10174", name: "Санкт-Петербург и Ленинградская область" },
+  { id: "10995", name: "Краснодар и Краснодарский край" },
+  { id: "11176", name: "Тюмень и Тюменская область" },
+  { id: "11029", name: "Ростов-на-Дону и Ростовская область" },
+  { id: "43", name: "Казань" },
+  { id: "54", name: "Екатеринбург" },
+  { id: "47", name: "Нижний Новгород" },
+  { id: "65", name: "Новосибирск" },
+  { id: "172", name: "Уфа" },
+  { id: "56", name: "Челябинск" },
+  { id: "51", name: "Самара" },
+  { id: "50", name: "Пермь" },
+  { id: "193", name: "Воронеж" },
+  { id: "21", name: "Волгоград" },
+  { id: "15", name: "Тула" },
 ];
 
 const OBJECT_TYPES: { value: "houses" | "apartments" | "houses_apartments"; label: string }[] = [
@@ -424,7 +424,7 @@ type WordstatSuccess = {
   success: true;
   source?: string;
   updatedAt?: string;
-  input?: { cityId?: number; city?: string; currentTraffic?: number; objectType?: ObjectType };
+  input?: { cityId?: string; currentTraffic?: number; objectType?: ObjectType };
   metrics: WordstatMetrics;
   config?: { ctr?: number; infoShare?: number; conversionRate?: number };
   meta?: { cacheHit?: boolean; cachedAt?: string };
@@ -447,10 +447,15 @@ const ERROR_MESSAGES: Record<string, string> = {
 };
 
 const WORDSTAT_API_URL =
-  (import.meta.env.VITE_WORDSTAT_API_URL as string | undefined) ?? "/api/seo/wordstat-forecast";
+  (import.meta.env.VITE_WORDSTAT_API_URL as string | undefined) ??
+  "https://iothxdwmhifhukujqerh.supabase.co/functions/v1/wordstat-forecast";
+
+const WORDSTAT_API_KEY =
+  (import.meta.env.VITE_WORDSTAT_API_KEY as string | undefined) ??
+  "sb_publishable_vzLf54ALveRnULiQGe6-hQ_rBCwmco_";
 
 function Calculator() {
-  const [cityId, setCityId] = useState<number>(43);
+  const [cityId, setCityId] = useState<string>("43");
   const [objectType, setObjectType] = useState<ObjectType>("houses_apartments");
   const [currentTraffic, setCurrentTraffic] = useState(600);
 
@@ -469,13 +474,33 @@ function Calculator() {
     try {
       const res = await fetch(WORDSTAT_API_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${WORDSTAT_API_KEY}`,
+          apikey: WORDSTAT_API_KEY,
+        },
         body: JSON.stringify({ cityId, currentTraffic, objectType }),
       });
-      const json = (await res.json()) as WordstatSuccess | WordstatError;
-      if (!res.ok || !json.success) {
-        const code = (json as WordstatError).error?.code ?? "internal_error";
-        const msg = ERROR_MESSAGES[code] ?? (json as WordstatError).error?.message ?? "Ошибка расчёта.";
+      let json: WordstatSuccess | WordstatError | null = null;
+      try {
+        json = (await res.json()) as WordstatSuccess | WordstatError;
+      } catch {
+        json = null;
+      }
+      if (!res.ok || !json || json.success !== true) {
+        const code =
+          (json as WordstatError | null)?.error?.code ??
+          (res.status === 401
+            ? "unauthorized"
+            : res.status === 429
+              ? "wordstat_rate_limit"
+              : res.status >= 500
+                ? "wordstat_unavailable"
+                : "internal_error");
+        const msg =
+          ERROR_MESSAGES[code] ??
+          (json as WordstatError | null)?.error?.message ??
+          "Ошибка расчёта.";
         setErrorMsg(msg);
         setStatus("error");
         return;
@@ -514,7 +539,7 @@ function Calculator() {
               <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Город</label>
               <select
                 value={cityId}
-                onChange={(e) => setCityId(Number(e.target.value))}
+                onChange={(e) => setCityId(e.target.value)}
                 className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none"
               >
                 {CITIES.map((c) => (

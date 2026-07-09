@@ -1,82 +1,35 @@
-## Насколько сильно менять фронт?
+## Интеграция калькулятора с Wordstat Forecast API
 
-Умеренно. UI-каркас (левая колонка с полями + правая с карточками результата и графиком) остаётся. Меняется: набор полей, источник данных (реальный API вместо mock), набор карточек результата под `metrics` из ТЗ, состояния loading/error, debounce и кнопка «Рассчитать».
+Согласно присланной документации endpoint уже развёрнут:
+`POST https://iothxdwmhifhukujqerh.supabase.co/functions/v1/wordstat-forecast`
+с авторизацией `Bearer sb_publishable_...`.
 
-## Что меняем в `src/pages/SeoWaterTreatmentPage.tsx` (компонент `Calculator`)
+Правки минимальные — весь UI (селекты, слайдер, карточки, состояния loading/error/success) уже готов под этот контракт. Нужно только переключить фронт с mock/переменной окружения на реальный endpoint и подстроить типы под фактический формат ответа.
 
-### 1. Поля формы (3 вместо 3, но другие)
-- **Город** — `<select>` с 16 городами из справочника. Значение — `cityId: number`, лейбл — название. Хранить локально:
-  ```ts
-  const CITIES = [
-    { id: 1, name: "Москва и Московская область" },
-    { id: 10174, name: "Санкт-Петербург и Ленинградская область" },
-    { id: 10995, name: "Краснодар и Краснодарский край" },
-    { id: 11176, name: "Тюмень и Тюменская область" },
-    { id: 11029, name: "Ростов-на-Дону и Ростовская область" },
-    { id: 43, name: "Казань" },
-    { id: 54, name: "Екатеринбург" },
-    { id: 47, name: "Нижний Новгород" },
-    { id: 65, name: "Новосибирск" },
-    { id: 172, name: "Уфа" },
-    { id: 56, name: "Челябинск" },
-    { id: 51, name: "Самара" },
-    { id: 50, name: "Пермь" },
-    { id: 193, name: "Воронеж" },
-    { id: 21, name: "Волгоград" },
-    { id: 15, name: "Тула" },
-  ];
-  ```
-- **Текущий органический трафик** — оставить slider (или number input), значение `currentTraffic: number >= 0`.
-- **Тип объекта** — новый `<select>`: `houses` / `apartments` / `houses_apartments` (заменяет прежнее «Направление»).
+### Что меняется в `src/pages/SeoWaterTreatmentPage.tsx` (компонент `Calculator`)
 
-### 2. Контракт с backend
+1. **`cityId` → строка.** В доке параметр типизирован как `string` (`"47"`, `"1"`, `"10174"`). Меняю тип в state и в body запроса с `number` на `string`. Значения `<option value>` уже строки — правки только в типах и в теле fetch.
 
-Отправляем `cityId` (число), не `city` (строка):
-```json
-{ "cityId": 43, "currentTraffic": 300, "objectType": "houses_apartments" }
-```
-Уточнение к ТЗ §3.3: заменить поле `city` на `cityId` в теле запроса и в `input` ответа. Согласуем с backend-командой (пометка в чате пользователю).
+2. **URL и авторизация.** Хардкодить публичные ключи в код можно (это publishable-ключ Supabase). Но чище — через `import.meta.env`:
+   - `VITE_WORDSTAT_API_URL` = `https://iothxdwmhifhukujqerh.supabase.co/functions/v1/wordstat-forecast`
+   - `VITE_WORDSTAT_API_KEY` = `sb_publishable_vzLf54ALveRnULiQGe6-hQ_rBCwmco_`
+   с fallback-константами в коде на случай отсутствия env. Добавляю заголовок `Authorization: Bearer ${key}`.
 
-### 3. Логика вызова
-- Убрать `useMemo` mock-расчёт.
-- Добавить состояния: `status: 'idle' | 'loading' | 'success' | 'error'`, `data: Metrics | null`, `error: {code,message} | null`.
-- Кнопка **«Рассчитать»** — триггерит `fetch('/api/seo/wordstat-forecast', { method: 'POST', body: JSON.stringify({cityId, currentTraffic, objectType}) })`.
-- Debounce 400 мс на повторные клики (блокировка кнопки при `loading`).
-- Endpoint URL — из `import.meta.env.VITE_WORDSTAT_API_URL` (или через Lovable Cloud Edge Function позже; сейчас — прямой POST на заглушку).
+3. **Формат ответа.** Успех = `{ success: true, metrics, config, meta, updatedAt, input, source }`. Ошибка = `{ success: false, error: { code, message } }`. Обновляю обработчик:
+   - Если `res.ok && json.success === true` → success state, берём `json.metrics`, `json.config`, `json.meta`, `json.updatedAt`.
+   - Иначе → маппим `json.error.code` на русский текст (таблица §3.8 уже реализована; добавлю недостающие: `invalid_object_type`, `invalid_traffic`, `unauthorized`).
+   - Учитываю HTTP-статусы (401 / 429 / 5xx) как отдельные фолбэки, если тело не пришло.
 
-### 4. Карточки результата (правая колонка)
+4. **Метрики.** Сейчас рендерятся 6 карточек — оставляю; из ответа теперь приходит ещё `commercialDemand`, `commercialTraffic`, `infoTraffic` (не отображаются в UI, но сохраняются в `data` для возможного расширения). Подпись под сеткой продолжает читать `config.ctr / infoShare / conversionRate`.
 
-Заменить 4 текущие карточки на 5 из ТЗ §3.4/§5:
-- Потенциальный трафик — `metrics.potentialTraffic`
-- Дополнительный трафик — `metrics.additionalTraffic`
-- Текущие заявки/мес — `metrics.currentLeads`
-- Дополнительные заявки/мес — `metrics.additionalLeads`
-- **Итого заявок/мес** — `metrics.forecastLeads` (акцентная)
+5. **Бейдж кэша.** `meta.cacheHit` + `meta.cachedAt` (опционально) + `updatedAt` — уже отображается, только подставляю новые пути к полям.
 
-Под сеткой — маленькая подпись с формулой из `config`: «CTR 10% · инфо-трафик +30% · конверсия 2%» (значения из ответа, не хардкод).
+### Что НЕ трогаем
 
-График-прогноз на 12 месяцев остаётся, но строится по `currentTraffic → potentialTraffic` (easing как сейчас).
+- UI/вёрстка калькулятора, слайдер трафика, селекты, состояния loading/idle/error.
+- Остальные секции страницы, шапка, подвал, Bitrix24 popup.
+- Единый ТЗ-документ (`ТЗ_Калькулятор_SEO_Wordstat_единый.md`) — при желании обновлю отдельным шагом.
 
-### 5. Состояния UI
-- `idle` — карточки-плейсхолдеры «—», подпись «Заполните поля и нажмите Рассчитать».
-- `loading` — skeleton в карточках, кнопка disabled с индикатором.
-- `error` — inline-сообщение под кнопкой + toast (`useToast`), маппинг кодов ошибок §3.8 на русские тексты (`invalid_city`, `wordstat_rate_limit`, `wordstat_unavailable`, `internal_error`, …).
-- `success` — данные + бейдж «Данные Wordstat · обновлено {updatedAt}» + `meta.cacheHit ? "из кэша" : "свежий расчёт"`.
+### Открытый вопрос
 
-### 6. Что НЕ трогаем
-- Секция-обёртка, заголовок, левая колонка визуально.
-- `CalculatorLeadForm` (Bitrix24 popup) под калькулятором.
-- Остальные секции страницы.
-
-## Ответ на вопрос
-Сильно переделывать фронт **не нужно**: 
-- меняется 1 селект (направление → тип объекта), 
-- добавляется select городов с id, 
-- добавляется кнопка «Рассчитать» + состояния loading/error,
-- 4 карточки результата → 5 под новые метрики,
-- mock-формулы удаляются, ставится fetch на API.
-
-Объём: ~150–200 строк правок в одном файле, ~1 итерация.
-
-## Открытый вопрос к backend
-В ТЗ поле называется `city` (строка). Мы хотим слать `cityId` (число из справочника выше). Нужно подтвердить у backend, что endpoint принимает `cityId` — либо фронт мапит id→имя и шлёт `city: "Казань"` как сейчас в ТЗ. Рекомендую `cityId` (устойчивее к опечаткам и переименованиям).
+Publishable-ключ `sb_publishable_...` безопасно хранить в коде (это публичный ключ, как anon key). Хочешь через `.env` (`VITE_WORDSTAT_API_KEY`) или зашить константой прямо в файле?
