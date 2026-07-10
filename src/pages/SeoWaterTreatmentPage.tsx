@@ -1049,7 +1049,7 @@ function CalculatorLeadForm() {
           <Reveal delay={150}>
             <button
               type="button"
-              
+              onClick={openForm}
               data-b24-form="click/238/whhdbh"
               data-skip-moving="true"
               className="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-orange hover:bg-orange/90 text-white font-semibold text-sm sm:text-base md:text-lg px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 md:py-5 rounded-lg transition-all shadow-lg shadow-orange/20 hover:shadow-orange/40 hover:-translate-y-0.5 text-center leading-tight break-words"
