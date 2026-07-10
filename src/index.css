@@ -4157,3 +4157,152 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .reveal-in { opacity: 1; transform: translateY(0); }
 @keyframes draw-line { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
 .draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw-line 1600ms cubic-bezier(0.16,1,0.3,1) forwards; }
+
+/* ═══════════════════════════════════════════
+   MOBILE FORM ADAPTIVITY (≤767px)
+   Only touches sizing/layout of forms & modals.
+   ═══════════════════════════════════════════ */
+@media (max-width: 767px) {
+  /* Prevent iOS zoom on focus — inputs must be ≥16px */
+  .form-input,
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="number"],
+  input[type="search"],
+  input[type="url"],
+  input[type="password"],
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  /* Modal — safe padding, no viewport overflow, scroll inside */
+  .modal-overlay {
+    padding: 12px;
+    align-items: flex-start;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-card {
+    width: 100%;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 1.5rem 1rem;
+    border-radius: 1rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 auto;
+  }
+  .modal-heading { font-size: 1.25rem; padding-right: 2rem; }
+  .modal-subtitle { font-size: 0.9rem; }
+  .modal-close {
+    top: 0.5rem; right: 0.5rem;
+    width: 2.25rem; height: 2.25rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    z-index: 5;
+  }
+
+  /* Inline glass-card containers (CtaSection wrapper around Bitrix) */
+  .glass-card,
+  .card-padding {
+    padding: 1rem !important;
+  }
+
+  /* Bitrix24 embedded (inline) forms — single column, full width */
+  .b24-form,
+  .b24-form-wrapper,
+  .b24-form-wrapper-block,
+  .b24-form-content,
+  .b24-form-padding {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .b24-form-field,
+  .b24-form-field-item,
+  .b24-form-control-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+  }
+  .b24-form-control,
+  .b24-form-control-string,
+  .b24-form-control-text,
+  .b24-form-control-textarea,
+  .b24-form-control-select {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    font-size: 16px !important;
+    min-height: 44px !important;
+  }
+  .b24-form-btn,
+  .b24-form-btn-block {
+    width: 100% !important;
+    min-height: 48px !important;
+    font-size: 1rem !important;
+    white-space: normal !important;
+  }
+  .b24-form-btn-container { width: 100% !important; }
+
+  /* Bitrix24 popup — respect viewport */
+  .b24-window,
+  .b24-window-panel {
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: calc(100dvh - 24px) !important;
+    left: 12px !important;
+    right: 12px !important;
+    margin: 12px auto !important;
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .b24-window-content,
+  .b24-form-popup,
+  .b24-form-popup-inner {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .b24-window-close {
+    width: 40px !important; height: 40px !important;
+    top: 8px !important; right: 8px !important;
+    z-index: 10 !important;
+  }
+
+  /* Consent / checkbox rows */
+  .b24-form-field-agreement,
+  .b24-form-field-checkbox {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  .b24-form-field-agreement input[type="checkbox"],
+  .b24-form-field-checkbox input[type="checkbox"] {
+    min-width: 20px !important;
+    min-height: 20px !important;
+    flex-shrink: 0 !important;
+    margin-top: 2px !important;
+  }
+  .b24-form-field-agreement label,
+  .b24-form-field-checkbox label {
+    font-size: 0.85rem !important;
+    line-height: 1.4 !important;
+    word-break: break-word !important;
+  }
+
+  /* Custom form-input controls */
+  .form-input {
+    min-height: 44px;
+    padding: 0.75rem 1rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Prevent horizontal scroll site-wide from forms */
+  body { overflow-x: hidden; }
+}
