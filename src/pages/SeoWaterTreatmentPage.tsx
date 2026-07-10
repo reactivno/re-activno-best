@@ -29,7 +29,7 @@ function Bitrix24Button({ children, className }: { children: ReactNode; classNam
 function Bitrix24InlineForm() {
   return (
     <div className="w-full min-h-[520px] bg-navy/40 ring-1 ring-white/10 rounded-2xl p-2 md:p-3">
-      <BitrixForm src={B24_LOADER_URL} data="inline/150/phobwd" />
+      <BitrixForm src={B24_LOADER_URL} data="inline/238/whhdbh" />
     </div>
   );
 }
