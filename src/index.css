@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Bitrix24 popup form background override — unify all popups to project dark-blue */
+.b24-window,
+.b24-window-panel,
+.b24-window-content,
+.b24-form-wrapper,
+.b24-form-wrapper-block,
+.b24-form-popup,
+.b24-form-popup-inner,
+.b24-form-sign {
+  background-color: #343B68 !important;
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
