@@ -14,6 +14,7 @@ interface BurgerLink {
 const burgerLinks: BurgerLink[] = [
   { to: "/seo", label: "Поисковая оптимизация (SEO)", letter: "S" },
   { to: "/seo/water-treatment", label: "SEO для водоочистки", letter: "В", sub: true },
+  { to: "/seo/agro-machinery", label: "SEO для производителей сельскохозяйственной техники и запчастей", letter: "А", sub: true },
   { to: "/context", label: "Контекстная реклама", letter: "К" },
   { to: "/development", label: "Разработка сайтов", letter: "Р" },
   { to: "/cases", label: "Портфолио", letter: "П" },
