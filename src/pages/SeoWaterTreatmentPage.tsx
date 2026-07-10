@@ -331,10 +331,10 @@ function ForWhom() {
                 <div className="h-px flex-1 ml-4 bg-white/5 group-hover:bg-orange/40 transition-colors" />
               </div>
               <h3 className="text-sm md:text-base font-bold uppercase tracking-tight mb-3">{it.title}</h3>
-              <p className="text-xs text-offwhite/50 leading-relaxed mb-4">{it.desc}</p>
-              <ul className="space-y-1.5 pt-3 border-t border-white/5">
+              <p className="text-sm text-offwhite/60 leading-relaxed mb-4">{it.desc}</p>
+              <ul className="space-y-2 pt-3 border-t border-white/5">
                 {it.bullets.map((b) => (
-                  <li key={b} className="text-[11px] text-offwhite/70 flex gap-2">
+                  <li key={b} className="text-sm text-offwhite/80 leading-relaxed flex gap-2">
                     <span className="text-orange">·</span>
                     <span>{b}</span>
                   </li>
