@@ -16,6 +16,7 @@ const ArticlesPage = lazy(() => import("./pages/ArticlesPage"));
 const SeoWaterTreatmentPage = lazy(() => import("./pages/SeoWaterTreatmentPage"));
 const SeoWaterCasePage = lazy(() => import("./pages/SeoWaterCasePage"));
 const SeoWaterArticlePage = lazy(() => import("./pages/SeoWaterArticlePage"));
+const SeoAgroMachineryPage = lazy(() => import("./pages/SeoAgroMachineryPage"));
 const BlogArticlePage = lazy(() => import("./pages/BlogArticlePage"));
 
 const queryClient = new QueryClient();
