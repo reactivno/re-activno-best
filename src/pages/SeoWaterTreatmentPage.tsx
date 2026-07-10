@@ -1010,17 +1010,6 @@ function Breadcrumbs() {
 
 /* ============ CTA section after Calculator — opens Bitrix24 popup form ============ */
 function CalculatorLeadForm() {
-  useEffect(() => {
-    const SRC_BASE = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
-    // Avoid double injection
-    if (document.querySelector('script[data-b24-loader="238"]')) return;
-    const s = document.createElement("script");
-    s.async = true;
-    s.setAttribute("data-b24-loader", "238");
-    s.src = SRC_BASE + "?" + ((Date.now() / 180000) | 0);
-    document.body.appendChild(s);
-  }, []);
-
   return (
     <section id="ЭкспертныйРазбор" className="px-4 sm:px-6 py-16 md:py-28 bg-navy">
       <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 rounded-2xl p-5 sm:p-8 md:p-12 relative overflow-hidden">
@@ -1039,14 +1028,18 @@ function CalculatorLeadForm() {
             </div>
           </Reveal>
           <Reveal delay={150}>
-            <button
-              type="button"
-              data-b24-form="click/238/whhdbh"
-              data-skip-moving="true"
-              className="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-orange hover:bg-orange/90 text-white font-semibold text-sm sm:text-base md:text-lg px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 md:py-5 rounded-lg transition-all shadow-lg shadow-orange/20 hover:shadow-orange/40 hover:-translate-y-0.5 text-center leading-tight break-words"
-            >
-              <span>Записаться на экспертный разбор</span> <span aria-hidden>→</span>
-            </button>
+            <div className="relative">
+              {/* Bitrix24 click-form loader: renders <script data-b24-form="click/238/whhdbh"> and injects loader_238.js */}
+              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js" data="click/238/whhdbh" />
+              <button
+                type="button"
+                data-b24-form="click/238/whhdbh"
+                data-skip-moving="true"
+                className="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-orange hover:bg-orange/90 text-white font-semibold text-sm sm:text-base md:text-lg px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 md:py-5 rounded-lg transition-all shadow-lg shadow-orange/20 hover:shadow-orange/40 hover:-translate-y-0.5 text-center leading-tight break-words"
+              >
+                <span>Записаться на экспертный разбор</span> <span aria-hidden>→</span>
+              </button>
+            </div>
           </Reveal>
         </div>
       </div>
