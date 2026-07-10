@@ -1022,7 +1022,11 @@ function CalculatorLeadForm() {
     document.body.appendChild(s);
   }, []);
 
-  // Bitrix24 loader binds the click handler natively via data-b24-form on both script and button.
+  const openForm = () => {
+    const w = window as unknown as { b24form?: (id: string) => void };
+    if (typeof w.b24form === "function") w.b24form("click/238/whhdbh");
+  };
+
 
 
   return (
