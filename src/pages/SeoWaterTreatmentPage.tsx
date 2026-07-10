@@ -12,23 +12,14 @@ const antonPhoto = { url: "/images/team/anton.jpg" };
 const elenaPhoto = { url: "/images/team/elena.png" };
 const yaroslavPhoto = { url: "/images/team/yaroslav.webp" };
 
-const B24_FORM_ID = "click/150/phobwd";
-const B24_LOADER_URL = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_150.js";
-
-function useBitrix24FormLoader() {
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `${B24_LOADER_URL}?${Math.floor(Date.now() / 180000)}`;
-    document.head.appendChild(script);
-  }, []);
-}
+const B24_FORM_ID = "click/238/whhdbh";
+const B24_LOADER_URL = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
 
 function Bitrix24Button({ children, className }: { children: ReactNode; className: string }) {
   return (
     <>
-      <script data-b24-form={B24_FORM_ID} data-skip-moving="true" />
-      <button type="button" className={className}>
+      <BitrixForm src={B24_LOADER_URL} data={B24_FORM_ID} />
+      <button type="button" data-b24-form={B24_FORM_ID} className={className}>
         {children}
       </button>
     </>
@@ -1049,7 +1040,7 @@ function CalculatorLeadForm() {
 
 /* ============ Page ============ */
 export default function SeoWaterTreatmentPage() {
-  useBitrix24FormLoader();
+  
 
   useEffect(() => {
     window.scrollTo(0, 0);
