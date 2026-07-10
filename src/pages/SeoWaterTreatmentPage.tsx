@@ -1022,17 +1022,8 @@ function CalculatorLeadForm() {
     document.body.appendChild(s);
   }, []);
 
-  const openForm = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const w = window as unknown as { b24form?: (id: string) => void };
-    if (typeof w.b24form === "function") {
-      w.b24form("click/238/whhdbh");
-    } else {
-      // fallback: dispatch a click on a hidden element the loader binds to
-      const trigger = document.querySelector<HTMLElement>('[data-b24-form="click/238/whhdbh"]:not(script)');
-      trigger?.click();
-    }
-  };
+  // Bitrix24 loader binds the click handler natively via data-b24-form on both script and button.
+
 
   return (
     <section id="ЭкспертныйРазбор" className="px-4 sm:px-6 py-16 md:py-28 bg-navy">
