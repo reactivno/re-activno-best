@@ -1040,7 +1040,7 @@ function CalculatorLeadForm() {
 
 /* ============ Page ============ */
 export default function SeoWaterTreatmentPage() {
-  useBitrix24FormLoader();
+  
 
   useEffect(() => {
     window.scrollTo(0, 0);
