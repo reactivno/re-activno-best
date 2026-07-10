@@ -370,7 +370,7 @@ function HowWeFix() {
                   {String(i + 1).padStart(2, "0")}
                 </div>
                 <div className="text-sm font-bold uppercase tracking-tight mb-2">{n.t}</div>
-                <div className="text-[11px] text-offwhite/55 leading-relaxed">{n.d}</div>
+                <div className="text-sm text-offwhite/75 leading-relaxed">{n.d}</div>
               </div>
             </Reveal>
           ))}
