@@ -921,47 +921,34 @@ function WhyReactivno() {
 
 /* ============ Team ============ */
 function Team() {
-  const flow = [
-    { t: "Стратегия", d: "Определяем цели проекта и вектор развития каталога.", photo: anastasiyaPhoto.url, name: "Анастасия" },
+  const members = [
+    { t: "Стратегия", d: "Определяет цели проекта и вектор развития каталога.", photo: anastasiyaPhoto.url, name: "Анастасия" },
+    { t: "SEO", d: "Развивает структуру и поисковую видимость каталога.", photo: natalyaPhoto.url, name: "Наталья" },
+    { t: "Работа с каталогом", d: "Проектирует структуру каталога под поисковое поведение клиентов.", photo: antonPhoto.url, name: "Антон" },
     { t: "Проектный менеджер", d: "Координирует команду и следит за сроками и приоритетами.", photo: elenaPhoto.url, name: "Елена-Лилиана" },
     { t: "Разработка", d: "Обеспечивает техническую устойчивость и готовность каталога к масштабированию.", photo: yaroslavPhoto.url, name: "Ярослав" },
-    { t: "Работа с каталогом", d: "Проектирует структуру каталога под поисковое поведение клиентов.", photo: antonPhoto.url, name: "Антон" },
-    { t: "Контент", d: "Развивает карточки товаров и информационные разделы под спрос.", photo: natalyaPhoto.url, name: "Наталья" },
-    { t: "Аналитика", d: "Оценивает результат по количеству обращений, заявок и заказов.", photo: anastasiyaPhoto.url, name: "Команда аналитики" },
   ];
   return (
-    <Section id="Команда" tag="Команда" title="Над вашим проектом работает единая команда">
-      <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
-          Рост количества заказов невозможен усилиями одного специалиста. Поэтому каждый проект
-          сопровождает команда экспертов, объединённых общей стратегией развития.
-        </p>
-      </Reveal>
+    <Section id="Команда" tag="Команда" title={<>С вами работает команда,<br />а не «один специалист»</>}>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {flow.map((m, i) => (
+        {members.map((m, i) => (
           <Reveal key={i} delay={i * 80}>
             <article className="group bg-surface ring-1 ring-white/10 rounded-2xl overflow-hidden hover:ring-orange/40 transition-colors h-full flex flex-col">
-              <div className="relative aspect-[16/10] overflow-hidden bg-navy-deep">
+              <div className="relative aspect-[4/3] overflow-hidden bg-navy-deep">
                 <img src={m.photo} alt={m.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
                 <div className="absolute top-3 left-3 bg-orange text-navy text-[10px] font-mono uppercase tracking-widest px-2 py-1">
                   {String(i + 1).padStart(2, "0")}
                 </div>
               </div>
-              <div className="p-6 flex flex-col gap-2 flex-1">
+              <div className="p-5 flex flex-col gap-2 flex-1">
                 <div className="text-[11px] font-mono uppercase tracking-widest text-orange">{m.t}</div>
-                <h4 className="text-lg font-bold tracking-tight">{m.name}</h4>
-                <p className="text-sm text-offwhite/60 leading-relaxed mt-1">{m.d}</p>
+                <h4 className="text-base font-bold tracking-tight">{m.name}</h4>
+                <p className="text-sm text-offwhite/60 leading-relaxed">{m.d}</p>
               </div>
             </article>
           </Reveal>
         ))}
       </div>
-      <Reveal delay={200}>
-        <p className="mt-8 text-center text-sm text-orange font-mono uppercase tracking-widest">
-          Стратегия → Менеджер → Разработка → Каталог → Контент → Аналитика → Рост заказов
-        </p>
-      </Reveal>
     </Section>
   );
 }
