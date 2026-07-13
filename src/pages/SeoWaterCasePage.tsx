@@ -6,10 +6,10 @@ import {
 import { getCase, getCaseNav, type CaseSection, type CaseChart, type MediaPlan } from "@/lib/waterCases";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import BitrixForm from "@/components/BitrixForm";
 
 const B24_FORM_ID = "click/238/whhdbh";
 const B24_LOADER_URL = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
+const B24_SCRIPT_ID = "b24-loader-238-click";
 
 const NUM_RE =
   /ТОП-\d+|×\d+(?:[.,]\d+)?|-?\d[\d\u00A0 ]*(?:[.,]\d+)?(?:\s?[–-]\s?\d[\d\u00A0 ]*(?:[.,]\d+)?)?\s?(?:%|₽|тыс\.?(?:\s?₽)?|млн\.?(?:\s?₽)?|k|К|раз|месяцев|месяца|мес\.?)|\d{1,3}(?:[\u00A0 ]\d{3})+|\b\d{2,}(?:[.,]\d+)?\b/g;
@@ -152,6 +152,17 @@ export default function SeoWaterCasePage() {
     if (c) document.title = c.seo.title;
   }, [c]);
 
+  useEffect(() => {
+    if (document.getElementById(B24_SCRIPT_ID)) return;
+    const s = document.createElement("script");
+    s.id = B24_SCRIPT_ID;
+    s.async = true;
+    s.setAttribute("data-b24-form", B24_FORM_ID);
+    s.setAttribute("data-skip-moving", "true");
+    s.src = `${B24_LOADER_URL}?${(Date.now() / 180000) | 0}`;
+    document.body.appendChild(s);
+  }, []);
+
   if (!c) {
     return (
       <div className="min-h-screen bg-navy text-offwhite">
@@ -291,7 +302,7 @@ export default function SeoWaterCasePage() {
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tighter leading-[1.05] mb-5 text-balance">Хотите получить похожий результат?</h2>
           <p className="text-lg md:text-xl text-offwhite/75 mb-8 max-w-2xl mx-auto leading-[1.6]">Получите прогноз по вашему проекту ещё до начала работ.</p>
           <button type="button" data-b24-form={B24_FORM_ID} className="btn-orange inline-flex">Получить прогноз проекта →</button>
-          <BitrixForm src={B24_LOADER_URL} data={B24_FORM_ID} />
+          
         </div>
       </section>
 
