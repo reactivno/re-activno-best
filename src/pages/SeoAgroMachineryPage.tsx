@@ -1,40 +1,1120 @@
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useReveal, useCountUp } from "@/hooks/use-reveal";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { motion } from "framer-motion";
+import BitrixForm from "@/components/BitrixForm";
 
-export default function SeoAgroMachineryPage() {
+const anastasiyaPhoto = { url: "/images/team/anastasiya.webp" };
+const natalyaPhoto = { url: "/images/team/natalya.webp" };
+const antonPhoto = { url: "/images/team/anton.jpg" };
+const elenaPhoto = { url: "/images/team/elena.png" };
+const yaroslavPhoto = { url: "/images/team/yaroslav.webp" };
+
+const B24_FORM_ID = "click/238/whhdbh";
+const B24_LOADER_URL = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
+
+function Bitrix24Button({ children, className }: { children: ReactNode; className: string }) {
   return (
-    <div className="page-wrapper">
-      <SiteHeader variant="subpage" />
-      <main className="min-h-screen flex items-center justify-center px-6 py-32">
-        <div className="max-w-3xl text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-4xl md:text-6xl font-bold mb-6"
-          >
-            SEO для производителей сельскохозяйственной техники и запчастей
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="text-xl text-offwhite/70 mb-8"
-          >
-            Раздел в разработке. Скоро здесь появятся кейсы, калькулятор потенциала и стратегия продвижения.
-          </motion.p>
-          <motion.a
-            href="/"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="btn-primary inline-block"
-          >
-            Вернуться на главную
-          </motion.a>
+    <>
+      <BitrixForm src={B24_LOADER_URL} data={B24_FORM_ID} />
+      <button type="button" data-b24-form={B24_FORM_ID} className={className}>
+        {children}
+      </button>
+    </>
+  );
+}
+
+function Bitrix24InlineForm() {
+  return (
+    <div className="w-full min-h-[520px] bg-navy/40 ring-1 ring-white/10 rounded-2xl p-2 md:p-3">
+      <BitrixForm src={B24_LOADER_URL} data="inline/238/whhdbh" />
+    </div>
+  );
+}
+
+/* ============ Reveal ============ */
+function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const { ref, shown } = useReveal();
+  return (
+    <div
+      ref={ref}
+      className={`reveal ${shown ? "reveal-in" : ""} ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+}
+
+/* ============ HERO ============ */
+function Hero() {
+  return (
+    <section id="top" className="relative overflow-hidden pt-8 md:pt-16 lg:pt-24 pb-12 md:pb-20 px-4 md:px-6 bg-navy">
+      <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
+      <div className="absolute -top-40 -right-40 w-[520px] h-[520px] bg-orange/10 blur-[120px] pointer-events-none" />
+      <div className="max-w-[1600px] mx-auto relative">
+        <Reveal>
+          <div className="flex items-center gap-2 md:gap-3 mb-5 md:mb-8 flex-wrap">
+            <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-offwhite/40">— КАТАЛОГ</span>
+            <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-orange">· SEO</span>
+            <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-offwhite/40">· АРТИКУЛЫ</span>
+            <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-offwhite/40">· АНАЛИТИКА</span>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+          <div className="lg:col-span-7">
+            <Reveal delay={80}>
+              <h1 className="text-[2rem] sm:text-[2.25rem] md:text-5xl lg:text-6xl font-bold uppercase leading-[1.05] tracking-tight text-balance">
+                Строим прогнозируемый канал привлечения заказов для производителей и поставщиков{" "}
+                <span className="text-orange">сельхоззапчастей</span> через поисковый спрос
+              </h1>
+            </Reveal>
+            <Reveal delay={180}>
+              <p className="mt-5 md:mt-8 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed max-w-[60ch]">
+                До начала проекта рассчитываем потенциал роста, анализируем структуру каталога,
+                оцениваем поисковый спрос и показываем, сколько заказов может приносить органический
+                поиск. Формируем план развития с измеримыми KPI и прозрачной дорожной картой.
+              </p>
+            </Reveal>
+            <Reveal delay={280}>
+              <div className="mt-8 md:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <Bitrix24Button className="group inline-flex items-center justify-center gap-3 bg-orange text-white text-sm sm:text-base font-bold px-5 sm:px-8 py-3 sm:py-4 rounded-xl w-full sm:w-auto hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(255,107,26,0.35)] shadow-[0_4px_20px_rgba(255,107,26,0.3)] transition-all">
+                  Рассчитать потенциал проекта
+                  <span className="transition-transform group-hover:translate-x-1">→</span>
+                </Bitrix24Button>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 text-center sm:text-left">
+                  Без обязательств · 3 минуты
+                </span>
+              </div>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-5">
+            <Reveal delay={200}>
+              <HeroDashboard />
+            </Reveal>
+          </div>
         </div>
-      </main>
+      </div>
+    </section>
+  );
+}
+
+function HeroDashboard() {
+  const rows = [
+    { l: "Потенциал поискового спроса", v: 42600, unit: "запросов / мес", spark: [2, 4, 6, 8, 10, 13, 16, 18], color: "#FF6B1A" },
+    { l: "Размер каталога (SKU)", v: 18400, unit: "товарных позиций", spark: [3, 4, 5, 6, 7, 8, 9, 10], color: "rgba(245,247,250,0.4)" },
+    { l: "Потерянные поисковые запросы", v: 12800, unit: "не охвачено сайтом", spark: [10, 9, 8, 7, 6, 5, 4, 3], color: "#FF6B1A" },
+    { l: "Индексация товарных страниц", v: 34, unit: "% от каталога", spark: [1, 2, 2, 3, 3, 4, 4, 5], color: "rgba(245,247,250,0.4)" },
+    { l: "Потенциал роста заказов", v: 780, unit: "обращений / мес", spark: [1, 2, 3, 4, 5, 6, 8, 10], color: "#FF6B1A" },
+    { l: "KPI проекта", v: 25, unit: "× к текущим заказам", spark: [1, 2, 3, 5, 7, 10, 14, 18], color: "#FF6B1A", accent: true },
+  ];
+
+  return (
+    <div className="bg-surface ring-1 ring-white/10 rounded-md p-4 md:p-5 shadow-2xl shadow-black/40">
+      <div className="flex items-center justify-between mb-4 md:mb-5">
+        <div className="flex items-center gap-2">
+          <span className="w-2.5 h-2.5 bg-orange rounded-full animate-pulse" />
+          <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/50">
+            Проект · Каталог сельхоззапчастей
+          </span>
+        </div>
+        <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/30">LIVE</span>
+      </div>
+      <div className="divide-y divide-white/5">
+        {rows.map((r, i) => (
+          <HeroRow key={r.l} {...r} delay={i * 120} />
+        ))}
+      </div>
+      <div className="mt-4 md:mt-5 pt-4 md:pt-5 border-t border-white/5 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest">
+        <span className="text-offwhite/40">Модель на реальных проектах ниши</span>
+        <span className="text-orange">→ детальный расчёт</span>
+      </div>
+    </div>
+  );
+}
+
+function HeroRow({ l, v, unit, spark, color, accent, delay }: { l: string; v: number; unit: string; spark: number[]; color: string; accent?: boolean; delay: number }) {
+  const { ref, shown } = useReveal();
+  const val = useCountUp(v, { start: shown, duration: 1400 });
+  const max = Math.max(...spark);
+  const min = Math.min(...spark);
+  const w = 100, h = 24;
+  const pts = spark
+    .map((sv, i) => `${(i / (spark.length - 1)) * w},${h - ((sv - min) / (max - min || 1)) * (h - 2) - 1}`)
+    .join(" ");
+  return (
+    <div ref={ref} className="py-3 grid grid-cols-12 items-center gap-3">
+      <div className="col-span-5">
+        <div className="text-[11px] uppercase tracking-wide text-offwhite/60">{l}</div>
+        <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/30 mt-0.5">{unit}</div>
+      </div>
+      <div className="col-span-4">
+        <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full h-6">
+          <polyline
+            fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"
+            points={pts}
+            style={{
+              strokeDasharray: 200,
+              strokeDashoffset: shown ? 0 : 200,
+              transition: `stroke-dashoffset 1200ms ${delay}ms cubic-bezier(0.16,1,0.3,1)`,
+            }}
+          />
+        </svg>
+      </div>
+      <div className={`col-span-3 text-right tabular-nums font-mono ${accent ? "text-orange" : "text-offwhite"} text-sm md:text-base`}>
+        {Math.round(val).toLocaleString("ru-RU")}
+      </div>
+    </div>
+  );
+}
+
+/* ============ Section shell ============ */
+function Section({ id, tag, title, children }: { id: string; tag: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="py-24 md:py-36 px-6 bg-navy">
+      <div className="max-w-[1600px] mx-auto">
+        <Reveal>
+          <div className="mb-14 md:mb-20 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-2 text-[11px] md:text-xs font-mono uppercase tracking-[0.25em] text-orange mb-6">
+                <span className="w-4 h-px bg-orange" aria-hidden="true" />
+                {tag}
+              </span>
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.95] max-w-[28ch] text-balance">
+                {title}
+              </h2>
+            </div>
+          </div>
+        </Reveal>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/* ============ For whom ============ */
+function ForWhom() {
+  const items = [
+    { code: "01", title: "Производители запчастей", desc: "Развивают собственное производство и увеличивают прямые продажи." },
+    { code: "02", title: "Официальные дилеры", desc: "Расширяют присутствие в поиске и снижают зависимость от дилерской сети." },
+    { code: "03", title: "Интернет-магазины", desc: "Масштабируют продажи через развитие каталога и товарных страниц." },
+    { code: "04", title: "Дистрибьюторы", desc: "Охватывают новые регионы и увеличивают количество входящих заявок." },
+    { code: "05", title: "Сервисные компании", desc: "Привлекают клиентов на ремонт и продажу запасных частей." },
+    { code: "06", title: "Поставщики комплектующих", desc: "Развивают продажи по техническим запросам, артикулам и моделям техники." },
+  ];
+  return (
+    <Section id="Сегменты" tag="Для кого" title="Продукт разработан для компаний рынка сельхоззапчастей">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 ring-1 ring-white/5">
+        {items.map((it, i) => (
+          <Reveal key={it.code} delay={(i % 3) * 80}>
+            <div className="bg-navy p-6 md:p-8 h-full group hover:bg-surface transition-all duration-300 relative">
+              <div className="flex items-baseline justify-between mb-6">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-white/30">{it.code}</span>
+                <div className="h-px flex-1 ml-4 bg-white/5 group-hover:bg-orange/40 transition-colors" />
+              </div>
+              <h3 className="text-sm md:text-base font-bold uppercase tracking-tight mb-3">{it.title}</h3>
+              <p className="text-sm text-offwhite/70 leading-relaxed">{it.desc}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ============ Problem / Losing demand ============ */
+function LosingDemand() {
+  return (
+    <Section id="Проблема" tag="Почему это происходит" title="Большинство производителей и поставщиков сельхоззапчастей продолжают терять поисковый спрос">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <Reveal className="lg:col-span-6">
+          <div className="bg-surface ring-1 ring-white/10 p-8 h-full">
+            <p className="text-base md:text-lg text-offwhite/75 leading-relaxed">
+              Компании инвестируют в рекламу, участвуют в отраслевых выставках, развивают
+              дилерскую сеть и расширяют ассортимент. Но при этом тысячи потенциальных
+              покупателей ежедневно не находят их в поиске.
+            </p>
+            <p className="mt-5 text-base md:text-lg text-offwhite/75 leading-relaxed">
+              Основная причина — каталог не работает как инструмент привлечения клиентов.
+              Он не охватывает весь поисковый спрос, плохо индексируется и не помогает
+              быстро найти нужную деталь.
+            </p>
+            <ul className="mt-8 space-y-3">
+              {["Рост стоимости рекламы", "Потеря органического спроса", "Недополученные заказы"].map((t) => (
+                <li key={t} className="flex items-center gap-3 text-sm text-offwhite/80">
+                  <span className="w-2 h-2 bg-destructive rounded-full" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+        <Reveal className="lg:col-span-6" delay={120}>
+          <div className="bg-surface ring-1 ring-white/10 p-8 h-full">
+            <div className="flex items-center justify-between mb-6">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">Динамика рынка · 24 мес</span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-orange">LIVE</span>
+            </div>
+            <DivergenceChart />
+            <div className="mt-6 grid grid-cols-2 gap-4 text-xs">
+              <div className="flex items-center gap-2 text-offwhite/70">
+                <span className="w-3 h-0.5 bg-destructive" /> Рост рекламных расходов
+              </div>
+              <div className="flex items-center gap-2 text-offwhite/70">
+                <span className="w-3 h-0.5 bg-offwhite/40" /> Заявок из поиска
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+function DivergenceChart() {
+  const w = 100, h = 42;
+  const ads = [4, 6, 9, 12, 16, 20, 25, 30, 34, 37, 40, 42];
+  const leads = [16, 16, 15, 15, 14, 14, 14, 13, 13, 13, 12, 12];
+  const line = (arr: number[], max: number) =>
+    arr.map((v, i) => `${(i / (arr.length - 1)) * w},${h - (v / max) * (h - 2) - 1}`).join(" ");
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full h-40">
+      {[0.25, 0.5, 0.75].map((f) => (
+        <line key={f} x1={0} x2={w} y1={h * f} y2={h * f} stroke="rgba(255,255,255,0.05)" strokeWidth={0.3} />
+      ))}
+      <polyline fill="none" stroke="rgba(245,247,250,0.5)" strokeWidth="0.8" points={line(leads, 42)} strokeLinecap="round" />
+      <polyline fill="none" stroke="#EF4444" strokeWidth="1.1" points={line(ads, 42)} strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/* ============ Recognize yourself ============ */
+function Recognize() {
+  const items = [
+    "Каталог содержит тысячи товаров, но заявки приходят только на небольшую их часть",
+    "Покупатели ищут детали по артикулу или модели техники, но не могут быстро найти нужную позицию",
+    "Большая часть новых клиентов приходит через дилеров, а не через сайт",
+    "Каталог постоянно расширяется, но органический трафик практически не растёт",
+    "Самописная CMS или устаревшая платформа усложняют развитие сайта",
+    "Компания инвестирует в рекламу, но поисковый спрос используется лишь частично",
+  ];
+  return (
+    <Section id="Узнали" tag="Узнали себя?" title="Если вы узнали хотя бы 2–3 пункта — потенциал роста уже есть">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+          {items.map((t, i) => (
+            <Reveal key={t} delay={(i % 2) * 80}>
+              <div className="bg-surface ring-1 ring-white/10 p-6 h-full flex gap-4">
+                <span className="w-3 h-3 mt-1 bg-destructive rounded-full shrink-0 shadow-[0_0_12px_rgba(239,68,68,0.6)]" />
+                <div>
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-destructive mb-2">Симптом · {String(i + 1).padStart(2, "0")}</div>
+                  <p className="text-sm text-offwhite/85 leading-relaxed">{t}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="lg:col-span-4" delay={120}>
+          <div className="bg-surface ring-1 ring-orange/30 p-8 h-full flex flex-col justify-between">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-4">// Инсайт</div>
+            <p className="text-base md:text-lg text-offwhite/85 leading-relaxed">
+              Большинство производителей сталкиваются одновременно с несколькими из этих
+              проблем. Именно поэтому потенциал роста часто находится не в рекламе, а в
+              правильной организации каталога и работе с поисковым спросом.
+            </p>
+            <div className="mt-8 text-[10px] font-mono uppercase tracking-widest text-offwhite/40">
+              6 из 6 · универсальная картина ниши
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+/* ============ Why it happens ============ */
+function WhyItHappens() {
+  const catalog = ["Каталог", "Категория", "Подкатегория", "Товар"];
+  const client = ["Поломка техники", "Артикул / OEM", "Поиск", "Нужная деталь", "Заказ"];
+  return (
+    <Section id="Почему" tag="Почему так происходит" title="Клиенты ищут не каталог. Они ищут конкретную деталь, которую нужно найти за несколько секунд">
+      <Reveal>
+        <div className="max-w-4xl">
+          <p className="text-base md:text-lg text-offwhite/75 leading-relaxed">
+            Когда выходит из строя техника, решение принимается быстро. Покупатель не изучает
+            десятки страниц сайта. Он знает: артикул, модель техники, производителя, название узла.
+          </p>
+          <p className="mt-4 text-base md:text-lg text-offwhite/75 leading-relaxed">
+            Если сайт не помогает быстро найти нужную деталь, пользователь уходит к конкуренту.
+            Проблема большинства сайтов заключается не в отсутствии товаров, а в том, что каталог
+            не соответствует тому, как люди ищут запчасти в поисковых системах.
+          </p>
+        </div>
+      </Reveal>
+
+      <div className="mt-14 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 items-stretch">
+        <Reveal>
+          <div className="bg-surface ring-1 ring-white/10 p-8 h-full">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-6">Как устроен обычный каталог</div>
+            <div className="space-y-3">
+              {catalog.map((t, i) => (
+                <div key={t}>
+                  <div className="bg-navy ring-1 ring-white/10 px-4 py-3 text-sm">{t}</div>
+                  {i < catalog.length - 1 && <div className="text-center text-offwhite/30 my-1">↓</div>}
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 text-xs text-offwhite/50 italic">Пользователь вынужден искать самостоятельно.</div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={120} className="hidden md:flex items-center">
+          <div className="bg-orange/10 ring-1 ring-orange/40 px-4 py-6 text-orange text-[10px] font-mono uppercase tracking-widest text-center rotate-90 md:rotate-0 w-max">
+            Каталог ≠ Поисковое<br />поведение клиента
+          </div>
+        </Reveal>
+
+        <Reveal delay={200}>
+          <div className="bg-surface ring-1 ring-orange/30 p-8 h-full">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-6">Как ищет клиент</div>
+            <div className="space-y-3">
+              {client.map((t, i) => (
+                <div key={t}>
+                  <div className="bg-navy ring-1 ring-orange/30 px-4 py-3 text-sm">{t}</div>
+                  {i < client.length - 1 && <div className="text-center text-orange/60 my-1">↓</div>}
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 text-xs text-offwhite/50 italic">Пользователь хочет попасть сразу на нужную страницу.</div>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+/* ============ How we solve ============ */
+function HowWeSolve() {
+  const nodes = [
+    { t: "Анализ отрасли и бизнеса", d: "Изучаем ассортимент, структуру каталога, конкурентов и поисковый спрос." },
+    { t: "Проектирование структуры", d: "Формируем архитектуру каталога, соответствующую тому, как клиенты ищут детали." },
+    { t: "Развитие товарных страниц", d: "Создаём условия, чтобы каждая категория и карточка товара могли привлекать органический трафик." },
+    { t: "Масштабирование поискового спроса", d: "Охватываем запросы по брендам, моделям техники, артикулам и типам деталей." },
+    { t: "Рост количества заказов", d: "Измеряем результат не позициями сайта, а количеством обращений и заказов." },
+  ];
+  return (
+    <Section id="Решение" tag="Как мы решаем задачу" title="Мы превращаем каталог запасных частей в систему получения заказов">
+      <Reveal>
+        <p className="max-w-4xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+          Мы начинаем не с продвижения сайта. Мы начинаем с анализа того, как устроен ваш каталог,
+          какие запросы используют покупатели и где компания теряет потенциальных клиентов.
+          После этого строим систему, которая масштабируется вместе с ассортиментом и помогает
+          получать больше целевых обращений.
+        </p>
+      </Reveal>
+      <div className="relative bg-surface ring-1 ring-white/10 p-6 md:p-10 rounded-sm">
+        <div className="relative grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div className="hidden md:block absolute left-[8%] right-[8%] top-9 h-px bg-gradient-to-r from-orange/10 via-orange to-orange/10" />
+          {nodes.map((n, i) => (
+            <Reveal key={n.t} delay={i * 100}>
+              <div className="relative">
+                <div className="w-10 h-10 grid place-items-center bg-navy ring-1 ring-orange text-orange text-xs font-mono relative z-10 mb-4">
+                  {String(i + 1).padStart(2, "0")}
+                </div>
+                <div className="text-sm font-bold uppercase tracking-tight mb-2">{n.t}</div>
+                <div className="text-sm text-offwhite/75 leading-relaxed">{n.d}</div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+      <Reveal delay={200}>
+        <p className="mt-8 max-w-3xl text-base md:text-lg font-bold text-orange leading-snug">
+          Мы строим систему, которая развивается вместе с вашим каталогом и становится
+          долгосрочным источником новых заказов.
+        </p>
+      </Reveal>
+    </Section>
+  );
+}
+
+/* ============ Pre-project forecast ============ */
+function PreProjectForecast() {
+  const cards = [
+    { t: "Потенциал поискового спроса", d: "Определяем, какой объём целевых запросов ещё не охвачен вашим сайтом." },
+    { t: "Потенциал роста заказов", d: "Оцениваем, как увеличение поискового охвата может повлиять на количество обращений." },
+    { t: "Приоритетные направления развития", d: "Показываем категории, бренды, модели техники и группы товаров, которые способны дать наибольший прирост." },
+    { t: "План работ и KPI", d: "Формируем дорожную карту проекта с понятными этапами и измеримыми показателями." },
+  ];
+  return (
+    <Section id="Прогноз" tag="Перед началом проекта" title="Перед стартом проекта мы рассчитываем потенциал роста именно для вашей компании">
+      <Reveal>
+        <p className="max-w-4xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+          Каждый проект начинается с анализа текущей ситуации. Мы изучаем структуру каталога,
+          поисковый спрос, конкурентов и текущее состояние сайта, чтобы определить реальные
+          точки роста. До начала работ вы получаете предварительный прогноз развития проекта
+          и понимаете, за счёт каких изменений можно увеличить количество заказов из поиска.
+        </p>
+      </Reveal>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+          {cards.map((c, i) => (
+            <Reveal key={c.t} delay={i * 80}>
+              <div className="bg-surface ring-1 ring-white/10 p-8 h-full hover:ring-orange/40 transition-colors">
+                <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-3">
+                  {String(i + 1).padStart(2, "0")}
+                </div>
+                <h3 className="text-base md:text-lg font-bold uppercase tracking-tight mb-3">{c.t}</h3>
+                <p className="text-sm text-offwhite/70 leading-relaxed">{c.d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="lg:col-span-4" delay={120}>
+          <div className="bg-surface ring-1 ring-white/10 p-8 h-full flex flex-col">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-4">Аналитическая панель</div>
+            <MiniForecast />
+            <div className="mt-6 space-y-3 text-sm">
+              <div className="flex justify-between border-b border-white/5 pb-2">
+                <span className="text-offwhite/50">KPI проекта</span>
+                <span className="text-orange font-mono">×25 к заказам</span>
+              </div>
+              <div className="flex justify-between border-b border-white/5 pb-2">
+                <span className="text-offwhite/50">Точек роста</span>
+                <span className="font-mono">27</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-offwhite/50">Статус анализа</span>
+                <span className="text-orange font-mono">готов</span>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+function MiniForecast() {
+  const w = 100, h = 40;
+  const data = [5, 7, 10, 14, 19, 25, 32, 39, 45, 50, 54, 57];
+  const max = Math.max(...data);
+  const points = data.map((v, i) => `${(i / (data.length - 1)) * w},${h - (v / max) * (h - 4) - 2}`).join(" ");
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full h-24">
+      <defs>
+        <linearGradient id="mfg" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stopColor="#FF6B1A" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#FF6B1A" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <polygon fill="url(#mfg)" points={`0,${h} ${points} ${w},${h}`} />
+      <polyline fill="none" stroke="#FF6B1A" strokeWidth="0.8" points={points} />
+    </svg>
+  );
+}
+
+/* ============ Calculator ============ */
+type CompanyType = "manufacturer" | "supplier" | "dealer" | "shop" | "service";
+type CatalogSize = "s" | "m" | "l" | "xl";
+
+const REGIONS = [
+  "Москва и Московская область",
+  "Санкт-Петербург и Ленинградская область",
+  "Юг России (Ростов / Краснодар / Ставрополь)",
+  "Поволжье (Казань / Самара / Волгоград)",
+  "Урал (Екатеринбург / Челябинск / Уфа)",
+  "Сибирь (Новосибирск / Омск / Красноярск)",
+  "Черноземье (Воронеж / Липецк / Белгород)",
+  "Вся Россия",
+];
+
+const COMPANY_TYPES: { value: CompanyType; label: string; multiplier: number }[] = [
+  { value: "manufacturer", label: "Производитель", multiplier: 1.4 },
+  { value: "supplier", label: "Поставщик", multiplier: 1.2 },
+  { value: "dealer", label: "Дилер", multiplier: 1.15 },
+  { value: "shop", label: "Интернет-магазин", multiplier: 1.35 },
+  { value: "service", label: "Сервисная компания", multiplier: 1.0 },
+];
+
+const CATALOG_SIZES: { value: CatalogSize; label: string; demand: number; skus: number }[] = [
+  { value: "s", label: "До 1 000 товаров", demand: 3500, skus: 800 },
+  { value: "m", label: "1 000 – 10 000", demand: 12000, skus: 6000 },
+  { value: "l", label: "10 000 – 50 000", demand: 34000, skus: 28000 },
+  { value: "xl", label: "Более 50 000", demand: 78000, skus: 65000 },
+];
+
+function Calculator() {
+  const [region, setRegion] = useState(REGIONS[0]);
+  const [company, setCompany] = useState<CompanyType>("manufacturer");
+  const [catalog, setCatalog] = useState<CatalogSize>("l");
+  const [hasArticleSearch, setHasArticleSearch] = useState(true);
+  const [currentTraffic, setCurrentTraffic] = useState(1200);
+  const [calculated, setCalculated] = useState(false);
+
+  const result = useMemo(() => {
+    const cs = CATALOG_SIZES.find((x) => x.value === catalog)!;
+    const ct = COMPANY_TYPES.find((x) => x.value === company)!;
+    const base = cs.demand * ct.multiplier;
+    const searchBoost = hasArticleSearch ? 1.15 : 0.85;
+    const demand = Math.round(base * searchBoost);
+    const notCovered = Math.round(cs.skus * (hasArticleSearch ? 0.35 : 0.6));
+    const potentialTraffic = Math.round(demand * 0.28);
+    const additionalTraffic = Math.max(0, potentialTraffic - currentTraffic);
+    const forecastLeads = Math.round(potentialTraffic * 0.018);
+    return { demand, notCovered, potentialTraffic, additionalTraffic, forecastLeads };
+  }, [company, catalog, hasArticleSearch, currentTraffic]);
+
+  const forecast = useMemo(() => {
+    const target = calculated ? result.potentialTraffic : 0;
+    return Array.from({ length: 12 }, (_, i) => {
+      const p = i / 11;
+      const eased = 1 - Math.pow(1 - p, 2.2);
+      return Math.round(currentTraffic + (target - currentTraffic) * eased);
+    });
+  }, [result.potentialTraffic, currentTraffic, calculated]);
+
+  return (
+    <Section id="Калькулятор" tag="Калькулятор потенциала" title="Рассчитайте потенциал роста для вашей компании">
+      <Reveal>
+        <p className="max-w-3xl text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
+          Ответьте на несколько вопросов, и мы подготовим предварительную оценку потенциала
+          вашего проекта. Расчёт поможет понять, какие возможности для роста уже существуют
+          и на что стоит обратить внимание в первую очередь.
+        </p>
+      </Reveal>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <Reveal className="lg:col-span-4">
+          <div className="bg-surface ring-1 ring-white/10 p-8 space-y-6 h-full">
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Регион продвижения</label>
+              <select value={region} onChange={(e) => setRegion(e.target.value)} className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
+                {REGIONS.map((r) => (<option key={r} value={r}>{r}</option>))}
+              </select>
+            </div>
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Тип компании</label>
+              <select value={company} onChange={(e) => setCompany(e.target.value as CompanyType)} className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
+                {COMPANY_TYPES.map((c) => (<option key={c.value} value={c.value}>{c.label}</option>))}
+              </select>
+            </div>
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Размер каталога</label>
+              <select value={catalog} onChange={(e) => setCatalog(e.target.value as CatalogSize)} className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
+                {CATALOG_SIZES.map((c) => (<option key={c.value} value={c.value}>{c.label}</option>))}
+              </select>
+            </div>
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Поиск по артикулу</label>
+              <div className="flex gap-2">
+                {[{ v: true, l: "Да" }, { v: false, l: "Нет" }].map((o) => (
+                  <button key={o.l} type="button" onClick={() => setHasArticleSearch(o.v)}
+                    className={`flex-1 py-3 text-sm ring-1 transition-all ${hasArticleSearch === o.v ? "bg-orange text-navy ring-orange" : "bg-navy ring-white/10 text-offwhite/70 hover:ring-orange/40"}`}>
+                    {o.l}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Текущий органический трафик, визитов / мес</label>
+              <div className="flex items-center gap-4 mb-3">
+                <input type="range" min={0} max={20000} step={100} value={currentTraffic} onChange={(e) => setCurrentTraffic(Number(e.target.value))} className="w-full accent-orange" />
+                <span className="text-sm font-mono tabular-nums text-offwhite min-w-[5rem] text-right">{currentTraffic.toLocaleString("ru-RU")}</span>
+              </div>
+              <div className="flex justify-between text-[10px] font-mono text-offwhite/30">
+                <span>0</span><span>10 000</span><span>20 000</span>
+              </div>
+            </div>
+            <button type="button" onClick={() => setCalculated(true)} className="w-full bg-orange text-navy font-medium tracking-tight py-4 px-6 hover:bg-orange/90 transition-colors">
+              Получить предварительный расчёт
+            </button>
+            <div className="pt-6 border-t border-white/10 text-[10px] font-mono uppercase tracking-widest text-orange">
+              → Модель на реальных отраслевых проектах
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="lg:col-span-8 space-y-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
+            <CalcResult label="Потенциал поискового спроса" value={result.demand} note="целевых запросов / мес" placeholder={!calculated} />
+            <CalcResult label="Потенциал развития каталога" value={result.notCovered} note="товарных запросов не охвачено" placeholder={!calculated} />
+            <CalcResult label="Потенциальный трафик" value={result.potentialTraffic} note="целевых визитов / мес" placeholder={!calculated} />
+            <CalcResult label="Дополнительный трафик" value={result.additionalTraffic} note="сверх текущего / мес" placeholder={!calculated} />
+            <CalcResult label="Прогноз заявок" value={result.forecastLeads} note="обращений / мес на плато" placeholder={!calculated} />
+            <CalcResult label="Приоритетное направление" valueDisplay="Каталог × Артикулы" note="точка входа для роста" accent placeholder={!calculated} />
+          </div>
+          <div className="bg-surface ring-1 ring-white/10 p-6">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">Прогноз трафика · 12 месяцев</span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-orange">SEO plateau</span>
+            </div>
+            <ForecastChart data={forecast} />
+          </div>
+          {!calculated && (
+            <div className="bg-surface ring-1 ring-white/10 p-6 text-sm text-offwhite/60">
+              Заполните поля слева и нажмите «Получить предварительный расчёт» — покажем оценку потенциала вашего каталога.
+            </div>
+          )}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+function CalcResult({ label, value, valueDisplay, note, accent, placeholder }: { label: string; value?: number; valueDisplay?: string; note: string; accent?: boolean; placeholder?: boolean }) {
+  const animated = useCountUp(value ?? 0, { duration: 900 });
+  const rendered = placeholder ? "—" : valueDisplay ?? Math.round(animated).toLocaleString("ru-RU");
+  return (
+    <div className={`bg-navy p-6 relative overflow-hidden ${accent ? "ring-1 ring-orange/40" : ""}`}>
+      {accent && <div className="absolute top-0 left-0 right-0 h-0.5 bg-orange" />}
+      <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-4">{label}</div>
+      <div className={`text-2xl md:text-3xl font-medium tracking-tighter tabular-nums ${accent ? "text-orange" : "text-offwhite"}`}>{rendered}</div>
+      <div className="text-[10px] uppercase tracking-widest text-offwhite/40 mt-3">{note}</div>
+    </div>
+  );
+}
+
+function ForecastChart({ data }: { data: number[] }) {
+  const max = Math.max(...data, 1);
+  const w = 100, h = 40;
+  const points = data.map((v, i) => `${(i / (data.length - 1)) * w},${h - (v / max) * (h - 4) - 2}`).join(" ");
+  return (
+    <div className="relative h-40">
+      <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full h-full">
+        <defs>
+          <linearGradient id="fcAgro" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#FF6B1A" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#FF6B1A" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <polygon fill="url(#fcAgro)" points={`0,${h} ${points} ${w},${h}`} />
+        <polyline fill="none" stroke="#FF6B1A" strokeWidth="0.8" points={points} strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <div className="absolute inset-x-0 bottom-0 flex justify-between text-[9px] font-mono text-offwhite/30">
+        {data.map((_, i) => (<span key={i}>M{i + 1}</span>))}
+      </div>
+    </div>
+  );
+}
+
+/* ============ Work stages ============ */
+function WorkStages() {
+  const stages = [
+    { t: "Экспертная диагностика", d: "Изучаем бизнес, ассортимент, структуру каталога и поисковый спрос." },
+    { t: "Стратегия развития", d: "Определяем точки роста, формируем дорожную карту проекта и расставляем приоритеты." },
+    { t: "Развитие структуры каталога", d: "Проектируем страницы категорий, брендов, моделей техники и товарных групп в соответствии с поисковым спросом." },
+    { t: "Развитие контента", d: "Улучшаем карточки товаров, категории и информационные разделы, чтобы они помогали пользователям находить нужные решения." },
+    { t: "Рост поисковой видимости", d: "Расширяем охват по запросам, связанным с брендами, моделями техники, артикулами и типами деталей." },
+    { t: "Рост количества заказов", d: "Оцениваем результат по количеству обращений, заявок и заказов, а не только по позициям сайта." },
+  ];
+  return (
+    <Section id="Этапы" tag="Из чего состоит работа" title="Пошаговая работа над ростом количества заказов">
+      <Reveal>
+        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+          Мы не начинаем с продвижения отдельных страниц. Мы последовательно выстраиваем систему,
+          которая позволяет каталогу привлекать больше целевых клиентов и масштабироваться вместе
+          с развитием бизнеса.
+        </p>
+      </Reveal>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {stages.map((s, i) => (
+          <Reveal key={s.t} delay={i * 80}>
+            <div className="bg-surface ring-1 ring-white/10 p-8 h-full hover:ring-orange/40 transition-colors relative">
+              <div className="absolute -top-3 left-6 bg-navy px-3 py-1 ring-1 ring-orange text-orange text-[10px] font-mono">
+                ЭТАП {String(i + 1).padStart(2, "0")}
+              </div>
+              <h3 className="text-base md:text-lg font-bold uppercase tracking-tight mb-3 mt-3">{s.t}</h3>
+              <p className="text-sm text-offwhite/70 leading-relaxed">{s.d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal delay={200}>
+        <p className="mt-10 max-w-3xl text-sm md:text-base text-orange leading-relaxed">
+          Каждый следующий этап усиливает предыдущий и постепенно превращает сайт в стабильный
+          канал привлечения новых заказов.
+        </p>
+      </Reveal>
+    </Section>
+  );
+}
+
+/* ============ Benefits ============ */
+function Benefits() {
+  const cards = [
+    { t: "Рост количества заказов", d: "Сайт начинает привлекать больше целевых обращений по товарным запросам, брендам, моделям техники и артикулам." },
+    { t: "Масштабируемый каталог", d: "Каждая новая категория, бренд или товар становится дополнительной точкой входа для потенциальных клиентов." },
+    { t: "Снижение зависимости от рекламы", d: "Органический поиск становится стабильным источником заказов без постоянного увеличения рекламного бюджета." },
+    { t: "Рост доверия", d: "Профессионально организованный каталог помогает быстрее находить нужные детали и повышает доверие покупателей." },
+    { t: "Долгосрочный результат", d: "После создания правильной структуры каталог продолжает работать и приносить заявки даже при расширении ассортимента." },
+    { t: "Основа для дальнейшего роста", d: "Каталог становится фундаментом для развития других каналов: контекстной рекламы, маркетплейсов, дилерских программ и контент-маркетинга." },
+  ];
+  return (
+    <Section id="Результат" tag="Что получит бизнес" title="Вы получаете не SEO, а работающий канал привлечения заказов">
+      <Reveal>
+        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+          Мы помогаем превратить сайт и каталог запасных частей в цифровую систему продаж,
+          которая развивается вместе с вашим ассортиментом и регулярно привлекает новых клиентов
+          из поиска.
+        </p>
+      </Reveal>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {cards.map((c, i) => (
+          <Reveal key={c.t} delay={i * 80}>
+            <div className="bg-surface ring-1 ring-white/10 p-8 h-full hover:ring-orange/40 hover:-translate-y-1 transition-all group">
+              <div className="w-10 h-10 grid place-items-center bg-orange/10 ring-1 ring-orange/30 text-orange text-xs font-mono mb-6 group-hover:bg-orange group-hover:text-navy transition-colors">
+                {String(i + 1).padStart(2, "0")}
+              </div>
+              <h3 className="text-base md:text-lg font-bold uppercase tracking-tight mb-3">{c.t}</h3>
+              <p className="text-sm text-offwhite/70 leading-relaxed">{c.d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ============ Cases ============ */
+function Cases() {
+  const cases = [
+    {
+      name: "Компания «Полевой»",
+      tag: "Производство запчастей",
+      before: [
+        "Ограниченная видимость сайта в поиске",
+        "Большой каталог не использовал весь потенциал спроса",
+        "Самописная CMS усложняла развитие проекта",
+      ],
+      did: [
+        "Перестроили структуру каталога",
+        "Расширили охват товарных запросов",
+        "Улучшили архитектуру сайта",
+        "Выполнили технические доработки",
+        "Развили поиск по каталогу",
+        "Подготовили сайт к масштабированию",
+      ],
+      changed: "Каталог начал системно привлекать органический трафик по тысячам товарных запросов и стал полноценным каналом привлечения новых клиентов.",
+      metrics: [
+        { v: "×18,7", l: "Рост органического трафика" },
+        { v: "×25", l: "Рост заказов" },
+        { v: "×10", l: "Запросов в ТОП-10" },
+      ],
+      nda: false,
+    },
+    { name: "NDA · Отраслевой проект", tag: "Дилер запчастей", nda: true },
+    { name: "NDA · Отраслевой проект", tag: "Интернет-магазин", nda: true },
+  ];
+  return (
+    <Section id="Кейсы" tag="Кейсы" title="Этот подход уже работает">
+      <Reveal>
+        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+          Мы не строим гипотезы на основе теории. Мы уже реализовали проекты для компаний
+          с большими каталогами и сложной структурой данных.
+        </p>
+      </Reveal>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {cases.map((c, i) => (
+          <Reveal key={i} delay={i * 120}>
+            <div className="bg-surface ring-1 ring-white/10 p-8 flex flex-col h-full min-h-[420px] hover:ring-orange/40 transition-all">
+              <div className="inline-block self-start px-2 py-1 bg-orange/10 text-orange text-[10px] font-mono uppercase tracking-widest mb-6">{c.tag}</div>
+              <h3 className="text-xl md:text-2xl font-bold uppercase tracking-tighter mb-6">{c.name}</h3>
+              {c.nda ? (
+                <div className="flex-1 flex flex-col justify-center items-center text-center py-10">
+                  <div className="w-16 h-16 grid place-items-center ring-1 ring-orange/40 text-orange text-xs font-mono mb-6">NDA</div>
+                  <p className="text-sm text-offwhite/60">Место под будущий отраслевой кейс.</p>
+                  <p className="text-xs text-offwhite/40 mt-3">Структура карточки сохраняется.</p>
+                </div>
+              ) : (
+                <>
+                  <div className="space-y-4 border-t border-white/10 pt-6">
+                    <div>
+                      <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-2">Было</div>
+                      <ul className="space-y-1">
+                        {c.before!.map((b) => (
+                          <li key={b} className="text-xs text-offwhite/70 flex gap-2"><span className="text-destructive">–</span><span>{b}</span></li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-2">Что сделали</div>
+                      <ul className="space-y-1">
+                        {c.did!.map((d) => (
+                          <li key={d} className="text-xs text-offwhite/70 flex gap-2"><span className="text-orange">→</span><span>{d}</span></li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-2">Что изменилось</div>
+                      <p className="text-xs text-offwhite/80 leading-relaxed">{c.changed}</p>
+                    </div>
+                  </div>
+                  <div className="mt-6 pt-6 border-t border-orange/20 grid grid-cols-3 gap-3">
+                    {c.metrics!.map((m) => (
+                      <div key={m.l}>
+                        <div className="text-2xl md:text-3xl font-medium text-orange tracking-tighter tabular-nums">{m.v}</div>
+                        <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mt-1 leading-tight">{m.l}</div>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ============ Why Reactivno ============ */
+function WhyReactivno() {
+  const rows = [
+    ["Продвигает сайт", "Развивает цифровую систему продаж"],
+    ["Работает с отдельными страницами", "Проектирует структуру всего каталога"],
+    ["Оценивает позиции", "Оценивает количество заказов и потенциал роста"],
+    ["Выполняет стандартный аудит", "Анализирует бизнес, ассортимент и поисковый спрос"],
+    ["Реагирует на текущие задачи", "Формирует стратегию развития каталога на годы вперёд"],
+  ];
+  return (
+    <Section id="ПочемуМы" tag="Почему выбирают Re:активно" title="Почему производители и поставщики сельхоззапчастей выбирают Re:активно">
+      <Reveal>
+        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+          Большинство агентств начинают работу с подбора ключевых слов и технических рекомендаций.
+          Мы начинаем с понимания того, как устроен ваш бизнес, как развивается каталог и каким
+          образом клиенты ищут запасные части.
+        </p>
+      </Reveal>
+      <div className="ring-1 ring-white/10 overflow-hidden">
+        <div className="grid grid-cols-2 bg-navy-deep/60">
+          <div className="p-5 md:p-6 text-[10px] md:text-xs font-mono uppercase tracking-widest text-offwhite/40 border-r border-white/10">
+            Обычное SEO-агентство
+          </div>
+          <div className="p-5 md:p-6 text-[10px] md:text-xs font-mono uppercase tracking-widest text-orange bg-orange/5">
+            Re:активно
+          </div>
+        </div>
+        {rows.map(([a, b], i) => (
+          <Reveal key={i} delay={i * 60}>
+            <div className="grid grid-cols-2 border-t border-white/5">
+              <div className="p-5 md:p-6 text-sm text-offwhite/60 border-r border-white/10">{a}</div>
+              <div className="p-5 md:p-6 text-sm text-offwhite/95 bg-orange/5 font-medium">{b}</div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal delay={200}>
+        <blockquote className="mt-10 bg-surface ring-1 ring-orange/30 p-8 md:p-10 max-w-4xl">
+          <p className="text-lg md:text-2xl font-bold uppercase tracking-tight leading-snug text-balance">
+            «Мы не начинаем работу с обещаний. Мы начинаем её с понимания вашего бизнеса
+            и расчёта потенциала роста.»
+          </p>
+        </blockquote>
+      </Reveal>
+    </Section>
+  );
+}
+
+/* ============ Team ============ */
+function Team() {
+  const flow = [
+    { t: "Стратегия", d: "Определяем цели проекта и вектор развития каталога.", photo: anastasiyaPhoto.url, name: "Анастасия" },
+    { t: "Проектный менеджер", d: "Координирует команду и следит за сроками и приоритетами.", photo: elenaPhoto.url, name: "Елена-Лилиана" },
+    { t: "Разработка", d: "Обеспечивает техническую устойчивость и готовность каталога к масштабированию.", photo: yaroslavPhoto.url, name: "Ярослав" },
+    { t: "Работа с каталогом", d: "Проектирует структуру каталога под поисковое поведение клиентов.", photo: antonPhoto.url, name: "Антон" },
+    { t: "Контент", d: "Развивает карточки товаров и информационные разделы под спрос.", photo: natalyaPhoto.url, name: "Наталья" },
+    { t: "Аналитика", d: "Оценивает результат по количеству обращений, заявок и заказов.", photo: anastasiyaPhoto.url, name: "Команда аналитики" },
+  ];
+  return (
+    <Section id="Команда" tag="Команда" title="Над вашим проектом работает единая команда">
+      <Reveal>
+        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+          Рост количества заказов невозможен усилиями одного специалиста. Поэтому каждый проект
+          сопровождает команда экспертов, объединённых общей стратегией развития.
+        </p>
+      </Reveal>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {flow.map((m, i) => (
+          <Reveal key={i} delay={i * 80}>
+            <article className="group bg-surface ring-1 ring-white/10 rounded-2xl overflow-hidden hover:ring-orange/40 transition-colors h-full flex flex-col">
+              <div className="relative aspect-[16/10] overflow-hidden bg-navy-deep">
+                <img src={m.photo} alt={m.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
+                <div className="absolute top-3 left-3 bg-orange text-navy text-[10px] font-mono uppercase tracking-widest px-2 py-1">
+                  {String(i + 1).padStart(2, "0")}
+                </div>
+              </div>
+              <div className="p-6 flex flex-col gap-2 flex-1">
+                <div className="text-[11px] font-mono uppercase tracking-widest text-orange">{m.t}</div>
+                <h4 className="text-lg font-bold tracking-tight">{m.name}</h4>
+                <p className="text-sm text-offwhite/60 leading-relaxed mt-1">{m.d}</p>
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal delay={200}>
+        <p className="mt-8 text-center text-sm text-orange font-mono uppercase tracking-widest">
+          Стратегия → Менеджер → Разработка → Каталог → Контент → Аналитика → Рост заказов
+        </p>
+      </Reveal>
+    </Section>
+  );
+}
+
+/* ============ FAQ ============ */
+function FAQ() {
+  const items = [
+    { q: "Когда мы увидим первые результаты?", a: "Первые изменения обычно становятся заметны после реализации базовых технических и структурных улучшений. Однако основной эффект достигается постепенно, по мере расширения структуры каталога и роста поисковой видимости. Перед стартом проекта мы обсуждаем реалистичные ожидания и формируем дорожную карту развития." },
+    { q: "Можно ли работать с существующим сайтом?", a: "Да. Во многих проектах мы развиваем уже существующий сайт. Перед началом работ оцениваем его техническое состояние, структуру каталога и ограничения платформы. Если текущая система позволяет масштабироваться — развиваем её. Если нет — предлагаем варианты решения." },
+    { q: "Работаете ли вы с большими каталогами?", a: "Да. Мы специализируемся на проектах с тысячами и десятками тысяч товарных позиций. Учитываем особенности структуры каталога, фильтрации, индексации, поиска по артикулам и моделей техники." },
+    { q: "Если сайт работает на самописной CMS?", a: "Это не является препятствием. У нас есть опыт развития проектов на самописных системах управления. Перед началом работ определяем существующие ограничения и формируем план развития с учётом возможностей платформы." },
+    { q: "Какие показатели используются для оценки результата?", a: "Мы оцениваем проект комплексно. В зависимости от задач компании это могут быть: рост количества целевых запросов, увеличение поисковой видимости, рост органического трафика, увеличение количества обращений, рост заказов, развитие структуры каталога." },
+    { q: "Что потребуется от нашей компании?", a: "На старте проекта потребуется информация о продукции, ассортименте, особенностях бизнеса и доступы к необходимым системам. Основную аналитическую и проектную работу команда Re:активно берёт на себя." },
+  ];
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <Section id="FAQ" tag="Часто задаваемые вопросы" title="Частые вопросы">
+      <Reveal>
+        <div className="ring-1 ring-white/10">
+          {items.map((it, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={i} className="border-b border-white/5 last:border-b-0">
+                <button onClick={() => setOpen(isOpen ? null : i)} className="w-full flex items-center justify-between p-6 text-left hover:bg-surface transition-colors">
+                  <div className="flex items-center gap-6">
+                    <span className="text-[10px] font-mono text-orange tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-base font-bold uppercase tracking-tight">{it.q}</span>
+                  </div>
+                  <span className={`text-orange text-2xl leading-none transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
+                </button>
+                <div className="overflow-hidden transition-[grid-template-rows] duration-500 ease-out grid" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
+                  <div className="overflow-hidden">
+                    <div className="px-6 pb-6 pl-[74px] text-sm text-offwhite/70 leading-relaxed max-w-[76ch]">{it.a}</div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </Reveal>
+    </Section>
+  );
+}
+
+/* ============ Final CTA ============ */
+function FinalCTA() {
+  const perks = [
+    "изучим структуру вашего каталога",
+    "покажем, где теряется поисковый спрос",
+    "определим основные точки роста",
+    "оценим потенциал увеличения количества заказов",
+    "подготовим рекомендации по развитию проекта",
+  ];
+  return (
+    <section id="cta" className="px-6 py-24 bg-navy">
+      <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 p-8 md:p-16 relative overflow-hidden">
+        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-orange/10 blur-3xl pointer-events-none" />
+        <div className="relative grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+          <Reveal>
+            <div className="flex items-center gap-2 mb-6">
+              <span className="size-2 bg-orange animate-pulse" />
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-orange">Экспертный разбор · без обязательств</span>
+            </div>
+            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-[0.95] text-balance">
+              Узнайте, какой потенциал роста есть у вашей <span className="text-orange">компании</span>
+            </h2>
+            <p className="text-sm text-offwhite/60 mt-6 max-w-[52ch]">
+              На экспертном разборе мы разберём ваш каталог и покажем, где теряется поисковый спрос.
+              После встречи вы получите понятное представление о текущей ситуации и возможностях
+              развития без каких-либо обязательств.
+            </p>
+            <div className="mt-8">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-4">На экспертном разборе мы</div>
+              <ul className="space-y-3">
+                {perks.map((p) => (
+                  <li key={p} className="flex items-center gap-3 text-sm text-offwhite/85">
+                    <span className="w-5 h-5 grid place-items-center bg-orange/15 ring-1 ring-orange/40 text-orange text-xs">✓</span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+          <Reveal delay={150}>
+            <Bitrix24InlineForm />
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============ Breadcrumbs ============ */
+function Breadcrumbs() {
+  const navigate = useNavigate();
+  return (
+    <div className="pt-[64px] md:pt-[72px] bg-navy border-b border-white/5">
+      <div className="max-w-[1600px] mx-auto px-4 md:px-6 py-3 md:py-4 flex flex-wrap items-center gap-3 md:gap-5">
+        <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
+          <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
+          <span className="text-offwhite/30">/</span>
+          <Link to="/seo" className="hover:text-orange transition-colors">SEO</Link>
+          <span className="text-offwhite/30">/</span>
+          <span className="text-offwhite/80">SEO для производителей сельхозтехники и запчастей</span>
+        </nav>
+        <button type="button" onClick={() => navigate(-1)} className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border-l border-white/10 pl-3 md:pl-4">
+          <span aria-hidden>←</span> Назад
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ============ Page ============ */
+export default function SeoAgroMachineryPage() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const prevTitle = document.title;
+    document.title = "SEO для производителей сельхозтехники и запчастей | Re:активно";
+    const meta = document.querySelector('meta[name="description"]');
+    const prevDesc = meta?.getAttribute("content") ?? null;
+    if (meta) {
+      meta.setAttribute(
+        "content",
+        "Прогнозируемый канал заказов для производителей и поставщиков сельхоззапчастей: структура каталога, поисковый спрос, KPI и дорожная карта роста.",
+      );
+    }
+    return () => {
+      document.title = prevTitle;
+      if (meta && prevDesc !== null) meta.setAttribute("content", prevDesc);
+    };
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-navy text-offwhite overflow-x-hidden">
+      <SiteHeader variant="subpage" />
+      <Breadcrumbs />
+      <Hero />
+      <ForWhom />
+      <LosingDemand />
+      <Recognize />
+      <WhyItHappens />
+      <HowWeSolve />
+      <PreProjectForecast />
+      <Calculator />
+      <WorkStages />
+      <Benefits />
+      <Cases />
+      <WhyReactivno />
+      <Team />
+      <FAQ />
+      <FinalCTA />
       <SiteFooter />
     </div>
   );
