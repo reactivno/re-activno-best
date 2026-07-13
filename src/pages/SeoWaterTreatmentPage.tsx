@@ -68,8 +68,7 @@ function Hero() {
           <div className="lg:col-span-7">
             <Reveal delay={80}>
               <h1 className="text-[2rem] sm:text-[2.25rem] md:text-5xl lg:text-6xl font-bold uppercase leading-[1.05] tracking-tight text-balance">
-                Прогнозируемый канал заявок для компаний по{" "}
-                <span className="text-orange">водоочистке</span>
+                Приводим клиентов на <span className="text-orange">водоочистку</span> – от поиска до заявки                
               </h1>
             </Reveal>
             <Reveal delay={180}>
@@ -1044,9 +1043,32 @@ export default function SeoWaterTreatmentPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const pageTitle = "SEO для водоочистки: привлечение клиентов на услуги водоочистки";
+    const pageDescr = "Хотите получать заявки на водоочистку от компаний и частников? Настроим SEO и приведём клиентов на ваш сайт. Кейсы и расчёт стоимости";
     const prevTitle = document.title;
-    document.title = "SEO для компаний по водоочистке | Re:активно";
-    return () => { document.title = prevTitle; };
+    const prevDescr = document.querySelector('meta[name="description"]').content;
+
+    const twitterTitleEl = document.querySelector('meta[name="twitter:title"]');
+    const ogTitleEl = document.querySelector('meta[property="og:title"]');
+    const descrEl = document.querySelector('meta[name="description"]');
+    const twitterDescrEl = document.querySelector('meta[name="twitter:description"]');
+    const ogDescrEl = document.querySelector('meta[property="og:description"]');
+    
+    document.title = pageTitle;
+    twitterTitleEl.content =pageTitle;
+    ogTitleEl.content = pageTitle;
+    descrEl.content = pageDescr;
+    twitterDescrEl.content = pageDescr;
+    ogDescrEl.content = pageDescr;
+
+    return () => { 
+      document.title = prevTitle;
+      twitterTitleEl.content = prevTitle;
+      ogTitleEl.content = prevTitle;
+      descrEl.content = prevDescr;
+      twitterDescrEl.content = prevDescr;
+      ogDescrEl.content = prevDescr;
+     };
   }, []);
 
   return (
