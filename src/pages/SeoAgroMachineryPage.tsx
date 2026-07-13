@@ -172,7 +172,7 @@ function HeroRow({ l, v, unit, spark, color, accent, delay }: { l: string; v: nu
 }
 
 /* ============ Section shell ============ */
-function Section({ id, tag, title, children }: { id: string; tag: string; title: string; children: ReactNode }) {
+function Section({ id, tag, title, children }: { id: string; tag: string; title: ReactNode; children: ReactNode }) {
   return (
     <section id={id} className="py-24 md:py-36 px-6 bg-navy">
       <div className="max-w-[1600px] mx-auto">
