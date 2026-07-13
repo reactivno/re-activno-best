@@ -152,6 +152,17 @@ export default function SeoWaterCasePage() {
     if (c) document.title = c.seo.title;
   }, [c]);
 
+  useEffect(() => {
+    if (document.getElementById(B24_SCRIPT_ID)) return;
+    const s = document.createElement("script");
+    s.id = B24_SCRIPT_ID;
+    s.async = true;
+    s.setAttribute("data-b24-form", B24_FORM_ID);
+    s.setAttribute("data-skip-moving", "true");
+    s.src = `${B24_LOADER_URL}?${(Date.now() / 180000) | 0}`;
+    document.body.appendChild(s);
+  }, []);
+
   if (!c) {
     return (
       <div className="min-h-screen bg-navy text-offwhite">
