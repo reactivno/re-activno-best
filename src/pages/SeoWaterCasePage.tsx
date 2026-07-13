@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
@@ -9,7 +9,6 @@ import SiteFooter from "@/components/SiteFooter";
 
 const B24_FORM_ID = "click/238/whhdbh";
 const B24_LOADER_URL = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
-const B24_SCRIPT_ID = "b24-loader-238-click";
 
 const NUM_RE =
   /ТОП-\d+|×\d+(?:[.,]\d+)?|-?\d[\d\u00A0 ]*(?:[.,]\d+)?(?:\s?[–-]\s?\d[\d\u00A0 ]*(?:[.,]\d+)?)?\s?(?:%|₽|тыс\.?(?:\s?₽)?|млн\.?(?:\s?₽)?|k|К|раз|месяцев|месяца|мес\.?)|\d{1,3}(?:[\u00A0 ]\d{3})+|\b\d{2,}(?:[.,]\d+)?\b/g;
@@ -141,6 +140,28 @@ function heroTitleClass(len: number) {
   return "text-2xl md:text-[32px] lg:text-[40px]";
 }
 
+function Bitrix24ClickButton({ children, className }: { children: ReactNode; className: string }) {
+  const wrapperRef = useRef<HTMLSpanElement | null>(null);
+
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper || wrapper.querySelector("script[data-b24-form]")) return;
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.setAttribute("data-b24-form", B24_FORM_ID);
+    script.setAttribute("data-skip-moving", "true");
+    script.src = `${B24_LOADER_URL}?${(Date.now() / 180000) | 0}`;
+    wrapper.insertBefore(script, wrapper.firstElementChild);
+  }, []);
+
+  return (
+    <span ref={wrapperRef} className="contents">
+      <button type="button" className={className}>{children}</button>
+    </span>
+  );
+}
+
 export default function SeoWaterCasePage() {
   const { slug = "" } = useParams();
   const navigate = useNavigate();
@@ -151,17 +172,6 @@ export default function SeoWaterCasePage() {
     window.scrollTo(0, 0);
     if (c) document.title = c.seo.title;
   }, [c]);
-
-  useEffect(() => {
-    if (document.getElementById(B24_SCRIPT_ID)) return;
-    const s = document.createElement("script");
-    s.id = B24_SCRIPT_ID;
-    s.async = true;
-    s.setAttribute("data-b24-form", B24_FORM_ID);
-    s.setAttribute("data-skip-moving", "true");
-    s.src = `${B24_LOADER_URL}?${(Date.now() / 180000) | 0}`;
-    document.body.appendChild(s);
-  }, []);
 
   if (!c) {
     return (
@@ -225,7 +235,7 @@ export default function SeoWaterCasePage() {
           ))}
         </div>
 
-        <button type="button" data-b24-form={B24_FORM_ID} className="btn-orange inline-flex">Получить прогноз проекта →</button>
+        <Bitrix24ClickButton className="btn-orange inline-flex">Получить прогноз проекта →</Bitrix24ClickButton>
       </section>
 
       <article className="max-w-[1600px] mx-auto px-6 space-y-20 md:space-y-24 pb-20">
@@ -301,7 +311,7 @@ export default function SeoWaterCasePage() {
         <div className="bg-surface ring-1 ring-white/10 p-8 md:p-14 rounded-[24px] text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tighter leading-[1.05] mb-5 text-balance">Хотите получить похожий результат?</h2>
           <p className="text-lg md:text-xl text-offwhite/75 mb-8 max-w-2xl mx-auto leading-[1.6]">Получите прогноз по вашему проекту ещё до начала работ.</p>
-          <button type="button" data-b24-form={B24_FORM_ID} className="btn-orange inline-flex">Получить прогноз проекта →</button>
+          <Bitrix24ClickButton className="btn-orange inline-flex">Получить прогноз проекта →</Bitrix24ClickButton>
           
         </div>
       </section>
