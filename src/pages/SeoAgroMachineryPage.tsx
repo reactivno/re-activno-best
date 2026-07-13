@@ -921,35 +921,51 @@ function WhyReactivno() {
 
 /* ============ Team ============ */
 function Team() {
-  const members = [
-    { t: "Стратегия", d: "Определяет цели проекта и вектор развития каталога.", photo: anastasiyaPhoto.url, name: "Анастасия" },
-    { t: "SEO", d: "Развивает структуру и поисковую видимость каталога.", photo: natalyaPhoto.url, name: "Наталья" },
-    { t: "Работа с каталогом", d: "Проектирует структуру каталога под поисковое поведение клиентов.", photo: antonPhoto.url, name: "Антон" },
-    { t: "Проектный менеджер", d: "Координирует команду и следит за сроками и приоритетами.", photo: elenaPhoto.url, name: "Елена-Лилиана" },
-    { t: "Разработка", d: "Обеспечивает техническую устойчивость и готовность каталога к масштабированию.", photo: yaroslavPhoto.url, name: "Ярослав" },
+  const seo = [
+    { name: "Анастасия", role: "Руководитель SEO-отдела", desc: "Выстраивает стратегию поискового продвижения так, чтобы SEO приносило прибыль, а не просто трафик.", photo: anastasiyaPhoto.url },
+    { name: "Наталья", role: "Копирайтер", desc: "Создаёт тексты, которые работают на конверсию и отвечают требованиям поисковых систем.", photo: natalyaPhoto.url },
+    { name: "Антон", role: "SEO-специалист", desc: "Работает с техническим и коммерческим SEO, выстраивает семантику и управляет ростом позиций.", photo: antonPhoto.url },
+  ];
+  const dev = [
+    { name: "Елена-Лилиана", role: "Менеджер проектов", desc: "Координирует команду и следит за тем, чтобы проект двигался по плану и по срокам.", photo: elenaPhoto.url },
+    { name: "Ярослав", role: "Lead Веб-разработчик", desc: "Обеспечивает скорость, безопасность, техническую устойчивость и готовность сайта к масштабированию.", photo: yaroslavPhoto.url },
   ];
   return (
-    <Section id="Команда" tag="Команда" title={<>С вами работает команда,<br />а не «один специалист»</>}>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <Section id="Команда" tag="Команда" title="С вами работает команда, а не «один специалист»">
+      <div className="space-y-14">
+        <TeamGroup label="SEO-продвижение" members={seo} />
+        <TeamGroup label="Разработка" members={dev} />
+      </div>
+    </Section>
+  );
+}
+
+function TeamGroup({ label, members }: { label: string; members: { name: string; role: string; desc: string; photo: string }[] }) {
+  return (
+    <div>
+      <Reveal>
+        <div className="flex items-center gap-4 mb-6">
+          <span className="w-4 h-px bg-orange" />
+          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-orange">{label}</h3>
+        </div>
+      </Reveal>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         {members.map((m, i) => (
-          <Reveal key={i} delay={i * 80}>
+          <Reveal key={m.name} delay={i * 80}>
             <article className="group bg-surface ring-1 ring-white/10 rounded-2xl overflow-hidden hover:ring-orange/40 transition-colors h-full flex flex-col">
-              <div className="relative aspect-[4/3] overflow-hidden bg-navy-deep">
+              <div className="relative aspect-[3/4] overflow-hidden bg-navy-deep">
                 <img src={m.photo} alt={m.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" />
-                <div className="absolute top-3 left-3 bg-orange text-navy text-[10px] font-mono uppercase tracking-widest px-2 py-1">
-                  {String(i + 1).padStart(2, "0")}
-                </div>
               </div>
-              <div className="p-5 flex flex-col gap-2 flex-1">
-                <div className="text-[11px] font-mono uppercase tracking-widest text-orange">{m.t}</div>
-                <h4 className="text-base font-bold tracking-tight">{m.name}</h4>
-                <p className="text-sm text-offwhite/60 leading-relaxed">{m.d}</p>
+              <div className="p-5 flex flex-col gap-2">
+                <h4 className="text-lg font-bold tracking-tight">{m.name}</h4>
+                <div className="text-[11px] font-mono uppercase tracking-widest text-orange">{m.role}</div>
+                <p className="text-sm text-offwhite/60 leading-relaxed mt-1">{m.desc}</p>
               </div>
             </article>
           </Reveal>
         ))}
       </div>
-    </Section>
+    </div>
   );
 }
 
