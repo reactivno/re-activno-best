@@ -302,7 +302,7 @@ export default function SeoWaterCasePage() {
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tighter leading-[1.05] mb-5 text-balance">Хотите получить похожий результат?</h2>
           <p className="text-lg md:text-xl text-offwhite/75 mb-8 max-w-2xl mx-auto leading-[1.6]">Получите прогноз по вашему проекту ещё до начала работ.</p>
           <button type="button" data-b24-form={B24_FORM_ID} className="btn-orange inline-flex">Получить прогноз проекта →</button>
-          <BitrixForm src={B24_LOADER_URL} data={B24_FORM_ID} />
+          
         </div>
       </section>
 
