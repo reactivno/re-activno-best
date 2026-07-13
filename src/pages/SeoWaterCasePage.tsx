@@ -6,6 +6,10 @@ import {
 import { getCase, getCaseNav, type CaseSection, type CaseChart, type MediaPlan } from "@/lib/waterCases";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import BitrixForm from "@/components/BitrixForm";
+
+const B24_FORM_ID = "click/238/whhdbh";
+const B24_LOADER_URL = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
 
 const NUM_RE =
   /ТОП-\d+|×\d+(?:[.,]\d+)?|-?\d[\d\u00A0 ]*(?:[.,]\d+)?(?:\s?[–-]\s?\d[\d\u00A0 ]*(?:[.,]\d+)?)?\s?(?:%|₽|тыс\.?(?:\s?₽)?|млн\.?(?:\s?₽)?|k|К|раз|месяцев|месяца|мес\.?)|\d{1,3}(?:[\u00A0 ]\d{3})+|\b\d{2,}(?:[.,]\d+)?\b/g;
