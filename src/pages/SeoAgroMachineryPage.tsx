@@ -1060,23 +1060,23 @@ function FinalCTA() {
       <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 p-8 md:p-16 relative overflow-hidden">
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
         <div className="absolute top-0 right-0 w-64 h-64 bg-orange/10 blur-3xl pointer-events-none" />
-        <div className="relative grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+        <div className="relative flex flex-col items-center text-center">
           <Reveal>
-            <div className="flex items-center gap-2 mb-6">
+            <div className="flex items-center justify-center gap-2 mb-6">
               <span className="size-2 bg-orange animate-pulse" />
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-orange">Экспертный разбор · без обязательств</span>
             </div>
             <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-[0.95] text-balance">
               Узнайте, какой потенциал роста есть у вашей <span className="text-orange">компании</span>
             </h2>
-            <p className="text-sm text-offwhite/60 mt-6 max-w-[52ch]">
+            <p className="text-sm text-offwhite/60 mt-6 max-w-[52ch] mx-auto">
               На экспертном разборе мы разберём ваш каталог и покажем, где теряется поисковый спрос.
               После встречи вы получите понятное представление о текущей ситуации и возможностях
               развития без каких-либо обязательств.
             </p>
-            <div className="mt-8">
+            <div className="mt-8 text-left sm:text-center">
               <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-4">На экспертном разборе мы</div>
-              <ul className="space-y-3">
+              <ul className="space-y-3 inline-block">
                 {perks.map((p) => (
                   <li key={p} className="flex items-center gap-3 text-sm text-offwhite/85">
                     <span className="w-5 h-5 grid place-items-center bg-orange/15 ring-1 ring-orange/40 text-orange text-xs">✓</span>
@@ -1086,7 +1086,7 @@ function FinalCTA() {
               </ul>
             </div>
           </Reveal>
-          <Reveal delay={150}>
+          <Reveal delay={150} className="w-full max-w-[560px] mt-12">
             <Bitrix24InlineForm />
           </Reveal>
         </div>
