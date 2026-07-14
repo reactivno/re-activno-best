@@ -630,6 +630,8 @@ function Calculator() {
           )}
         </div>
       </div>
+
+      <CalculatorLeadForm />
     </Section>
   );
 }
