@@ -1046,13 +1046,13 @@ export default function SeoWaterTreatmentPage() {
     const pageTitle = "SEO для водоочистки: привлечение клиентов на услуги водоочистки";
     const pageDescr = "Хотите получать заявки на водоочистку от компаний и частников? Настроим SEO и приведём клиентов на ваш сайт. Кейсы и расчёт стоимости";
     const prevTitle = document.title;
-    const prevDescr = document.querySelector('meta[name="description"]').content;
+    const prevDescr = (document.querySelector('meta[name="description"]') as HTMLMetaElement | null)?.content ?? "";
 
-    const twitterTitleEl = document.querySelector('meta[name="twitter:title"]');
-    const ogTitleEl = document.querySelector('meta[property="og:title"]');
-    const descrEl = document.querySelector('meta[name="description"]');
-    const twitterDescrEl = document.querySelector('meta[name="twitter:description"]');
-    const ogDescrEl = document.querySelector('meta[property="og:description"]');
+    const twitterTitleEl = document.querySelector('meta[name="twitter:title"]') as HTMLMetaElement | null;
+    const ogTitleEl = document.querySelector('meta[property="og:title"]') as HTMLMetaElement | null;
+    const descrEl = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
+    const twitterDescrEl = document.querySelector('meta[name="twitter:description"]') as HTMLMetaElement | null;
+    const ogDescrEl = document.querySelector('meta[property="og:description"]') as HTMLMetaElement | null;
     
     document.title = pageTitle;
     twitterTitleEl.content =pageTitle;
