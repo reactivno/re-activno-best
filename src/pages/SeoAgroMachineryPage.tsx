@@ -11,14 +11,18 @@ const antonPhoto = { url: "/images/team/anton.jpg" };
 const elenaPhoto = { url: "/images/team/elena.png" };
 const yaroslavPhoto = { url: "/images/team/yaroslav.webp" };
 
-const B24_FORM_ID = "click/238/whhdbh";
-const B24_LOADER_URL = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
+// Popup form triggered by CTA button clicks
+const B24_CLICK_FORM = "click/240/uwbjjg";
+const B24_CLICK_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_240.js";
+// Inline form embedded inside the "Экспертный разбор" block
+const B24_INLINE_FORM = "inline/238/whhdbh";
+const B24_INLINE_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
 
 function Bitrix24Button({ children, className }: { children: ReactNode; className: string }) {
   return (
     <>
-      <BitrixForm src={B24_LOADER_URL} data={B24_FORM_ID} />
-      <button type="button" data-b24-form={B24_FORM_ID} className={className}>
+      <BitrixForm src={B24_CLICK_LOADER} data={B24_CLICK_FORM} />
+      <button type="button" data-b24-form={B24_CLICK_FORM} data-skip-moving="true" className={className}>
         {children}
       </button>
     </>
@@ -28,7 +32,7 @@ function Bitrix24Button({ children, className }: { children: ReactNode; classNam
 function Bitrix24InlineForm() {
   return (
     <div className="w-full min-h-[520px] bg-navy/40 ring-1 ring-white/10 rounded-2xl p-2 md:p-3">
-      <BitrixForm src={B24_LOADER_URL} data="inline/238/whhdbh" />
+      <BitrixForm src={B24_INLINE_LOADER} data={B24_INLINE_FORM} />
     </div>
   );
 }
