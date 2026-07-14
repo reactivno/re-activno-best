@@ -1055,19 +1055,19 @@ export default function SeoWaterTreatmentPage() {
     const ogDescrEl = document.querySelector('meta[property="og:description"]') as HTMLMetaElement | null;
     
     document.title = pageTitle;
-    twitterTitleEl.content =pageTitle;
-    ogTitleEl.content = pageTitle;
-    descrEl.content = pageDescr;
-    twitterDescrEl.content = pageDescr;
-    ogDescrEl.content = pageDescr;
+    if (twitterTitleEl) twitterTitleEl.content = pageTitle;
+    if (ogTitleEl) ogTitleEl.content = pageTitle;
+    if (descrEl) descrEl.content = pageDescr;
+    if (twitterDescrEl) twitterDescrEl.content = pageDescr;
+    if (ogDescrEl) ogDescrEl.content = pageDescr;
 
     return () => { 
       document.title = prevTitle;
-      twitterTitleEl.content = prevTitle;
-      ogTitleEl.content = prevTitle;
-      descrEl.content = prevDescr;
-      twitterDescrEl.content = prevDescr;
-      ogDescrEl.content = prevDescr;
+      if (twitterTitleEl) twitterTitleEl.content = prevTitle;
+      if (ogTitleEl) ogTitleEl.content = prevTitle;
+      if (descrEl) descrEl.content = prevDescr;
+      if (twitterDescrEl) twitterDescrEl.content = prevDescr;
+      if (ogDescrEl) ogDescrEl.content = prevDescr;
      };
   }, []);
 
