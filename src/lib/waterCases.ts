@@ -60,7 +60,7 @@ export const CASES: CaseData[] = [
     tag: "Гидровелл",
     name: "Скважины + монтаж",
     before: "0 заявок / мес",
-    after: "40 / мес",
+    after: "40 заявок / мес",
     metric: "100",
     note: "запросов в ТОП-10 за 8 мес.",
     title:
@@ -508,7 +508,7 @@ export const CASES: CaseData[] = [
     tag: "NDA · #03",
     name: "Сеть по обслуживанию",
     before: "19 заявок / мес",
-    after: "78 / мес",
+    after: "78 заявок / мес",
     metric: "×4",
     note: "рост заявок из SEO",
     title:
@@ -729,7 +729,7 @@ export const CASES: CaseData[] = [
     tag: "NDA · #04",
     name: "Квартиры и частные дома",
     before: "0 заявок / мес",
-    after: "109 / мес",
+    after: "109 заявок / мес",
     metric: "121%",
     note: "окупаемость проекта за 12 мес",
     title:
