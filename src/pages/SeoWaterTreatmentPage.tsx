@@ -630,6 +630,8 @@ function Calculator() {
           )}
         </div>
       </div>
+
+      <CalculatorLeadForm />
     </Section>
   );
 }
@@ -1001,7 +1003,7 @@ function Breadcrumbs() {
 /* ============ CTA section after Calculator — opens Bitrix24 popup form ============ */
 function CalculatorLeadForm() {
   return (
-    <section id="ЭкспертныйРазбор" className="px-4 sm:px-6 py-16 md:py-28 bg-navy">
+    <div id="ЭкспертныйРазбор" className="mt-10 md:mt-14">
       <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 rounded-2xl p-5 sm:p-8 md:p-12 relative overflow-hidden">
         <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
         <div className="absolute -top-24 -right-24 w-80 h-80 bg-orange/10 blur-3xl pointer-events-none" />
@@ -1033,7 +1035,7 @@ function CalculatorLeadForm() {
           </Reveal>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -1046,28 +1048,28 @@ export default function SeoWaterTreatmentPage() {
     const pageTitle = "SEO для водоочистки: привлечение клиентов на услуги водоочистки";
     const pageDescr = "Хотите получать заявки на водоочистку от компаний и частников? Настроим SEO и приведём клиентов на ваш сайт. Кейсы и расчёт стоимости";
     const prevTitle = document.title;
-    const prevDescr = document.querySelector('meta[name="description"]').content;
+    const prevDescr = (document.querySelector('meta[name="description"]') as HTMLMetaElement | null)?.content ?? "";
 
-    const twitterTitleEl = document.querySelector('meta[name="twitter:title"]');
-    const ogTitleEl = document.querySelector('meta[property="og:title"]');
-    const descrEl = document.querySelector('meta[name="description"]');
-    const twitterDescrEl = document.querySelector('meta[name="twitter:description"]');
-    const ogDescrEl = document.querySelector('meta[property="og:description"]');
+    const twitterTitleEl = document.querySelector('meta[name="twitter:title"]') as HTMLMetaElement | null;
+    const ogTitleEl = document.querySelector('meta[property="og:title"]') as HTMLMetaElement | null;
+    const descrEl = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
+    const twitterDescrEl = document.querySelector('meta[name="twitter:description"]') as HTMLMetaElement | null;
+    const ogDescrEl = document.querySelector('meta[property="og:description"]') as HTMLMetaElement | null;
     
     document.title = pageTitle;
-    twitterTitleEl.content =pageTitle;
-    ogTitleEl.content = pageTitle;
-    descrEl.content = pageDescr;
-    twitterDescrEl.content = pageDescr;
-    ogDescrEl.content = pageDescr;
+    if (twitterTitleEl) twitterTitleEl.content = pageTitle;
+    if (ogTitleEl) ogTitleEl.content = pageTitle;
+    if (descrEl) descrEl.content = pageDescr;
+    if (twitterDescrEl) twitterDescrEl.content = pageDescr;
+    if (ogDescrEl) ogDescrEl.content = pageDescr;
 
     return () => { 
       document.title = prevTitle;
-      twitterTitleEl.content = prevTitle;
-      ogTitleEl.content = prevTitle;
-      descrEl.content = prevDescr;
-      twitterDescrEl.content = prevDescr;
-      ogDescrEl.content = prevDescr;
+      if (twitterTitleEl) twitterTitleEl.content = prevTitle;
+      if (ogTitleEl) ogTitleEl.content = prevTitle;
+      if (descrEl) descrEl.content = prevDescr;
+      if (twitterDescrEl) twitterDescrEl.content = prevDescr;
+      if (ogDescrEl) ogDescrEl.content = prevDescr;
      };
   }, []);
 
@@ -1081,7 +1083,6 @@ export default function SeoWaterTreatmentPage() {
       <ForWhom />
       <HowWeFix />
       <Calculator />
-      <CalculatorLeadForm />
       <Cases />
       <Team />
       <FAQ />
