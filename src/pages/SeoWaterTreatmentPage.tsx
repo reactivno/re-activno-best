@@ -1001,7 +1001,7 @@ function Breadcrumbs() {
 /* ============ CTA section after Calculator — opens Bitrix24 popup form ============ */
 function CalculatorLeadForm() {
   return (
-    <section id="ЭкспертныйРазбор" className="px-4 sm:px-6 py-16 md:py-28 bg-navy">
+    <div id="ЭкспертныйРазбор" className="mt-10 md:mt-14">
       <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 rounded-2xl p-5 sm:p-8 md:p-12 relative overflow-hidden">
         <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
         <div className="absolute -top-24 -right-24 w-80 h-80 bg-orange/10 blur-3xl pointer-events-none" />
