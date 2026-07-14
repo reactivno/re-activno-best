@@ -1033,7 +1033,7 @@ function CalculatorLeadForm() {
           </Reveal>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 
