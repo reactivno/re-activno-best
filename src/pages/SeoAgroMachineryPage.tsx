@@ -818,88 +818,44 @@ function Benefits() {
 
 /* ============ Cases ============ */
 function Cases() {
-  const cases = [
-    {
-      name: "Компания «Полевой»",
-      tag: "Производство запчастей",
-      before: [
-        "Ограниченная видимость сайта в поиске",
-        "Большой каталог не использовал весь потенциал спроса",
-        "Самописная CMS усложняла развитие проекта",
-      ],
-      did: [
-        "Перестроили структуру каталога",
-        "Расширили охват товарных запросов",
-        "Улучшили архитектуру сайта",
-        "Выполнили технические доработки",
-        "Развили поиск по каталогу",
-        "Подготовили сайт к масштабированию",
-      ],
-      changed: "Каталог начал системно привлекать органический трафик по тысячам товарных запросов и стал полноценным каналом привлечения новых клиентов.",
-      metrics: [
-        { v: "×18,7", l: "Рост органического трафика" },
-        { v: "×25", l: "Рост заказов" },
-        { v: "×10", l: "Запросов в ТОП-10" },
-      ],
-      nda: false,
-    },
-    { name: "NDA · Отраслевой проект", tag: "Дилер запчастей", nda: true },
-    { name: "NDA · Отраслевой проект", tag: "Интернет-магазин", nda: true },
-  ];
   return (
-    <Section id="Кейсы" tag="Кейсы" title="Этот подход уже работает">
-      <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
-          Мы не строим гипотезы на основе теории. Мы уже реализовали проекты для компаний
-          с большими каталогами и сложной структурой данных.
-        </p>
-      </Reveal>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {cases.map((c, i) => (
-          <Reveal key={i} delay={i * 120}>
-            <div className="bg-surface ring-1 ring-white/10 p-8 flex flex-col h-full min-h-[420px] hover:ring-orange/40 transition-all">
-              <div className="inline-block self-start px-2 py-1 bg-orange/10 text-orange text-[10px] font-mono uppercase tracking-widest mb-6">{c.tag}</div>
-              <h3 className="text-xl md:text-2xl font-bold uppercase tracking-tighter mb-6">{c.name}</h3>
-              {c.nda ? (
-                <div className="flex-1 flex flex-col justify-center items-center text-center py-10">
-                  <div className="w-16 h-16 grid place-items-center ring-1 ring-orange/40 text-orange text-xs font-mono mb-6">NDA</div>
-                  <p className="text-sm text-offwhite/60">Место под будущий отраслевой кейс.</p>
-                  <p className="text-xs text-offwhite/40 mt-3">Структура карточки сохраняется.</p>
+    <Section id="Кейсы" tag="Кейсы" title="Это уже работает">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {AGRO_CASES.map((c, i) => (
+          <Reveal key={c.slug} delay={i * 120}>
+            <div className="bg-surface ring-1 ring-white/10 p-8 flex flex-col justify-between min-h-[380px] h-full group hover:ring-orange/40 transition-all duration-300 hover:-translate-y-1">
+              <div>
+                <div className="inline-block px-2 py-1 bg-orange/10 text-orange text-[10px] font-mono uppercase tracking-widest mb-6">{c.tag}</div>
+                <h3 className="text-xl md:text-2xl font-bold uppercase tracking-tighter mb-8">{c.name}</h3>
+                <div className="space-y-4 border-t border-white/10 pt-6">
+                  <div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Было</div>
+                    <div className="text-base font-medium text-offwhite/60 tabular-nums">{c.before}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Сделали</div>
+                    <div className="text-xs text-offwhite/70">Расчёт потенциала → структура → контент → SEO</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-1">Получили</div>
+                    <div className="text-base font-medium tabular-nums">{c.after}</div>
+                  </div>
                 </div>
-              ) : (
-                <>
-                  <div className="space-y-4 border-t border-white/10 pt-6">
-                    <div>
-                      <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-2">Было</div>
-                      <ul className="space-y-1">
-                        {c.before!.map((b) => (
-                          <li key={b} className="text-xs text-offwhite/70 flex gap-2"><span className="text-destructive">–</span><span>{b}</span></li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-2">Что сделали</div>
-                      <ul className="space-y-1">
-                        {c.did!.map((d) => (
-                          <li key={d} className="text-xs text-offwhite/70 flex gap-2"><span className="text-orange">→</span><span>{d}</span></li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-2">Что изменилось</div>
-                      <p className="text-xs text-offwhite/80 leading-relaxed">{c.changed}</p>
-                    </div>
+              </div>
+              <div className="mt-8">
+                <div className="flex items-end justify-between mb-6">
+                  <div>
+                    <div className="text-5xl font-medium text-orange tracking-tighter tabular-nums">{c.metric}</div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mt-2">{c.note}</div>
                   </div>
-                  <div className="mt-6 pt-6 border-t border-orange/20 grid grid-cols-3 gap-3">
-                    {c.metrics!.map((m) => (
-                      <div key={m.l}>
-                        <div className="text-2xl md:text-3xl font-medium text-orange tracking-tighter tabular-nums">{m.v}</div>
-                        <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mt-1 leading-tight">{m.l}</div>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
+                </div>
+                <Link
+                  to={`/seo/agro-machinery/cases/${c.slug}`}
+                  className="btn-orange w-full justify-center"
+                >
+                  Подробнее →
+                </Link>
+              </div>
             </div>
           </Reveal>
         ))}
