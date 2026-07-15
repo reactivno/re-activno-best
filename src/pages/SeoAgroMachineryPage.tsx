@@ -4,6 +4,7 @@ import { useReveal, useCountUp } from "@/hooks/use-reveal";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BitrixForm from "@/components/BitrixForm";
+import { AGRO_CASES } from "@/lib/agroCases";
 
 const anastasiyaPhoto = { url: "/images/team/anastasiya.webp" };
 const natalyaPhoto = { url: "/images/team/natalya.webp" };
