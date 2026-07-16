@@ -4,9 +4,9 @@ import { Bitrix24Form } from 'react-bitrix24-form';
 interface BitrixFormProps {
   src: string;
   data: string;
-  /** Automatically hide the form container after a successful submission. */
+  /** Automatically hide (inline) / close (popup) the form after a successful submission. */
   autoCloseOnSuccess?: boolean;
-  /** Delay in ms before hiding (default 1500). */
+  /** Delay in ms before closing (default 1500). */
   autoCloseDelay?: number;
 }
 
@@ -14,14 +14,52 @@ const SUCCESS_SELECTORS = [
   '.b24-form-success',
   '.b24-form-sent',
   '.b24-form-state-sent',
-  '.b24-form-padding-side .b24-form-success',
 ];
+
+let popupObserverRefCount = 0;
+let popupObserver: MutationObserver | null = null;
+const popupClosed = new WeakSet<Element>();
+
+function ensurePopupObserver(delay: number) {
+  popupObserverRefCount += 1;
+  if (popupObserver) return;
+
+  const scan = () => {
+    document.querySelectorAll('.b24-window').forEach((win) => {
+      if (popupClosed.has(win)) return;
+      const success = SUCCESS_SELECTORS.some((sel) => win.querySelector(sel));
+      if (!success) return;
+      popupClosed.add(win);
+      window.setTimeout(() => {
+        const closeBtn = win.querySelector<HTMLElement>('.b24-window-close');
+        if (closeBtn) {
+          closeBtn.click();
+        } else {
+          (win as HTMLElement).style.display = 'none';
+        }
+      }, delay);
+    });
+  };
+
+  popupObserver = new MutationObserver(scan);
+  popupObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  scan();
+}
+
+function releasePopupObserver() {
+  popupObserverRefCount = Math.max(0, popupObserverRefCount - 1);
+  if (popupObserverRefCount === 0 && popupObserver) {
+    popupObserver.disconnect();
+    popupObserver = null;
+  }
+}
 
 const BitrixForm: React.FC<BitrixFormProps> = ({ src, data, autoCloseOnSuccess = false, autoCloseDelay = 1500 }) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<number | null>(null);
   const [hidden, setHidden] = useState(false);
 
+  // Inline: hide the wrapper after success
   useEffect(() => {
     if (!autoCloseOnSuccess) return;
     const root = wrapperRef.current;
@@ -30,9 +68,7 @@ const BitrixForm: React.FC<BitrixFormProps> = ({ src, data, autoCloseOnSuccess =
     const checkSuccess = () => {
       const found = SUCCESS_SELECTORS.some((sel) => root.querySelector(sel));
       if (found && timerRef.current == null) {
-        timerRef.current = window.setTimeout(() => {
-          setHidden(true);
-        }, autoCloseDelay);
+        timerRef.current = window.setTimeout(() => setHidden(true), autoCloseDelay);
       }
     };
 
@@ -47,6 +83,13 @@ const BitrixForm: React.FC<BitrixFormProps> = ({ src, data, autoCloseOnSuccess =
         timerRef.current = null;
       }
     };
+  }, [autoCloseOnSuccess, autoCloseDelay]);
+
+  // Popup: observe document body for the Bitrix window and auto-close on success
+  useEffect(() => {
+    if (!autoCloseOnSuccess) return;
+    ensurePopupObserver(autoCloseDelay);
+    return () => releasePopupObserver();
   }, [autoCloseOnSuccess, autoCloseDelay]);
 
   if (hidden) return null;
