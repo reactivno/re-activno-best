@@ -879,7 +879,7 @@ function Cases() {
                       </div>
                       <div>
                         <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-1">Получили</div>
-                        <div className="text-sm text-offwhite/85">43 заявки за 30 дней · CPA 984 ₽ · бюджет 42 321 ₽ · выручка ~520 000 ₽ · ROI >1200%.</div>
+                        <div className="text-sm text-offwhite/85">43 заявки за 30 дней · CPA 984 ₽ · бюджет 42 321 ₽ · выручка ~520 000 ₽ · ROI &gt;1200%.</div>
                       </div>
                     </div>
                   </>
