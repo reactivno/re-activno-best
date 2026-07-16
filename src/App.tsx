@@ -19,6 +19,7 @@ const SeoWaterArticlePage = lazy(() => import("./pages/SeoWaterArticlePage"));
 const SeoAgroMachineryPage = lazy(() => import("./pages/SeoAgroMachineryPage"));
 const SeoAgroCasePage = lazy(() => import("./pages/SeoAgroCasePage"));
 const BlogArticlePage = lazy(() => import("./pages/BlogArticlePage"));
+const ContextLandscapeDesignPage = lazy(() => import("./pages/ContextLandscapeDesignPage"));
 
 const queryClient = new QueryClient();
 
@@ -43,6 +44,7 @@ const App = () => (
             <Route path="/seo/agro-machinery" element={<SeoAgroMachineryPage />} />
             <Route path="/seo/agro-machinery/cases/:slug" element={<SeoAgroCasePage />} />
             <Route path="/blog/:slug" element={<BlogArticlePage />} />
+            <Route path="/context/landscape-design" element={<ContextLandscapeDesignPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

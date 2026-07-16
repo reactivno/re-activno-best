@@ -1,0 +1,1153 @@
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useReveal, useCountUp } from "@/hooks/use-reveal";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import BitrixForm from "@/components/BitrixForm";
+
+const anastasiyaPhoto = { url: "/images/team/anastasiya.webp" };
+const natalyaPhoto = { url: "/images/team/natalya.webp" };
+const antonPhoto = { url: "/images/team/anton.jpg" };
+const elenaPhoto = { url: "/images/team/elena.png" };
+const yaroslavPhoto = { url: "/images/team/yaroslav.webp" };
+
+// Popup form triggered by CTA buttons
+const B24_CLICK_FORM = "click/240/uwbjjg";
+const B24_CLICK_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_240.js";
+// Inline form embedded inside "Экспертный разбор"
+const B24_INLINE_FORM = "inline/238/whhdbh";
+const B24_INLINE_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
+
+function Bitrix24Button({ children, className }: { children: ReactNode; className: string }) {
+  return (
+    <>
+      <BitrixForm src={B24_CLICK_LOADER} data={B24_CLICK_FORM} />
+      <button type="button" data-b24-form={B24_CLICK_FORM} data-skip-moving="true" className={className}>
+        {children}
+      </button>
+    </>
+  );
+}
+
+function Bitrix24InlineForm() {
+  return (
+    <div className="w-full min-h-[520px] bg-navy/40 ring-1 ring-white/10 rounded-2xl p-2 md:p-3">
+      <BitrixForm src={B24_INLINE_LOADER} data={B24_INLINE_FORM} />
+    </div>
+  );
+}
+
+function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const { ref, shown } = useReveal();
+  return (
+    <div ref={ref} className={`reveal ${shown ? "reveal-in" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+      {children}
+    </div>
+  );
+}
+
+/* ============ HERO ============ */
+function Hero() {
+  return (
+    <section id="top" className="relative overflow-hidden pt-8 md:pt-16 lg:pt-24 pb-12 md:pb-20 px-4 md:px-6 bg-navy">
+      <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
+      <div className="absolute -top-40 -right-40 w-[520px] h-[520px] bg-orange/10 blur-[120px] pointer-events-none" />
+      <div className="max-w-[1600px] mx-auto relative">
+        <Reveal>
+          <div className="flex items-center gap-2 md:gap-3 mb-5 md:mb-8 flex-wrap">
+            <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-offwhite/40">— СПРОС</span>
+            <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-orange">· ПОИСК</span>
+            <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-offwhite/40">· РСЯ</span>
+            <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-offwhite/40">· РЕТАРГЕТИНГ</span>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+          <div className="lg:col-span-7">
+            <Reveal delay={80}>
+              <h1 className="text-[2rem] sm:text-[2.25rem] md:text-5xl lg:text-6xl font-bold uppercase leading-[1.05] tracking-tight text-balance">
+                Строим прогнозируемый канал привлечения заявок для компаний по{" "}
+                <span className="text-orange">ландшафтному дизайну</span> через платный поисковый спрос
+              </h1>
+            </Reveal>
+            <Reveal delay={180}>
+              <p className="mt-5 md:mt-8 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed max-w-[62ch]">
+                До запуска рекламной кампании мы анализируем структуру спроса, определяем наиболее прибыльные направления,
+                рассчитываем потенциальный объём обращений и показываем, как распределить бюджет между Поиском, РСЯ и ретаргетингом.
+              </p>
+              <p className="mt-4 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed max-w-[62ch]">
+                Каждый проект начинается с прогноза, понятных KPI и дорожной карты развития рекламной системы.
+              </p>
+            </Reveal>
+            <Reveal delay={280}>
+              <div className="mt-8 md:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <Bitrix24Button className="group inline-flex items-center justify-center gap-3 bg-orange text-white text-sm sm:text-base font-bold px-5 sm:px-8 py-3 sm:py-4 rounded-xl w-full sm:w-auto hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(255,107,26,0.35)] shadow-[0_4px_20px_rgba(255,107,26,0.3)] transition-all">
+                  Рассчитать потенциал проекта
+                  <span className="transition-transform group-hover:translate-x-1">→</span>
+                </Bitrix24Button>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 text-center sm:text-left">
+                  Без обязательств · 3 минуты
+                </span>
+              </div>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-5">
+            <Reveal delay={200}>
+              <HeroDashboard />
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HeroDashboard() {
+  const rows = [
+    { l: "Потенциал коммерческого спроса", v: 18400, unit: "запросов / мес", spark: [2, 3, 5, 7, 10, 13, 16, 18], color: "#FF6B1A" },
+    { l: "Потенциал заявок", v: 320, unit: "обращений / мес", spark: [1, 2, 3, 5, 7, 9, 12, 15], color: "#FF6B1A" },
+    { l: "Доля Поиска", v: 55, unit: "% рекламного бюджета", spark: [3, 4, 5, 6, 7, 7, 8, 8], color: "rgba(245,247,250,0.4)" },
+    { l: "Доля РСЯ", v: 30, unit: "% рекламного бюджета", spark: [2, 3, 3, 4, 5, 5, 6, 6], color: "rgba(245,247,250,0.4)" },
+    { l: "Доля ретаргетинга", v: 15, unit: "% рекламного бюджета", spark: [1, 2, 2, 3, 3, 3, 4, 4], color: "rgba(245,247,250,0.4)" },
+    { l: "KPI проекта", v: 12, unit: "× к текущим заявкам", spark: [1, 2, 3, 5, 7, 9, 11, 12], color: "#FF6B1A", accent: true },
+  ];
+  return (
+    <div className="bg-surface ring-1 ring-white/10 rounded-md p-4 md:p-5 shadow-2xl shadow-black/40">
+      <div className="flex items-center justify-between mb-4 md:mb-5">
+        <div className="flex items-center gap-2">
+          <span className="w-2.5 h-2.5 bg-orange rounded-full animate-pulse" />
+          <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/50">
+            Проект · Ландшафтный дизайн
+          </span>
+        </div>
+        <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/30">LIVE</span>
+      </div>
+      <div className="divide-y divide-white/5">
+        {rows.map((r, i) => (<HeroRow key={r.l} {...r} delay={i * 120} />))}
+      </div>
+      <div className="mt-4 md:mt-5 pt-4 md:pt-5 border-t border-white/5 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest">
+        <span className="text-offwhite/40">Модель на реальных отраслевых проектах</span>
+        <span className="text-orange">→ детальный расчёт</span>
+      </div>
+    </div>
+  );
+}
+
+function HeroRow({ l, v, unit, spark, color, accent, delay }: { l: string; v: number; unit: string; spark: number[]; color: string; accent?: boolean; delay: number }) {
+  const { ref, shown } = useReveal();
+  const val = useCountUp(v, { start: shown, duration: 1400 });
+  const max = Math.max(...spark);
+  const min = Math.min(...spark);
+  const w = 100, h = 24;
+  const pts = spark.map((sv, i) => `${(i / (spark.length - 1)) * w},${h - ((sv - min) / (max - min || 1)) * (h - 2) - 1}`).join(" ");
+  return (
+    <div ref={ref} className="py-3 grid grid-cols-12 items-center gap-3">
+      <div className="col-span-5">
+        <div className="text-[11px] uppercase tracking-wide text-offwhite/60">{l}</div>
+        <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/30 mt-0.5">{unit}</div>
+      </div>
+      <div className="col-span-4">
+        <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full h-6">
+          <polyline fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"
+            points={pts}
+            style={{ strokeDasharray: 200, strokeDashoffset: shown ? 0 : 200, transition: `stroke-dashoffset 1200ms ${delay}ms cubic-bezier(0.16,1,0.3,1)` }} />
+        </svg>
+      </div>
+      <div className={`col-span-3 text-right tabular-nums font-mono ${accent ? "text-orange" : "text-offwhite"} text-sm md:text-base`}>
+        {Math.round(val).toLocaleString("ru-RU")}
+      </div>
+    </div>
+  );
+}
+
+/* ============ Section shell ============ */
+function Section({ id, tag, title, children }: { id: string; tag: string; title: ReactNode; children: ReactNode }) {
+  return (
+    <section id={id} className="py-24 md:py-36 px-6 bg-navy">
+      <div className="max-w-[1600px] mx-auto">
+        <Reveal>
+          <div className="mb-14 md:mb-20 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-2 text-[11px] md:text-xs font-mono uppercase tracking-[0.25em] text-orange mb-6">
+                <span className="w-4 h-px bg-orange" aria-hidden="true" />
+                {tag}
+              </span>
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.95] max-w-[32ch] text-balance">
+                {title}
+              </h2>
+            </div>
+          </div>
+        </Reveal>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/* ============ For whom ============ */
+function ForWhom() {
+  const items = [
+    { code: "01", title: "Ландшафтные мастерские", desc: "Комплексное благоустройство участков под ключ." },
+    { code: "02", title: "Компании по озеленению", desc: "Создают зелёные зоны для частных и коммерческих объектов." },
+    { code: "03", title: "Подрядчики по автополиву", desc: "Проектируют и монтируют системы автоматического полива." },
+    { code: "04", title: "Компании по благоустройству", desc: "Выполняют мощение, устройство газонов, освещение и дренаж." },
+    { code: "05", title: "Студии ландшафтного проектирования", desc: "Разрабатывают проекты благоустройства и сопровождают их реализацию." },
+    { code: "06", title: "Комплексные подрядчики", desc: "Берут на себя весь цикл работ — от проекта до сезонного обслуживания." },
+  ];
+  return (
+    <Section id="Сегменты" tag="Для кого" title="Этот продукт разработан для компаний в сфере ландшафтного дизайна и благоустройства">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 ring-1 ring-white/5">
+        {items.map((it, i) => (
+          <Reveal key={it.code} delay={(i % 3) * 80}>
+            <div className="bg-navy p-6 md:p-8 h-full group hover:bg-surface transition-all duration-300 relative">
+              <div className="flex items-baseline justify-between mb-6">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-white/30">{it.code}</span>
+                <div className="h-px flex-1 ml-4 bg-white/5 group-hover:bg-orange/40 transition-colors" />
+              </div>
+              <h3 className="text-sm md:text-base font-bold uppercase tracking-tight mb-3">{it.title}</h3>
+              <p className="text-sm text-offwhite/70 leading-relaxed">{it.desc}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ============ Losing demand ============ */
+function LosingDemand() {
+  return (
+    <Section id="Проблема" tag="Почему это происходит" title="Большинство компаний по ландшафтному дизайну инвестируют в рекламу, но продолжают терять потенциальных клиентов">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <Reveal className="lg:col-span-6">
+          <div className="bg-surface ring-1 ring-white/10 p-8 h-full">
+            <p className="text-base md:text-lg text-offwhite/75 leading-relaxed">
+              На рынке высокий спрос на благоустройство, озеленение, автополив и ландшафтное проектирование.
+            </p>
+            <p className="mt-4 text-base md:text-lg text-offwhite/75 leading-relaxed">
+              Однако многие компании запускают одну рекламную кампанию сразу на все услуги, ведут трафик на главную страницу
+              сайта и оценивают результат только по количеству кликов.
+            </p>
+            <p className="mt-4 text-base md:text-lg text-offwhite/75 leading-relaxed">
+              В итоге рекламный бюджет расходуется, но значительная часть потенциальных клиентов уходит к конкурентам
+              ещё до обращения. Проблема чаще всего не в спросе, а в отсутствии отраслевой стратегии.
+            </p>
+            <ul className="mt-8 space-y-3">
+              {["Сезонный рост конкуренции", "Неэффективное распределение бюджета", "Потерянные обращения"].map((t) => (
+                <li key={t} className="flex items-center gap-3 text-sm text-offwhite/80">
+                  <span className="w-2 h-2 bg-destructive rounded-full" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+        <Reveal className="lg:col-span-6" delay={120}>
+          <div className="bg-surface ring-1 ring-white/10 p-8 h-full">
+            <div className="flex items-center justify-between mb-6">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">Динамика · сезон</span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-orange">LIVE</span>
+            </div>
+            <DivergenceChart />
+            <div className="mt-6 grid grid-cols-2 gap-4 text-xs">
+              <div className="flex items-center gap-2 text-offwhite/70"><span className="w-3 h-0.5 bg-destructive" /> Рост рекламного бюджета</div>
+              <div className="flex items-center gap-2 text-offwhite/70"><span className="w-3 h-0.5 bg-offwhite/40" /> Количество заявок</div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+function DivergenceChart() {
+  const w = 100, h = 42;
+  const ads = [4, 7, 11, 16, 21, 26, 30, 34, 37, 39, 41, 42];
+  const leads = [14, 14, 14, 13, 13, 13, 12, 12, 12, 11, 11, 11];
+  const line = (arr: number[], max: number) => arr.map((v, i) => `${(i / (arr.length - 1)) * w},${h - (v / max) * (h - 2) - 1}`).join(" ");
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full h-40">
+      {[0.25, 0.5, 0.75].map((f) => (<line key={f} x1={0} x2={w} y1={h * f} y2={h * f} stroke="rgba(255,255,255,0.05)" strokeWidth={0.3} />))}
+      <polyline fill="none" stroke="rgba(245,247,250,0.5)" strokeWidth="0.8" points={line(leads, 42)} strokeLinecap="round" />
+      <polyline fill="none" stroke="#EF4444" strokeWidth="1.1" points={line(ads, 42)} strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/* ============ Recognize yourself ============ */
+function Recognize() {
+  const items = [
+    "Большая часть заявок приходит только весной и летом.",
+    "Все услуги рекламируются одинаково, независимо от спроса.",
+    "Поиск приводит дорогие заявки, а РСЯ практически не используется.",
+    "Реклама ведёт пользователей на главную страницу сайта.",
+    "Стоимость заявки постоянно растёт, но количество обращений не увеличивается.",
+    "После первого посещения сайта пользователи исчезают, потому что не настроен ретаргетинг.",
+  ];
+  return (
+    <Section id="Узнали" tag="Узнали себя?" title="Если вы узнали хотя бы 2–3 пункта — потенциал роста вашей рекламы уже есть">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+          {items.map((t, i) => (
+            <Reveal key={t} delay={(i % 2) * 80}>
+              <div className="bg-surface ring-1 ring-white/10 p-6 h-full flex gap-4">
+                <span className="w-3 h-3 mt-1 bg-destructive rounded-full shrink-0 shadow-[0_0_12px_rgba(239,68,68,0.6)]" />
+                <div>
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-destructive mb-2">Симптом · {String(i + 1).padStart(2, "0")}</div>
+                  <p className="text-sm text-offwhite/85 leading-relaxed">{t}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="lg:col-span-4" delay={120}>
+          <div className="bg-surface ring-1 ring-orange/30 p-8 h-full flex flex-col justify-between">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-4">// Инсайт</div>
+            <p className="text-base md:text-lg text-offwhite/85 leading-relaxed">
+              Большинство компаний сталкиваются сразу с несколькими из этих проблем. Именно поэтому рост количества заявок
+              начинается не с увеличения бюджета, а с правильной структуры рекламной системы.
+            </p>
+            <div className="mt-8 text-[10px] font-mono uppercase tracking-widest text-offwhite/40">
+              6 из 6 · универсальная картина ниши
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+/* ============ Why it happens ============ */
+function WhyItHappens() {
+  const typical = ["Одно объявление", "Главная страница", "Все услуги", "Пользователь ищет нужную информацию", "Уходит"];
+  const client = ["Запрос", "Специализированное объявление", "Посадочная по услуге", "Кейс", "Заявка"];
+  return (
+    <Section id="Почему" tag="Почему это происходит" title="Клиенты ищут не «ландшафтный дизайн». Они ищут решение своей конкретной задачи">
+      <Reveal>
+        <div className="max-w-4xl">
+          <p className="text-base md:text-lg text-offwhite/75 leading-relaxed">
+            Пользователь редко вводит общий запрос «ландшафтный дизайн». Гораздо чаще он уже знает, что ему необходимо:
+            устройство газона, монтаж автополива, благоустройство участка, проектирование сада, дренаж, мощение дорожек.
+          </p>
+          <p className="mt-4 text-base md:text-lg text-offwhite/75 leading-relaxed">
+            Если все эти запросы ведут на одну страницу и получают одинаковые рекламные объявления, вероятность обращения
+            резко снижается. Эффективная рекламная система строится вокруг намерения пользователя, а не вокруг перечня услуг компании.
+          </p>
+        </div>
+      </Reveal>
+
+      <div className="mt-14 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 items-stretch">
+        <Reveal>
+          <div className="bg-surface ring-1 ring-white/10 p-8 h-full">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-6">Как выглядит типичная реклама</div>
+            <div className="space-y-3">
+              {typical.map((t, i) => (
+                <div key={t}>
+                  <div className="bg-navy ring-1 ring-white/10 px-4 py-3 text-sm">{t}</div>
+                  {i < typical.length - 1 && <div className="text-center text-offwhite/30 my-1">↓</div>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={120} className="hidden md:flex items-center">
+          <div className="bg-orange/10 ring-1 ring-orange/40 px-4 py-6 text-orange text-[10px] font-mono uppercase tracking-widest text-center w-max">
+            Одинаковая реклама ≠<br />одинаковые потребности<br />клиентов
+          </div>
+        </Reveal>
+
+        <Reveal delay={200}>
+          <div className="bg-surface ring-1 ring-orange/30 p-8 h-full">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-6">Как принимает решение клиент</div>
+            <div className="space-y-3">
+              {client.map((t, i) => (
+                <div key={t}>
+                  <div className="bg-navy ring-1 ring-orange/30 px-4 py-3 text-sm">{t}</div>
+                  {i < client.length - 1 && <div className="text-center text-orange/60 my-1">↓</div>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+/* ============ Market research ============ */
+function MarketResearch() {
+  const findings = [
+    "Основной спрос распределён между направлениями: благоустройство, озеленение, автополив, газоны, дренаж и проектирование.",
+    "Рынок имеет ярко выраженную сезонность, поэтому подготовку рекламной системы необходимо начинать заранее.",
+    "Пользователи принимают решение не сразу — перед обращением они изучают кейсы, портфолио и отзывы.",
+    "Для визуальных услуг РСЯ и ретаргетинг часто работают эффективнее широких поисковых кампаний.",
+    "Разные услуги требуют отдельных рекламных сценариев и специализированных посадочных страниц.",
+    "Успех рекламной кампании зависит не только от объявлений, но и от того, насколько страница соответствует запросу пользователя.",
+  ];
+  const cards = [
+    "Карта коммерческого спроса",
+    "Сезонность",
+    "Приоритетные услуги",
+    "Поиск / РСЯ / ретаргетинг",
+    "Цикл принятия решения",
+    "Основные точки потери заявок",
+  ];
+  return (
+    <Section id="Исследование" tag="Что мы уже выяснили" title="До запуска рекламы мы уже изучили рынок ландшафтного дизайна">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <Reveal className="lg:col-span-6">
+          <div className="bg-surface ring-1 ring-white/10 p-8 h-full">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-6">// Инсайты рынка</div>
+            <ul className="space-y-4">
+              {findings.map((f, i) => (
+                <li key={i} className="flex gap-4">
+                  <span className="text-[10px] font-mono text-orange tabular-nums mt-1">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="text-sm md:text-base text-offwhite/80 leading-relaxed">{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+        <Reveal className="lg:col-span-6" delay={120}>
+          <div className="bg-surface ring-1 ring-white/10 p-8 h-full">
+            <div className="flex items-center justify-between mb-6">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">Аналитическая панель</span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-orange">RESEARCH</span>
+            </div>
+            <div className="grid grid-cols-2 gap-px bg-white/5 ring-1 ring-white/5">
+              {cards.map((c, i) => (
+                <div key={c} className="bg-navy p-5">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-3">
+                    {String(i + 1).padStart(2, "0")}
+                  </div>
+                  <div className="text-sm font-bold uppercase tracking-tight text-offwhite/90">{c}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+/* ============ Pre-project forecast ============ */
+function PreProjectForecast() {
+  const cards = [
+    { t: "Потенциал коммерческого спроса", d: "Определяем объём целевых запросов по каждой услуге." },
+    { t: "Приоритетные рекламные направления", d: "Показываем, какие услуги стоит продвигать в первую очередь." },
+    { t: "План распределения бюджета", d: "Формируем предварительный баланс между Поиском, РСЯ и ретаргетингом." },
+    { t: "План проекта и KPI", d: "Составляем дорожную карту с понятными этапами и измеримыми показателями." },
+  ];
+  return (
+    <Section id="Прогноз" tag="Перед запуском проекта" title="Перед запуском рекламной кампании мы рассчитываем потенциал именно вашей компании">
+      <Reveal>
+        <p className="max-w-4xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+          Каждый проект начинается с экспертной диагностики. Мы изучаем ваш сайт, перечень услуг, регион продвижения,
+          конкурентов и коммерческий спрос, чтобы определить, какие направления принесут наибольшее количество заявок.
+          Мы не обещаем фиксированное количество заявок — мы показываем, за счёт каких действий можно получить прогнозируемый результат.
+        </p>
+      </Reveal>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+          {cards.map((c, i) => (
+            <Reveal key={c.t} delay={i * 80}>
+              <div className="bg-surface ring-1 ring-white/10 p-8 h-full hover:ring-orange/40 transition-colors">
+                <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-3">{String(i + 1).padStart(2, "0")}</div>
+                <h3 className="text-base md:text-lg font-bold uppercase tracking-tight mb-3">{c.t}</h3>
+                <p className="text-sm text-offwhite/70 leading-relaxed">{c.d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="lg:col-span-4" delay={120}>
+          <div className="bg-surface ring-1 ring-white/10 p-8 h-full flex flex-col">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-4">Аналитическая панель</div>
+            <MiniForecast />
+            <div className="mt-6 space-y-3 text-sm">
+              <div className="flex justify-between border-b border-white/5 pb-2">
+                <span className="text-offwhite/50">Планируемый CPL</span>
+                <span className="text-orange font-mono">от 950 ₽</span>
+              </div>
+              <div className="flex justify-between border-b border-white/5 pb-2">
+                <span className="text-offwhite/50">Приоритетные услуги</span>
+                <span className="font-mono">4–6</span>
+              </div>
+              <div className="flex justify-between border-b border-white/5 pb-2">
+                <span className="text-offwhite/50">Статус анализа</span>
+                <span className="text-orange font-mono">готов</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-offwhite/50">KPI проекта</span>
+                <span className="text-orange font-mono">×12 к заявкам</span>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+function MiniForecast() {
+  const w = 100, h = 40;
+  const data = [4, 7, 11, 16, 22, 28, 34, 40, 46, 51, 55, 58];
+  const max = Math.max(...data);
+  const points = data.map((v, i) => `${(i / (data.length - 1)) * w},${h - (v / max) * (h - 4) - 2}`).join(" ");
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full h-24">
+      <defs>
+        <linearGradient id="mfgLand" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stopColor="#FF6B1A" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#FF6B1A" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <polygon fill="url(#mfgLand)" points={`0,${h} ${points} ${w},${h}`} />
+      <polyline fill="none" stroke="#FF6B1A" strokeWidth="0.8" points={points} />
+    </svg>
+  );
+}
+
+/* ============ Calculator ============ */
+type Direction = "design" | "landscaping" | "greening" | "irrigation" | "lawn" | "drainage" | "complex";
+type CheckSize = "s" | "m" | "l" | "xl";
+type AdsStatus = "search" | "rsya" | "both" | "none";
+
+const REGIONS = [
+  "Москва и Московская область",
+  "Санкт-Петербург и Ленинградская область",
+  "Юг России (Ростов / Краснодар / Ставрополь)",
+  "Поволжье (Казань / Самара / Волгоград)",
+  "Урал (Екатеринбург / Челябинск / Уфа)",
+  "Сибирь (Новосибирск / Омск / Красноярск)",
+  "Черноземье (Воронеж / Липецк / Белгород)",
+  "Вся Россия",
+];
+
+const DIRECTIONS: { value: Direction; label: string; demand: number }[] = [
+  { value: "design", label: "Ландшафтный дизайн", demand: 14000 },
+  { value: "landscaping", label: "Благоустройство участка", demand: 11000 },
+  { value: "greening", label: "Озеленение", demand: 9500 },
+  { value: "irrigation", label: "Автополив", demand: 6800 },
+  { value: "lawn", label: "Газоны", demand: 8200 },
+  { value: "drainage", label: "Дренаж", demand: 7400 },
+  { value: "complex", label: "Комплексные работы", demand: 12500 },
+];
+
+const CHECK_SIZES: { value: CheckSize; label: string; multiplier: number }[] = [
+  { value: "s", label: "До 100 000 ₽", multiplier: 0.85 },
+  { value: "m", label: "100–300 тыс. ₽", multiplier: 1.0 },
+  { value: "l", label: "300–700 тыс. ₽", multiplier: 1.25 },
+  { value: "xl", label: "Более 700 тыс. ₽", multiplier: 1.55 },
+];
+
+const ADS_STATUS: { value: AdsStatus; label: string; boost: number }[] = [
+  { value: "search", label: "Только Поиск", boost: 1.25 },
+  { value: "rsya", label: "Только РСЯ", boost: 1.35 },
+  { value: "both", label: "Поиск + РСЯ", boost: 1.15 },
+  { value: "none", label: "Нет рекламы", boost: 1.6 },
+];
+
+function Calculator() {
+  const [region, setRegion] = useState(REGIONS[0]);
+  const [direction, setDirection] = useState<Direction>("design");
+  const [check, setCheck] = useState<CheckSize>("m");
+  const [ads, setAds] = useState<AdsStatus>("search");
+  const [currentLeads, setCurrentLeads] = useState(20);
+  const [calculated, setCalculated] = useState(false);
+
+  const result = useMemo(() => {
+    const dir = DIRECTIONS.find((x) => x.value === direction)!;
+    const chk = CHECK_SIZES.find((x) => x.value === check)!;
+    const adsCfg = ADS_STATUS.find((x) => x.value === ads)!;
+    const demand = Math.round(dir.demand * chk.multiplier);
+    const potentialLeads = Math.round(demand * 0.022 * adsCfg.boost);
+    const additionalLeads = Math.max(0, potentialLeads - currentLeads);
+    const searchShare = ads === "rsya" ? 45 : ads === "none" ? 55 : 55;
+    const rsyaShare = ads === "search" ? 35 : ads === "rsya" ? 40 : 30;
+    const retargetShare = 100 - searchShare - rsyaShare;
+    return { demand, potentialLeads, additionalLeads, searchShare, rsyaShare, retargetShare };
+  }, [direction, check, ads, currentLeads]);
+
+  const forecast = useMemo(() => {
+    const target = calculated ? result.potentialLeads : 0;
+    return Array.from({ length: 12 }, (_, i) => {
+      const p = i / 11;
+      const eased = 1 - Math.pow(1 - p, 2.2);
+      return Math.round(currentLeads + (target - currentLeads) * eased);
+    });
+  }, [result.potentialLeads, currentLeads, calculated]);
+
+  return (
+    <Section id="Калькулятор" tag="Калькулятор потенциала" title="Рассчитайте потенциал рекламной кампании для вашей компании">
+      <Reveal>
+        <p className="max-w-3xl text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
+          Ответьте на несколько вопросов, и мы подготовим предварительную оценку рекламного потенциала вашего бизнеса.
+          Расчёт покажет, какие направления обладают наибольшим коммерческим спросом, где находятся основные точки роста
+          и какие рекламные сценарии могут дать лучший результат.
+        </p>
+      </Reveal>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <Reveal className="lg:col-span-4">
+          <div className="bg-surface ring-1 ring-white/10 p-8 space-y-6 h-full">
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Регион продвижения</label>
+              <select value={region} onChange={(e) => setRegion(e.target.value)} className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
+                {REGIONS.map((r) => (<option key={r} value={r}>{r}</option>))}
+              </select>
+            </div>
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Основное направление</label>
+              <select value={direction} onChange={(e) => setDirection(e.target.value as Direction)} className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
+                {DIRECTIONS.map((d) => (<option key={d.value} value={d.value}>{d.label}</option>))}
+              </select>
+            </div>
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Средний чек проекта</label>
+              <select value={check} onChange={(e) => setCheck(e.target.value as CheckSize)} className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
+                {CHECK_SIZES.map((c) => (<option key={c.value} value={c.value}>{c.label}</option>))}
+              </select>
+            </div>
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Есть ли сейчас реклама</label>
+              <div className="grid grid-cols-2 gap-2">
+                {ADS_STATUS.map((o) => (
+                  <button key={o.value} type="button" onClick={() => setAds(o.value)}
+                    className={`py-3 text-xs sm:text-sm ring-1 transition-all ${ads === o.value ? "bg-orange text-navy ring-orange" : "bg-navy ring-white/10 text-offwhite/70 hover:ring-orange/40"}`}>
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Среднее количество заявок в месяц</label>
+              <div className="flex items-center gap-4 mb-3">
+                <input type="range" min={0} max={500} step={5} value={currentLeads} onChange={(e) => setCurrentLeads(Number(e.target.value))} className="w-full accent-orange" />
+                <span className="text-sm font-mono tabular-nums text-offwhite min-w-[4rem] text-right">{currentLeads.toLocaleString("ru-RU")}</span>
+              </div>
+              <div className="flex justify-between text-[10px] font-mono text-offwhite/30">
+                <span>0</span><span>250</span><span>500</span>
+              </div>
+            </div>
+            <button type="button" onClick={() => setCalculated(true)} className="w-full bg-orange text-navy font-medium tracking-tight py-4 px-6 hover:bg-orange/90 transition-colors">
+              Получить предварительный расчёт
+            </button>
+            <div className="pt-6 border-t border-white/10 text-[10px] font-mono uppercase tracking-widest text-orange">
+              → Модель на реальных отраслевых проектах
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="lg:col-span-8 space-y-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
+            <CalcResult label="Потенциал коммерческого спроса" value={result.demand} note="целевых запросов / мес" placeholder={!calculated} />
+            <CalcResult label="Потенциал заявок" value={result.potentialLeads} note="обращений / мес на плато" placeholder={!calculated} />
+            <CalcResult label="Дополнительные заявки" value={result.additionalLeads} note="сверх текущих / мес" placeholder={!calculated} />
+            <CalcResult label="Доля Поиска" value={result.searchShare} note="% бюджета" placeholder={!calculated} suffix="%" />
+            <CalcResult label="Доля РСЯ" value={result.rsyaShare} note="% бюджета" placeholder={!calculated} suffix="%" />
+            <CalcResult label="Доля ретаргетинга" valueDisplay={`${result.retargetShare}%`} note="точка роста" accent placeholder={!calculated} />
+          </div>
+          <div className="bg-surface ring-1 ring-white/10 p-6">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">Прогноз количества заявок · 12 месяцев</span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-orange">Ads growth</span>
+            </div>
+            <ForecastChart data={forecast} />
+          </div>
+          {!calculated && (
+            <div className="bg-surface ring-1 ring-white/10 p-6 text-sm text-offwhite/60">
+              Заполните поля слева и нажмите «Получить предварительный расчёт» — покажем оценку рекламного потенциала вашей компании.
+            </div>
+          )}
+        </div>
+      </div>
+      <CalculatorLeadForm />
+    </Section>
+  );
+}
+
+function CalculatorLeadForm() {
+  return (
+    <div id="ЭкспертныйРазборCTA" className="mt-10 md:mt-14">
+      <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 rounded-2xl p-5 sm:p-8 md:p-12 relative overflow-hidden">
+        <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-80 h-80 bg-orange/10 blur-3xl pointer-events-none" />
+        <div className="relative grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 lg:gap-10 items-center">
+          <Reveal>
+            <div>
+              <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-orange mb-4">// Что дальше</div>
+              <h2 className="text-[1.35rem] sm:text-2xl md:text-3xl lg:text-4xl font-black uppercase tracking-tight sm:tracking-tighter leading-[1.15] text-balance">
+                Мы рассчитали предварительный потенциал вашего проекта. Теперь давайте проверим эти показатели именно для вашей компании.
+              </h2>
+              <p className="mt-4 text-sm md:text-base text-offwhite/60 max-w-[60ch]">
+                На экспертном разборе учтём региональный спрос, текущий сайт, конкурентов и историю кампаний.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={150}>
+            <Bitrix24Button className="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-orange hover:bg-orange/90 text-white font-semibold text-sm sm:text-base md:text-lg px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 md:py-5 rounded-lg transition-all shadow-lg shadow-orange/20 hover:shadow-orange/40 hover:-translate-y-0.5 text-center leading-tight break-words">
+              <span>Записаться на экспертный разбор</span> <span aria-hidden>→</span>
+            </Bitrix24Button>
+          </Reveal>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CalcResult({ label, value, valueDisplay, note, accent, placeholder, suffix }: { label: string; value?: number; valueDisplay?: string; note: string; accent?: boolean; placeholder?: boolean; suffix?: string }) {
+  const animated = useCountUp(value ?? 0, { duration: 900 });
+  const rendered = placeholder ? "—" : valueDisplay ?? `${Math.round(animated).toLocaleString("ru-RU")}${suffix ?? ""}`;
+  return (
+    <div className={`bg-navy p-6 relative overflow-hidden ${accent ? "ring-1 ring-orange/40" : ""}`}>
+      {accent && <div className="absolute top-0 left-0 right-0 h-0.5 bg-orange" />}
+      <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-4">{label}</div>
+      <div className={`text-2xl md:text-3xl font-medium tracking-tighter tabular-nums ${accent ? "text-orange" : "text-offwhite"}`}>{rendered}</div>
+      <div className="text-[10px] uppercase tracking-widest text-offwhite/40 mt-3">{note}</div>
+    </div>
+  );
+}
+
+function ForecastChart({ data }: { data: number[] }) {
+  const max = Math.max(...data, 1);
+  const w = 100, h = 40;
+  const points = data.map((v, i) => `${(i / (data.length - 1)) * w},${h - (v / max) * (h - 4) - 2}`).join(" ");
+  return (
+    <div className="relative h-40">
+      <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full h-full">
+        <defs>
+          <linearGradient id="fcLand" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#FF6B1A" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#FF6B1A" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <polygon fill="url(#fcLand)" points={`0,${h} ${points} ${w},${h}`} />
+        <polyline fill="none" stroke="#FF6B1A" strokeWidth="0.8" points={points} strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <div className="absolute inset-x-0 bottom-0 flex justify-between text-[9px] font-mono text-offwhite/30">
+        {data.map((_, i) => (<span key={i}>M{i + 1}</span>))}
+      </div>
+    </div>
+  );
+}
+
+/* ============ Work stages ============ */
+function WorkStages() {
+  const stages = [
+    { t: "Экспертная диагностика", d: "Изучаем бизнес, услуги, конкурентов, сезонность и текущую рекламную систему." },
+    { t: "Стратегия рекламных сценариев", d: "Определяем, какие услуги, аудитории и форматы рекламы принесут максимальный результат." },
+    { t: "Подготовка посадочных страниц", d: "Проверяем соответствие страниц рекламным сценариям и устраняем причины потери заявок." },
+    { t: "Запуск и обучение рекламной системы", d: "Запускаем рекламные кампании, собираем первые данные и обучаем стратегии на целевых действиях." },
+    { t: "Масштабирование успешных сценариев", d: "Перераспределяем бюджет в пользу наиболее эффективных направлений и расширяем охват." },
+    { t: "Рост количества заявок", d: "Оцениваем проект по стоимости заявки, количеству обращений и влиянию рекламы на продажи." },
+  ];
+  return (
+    <Section id="Этапы" tag="Из чего состоит работа" title="Пошаговая работа над системой привлечения заявок">
+      <Reveal>
+        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+          Мы не начинаем с запуска объявлений. Сначала определяем, как потенциальные клиенты ищут ваши услуги, какие сценарии
+          приводят к заявкам и какие изменения необходимы, чтобы реклама стала стабильным источником обращений.
+        </p>
+      </Reveal>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {stages.map((s, i) => (
+          <Reveal key={s.t} delay={i * 80}>
+            <div className="bg-surface ring-1 ring-white/10 p-8 h-full hover:ring-orange/40 transition-colors relative">
+              <div className="absolute -top-3 left-6 bg-navy px-3 py-1 ring-1 ring-orange text-orange text-[10px] font-mono">
+                ЭТАП {String(i + 1).padStart(2, "0")}
+              </div>
+              <h3 className="text-base md:text-lg font-bold uppercase tracking-tight mb-3 mt-3">{s.t}</h3>
+              <p className="text-sm text-offwhite/70 leading-relaxed">{s.d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal delay={200}>
+        <p className="mt-10 max-w-3xl text-sm md:text-base text-orange leading-relaxed">
+          Мы последовательно выстраиваем рекламную систему, которая развивается вместе с вашим бизнесом и обеспечивает
+          прогнозируемый поток заявок.
+        </p>
+      </Reveal>
+    </Section>
+  );
+}
+
+/* ============ Benefits ============ */
+function Benefits() {
+  const cards = [
+    { t: "Рост количества заявок", d: "Привлекаем больше целевых обращений за счёт правильной структуры рекламной системы." },
+    { t: "Прозрачное распределение бюджета", d: "Каждый рубль работает на наиболее эффективные направления." },
+    { t: "Снижение стоимости обращения", d: "Регулярная оптимизация помогает уменьшать стоимость привлечения клиента без потери качества заявок." },
+    { t: "Рост доверия", d: "Посадочные страницы, кейсы и экспертные материалы повышают конверсию в обращение." },
+    { t: "Масштабируемая рекламная система", d: "По мере появления новых услуг и направлений рекламная система развивается вместе с компанией." },
+    { t: "Основа для дальнейшего роста", d: "Контекстная реклама интегрируется с SEO, аналитикой, CRM и другими каналами, формируя единую систему привлечения клиентов." },
+  ];
+  return (
+    <Section id="Результат" tag="Что получает бизнес" title="Вы получаете не контекстную рекламу, а прогнозируемый канал привлечения клиентов">
+      <Reveal>
+        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+          Мы создаём рекламную систему, которая помогает получать стабильный поток обращений, эффективно распределять бюджет
+          и масштабировать привлечение клиентов по мере развития бизнеса.
+        </p>
+      </Reveal>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {cards.map((c, i) => (
+          <Reveal key={c.t} delay={i * 80}>
+            <div className="bg-surface ring-1 ring-white/10 p-8 h-full hover:ring-orange/40 hover:-translate-y-1 transition-all group">
+              <div className="w-10 h-10 grid place-items-center bg-orange/10 ring-1 ring-orange/30 text-orange text-xs font-mono mb-6 group-hover:bg-orange group-hover:text-navy transition-colors">
+                {String(i + 1).padStart(2, "0")}
+              </div>
+              <h3 className="text-base md:text-lg font-bold uppercase tracking-tight mb-3">{c.t}</h3>
+              <p className="text-sm text-offwhite/70 leading-relaxed">{c.d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ============ Cases ============ */
+type LandCase = {
+  slug: string;
+  tag: string;
+  name: string;
+  before: string;
+  after: string;
+  metric: string;
+  note: string;
+  nda?: boolean;
+};
+
+const LAND_CASES: LandCase[] = [
+  {
+    slug: "landmaster",
+    tag: "Landmaster",
+    name: "43 заявки за 30 дней",
+    before: "Клиенты — по рекомендациям, системной рекламы нет",
+    after: "42 321 ₽ бюджета · выручка ~520 000 ₽",
+    metric: "×1200%",
+    note: "ROI по проекту",
+  },
+  { slug: "nda-1", tag: "NDA", name: "Кейс №2", before: "—", after: "—", metric: "NDA", note: "по запросу", nda: true },
+  { slug: "nda-2", tag: "NDA", name: "Кейс №3", before: "—", after: "—", metric: "NDA", note: "по запросу", nda: true },
+];
+
+function Cases() {
+  return (
+    <Section id="Кейсы" tag="Кейсы" title="Этот подход уже приносит компаниям прогнозируемый поток заявок">
+      <Reveal>
+        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+          Мы оцениваем результат не количеством кликов или показов. Главный показатель эффективности — количество обращений,
+          стоимость привлечения клиента и влияние рекламы на развитие бизнеса.
+        </p>
+      </Reveal>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {LAND_CASES.map((c, i) => (
+          <Reveal key={c.slug} delay={i * 120}>
+            <div className={`bg-surface ring-1 ${c.nda ? "ring-white/10" : "ring-orange/30"} p-8 flex flex-col justify-between min-h-[520px] h-full group hover:ring-orange/40 transition-all duration-300 hover:-translate-y-1`}>
+              <div>
+                <div className={`inline-block px-2 py-1 ${c.nda ? "bg-white/5 text-offwhite/60" : "bg-orange/10 text-orange"} text-[10px] font-mono uppercase tracking-widest mb-6`}>{c.tag}</div>
+                <h3 className="text-xl md:text-2xl font-bold uppercase tracking-tighter mb-8">{c.name}</h3>
+                {!c.nda ? (
+                  <>
+                    <div className="grid grid-cols-3 gap-3 mb-6">
+                      <div className="bg-navy ring-1 ring-orange/30 p-3">
+                        <div className="text-2xl font-medium text-orange tabular-nums">43</div>
+                        <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mt-1">заявки / 30 дней</div>
+                      </div>
+                      <div className="bg-navy ring-1 ring-orange/30 p-3">
+                        <div className="text-2xl font-medium text-orange tabular-nums">984 ₽</div>
+                        <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mt-1">CPA</div>
+                      </div>
+                      <div className="bg-navy ring-1 ring-orange/30 p-3">
+                        <div className="text-2xl font-medium text-orange tabular-nums">×12</div>
+                        <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mt-1">ROI</div>
+                      </div>
+                    </div>
+                    <div className="space-y-4 border-t border-white/10 pt-6">
+                      <div>
+                        <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Было</div>
+                        <div className="text-sm text-offwhite/70">Клиенты приходили по рекомендациям, системной контекстной рекламы не было, сезонный спрос уходил конкурентам.</div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Сделали</div>
+                        <div className="text-sm text-offwhite/70">Разделили рекламу на Поиск и РСЯ, отдельные посадочные под ключевые услуги, аналитика и цели, перераспределение бюджета.</div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-1">Получили</div>
+                        <div className="text-sm text-offwhite/85">43 заявки за 30 дней · CPA 984 ₽ · бюджет 42 321 ₽ · выручка ~520 000 ₽ · ROI &gt;1200%.</div>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <div className="space-y-4 border-t border-white/10 pt-6">
+                    <div>
+                      <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Было → Сделали → Изменилось → Результат</div>
+                      <p className="text-sm text-offwhite/70 leading-relaxed">
+                        Место для следующего отраслевого кейса. Структура карточки сохраняется. Подробности предоставляются под NDA.
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <div className="mt-8">
+                <Bitrix24Button className="btn-orange w-full justify-center">
+                  {c.nda ? "Запросить подробности" : "Подробнее о кейсе"} →
+                </Bitrix24Button>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ============ Why Reactivno ============ */
+function WhyReactivno() {
+  const rows = [
+    ["Запускает рекламные кампании", "Строит систему привлечения заявок"],
+    ["Работает с объявлениями", "Анализирует рынок, спрос и экономику бизнеса"],
+    ["Оптимизирует ставки", "Оптимизирует всю воронку привлечения клиента"],
+    ["Оценивает CTR и CPC", "Оценивает стоимость заявки и влияние рекламы на продажи"],
+    ["Ведёт рекламу", "Развивает систему, которая масштабируется вместе с бизнесом"],
+  ];
+  return (
+    <Section id="ПочемуМы" tag="Почему выбирают Re:активно" title="Почему компании по ландшафтному дизайну выбирают Re:активно">
+      <Reveal>
+        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+          Большинство агентств начинают работу с настройки рекламного кабинета. Мы начинаем с понимания бизнеса, поведения
+          клиентов и коммерческого спроса. Нас интересует не количество кликов, а то, каким образом реклама становится
+          прогнозируемым источником новых клиентов.
+        </p>
+      </Reveal>
+      <div className="ring-1 ring-white/10 overflow-hidden">
+        <div className="grid grid-cols-2 bg-navy-deep/60">
+          <div className="p-5 md:p-6 text-[10px] md:text-xs font-mono uppercase tracking-widest text-offwhite/40 border-r border-white/10">Типовое агентство</div>
+          <div className="p-5 md:p-6 text-[10px] md:text-xs font-mono uppercase tracking-widest text-orange bg-orange/5">Re:активно</div>
+        </div>
+        {rows.map(([a, b], i) => (
+          <Reveal key={i} delay={i * 60}>
+            <div className="grid grid-cols-2 border-t border-white/5">
+              <div className="p-5 md:p-6 text-sm text-offwhite/60 border-r border-white/10">{a}</div>
+              <div className="p-5 md:p-6 text-sm text-offwhite/95 bg-orange/5 font-medium">{b}</div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal delay={200}>
+        <blockquote className="mt-10 bg-surface ring-1 ring-orange/30 p-8 md:p-10 max-w-4xl">
+          <p className="text-lg md:text-2xl font-bold uppercase tracking-tight leading-snug text-balance">
+            «Мы не начинаем работу с рекламного кабинета. Мы начинаем её с понимания вашего рынка и расчёта потенциала роста.»
+          </p>
+        </blockquote>
+      </Reveal>
+    </Section>
+  );
+}
+
+/* ============ Team ============ */
+function Team() {
+  const seo = [
+    { name: "Анастасия", role: "Руководитель SEO-отдела", desc: "Выстраивает стратегию поискового продвижения так, чтобы SEO приносило прибыль, а не просто трафик.", photo: anastasiyaPhoto.url },
+    { name: "Наталья", role: "Копирайтер", desc: "Создаёт тексты, которые работают на конверсию и отвечают требованиям поисковых систем.", photo: natalyaPhoto.url },
+    { name: "Антон", role: "SEO-специалист", desc: "Работает с техническим и коммерческим SEO, выстраивает семантику и управляет ростом позиций.", photo: antonPhoto.url },
+  ];
+  const dev = [
+    { name: "Елена-Лилиана", role: "Менеджер проектов", desc: "Координирует команду и следит за тем, чтобы проект двигался по плану и по срокам.", photo: elenaPhoto.url },
+    { name: "Ярослав", role: "Lead Веб-разработчик", desc: "Обеспечивает скорость, безопасность, техническую устойчивость и готовность сайта к масштабированию.", photo: yaroslavPhoto.url },
+  ];
+  return (
+    <Section id="Команда" tag="Команда" title="Над вашим проектом работает единая команда">
+      <div className="space-y-14">
+        <TeamGroup label="SEO-продвижение" members={seo} />
+        <TeamGroup label="Разработка" members={dev} />
+      </div>
+    </Section>
+  );
+}
+
+function TeamGroup({ label, members }: { label: string; members: { name: string; role: string; desc: string; photo: string }[] }) {
+  return (
+    <div>
+      <Reveal>
+        <div className="flex items-center gap-4 mb-6">
+          <span className="w-4 h-px bg-orange" />
+          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-orange">{label}</h3>
+        </div>
+      </Reveal>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        {members.map((m, i) => (
+          <Reveal key={m.name} delay={i * 80}>
+            <article className="group bg-surface ring-1 ring-white/10 rounded-2xl overflow-hidden hover:ring-orange/40 transition-colors h-full flex flex-col">
+              <div className="relative aspect-[3/4] overflow-hidden bg-navy-deep">
+                <img src={m.photo} alt={m.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" />
+              </div>
+              <div className="p-5 flex flex-col gap-2">
+                <h4 className="text-lg font-bold tracking-tight">{m.name}</h4>
+                <div className="text-[11px] font-mono uppercase tracking-widest text-orange">{m.role}</div>
+                <p className="text-sm text-offwhite/60 leading-relaxed mt-1">{m.desc}</p>
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ============ FAQ ============ */
+function FAQ() {
+  const items = [
+    { q: "Когда мы увидим первые заявки?", a: "После запуска рекламных кампаний заявки могут появиться уже в первые дни. Однако для получения стабильных результатов требуется накопление статистики и последовательная оптимизация рекламной системы." },
+    { q: "Можно ли работать с существующим сайтом?", a: "Да. Перед началом проекта мы оцениваем, насколько сайт соответствует рекламным сценариям. Если доработка не требуется — запускаем рекламу на существующий сайт." },
+    { q: "Почему нельзя просто запустить рекламу без подготовки?", a: "Потому что стоимость заявки зависит не только от рекламы. Если сайт не соответствует ожиданиям пользователя, рекламный бюджет будет расходоваться значительно менее эффективно." },
+    { q: "Что будет, если спрос сезонный?", a: "Мы заранее учитываем сезонность и строим рекламную стратегию с учётом изменений спроса в течение года, используя разные сценарии для высокого и низкого сезона." },
+    { q: "Как оценивается результат?", a: "Мы оцениваем: стоимость заявки, количество обращений, распределение бюджета, динамику эффективности и влияние рекламы на развитие бизнеса." },
+    { q: "Что потребуется от нашей компании?", a: "Информация об услугах, доступы к рекламным кабинетам (если они уже существуют), аналитике и сайту. Всю аналитическую и стратегическую работу команда Re:активно берёт на себя." },
+  ];
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <Section id="FAQ" tag="Часто задаваемые вопросы" title="Частые вопросы">
+      <Reveal>
+        <div className="ring-1 ring-white/10">
+          {items.map((it, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={i} className="border-b border-white/5 last:border-b-0">
+                <button onClick={() => setOpen(isOpen ? null : i)} className="w-full flex items-center justify-between p-6 text-left hover:bg-surface transition-colors">
+                  <div className="flex items-center gap-6">
+                    <span className="text-[10px] font-mono text-orange tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-base font-bold uppercase tracking-tight">{it.q}</span>
+                  </div>
+                  <span className={`text-orange text-2xl leading-none transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
+                </button>
+                <div className="overflow-hidden transition-[grid-template-rows] duration-500 ease-out grid" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
+                  <div className="overflow-hidden">
+                    <div className="px-6 pb-6 pl-[74px] text-sm text-offwhite/70 leading-relaxed max-w-[76ch]">{it.a}</div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </Reveal>
+    </Section>
+  );
+}
+
+/* ============ Final CTA ============ */
+function FinalCTA() {
+  const perks = [
+    "изучим текущую рекламную систему",
+    "покажем, где теряются заявки",
+    "оценим потенциал роста",
+    "определим наиболее перспективные направления",
+    "подготовим рекомендации по развитию рекламы",
+  ];
+  return (
+    <section id="cta" className="px-6 py-24 bg-navy">
+      <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 p-8 md:p-16 relative overflow-hidden">
+        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-orange/10 blur-3xl pointer-events-none" />
+        <div className="relative flex flex-col items-center text-center">
+          <Reveal>
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <span className="size-2 bg-orange animate-pulse" />
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-orange">Экспертный разбор · без обязательств</span>
+            </div>
+            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-[0.95] text-balance">
+              Узнайте, какой потенциал роста есть у вашей <span className="text-orange">рекламной системы</span>
+            </h2>
+            <p className="text-sm text-offwhite/60 mt-6 max-w-[52ch] mx-auto">
+              После встречи вы получите понимание текущей ситуации и возможных точек роста без каких-либо обязательств.
+            </p>
+            <div className="mt-8 text-left sm:text-center">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-4">На экспертном разборе мы</div>
+              <ul className="space-y-3 inline-block">
+                {perks.map((p) => (
+                  <li key={p} className="flex items-center gap-3 text-sm text-offwhite/85">
+                    <span className="w-5 h-5 grid place-items-center bg-orange/15 ring-1 ring-orange/40 text-orange text-xs">✓</span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+          <Reveal delay={150} className="w-full max-w-[560px] mt-12">
+            <Bitrix24InlineForm />
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============ Breadcrumbs ============ */
+function Breadcrumbs() {
+  const navigate = useNavigate();
+  return (
+    <div className="pt-[64px] md:pt-[72px] bg-navy border-b border-white/5">
+      <div className="max-w-[1600px] mx-auto px-4 md:px-6 py-3 md:py-4 flex flex-wrap items-center gap-3 md:gap-5">
+        <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
+          <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
+          <span className="text-offwhite/30">/</span>
+          <Link to="/context" className="hover:text-orange transition-colors">Контекстная реклама</Link>
+          <span className="text-offwhite/30">/</span>
+          <span className="text-offwhite/80">Контекстная реклама для компаний по ландшафтному дизайну</span>
+        </nav>
+        <button type="button" onClick={() => navigate(-1)} className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border-l border-white/10 pl-3 md:pl-4">
+          <span aria-hidden>←</span> Назад
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ============ Page ============ */
+export default function ContextLandscapeDesignPage() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const prevTitle = document.title;
+    document.title = "Контекстная реклама для компаний по ландшафтному дизайну | Re:активно";
+    const meta = document.querySelector('meta[name="description"]');
+    const prevDesc = meta?.getAttribute("content") ?? null;
+    if (meta) {
+      meta.setAttribute(
+        "content",
+        "Прогнозируемый канал заявок для компаний по ландшафтному дизайну: Поиск, РСЯ и ретаргетинг с расчётом потенциала, KPI и дорожной картой развития рекламной системы.",
+      );
+    }
+    return () => {
+      document.title = prevTitle;
+      if (meta && prevDesc !== null) meta.setAttribute("content", prevDesc);
+    };
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-navy text-offwhite overflow-x-hidden">
+      <SiteHeader variant="subpage" />
+      <Breadcrumbs />
+      <Hero />
+      <ForWhom />
+      <LosingDemand />
+      <Recognize />
+      <WhyItHappens />
+      <MarketResearch />
+      <PreProjectForecast />
+      <Calculator />
+      <WorkStages />
+      <Benefits />
+      <Cases />
+      <WhyReactivno />
+      <Team />
+      <FAQ />
+      <FinalCTA />
+      <SiteFooter />
+    </div>
+  );
+}
