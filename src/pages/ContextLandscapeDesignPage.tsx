@@ -811,30 +811,7 @@ function Benefits() {
 }
 
 /* ============ Cases ============ */
-type LandCase = {
-  slug: string;
-  tag: string;
-  name: string;
-  before: string;
-  after: string;
-  metric: string;
-  note: string;
-  nda?: boolean;
-};
-
-const LAND_CASES: LandCase[] = [
-  {
-    slug: "landmaster",
-    tag: "Landmaster",
-    name: "43 заявки за 30 дней",
-    before: "Клиенты — по рекомендациям, системной рекламы нет",
-    after: "42 321 ₽ бюджета · выручка ~520 000 ₽",
-    metric: "×1200%",
-    note: "ROI по проекту",
-  },
-  { slug: "nda-1", tag: "NDA", name: "Кейс №2", before: "—", after: "—", metric: "NDA", note: "по запросу", nda: true },
-  { slug: "nda-2", tag: "NDA", name: "Кейс №3", before: "—", after: "—", metric: "NDA", note: "по запросу", nda: true },
-];
+import { LAND_CASES } from "@/lib/landscapeCases";
 
 function Cases() {
   return (
@@ -845,61 +822,39 @@ function Cases() {
           стоимость привлечения клиента и влияние рекламы на развитие бизнеса.
         </p>
       </Reveal>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
         {LAND_CASES.map((c, i) => (
-          <Reveal key={c.slug} delay={i * 120}>
-            <div className={`bg-surface ring-1 ${c.nda ? "ring-white/10" : "ring-orange/30"} p-8 flex flex-col justify-between min-h-[520px] h-full group hover:ring-orange/40 transition-all duration-300 hover:-translate-y-1`}>
-              <div>
-                <div className={`inline-block px-2 py-1 ${c.nda ? "bg-white/5 text-offwhite/60" : "bg-orange/10 text-orange"} text-[10px] font-mono uppercase tracking-widest mb-6`}>{c.tag}</div>
-                <h3 className="text-xl md:text-2xl font-bold uppercase tracking-tighter mb-8">{c.name}</h3>
-                {!c.nda ? (
-                  <>
-                    <div className="grid grid-cols-3 gap-3 mb-6">
-                      <div className="bg-navy ring-1 ring-orange/30 p-3">
-                        <div className="text-2xl font-medium text-orange tabular-nums">43</div>
-                        <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mt-1">заявки / 30 дней</div>
-                      </div>
-                      <div className="bg-navy ring-1 ring-orange/30 p-3">
-                        <div className="text-2xl font-medium text-orange tabular-nums">984 ₽</div>
-                        <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mt-1">CPA</div>
-                      </div>
-                      <div className="bg-navy ring-1 ring-orange/30 p-3">
-                        <div className="text-2xl font-medium text-orange tabular-nums">×12</div>
-                        <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mt-1">ROI</div>
-                      </div>
-                    </div>
-                    <div className="space-y-4 border-t border-white/10 pt-6">
-                      <div>
-                        <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Было</div>
-                        <div className="text-sm text-offwhite/70">Клиенты приходили по рекомендациям, системной контекстной рекламы не было, сезонный спрос уходил конкурентам.</div>
-                      </div>
-                      <div>
-                        <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Сделали</div>
-                        <div className="text-sm text-offwhite/70">Разделили рекламу на Поиск и РСЯ, отдельные посадочные под ключевые услуги, аналитика и цели, перераспределение бюджета.</div>
-                      </div>
-                      <div>
-                        <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-1">Получили</div>
-                        <div className="text-sm text-offwhite/85">43 заявки за 30 дней · CPA 984 ₽ · бюджет 42 321 ₽ · выручка ~520 000 ₽ · ROI &gt;1200%.</div>
-                      </div>
-                    </div>
-                  </>
-                ) : (
-                  <div className="space-y-4 border-t border-white/10 pt-6">
-                    <div>
-                      <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Было → Сделали → Изменилось → Результат</div>
-                      <p className="text-sm text-offwhite/70 leading-relaxed">
-                        Место для следующего отраслевого кейса. Структура карточки сохраняется. Подробности предоставляются под NDA.
-                      </p>
-                    </div>
-                  </div>
-                )}
+          <Reveal key={c.slug} delay={i * 100}>
+            <Link
+              to={`/context/landscape-design/cases/${c.slug}`}
+              className={`group flex flex-col h-full bg-surface ring-1 ${c.nda ? "ring-white/10" : "ring-orange/30"} p-6 md:p-7 rounded-[20px] hover:ring-orange/60 hover:-translate-y-1 transition-all duration-300 no-underline`}
+            >
+              <div className={`inline-block self-start px-2 py-1 ${c.nda ? "bg-white/5 text-offwhite/60" : "bg-orange/10 text-orange"} text-[10px] font-mono uppercase tracking-widest mb-5 rounded`}>{c.tag}</div>
+              <h3 className="text-lg md:text-xl font-bold uppercase tracking-tight leading-[1.15] text-offwhite mb-5 min-h-[3.6em]">{c.heading}</h3>
+              <div className="h-px w-full bg-white/10 mb-5" />
+              <div className="space-y-3 mb-5 flex-1">
+                <div>
+                  <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Было</div>
+                  <div className="text-[13px] text-offwhite/75 leading-snug">{c.before}</div>
+                </div>
+                <div>
+                  <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Сделали</div>
+                  <div className="text-[13px] text-offwhite/75 leading-snug">{c.did}</div>
+                </div>
+                <div>
+                  <div className="text-[9px] font-mono uppercase tracking-widest text-orange mb-1">Получили</div>
+                  <div className="text-[13px] text-offwhite/90 leading-snug">{c.got}</div>
+                </div>
               </div>
-              <div className="mt-8">
-                <Bitrix24Button className="btn-orange w-full justify-center">
-                  {c.nda ? "Запросить подробности" : "Подробнее о кейсе"} →
-                </Bitrix24Button>
+              <div className="pt-4 border-t border-white/10">
+                <div className="text-3xl md:text-4xl font-extrabold text-orange tabular-nums tracking-tighter leading-none">{c.metric}</div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/50 mt-2 leading-snug">{c.metricNote}</div>
               </div>
-            </div>
+              <div className="mt-5 pt-4 border-t border-white/5 flex items-center justify-between text-[12px] font-bold text-orange group-hover:gap-3 transition-all">
+                <span>Подробнее о кейсе</span>
+                <span className="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </Link>
           </Reveal>
         ))}
       </div>
