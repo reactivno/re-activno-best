@@ -18,7 +18,7 @@ const B24_LOADER_URL = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.
 function Bitrix24Button({ children, className }: { children: ReactNode; className: string }) {
   return (
     <>
-      <BitrixForm src={B24_LOADER_URL} data={B24_FORM_ID} />
+      <BitrixForm src={B24_LOADER_URL} data={B24_FORM_ID} autoCloseOnSuccess />
       <button type="button" data-b24-form={B24_FORM_ID} className={className}>
         {children}
       </button>
