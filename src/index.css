@@ -4299,18 +4299,15 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   }
   .b24-form-btn-container { width: 100% !important; }
 
-  /* Bitrix24 popup — respect viewport */
-  .b24-window,
+  /* Bitrix24 popup — mobile: panel fills viewport with 12px gutter */
+  .b24-window {
+    padding: 12px !important;
+  }
   .b24-window-panel {
     width: calc(100vw - 24px) !important;
     max-width: calc(100vw - 24px) !important;
     max-height: calc(100dvh - 24px) !important;
-    left: 12px !important;
-    right: 12px !important;
-    margin: 12px auto !important;
-    box-sizing: border-box !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
+    margin: auto !important;
   }
   .b24-window-content,
   .b24-form-popup,
@@ -4321,7 +4318,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   .b24-window-close {
     width: 40px !important; height: 40px !important;
     top: 8px !important; right: 8px !important;
-    z-index: 10 !important;
+    z-index: 20 !important;
   }
 
   /* Consent / checkbox rows */
