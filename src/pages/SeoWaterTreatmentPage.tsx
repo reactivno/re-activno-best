@@ -18,7 +18,7 @@ const B24_LOADER_URL = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.
 function Bitrix24Button({ children, className }: { children: ReactNode; className: string }) {
   return (
     <>
-      <BitrixForm src={B24_LOADER_URL} data={B24_FORM_ID} />
+      <BitrixForm src={B24_LOADER_URL} data={B24_FORM_ID} autoCloseOnSuccess />
       <button type="button" data-b24-form={B24_FORM_ID} className={className}>
         {children}
       </button>
@@ -29,7 +29,7 @@ function Bitrix24Button({ children, className }: { children: ReactNode; classNam
 function Bitrix24InlineForm() {
   return (
     <div className="w-full min-h-[520px] bg-navy/40 ring-1 ring-white/10 rounded-2xl p-2 md:p-3">
-      <BitrixForm src={B24_LOADER_URL} data="inline/238/whhdbh" />
+      <BitrixForm src={B24_LOADER_URL} data="inline/238/whhdbh" autoCloseOnSuccess />
     </div>
   );
 }
@@ -1022,7 +1022,7 @@ function CalculatorLeadForm() {
           <Reveal delay={150}>
             <div className="relative">
               {/* Bitrix24 click-form loader: renders <script data-b24-form="click/238/whhdbh"> and injects loader_238.js */}
-              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js" data="click/238/whhdbh" />
+              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js" data="click/238/whhdbh" autoCloseOnSuccess />
               <button
                 type="button"
                 data-b24-form="click/238/whhdbh"
