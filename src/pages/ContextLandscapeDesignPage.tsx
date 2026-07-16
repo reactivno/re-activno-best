@@ -824,39 +824,42 @@ function Cases() {
           стоимость привлечения клиента и влияние рекламы на развитие бизнеса.
         </p>
       </Reveal>
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {LAND_CASES.map((c, i) => (
-          <Reveal key={c.slug} delay={i * 100}>
-            <div className="group flex flex-col h-full bg-surface ring-1 ring-white/10 hover:ring-orange/50 hover:-translate-y-1 transition-all duration-300 p-6 rounded-[20px]">
-              <div className={`inline-block self-start px-2 py-1 ${c.nda ? "bg-white/5 text-offwhite/60" : "bg-orange/15 text-orange"} text-[10px] font-mono uppercase tracking-widest mb-5 rounded`}>{c.tag}</div>
-              <h3 className="text-base md:text-lg font-bold uppercase tracking-tight leading-[1.2] text-offwhite mb-5 min-h-[2.6em]">{c.heading}</h3>
-
-              <div className="space-y-3 text-[13px] leading-snug">
-                <div>
-                  <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mb-0.5">Было</div>
-                  <div className="text-offwhite/80">{c.before}</div>
-                </div>
-                <div>
-                  <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mb-0.5">Сделали</div>
-                  <div className="text-offwhite/80">{c.did}</div>
-                </div>
-                <div>
-                  <div className="text-[9px] font-mono uppercase tracking-widest text-orange mb-0.5">Получили</div>
-                  <div className="text-offwhite/90">{c.got}</div>
+          <Reveal key={c.slug} delay={i * 120}>
+            <div className="bg-surface ring-1 ring-white/10 p-8 flex flex-col justify-between min-h-[380px] h-full group hover:ring-orange/40 transition-all duration-300 hover:-translate-y-1">
+              <div>
+                <div className="inline-block px-2 py-1 bg-orange/10 text-orange text-[10px] font-mono uppercase tracking-widest mb-6">{c.tag}</div>
+                <h3 className="text-xl md:text-2xl font-bold uppercase tracking-tighter mb-8">{c.heading}</h3>
+                <div className="space-y-4 border-t border-white/10 pt-6">
+                  <div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Было</div>
+                    <div className="text-base font-medium text-offwhite/60 tabular-nums">{c.before}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Сделали</div>
+                    <div className="text-xs text-offwhite/70">{c.did}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-1">Получили</div>
+                    <div className="text-base font-medium tabular-nums">{c.got}</div>
+                  </div>
                 </div>
               </div>
-
-              <div className="mt-6 pt-5 border-t border-white/10">
-                <div className="text-5xl md:text-6xl font-extrabold text-orange tabular-nums tracking-tighter leading-none">{c.metric}</div>
-                <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/50 mt-3 leading-snug">{c.metricNote}</div>
+              <div className="mt-8">
+                <div className="flex items-end justify-between mb-6">
+                  <div>
+                    <div className="text-5xl font-medium text-orange tracking-tighter tabular-nums">{c.metric}</div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mt-2">{c.metricNote}</div>
+                  </div>
+                </div>
+                <Link
+                  to={`/context/landscape-design/cases/${c.slug}`}
+                  className="btn-orange w-full justify-center"
+                >
+                  Подробнее →
+                </Link>
               </div>
-
-              <Link
-                to={`/context/landscape-design/cases/${c.slug}`}
-                className="mt-6 inline-flex items-center justify-center gap-2 w-full py-3 bg-orange hover:bg-orange/90 text-navy-deep font-bold text-[13px] rounded-lg transition-colors no-underline"
-              >
-                Подробнее <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
             </div>
           </Reveal>
         ))}
