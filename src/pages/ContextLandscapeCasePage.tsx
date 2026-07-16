@@ -211,8 +211,8 @@ export default function ContextLandscapeCasePage() {
       <SiteHeader variant="subpage" />
 
       <div className="pt-[72px] bg-navy border-b border-white/5">
-        <div className="max-w-[1600px] mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-2 md:gap-5">
-          <nav aria-label="breadcrumb" className="text-[10px] md:text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
+        <div className="max-w-[1600px] mx-auto px-6 py-4 flex flex-wrap items-center gap-3 md:gap-5">
+          <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
             <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
             <span className="text-offwhite/30">/</span>
             <Link to="/context" className="hover:text-orange transition-colors">Контекст</Link>
@@ -226,26 +226,26 @@ export default function ContextLandscapeCasePage() {
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="inline-flex items-center gap-2 text-[10px] md:text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border-l border-white/10 pl-4"
+            className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border-l border-white/10 pl-4"
           >
             <span aria-hidden>←</span> Назад
           </button>
         </div>
       </div>
 
-      <section className="max-w-[1600px] mx-auto px-4 md:px-6 pt-10 pb-16 md:pt-16 md:pb-24">
+      <section className="max-w-[1600px] mx-auto px-6 pt-10 pb-20 md:pt-16 md:pb-28">
         <div className="flex items-center gap-3 mb-6 flex-wrap">
           <span className="inline-block px-2.5 py-1 bg-orange/10 text-orange text-[10px] font-mono uppercase tracking-widest rounded">{c.tag}</span>
           {c.nda && <span className="inline-block px-2.5 py-1 bg-white/5 text-offwhite/60 text-[10px] font-mono uppercase tracking-widest rounded">NDA</span>}
         </div>
         <h1 className={`${titleClass} font-extrabold uppercase tracking-tighter leading-[1.05] text-balance mb-8 max-w-5xl`}>{c.title}</h1>
-        <p className="text-lg md:text-2xl text-offwhite/75 leading-[1.55] border-l-2 border-orange pl-5 md:pl-6 max-w-4xl mb-12">{c.subtitle}</p>
+        <p className="text-xl md:text-2xl text-offwhite/75 leading-[1.55] border-l-2 border-orange pl-5 md:pl-6 max-w-4xl mb-12">{c.subtitle}</p>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5 mb-10">
+        <div className={`grid gap-4 md:gap-5 mb-10 grid-cols-1 sm:grid-cols-2 ${c.hero.highlights.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
           {c.hero.highlights.map((h, i) => (
-            <div key={i} className="bg-surface ring-1 ring-white/10 hover:ring-orange/40 transition-all p-5 md:p-7 rounded-[20px]">
-              <div className="text-2xl md:text-4xl lg:text-5xl font-extrabold text-orange tabular-nums tracking-tighter leading-none">{h.value}</div>
-              <div className="text-[10px] md:text-[11px] font-mono uppercase tracking-widest text-offwhite/55 mt-3">{h.label}</div>
+            <div key={i} className="bg-surface ring-1 ring-white/10 hover:ring-orange/40 transition-all p-6 md:p-7 rounded-[20px]">
+              <div className="text-4xl md:text-5xl font-extrabold text-orange tabular-nums tracking-tighter leading-none">{h.value}</div>
+              <div className="text-[11px] font-mono uppercase tracking-widest text-offwhite/55 mt-3">{h.label}</div>
             </div>
           ))}
         </div>
@@ -253,7 +253,7 @@ export default function ContextLandscapeCasePage() {
         <Bitrix24ClickButton className="btn-orange inline-flex">Получить экспертный разбор →</Bitrix24ClickButton>
       </section>
 
-      <article className="max-w-[1600px] mx-auto px-4 md:px-6 space-y-20 md:space-y-24 pb-20">
+      <article className="max-w-[1600px] mx-auto px-6 space-y-20 md:space-y-24 pb-20">
         <section>
           <SectionHeader kicker="01" title="Исходная ситуация" />
           <SectionBlock items={c.sections.situation} />
@@ -287,10 +287,10 @@ export default function ContextLandscapeCasePage() {
                 <h3 className="text-xl md:text-2xl font-extrabold uppercase tracking-tighter text-offwhite">Ключевые показатели</h3>
                 <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-orange">// измеримый результат</span>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
                 {c.resultsHighlights.map((h, i) => (
                   <div key={i} className="bg-navy-deep/60 ring-1 ring-white/10 hover:ring-orange/60 transition-all rounded-2xl p-5 md:p-7">
-                    <div className="text-3xl md:text-5xl font-extrabold text-orange tabular-nums tracking-tighter leading-none whitespace-nowrap">{h.value}</div>
+                    <div className="text-4xl md:text-5xl font-extrabold text-orange tabular-nums tracking-tighter leading-none whitespace-nowrap">{h.value}</div>
                     <div className="text-sm md:text-base text-offwhite/80 mt-4 leading-snug">{h.label}</div>
                   </div>
                 ))}
@@ -302,7 +302,7 @@ export default function ContextLandscapeCasePage() {
       </article>
 
       {c.charts.length > 0 && (
-        <section className="max-w-[1600px] mx-auto px-4 md:px-6 pb-20">
+        <section className="max-w-[1600px] mx-auto px-6 pb-20">
           <SectionHeader kicker="06" title="Графики и динамика" />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {c.charts.map((ch) => (<Chart key={ch.title} {...ch} />))}
@@ -311,20 +311,20 @@ export default function ContextLandscapeCasePage() {
       )}
 
       {c.sections.influence && (
-        <section className="max-w-[1600px] mx-auto px-4 md:px-6 pb-20">
+        <section className="max-w-[1600px] mx-auto px-6 pb-20">
           <SectionHeader kicker="07" title="Что особенно повлияло на результат" />
           <SectionBlock items={c.sections.influence} />
         </section>
       )}
 
-      <section className="max-w-[1600px] mx-auto px-4 md:px-6 pb-20">
+      <section className="max-w-[1600px] mx-auto px-6 pb-20">
         <div className="bg-gradient-to-br from-orange/15 to-orange/[0.02] ring-1 ring-orange/30 p-8 md:p-12 rounded-[24px]">
           <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-orange mb-5">// Главный вывод</div>
-          <p className="text-xl md:text-3xl font-bold tracking-tight leading-[1.25] text-balance text-offwhite">{c.sections.conclusion}</p>
+          <p className="text-2xl md:text-3xl font-bold tracking-tight leading-[1.25] text-balance text-offwhite">{c.sections.conclusion}</p>
         </div>
       </section>
 
-      <section className="max-w-[1600px] mx-auto px-4 md:px-6 pb-20">
+      <section className="max-w-[1600px] mx-auto px-6 pb-20">
         <div className="bg-surface ring-1 ring-white/10 p-8 md:p-14 rounded-[24px] text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tighter leading-[1.05] mb-5 text-balance">Хотите получить похожий результат?</h2>
           <p className="text-lg md:text-xl text-offwhite/75 mb-8 max-w-2xl mx-auto leading-[1.6]">
@@ -334,7 +334,7 @@ export default function ContextLandscapeCasePage() {
         </div>
       </section>
 
-      <section className="max-w-[1600px] mx-auto px-4 md:px-6 pb-24">
+      <section className="max-w-[1600px] mx-auto px-6 pb-24">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {nav.prev && (
             <Link to={`/context/landscape-design/cases/${nav.prev.slug}`} className="bg-surface ring-1 ring-white/10 hover:ring-orange/40 p-6 rounded-[20px] transition-all group">
