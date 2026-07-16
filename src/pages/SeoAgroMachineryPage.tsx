@@ -22,7 +22,7 @@ const B24_INLINE_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_2
 function Bitrix24Button({ children, className }: { children: ReactNode; className: string }) {
   return (
     <>
-      <BitrixForm src={B24_CLICK_LOADER} data={B24_CLICK_FORM} />
+      <BitrixForm src={B24_CLICK_LOADER} data={B24_CLICK_FORM} autoCloseOnSuccess />
       <button type="button" data-b24-form={B24_CLICK_FORM} data-skip-moving="true" className={className}>
         {children}
       </button>
