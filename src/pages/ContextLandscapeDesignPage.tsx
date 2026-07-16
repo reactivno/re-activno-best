@@ -824,39 +824,40 @@ function Cases() {
           стоимость привлечения клиента и влияние рекламы на развитие бизнеса.
         </p>
       </Reveal>
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
         {LAND_CASES.map((c, i) => (
           <Reveal key={c.slug} delay={i * 100}>
-            <Link
-              to={`/context/landscape-design/cases/${c.slug}`}
-              className={`group flex flex-col h-full bg-surface ring-1 ${c.nda ? "ring-white/10" : "ring-orange/30"} p-6 md:p-7 rounded-[20px] hover:ring-orange/60 hover:-translate-y-1 transition-all duration-300 no-underline`}
-            >
-              <div className={`inline-block self-start px-2 py-1 ${c.nda ? "bg-white/5 text-offwhite/60" : "bg-orange/10 text-orange"} text-[10px] font-mono uppercase tracking-widest mb-5 rounded`}>{c.tag}</div>
-              <h3 className="text-lg md:text-xl font-bold uppercase tracking-tight leading-[1.15] text-offwhite mb-5 min-h-[3.6em]">{c.heading}</h3>
-              <div className="h-px w-full bg-white/10 mb-5" />
-              <div className="space-y-3 mb-5 flex-1">
+            <div className="group flex flex-col h-full bg-surface ring-1 ring-white/10 hover:ring-orange/50 hover:-translate-y-1 transition-all duration-300 p-6 rounded-[20px]">
+              <div className={`inline-block self-start px-2 py-1 ${c.nda ? "bg-white/5 text-offwhite/60" : "bg-orange/15 text-orange"} text-[10px] font-mono uppercase tracking-widest mb-5 rounded`}>{c.tag}</div>
+              <h3 className="text-base md:text-lg font-bold uppercase tracking-tight leading-[1.2] text-offwhite mb-5 min-h-[2.6em]">{c.heading}</h3>
+
+              <div className="space-y-3 text-[13px] leading-snug">
                 <div>
-                  <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Было</div>
-                  <div className="text-[13px] text-offwhite/75 leading-snug">{c.before}</div>
+                  <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mb-0.5">Было</div>
+                  <div className="text-offwhite/80">{c.before}</div>
                 </div>
                 <div>
-                  <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Сделали</div>
-                  <div className="text-[13px] text-offwhite/75 leading-snug">{c.did}</div>
+                  <div className="text-[9px] font-mono uppercase tracking-widest text-offwhite/40 mb-0.5">Сделали</div>
+                  <div className="text-offwhite/80">{c.did}</div>
                 </div>
                 <div>
-                  <div className="text-[9px] font-mono uppercase tracking-widest text-orange mb-1">Получили</div>
-                  <div className="text-[13px] text-offwhite/90 leading-snug">{c.got}</div>
+                  <div className="text-[9px] font-mono uppercase tracking-widest text-orange mb-0.5">Получили</div>
+                  <div className="text-offwhite/90">{c.got}</div>
                 </div>
               </div>
-              <div className="pt-4 border-t border-white/10">
-                <div className="text-3xl md:text-4xl font-extrabold text-orange tabular-nums tracking-tighter leading-none">{c.metric}</div>
-                <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/50 mt-2 leading-snug">{c.metricNote}</div>
+
+              <div className="mt-6 pt-5 border-t border-white/10">
+                <div className="text-5xl md:text-6xl font-extrabold text-orange tabular-nums tracking-tighter leading-none">{c.metric}</div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/50 mt-3 leading-snug">{c.metricNote}</div>
               </div>
-              <div className="mt-5 pt-4 border-t border-white/5 flex items-center justify-between text-[12px] font-bold text-orange group-hover:gap-3 transition-all">
-                <span>Подробнее о кейсе</span>
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </div>
-            </Link>
+
+              <Link
+                to={`/context/landscape-design/cases/${c.slug}`}
+                className="mt-6 inline-flex items-center justify-center gap-2 w-full py-3 bg-orange hover:bg-orange/90 text-navy-deep font-bold text-[13px] rounded-lg transition-colors no-underline"
+              >
+                Подробнее <span className="group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
+            </div>
           </Reveal>
         ))}
       </div>
