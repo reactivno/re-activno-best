@@ -55,14 +55,14 @@ export const LAND_CASES: LandCaseData[] = [
   /* ============ 1. LANDMASTER ============ */
   {
     slug: "landmaster",
-    tag: "Landmaster",
+    tag: "Кейс · 01",
     nda: false,
-    heading: "Landmaster — производство домов и благоустройство",
-    before: "0 заявок из рекламы, зависимость от рекомендаций.",
-    did: "Поиск + РСЯ + ретаргетинг, отдельные посадочные.",
-    got: "43 заявки за 30 дней с CPA 984 ₽.",
+    heading: "LANDMASTER",
+    before: "Контекстная реклама отсутствовала.",
+    did: "Разделили Поиск и РСЯ, подготовили отдельные посадочные.",
+    got: "43 заявки за 30 дней.",
     metric: "43",
-    metricNote: "заявки за 30 дней · ROI >1200%",
+    metricNote: "заявки за 30 дней",
     chips: [
       { value: "43", label: "заявки / 30 дней" },
       { value: "984 ₽", label: "CPA" },
