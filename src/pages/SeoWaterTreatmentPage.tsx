@@ -1022,7 +1022,7 @@ function CalculatorLeadForm() {
           <Reveal delay={150}>
             <div className="relative">
               {/* Bitrix24 click-form loader: renders <script data-b24-form="click/238/whhdbh"> and injects loader_238.js */}
-              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js" data="click/238/whhdbh" />
+              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js" data="click/238/whhdbh" autoCloseOnSuccess />
               <button
                 type="button"
                 data-b24-form="click/238/whhdbh"
