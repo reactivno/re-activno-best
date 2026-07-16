@@ -211,8 +211,8 @@ export default function ContextLandscapeCasePage() {
       <SiteHeader variant="subpage" />
 
       <div className="pt-[72px] bg-navy border-b border-white/5">
-        <div className="max-w-[1600px] mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-2 md:gap-5">
-          <nav aria-label="breadcrumb" className="text-[10px] md:text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
+        <div className="max-w-[1600px] mx-auto px-6 py-4 flex flex-wrap items-center gap-3 md:gap-5">
+          <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
             <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
             <span className="text-offwhite/30">/</span>
             <Link to="/context" className="hover:text-orange transition-colors">Контекст</Link>
@@ -226,26 +226,26 @@ export default function ContextLandscapeCasePage() {
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="inline-flex items-center gap-2 text-[10px] md:text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border-l border-white/10 pl-4"
+            className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border-l border-white/10 pl-4"
           >
             <span aria-hidden>←</span> Назад
           </button>
         </div>
       </div>
 
-      <section className="max-w-[1600px] mx-auto px-4 md:px-6 pt-10 pb-16 md:pt-16 md:pb-24">
+      <section className="max-w-[1600px] mx-auto px-6 pt-10 pb-20 md:pt-16 md:pb-28">
         <div className="flex items-center gap-3 mb-6 flex-wrap">
           <span className="inline-block px-2.5 py-1 bg-orange/10 text-orange text-[10px] font-mono uppercase tracking-widest rounded">{c.tag}</span>
           {c.nda && <span className="inline-block px-2.5 py-1 bg-white/5 text-offwhite/60 text-[10px] font-mono uppercase tracking-widest rounded">NDA</span>}
         </div>
         <h1 className={`${titleClass} font-extrabold uppercase tracking-tighter leading-[1.05] text-balance mb-8 max-w-5xl`}>{c.title}</h1>
-        <p className="text-lg md:text-2xl text-offwhite/75 leading-[1.55] border-l-2 border-orange pl-5 md:pl-6 max-w-4xl mb-12">{c.subtitle}</p>
+        <p className="text-xl md:text-2xl text-offwhite/75 leading-[1.55] border-l-2 border-orange pl-5 md:pl-6 max-w-4xl mb-12">{c.subtitle}</p>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5 mb-10">
+        <div className={`grid gap-4 md:gap-5 mb-10 grid-cols-1 sm:grid-cols-2 ${c.hero.highlights.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
           {c.hero.highlights.map((h, i) => (
-            <div key={i} className="bg-surface ring-1 ring-white/10 hover:ring-orange/40 transition-all p-5 md:p-7 rounded-[20px]">
-              <div className="text-2xl md:text-4xl lg:text-5xl font-extrabold text-orange tabular-nums tracking-tighter leading-none">{h.value}</div>
-              <div className="text-[10px] md:text-[11px] font-mono uppercase tracking-widest text-offwhite/55 mt-3">{h.label}</div>
+            <div key={i} className="bg-surface ring-1 ring-white/10 hover:ring-orange/40 transition-all p-6 md:p-7 rounded-[20px]">
+              <div className="text-4xl md:text-5xl font-extrabold text-orange tabular-nums tracking-tighter leading-none">{h.value}</div>
+              <div className="text-[11px] font-mono uppercase tracking-widest text-offwhite/55 mt-3">{h.label}</div>
             </div>
           ))}
         </div>
