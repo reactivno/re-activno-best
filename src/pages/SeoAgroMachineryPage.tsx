@@ -32,7 +32,7 @@ function Bitrix24Button({ children, className }: { children: ReactNode; classNam
 
 function Bitrix24InlineForm() {
   return (
-    <div className="w-full min-h-[520px] bg-navy/40 ring-1 ring-white/10 rounded-2xl p-2 md:p-3">
+    <div className="w-full bg-navy/40 ring-1 ring-white/10 rounded-2xl p-2 md:p-3">
       <BitrixForm src={B24_INLINE_LOADER} data={B24_INLINE_FORM} />
     </div>
   );
@@ -1017,33 +1017,33 @@ function FinalCTA() {
       <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 p-8 md:p-16 relative overflow-hidden">
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
         <div className="absolute top-0 right-0 w-64 h-64 bg-orange/10 blur-3xl pointer-events-none" />
-        <div className="relative flex flex-col items-center text-center">
-          <Reveal>
-            <div className="flex items-center justify-center gap-2 mb-6">
+        <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+          <Reveal className="text-left">
+            <div className="flex items-center gap-2 mb-6">
               <span className="size-2 bg-orange animate-pulse" />
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-orange">Экспертный разбор · без обязательств</span>
             </div>
             <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-[0.95] text-balance">
               Узнайте, какой потенциал роста есть у вашей <span className="text-orange">компании</span>
             </h2>
-            <p className="text-sm text-offwhite/60 mt-6 max-w-[52ch] mx-auto">
+            <p className="text-sm text-offwhite/60 mt-6 max-w-[52ch]">
               На экспертном разборе мы разберём ваш каталог и покажем, где теряется поисковый спрос.
               После встречи вы получите понятное представление о текущей ситуации и возможностях
               развития без каких-либо обязательств.
             </p>
-            <div className="mt-8 text-left sm:text-center">
+            <div className="mt-8">
               <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-4">На экспертном разборе мы</div>
-              <ul className="space-y-3 inline-block">
+              <ul className="space-y-3">
                 {perks.map((p) => (
                   <li key={p} className="flex items-center gap-3 text-sm text-offwhite/85">
-                    <span className="w-5 h-5 grid place-items-center bg-orange/15 ring-1 ring-orange/40 text-orange text-xs">✓</span>
+                    <span className="w-5 h-5 grid place-items-center bg-orange/15 ring-1 ring-orange/40 text-orange text-xs shrink-0">✓</span>
                     {p}
                   </li>
                 ))}
               </ul>
             </div>
           </Reveal>
-          <Reveal delay={150} className="w-full max-w-[560px] mt-12">
+          <Reveal delay={150} className="w-full">
             <Bitrix24InlineForm />
           </Reveal>
         </div>
