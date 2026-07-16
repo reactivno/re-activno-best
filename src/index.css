@@ -14,6 +14,31 @@
   background-color: #343B68 !important;
 }
 
+/* Bitrix24 popup — center on screen instead of right slide panel (desktop) */
+@media (min-width: 768px) {
+  .b24-window {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .b24-window-panel {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    width: min(560px, calc(100vw - 32px)) !important;
+    max-width: min(560px, calc(100vw - 32px)) !important;
+    max-height: 90dvh !important;
+    margin: 0 !important;
+    border-radius: 14px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.45) !important;
+  }
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
