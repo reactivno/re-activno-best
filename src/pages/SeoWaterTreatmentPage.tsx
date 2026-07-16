@@ -6,7 +6,6 @@ import { CASES } from "@/lib/waterCases";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BitrixForm from "@/components/BitrixForm";
-import { useBitrixInlineAutoHide } from "@/hooks/useBitrixInlineAutoHide";
 const anastasiyaPhoto = { url: "/images/team/anastasiya.webp" };
 const natalyaPhoto = { url: "/images/team/natalya.webp" };
 const antonPhoto = { url: "/images/team/anton.jpg" };
@@ -28,11 +27,8 @@ function Bitrix24Button({ children, className }: { children: ReactNode; classNam
 }
 
 function Bitrix24InlineForm() {
-  const ref = useRef<HTMLDivElement>(null);
-  const hidden = useBitrixInlineAutoHide(ref);
-  if (hidden) return null;
   return (
-    <div ref={ref} className="w-full min-h-[520px] bg-navy/40 ring-1 ring-white/10 rounded-2xl p-2 md:p-3">
+    <div className="w-full min-h-[520px] bg-navy/40 ring-1 ring-white/10 rounded-2xl p-2 md:p-3">
       <BitrixForm src={B24_LOADER_URL} data="inline/238/whhdbh" />
     </div>
   );
