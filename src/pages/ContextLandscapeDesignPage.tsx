@@ -913,10 +913,12 @@ function WhyReactivno() {
 
 /* ============ Team ============ */
 function Team() {
-  const seo = [
-    { name: "Анастасия", role: "Руководитель SEO-отдела", desc: "Выстраивает стратегию поискового продвижения так, чтобы SEO приносило прибыль, а не просто трафик.", photo: anastasiyaPhoto.url },
+  const ads = [
+    { name: "Юлия", role: "Руководитель контекстной рекламы", desc: "Строит стратегию рекламных кампаний так, чтобы каналы окупались и масштабировались по экономике.", photo: yuliyaPhoto.url },
+    { name: "Владислав", role: "Специалист по настройке рекламы", desc: "Настраивает и оптимизирует рекламные кампании для максимальной отдачи от бюджета.", photo: vladislavPhoto.url },
+  ];
+  const content = [
     { name: "Наталья", role: "Копирайтер", desc: "Создаёт тексты, которые работают на конверсию и отвечают требованиям поисковых систем.", photo: natalyaPhoto.url },
-    { name: "Антон", role: "SEO-специалист", desc: "Работает с техническим и коммерческим SEO, выстраивает семантику и управляет ростом позиций.", photo: antonPhoto.url },
   ];
   const dev = [
     { name: "Елена-Лилиана", role: "Менеджер проектов", desc: "Координирует команду и следит за тем, чтобы проект двигался по плану и по срокам.", photo: elenaPhoto.url },
@@ -925,7 +927,8 @@ function Team() {
   return (
     <Section id="Команда" tag="Команда" title="Над вашим проектом работает единая команда">
       <div className="space-y-14">
-        <TeamGroup label="SEO-продвижение" members={seo} />
+        <TeamGroup label="Реклама" members={ads} />
+        <TeamGroup label="Контент" members={content} />
         <TeamGroup label="Разработка" members={dev} />
       </div>
     </Section>
