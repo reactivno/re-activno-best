@@ -6,11 +6,11 @@ import SiteFooter from "@/components/SiteFooter";
 import BitrixForm from "@/components/BitrixForm";
 import { LAND_CASES } from "@/lib/landscapeCases";
 
-const anastasiyaPhoto = { url: "/images/team/anastasiya.webp" };
 const natalyaPhoto = { url: "/images/team/natalya.webp" };
-const antonPhoto = { url: "/images/team/anton.jpg" };
 const elenaPhoto = { url: "/images/team/elena.png" };
 const yaroslavPhoto = { url: "/images/team/yaroslav.webp" };
+const yuliyaPhoto = { url: "/images/team/yuliya.webp" };
+const vladislavPhoto = { url: "/images/team/vladislav.jpg" };
 
 // Popup form triggered by CTA buttons
 const B24_CLICK_FORM = "click/240/uwbjjg";
