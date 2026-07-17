@@ -106,7 +106,7 @@ function Articles() {
             <Reveal
               key={a.slug}
               delay={i * 80}
-              className="agro-article-card flex-shrink-0 w-[85vw] sm:w-[380px] md:w-[360px] lg:w-[380px]"
+              className="agro-article-card water-article-card flex-shrink-0"
             >
               <Link
                 to={`/blog/${a.slug}`}
