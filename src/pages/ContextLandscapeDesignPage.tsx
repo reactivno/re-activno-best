@@ -13,8 +13,8 @@ const yuliyaPhoto = { url: "/images/team/yuliya.webp" };
 const vladislavPhoto = { url: "/images/team/vladislav.jpg" };
 
 // Popup form triggered by CTA buttons
-const B24_CLICK_FORM = "click/240/uwbjjg";
-const B24_CLICK_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_240.js";
+const B24_CLICK_FORM = "click/244/uuq0a5";
+const B24_CLICK_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_244.js";
 // Inline form embedded inside "Экспертный разбор"
 const B24_INLINE_FORM = "inline/238/whhdbh";
 const B24_INLINE_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
