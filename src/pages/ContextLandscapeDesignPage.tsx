@@ -16,8 +16,8 @@ const vladislavPhoto = { url: "/images/team/vladislav.jpg" };
 const B24_CLICK_FORM = "click/244/uuq0a5";
 const B24_CLICK_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_244.js";
 // Inline form embedded inside "Экспертный разбор"
-const B24_INLINE_FORM = "inline/238/whhdbh";
-const B24_INLINE_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
+const B24_INLINE_FORM = "inline/244/uuq0a5";
+const B24_INLINE_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_244.js";
 
 function Bitrix24Button({ children, className }: { children: ReactNode; className: string }) {
   return (
