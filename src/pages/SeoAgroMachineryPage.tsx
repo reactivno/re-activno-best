@@ -1240,6 +1240,7 @@ export default function SeoAgroMachineryPage() {
       <Team />
       <FAQ />
       <FinalCTA />
+      <Articles />
       <SiteFooter />
     </div>
   );
