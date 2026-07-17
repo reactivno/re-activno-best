@@ -22,8 +22,10 @@ export type BlogArticle = {
   excerpt: string;
   cover: string;
   category: "SEO";
+  hideHeroImage?: boolean;
   content: Block[];
 };
+
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
