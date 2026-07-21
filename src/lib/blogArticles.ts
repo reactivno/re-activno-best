@@ -21,7 +21,7 @@ export type BlogArticle = {
   title: string;
   excerpt: string;
   cover: string;
-  category: "SEO";
+  category: "SEO" | "Контекст";
   hideHeroImage?: boolean;
   content: Block[];
 };
