@@ -1,10 +1,138 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useReveal, useCountUp } from "@/hooks/use-reveal";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BitrixForm from "@/components/BitrixForm";
 import { LAND_CASES } from "@/lib/landscapeCases";
+import { BLOG_ARTICLES } from "@/lib/blogArticles";
+
+const LAND_ARTICLE_SLUGS = [
+  "15-oshibok-saytov-landshaftnyh-kompaniy",
+  "kak-klient-vybiraet-kompaniyu-po-landshaftnomu-dizaynu",
+  "kak-perestat-zaviset-ot-rekomendaciy-landshaft",
+  "kak-rasschityvaem-potencial-kontekstnoy-reklamy",
+  "kak-uvelichit-zayavki-na-kompleksnoe-blagoustroystvo",
+  "kakie-stranicy-dolzhny-byt-na-sayte-landshaftnoy-kompanii",
+  "kogda-kontekst-nachinaet-okupatsya-v-landshafte",
+  "pochemu-kompanii-nedoocenivayut-ekspertniy-kontent",
+  "pochemu-klienty-ishchut-ne-landshaftnyy-dizayn",
+  "pochemu-sayt-landshaftnoy-kompanii-ne-prinosit-zayavki",
+];
+
+function Articles() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const articles = useMemo(
+    () =>
+      LAND_ARTICLE_SLUGS
+        .map((slug) => BLOG_ARTICLES.find((a) => a.slug === slug))
+        .filter((a): a is (typeof BLOG_ARTICLES)[number] => Boolean(a)),
+    [],
+  );
+
+  const scroll = (dir: "left" | "right") => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>(".agro-article-card");
+    const step = (card?.clientWidth || el.clientWidth / 3) + 24;
+    if (dir === "right") {
+      if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 20) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: step, behavior: "smooth" });
+      }
+    } else {
+      if (el.scrollLeft < 20) {
+        el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: -step, behavior: "smooth" });
+      }
+    }
+  };
+
+  return (
+    <section id="Статьи" className="py-24 md:py-32 px-6 border-t border-white/5 bg-navy-deep/40">
+      <div className="max-w-[1600px] mx-auto">
+        <Reveal>
+          <div className="mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-orange block mb-4">// Экспертиза</span>
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.95] max-w-[26ch] text-balance">
+                Материалы для компаний по ландшафтному дизайну
+              </h2>
+            </div>
+            <p className="text-sm text-offwhite/60 max-w-[36ch]">
+              Практические материалы по контекстной рекламе, сайтам и привлечению заявок для компаний по ландшафтному дизайну.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="flex items-center justify-end gap-3 mb-4">
+          <Link
+            to="/articles"
+            className="btn-orange inline-flex"
+            style={{ fontSize: "0.8rem", padding: "0.55rem 1.1rem" }}
+          >
+            Все статьи →
+          </Link>
+          <button
+            type="button"
+            onClick={() => scroll("left")}
+            aria-label="Назад"
+            className="w-11 h-11 rounded-md bg-surface ring-1 ring-white/10 hover:ring-orange/50 hover:text-orange text-offwhite/80 transition-colors flex items-center justify-center"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            onClick={() => scroll("right")}
+            aria-label="Вперёд"
+            className="w-11 h-11 rounded-md bg-surface ring-1 ring-white/10 hover:ring-orange/50 hover:text-orange text-offwhite/80 transition-colors flex items-center justify-center"
+          >
+            →
+          </button>
+        </div>
+
+        <div
+          ref={trackRef}
+          className="flex gap-6 overflow-x-auto pb-4 -mx-6 px-6"
+          style={{
+            scrollSnapType: "x mandatory",
+            scrollbarWidth: "none",
+            WebkitOverflowScrolling: "touch",
+          }}
+        >
+          {articles.map((a, i) => (
+            <Reveal
+              key={a.slug}
+              delay={i * 80}
+              className="agro-article-card water-article-card flex-shrink-0"
+            >
+              <Link
+                to={`/blog/${a.slug}`}
+                className="group flex h-full min-h-[280px] flex-col bg-surface ring-1 ring-white/10 hover:ring-orange/40 p-7 rounded-md transition-all hover:-translate-y-0.5"
+                style={{ scrollSnapAlign: "start" }}
+              >
+                <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-5">
+                  {a.category}
+                </div>
+                <h3 className="text-lg md:text-xl font-bold leading-snug tracking-tight mb-3 group-hover:text-orange transition-colors">
+                  {a.title}
+                </h3>
+                <p className="text-sm text-offwhite/60 leading-relaxed line-clamp-4">
+                  {a.excerpt}
+                </p>
+                <div className="mt-auto pt-6 text-[11px] font-mono uppercase tracking-widest text-orange group-hover:translate-x-1 transition-transform">
+                  Читать →
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 const natalyaPhoto = { url: "/images/team/natalya.webp" };
 const elenaPhoto = { url: "/images/team/elena.png" };
@@ -1111,6 +1239,7 @@ export default function ContextLandscapeDesignPage() {
       <Team />
       <FAQ />
       <FinalCTA />
+      <Articles />
       <SiteFooter />
     </div>
   );
