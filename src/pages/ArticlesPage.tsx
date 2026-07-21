@@ -6,7 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { GlowOrb, FloatingParticles } from "@/components/LightEffects";
 import { BLOG_ARTICLES } from "@/lib/blogArticles";
 
-const categories = ["Все", "SEO"];
+const categories = ["Все", "SEO", "Контекст"];
 
 export default function ArticlesPage() {
   const [active, setActive] = useState<string>("Все");
