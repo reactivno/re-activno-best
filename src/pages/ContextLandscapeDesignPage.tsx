@@ -1239,6 +1239,7 @@ export default function ContextLandscapeDesignPage() {
       <Team />
       <FAQ />
       <FinalCTA />
+      <Articles />
       <SiteFooter />
     </div>
   );
