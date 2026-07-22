@@ -895,7 +895,7 @@ const ContextPage = () => {
         provider: {
           "@type": "Organization",
           name: "Re:activno",
-          url: "https://econo-scale-engine.lovable.app",
+          url: "https://re-activno.ru/context",
         },
         description: "Запуск и масштабирование контекстной рекламы в Яндекс Директ для производства, e-commerce и компаний услуг.",
         areaServed: "RU",

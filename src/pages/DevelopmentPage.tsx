@@ -702,7 +702,7 @@ const DevelopmentPage = () => {
         "@context": "https://schema.org",
         "@type": "Service",
         name: "Веб-разработка",
-        provider: { "@type": "Organization", name: "Re:activno", url: "https://econo-scale-engine.lovable.app" },
+        provider: { "@type": "Organization", name: "Re:activno", url: "https://re-activno.ru/development" },
         description: "Проектируем и разрабатываем сайты, которые обеспечивают рост продаж.",
         areaServed: "RU",
       }) }} />

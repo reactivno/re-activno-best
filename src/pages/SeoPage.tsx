@@ -843,7 +843,7 @@ const SeoPage = () => {
         provider: {
           "@type": "Organization",
           name: "Re:activno",
-          url: "https://econo-scale-engine.lovable.app",
+          url: "https://re-activno.ru/seo",
         },
         description: "SEO-продвижение для производства, e-commerce и компаний услуг. Выстраиваем SEO как канал продаж с прогнозируемой прибылью.",
         areaServed: "RU",

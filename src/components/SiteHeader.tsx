@@ -121,7 +121,7 @@ export default function SiteHeader({ navLinks, variant = "default" }: SiteHeader
               </nav>
             )}
             <div className="seo-header-actions">
-              <a href="https://t.me/Reactivno_am" target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="Telegram">
+              <a href="https://telegram.me/By_Dyapina" target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="Telegram">
                 <TelegramIcon size={40} />
               </a>
               <a href={MAX_URL} target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="MAX">
@@ -205,7 +205,7 @@ export default function SiteHeader({ navLinks, variant = "default" }: SiteHeader
             <Link to="/" className="header-logo"><img src={logoSvg} alt="Re:activno" className="header-logo-img" /></Link>
           </div>
           <div className="header-actions">
-            <a href="https://t.me/+79630986135" target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="Telegram">
+            <a href="https://telegram.me/By_Dyapina" target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="Telegram">
               <TelegramIcon size={40} />
             </a>
             <a href={MAX_URL} target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="MAX">

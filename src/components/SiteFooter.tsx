@@ -39,7 +39,7 @@ export default function SiteFooter() {
             <Link to="/context" className="footer-link">Контекст</Link>
             <Link to="/development" className="footer-link">Разработка</Link>
             <Link to="/cases" className="footer-link">Проекты</Link>
-            <a href="https://t.me/+79630986135" target="_blank" rel="noopener noreferrer" className="footer-tg-btn" aria-label="Telegram">
+            <a href="https://telegram.me/By_Dyapina" target="_blank" rel="noopener noreferrer" className="footer-tg-btn" aria-label="Telegram">
               <TelegramIcon />
             </a>
             <a href="https://max.ru/u/f9LHodD0cOJb0KkRi0EEVFmUMrYAgYQLqb_5jP3x0uOwbNX6Cspg_RO1UR8" target="_blank" rel="noopener noreferrer" className="footer-tg-btn" aria-label="Max">
