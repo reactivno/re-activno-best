@@ -80,10 +80,10 @@ function Hero() {
             </Reveal>
             <Reveal delay={280}>
               <div className="mt-8 md:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                <Bitrix24Button className="group inline-flex items-center justify-center gap-3 bg-orange text-white text-sm sm:text-base font-bold px-5 sm:px-8 py-3 sm:py-4 rounded-xl w-full sm:w-auto hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(255,107,26,0.35)] shadow-[0_4px_20px_rgba(255,107,26,0.3)] transition-all">
+                <a href="#calc-section" className="group inline-flex items-center justify-center gap-3 bg-orange text-white text-sm sm:text-base font-bold px-5 sm:px-8 py-3 sm:py-4 rounded-xl w-full sm:w-auto hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(255,107,26,0.35)] shadow-[0_4px_20px_rgba(255,107,26,0.3)] transition-all">
                   Рассчитать потенциал проекта
                   <span className="transition-transform group-hover:translate-x-1">→</span>
-                </Bitrix24Button>
+                </a>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 text-center sm:text-left">
                   Без обязательств · 3 минуты
                 </span>
@@ -520,7 +520,7 @@ function Calculator() {
     : "Расчёт по данным Яндекс Wordstat";
 
   return (
-    <Section id="Калькулятор" tag="Калькулятор" title="Рассчитайте потенциал SEO для вашей компании">
+    <Section id="calc-section" tag="Калькулятор" title="Рассчитайте потенциал SEO для вашей компании">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <Reveal className="lg:col-span-4">
           <div className="bg-surface ring-1 ring-white/10 p-8 space-y-6 h-full">
