@@ -573,6 +573,18 @@ function Calculator() {
                 <span>5 000</span>
               </div>
             </div>
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Ваш сайт</label>
+              <input
+                type="url"
+                value={site}
+                onChange={(e) => setSite(e.target.value)}
+                placeholder="example.ru"
+                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none"
+              />
+              <div className="text-[10px] font-mono text-offwhite/30 mt-2">Необязательно</div>
+            </div>
+
 
 
             <button
