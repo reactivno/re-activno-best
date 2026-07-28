@@ -650,8 +650,6 @@ function MiniForecast() {
 }
 
 /* ============ Calculator ============ */
-type CompanyType = "manufacturer" | "supplier" | "dealer" | "shop" | "service";
-type CatalogSize = "s" | "m" | "l" | "xl";
 
 const REGIONS = [
   { value: "225", label: "Россия" },
@@ -665,71 +663,150 @@ const REGIONS = [
   { value: "11069", label: "Ставропольский край" },
 ];
 
-const COMPANY_TYPES: { value: CompanyType; label: string; multiplier: number }[] = [
-  { value: "manufacturer", label: "Производитель", multiplier: 1.4 },
-  { value: "supplier", label: "Поставщик", multiplier: 1.2 },
-  { value: "dealer", label: "Дилер", multiplier: 1.15 },
-  { value: "shop", label: "Интернет-магазин", multiplier: 1.35 },
-  { value: "service", label: "Сервисная компания", multiplier: 1.0 },
+const AGRO_SEGMENTS: { slug: string; label: string }[] = [
+  { slug: "parts_tractors", label: "Запчасти для тракторов" },
+  { slug: "parts_combines", label: "Запчасти для комбайнов" },
+  { slug: "parts_tillage", label: "Запчасти для почвообрабатывающей техники" },
+  { slug: "parts_seeding", label: "Запчасти для посевной техники" },
+  { slug: "parts_sprayers", label: "Запчасти для опрыскивателей" },
+  { slug: "parts_headers", label: "Запчасти для жаток" },
+  { slug: "parts_forage", label: "Запчасти для кормозаготовительной техники" },
+  { slug: "parts_spreaders", label: "Запчасти для разбрасывателей удобрений" },
+  { slug: "parts_grain_cleaning", label: "Запчасти для зерноочистительной техники" },
+  { slug: "parts_universal", label: "Универсальные запчасти и расходники" },
 ];
 
-const CATALOG_SIZES: { value: CatalogSize; label: string; demand: number; skus: number }[] = [
-  { value: "s", label: "До 1 000 товаров", demand: 3500, skus: 800 },
-  { value: "m", label: "1 000 – 10 000", demand: 12000, skus: 6000 },
-  { value: "l", label: "10 000 – 50 000", demand: 34000, skus: 28000 },
-  { value: "xl", label: "Более 50 000", demand: 78000, skus: 65000 },
-];
+type WordstatSuccess = {
+  success: true;
+  source?: string;
+  updatedAt?: string;
+  metrics: {
+    commercialDemand: number;
+    commercialTraffic: number;
+    infoTraffic: number;
+    potentialTraffic: number;
+    additionalTraffic: number;
+    currentLeads: number;
+    additionalLeads: number;
+    forecastLeads: number;
+  };
+  config?: { ctr?: number; infoShare?: number; conversionRate?: number };
+  meta?: { cacheHit?: boolean; cachedAt?: string };
+};
+
+type WordstatError = { success: false; error: { code: string; message?: string } };
+
+const ERROR_MESSAGES: Record<string, string> = {
+  invalid_city: "Такого региона нет в справочнике. Выберите другой.",
+  invalid_object_type: "Выберите хотя бы одну категорию.",
+  invalid_traffic: "Укажите корректное значение текущего трафика.",
+  unauthorized: "Ошибка авторизации сервиса. Мы уже разбираемся.",
+  wordstat_rate_limit: "Wordstat временно ограничивает запросы. Попробуйте через минуту.",
+  wordstat_unavailable: "Wordstat недоступен. Попробуйте позже.",
+  internal_error: "Внутренняя ошибка сервиса. Попробуйте ещё раз.",
+  network_error: "Не удалось связаться с сервером. Проверьте соединение.",
+};
+
+const WORDSTAT_API_URL =
+  (import.meta.env.VITE_WORDSTAT_API_URL as string | undefined) ??
+  "https://iothxdwmhifhukujqerh.supabase.co/functions/v1/wordstat-forecast";
+
+const WORDSTAT_API_KEY =
+  (import.meta.env.VITE_WORDSTAT_API_KEY as string | undefined) ??
+  "sb_publishable_vzLf54ALveRnULiQGe6-hQ_rBCwmco_";
 
 function Calculator() {
-  const CATEGORIES = [
-    "Тракторы",
-    "Комбайны",
-    "Прицепное и навесное оборудование",
-    "Запчасти для тракторов",
-    "Запчасти для комбайнов",
-    "Расходники и фильтры",
-    "Гидравлика",
-    "Шины и диски",
-  ];
   const [region, setRegion] = useState(REGIONS[0].value);
-  const [categories, setCategories] = useState<string[]>([]);
+  const [segments, setSegments] = useState<string[]>([]);
   const [site, setSite] = useState("");
   const [currentTraffic, setCurrentTraffic] = useState(1200);
-  const [calculated, setCalculated] = useState(false);
-  // Fixed defaults — the underlying model still expects these values
-  const company: CompanyType = "manufacturer";
-  const catalog: CatalogSize = "l";
-  const hasArticleSearch = true;
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [data, setData] = useState<WordstatSuccess | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const lastClickRef = useRef(0);
 
-  const result = useMemo(() => {
-    const cs = CATALOG_SIZES.find((x) => x.value === catalog)!;
-    const ct = COMPANY_TYPES.find((x) => x.value === company)!;
-    const base = cs.demand * ct.multiplier;
-    const searchBoost = hasArticleSearch ? 1.15 : 0.85;
-    const demand = Math.round(base * searchBoost);
-    const notCovered = Math.round(cs.skus * (hasArticleSearch ? 0.35 : 0.6));
-    const potentialTraffic = Math.round(demand * 0.28);
-    const additionalTraffic = Math.max(0, potentialTraffic - currentTraffic);
-    const forecastLeads = Math.round(potentialTraffic * 0.018);
-    return { demand, notCovered, potentialTraffic, additionalTraffic, forecastLeads };
-  }, [company, catalog, hasArticleSearch, currentTraffic]);
+  async function handleCalculate() {
+    const now = Date.now();
+    if (now - lastClickRef.current < 400) return;
+    lastClickRef.current = now;
+    if (segments.length === 0) {
+      setErrorMsg(ERROR_MESSAGES.invalid_object_type);
+      setStatus("error");
+      return;
+    }
+    setStatus("loading");
+    setErrorMsg(null);
+    const regionTitle = REGIONS.find((r) => r.value === region)?.label ?? region;
+    const segmentTitles: Record<string, string> = {};
+    for (const s of segments) {
+      const found = AGRO_SEGMENTS.find((x) => x.slug === s);
+      if (found) segmentTitles[s] = found.label;
+    }
+    const body: Record<string, unknown> = {
+      cityId: region,
+      regionTitle,
+      calculator: "Сельхозтехника",
+      segments,
+      segmentTitles,
+      currentTraffic,
+    };
+    if (site.trim()) body.site = site.trim();
+    try {
+      const res = await fetch(WORDSTAT_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${WORDSTAT_API_KEY}`,
+        },
+        body: JSON.stringify(body),
+      });
+      let json: WordstatSuccess | WordstatError | null = null;
+      try { json = (await res.json()) as WordstatSuccess | WordstatError; } catch { json = null; }
+      if (!res.ok || !json || json.success !== true) {
+        const code =
+          (json as WordstatError | null)?.error?.code ??
+          (res.status === 401 ? "unauthorized"
+            : res.status === 429 ? "wordstat_rate_limit"
+            : res.status >= 500 ? "wordstat_unavailable"
+            : "internal_error");
+        setErrorMsg(ERROR_MESSAGES[code] ?? (json as WordstatError | null)?.error?.message ?? "Ошибка расчёта.");
+        setStatus("error");
+        return;
+      }
+      setData(json);
+      setStatus("success");
+    } catch {
+      setErrorMsg(ERROR_MESSAGES.network_error);
+      setStatus("error");
+    }
+  }
+
+  const metrics = data?.metrics;
+  const cfg = data?.config;
 
   const forecast = useMemo(() => {
-    const target = calculated ? result.potentialTraffic : 0;
+    const target = metrics?.potentialTraffic ?? 0;
+    const start = currentTraffic;
     return Array.from({ length: 12 }, (_, i) => {
       const p = i / 11;
       const eased = 1 - Math.pow(1 - p, 2.2);
-      return Math.round(currentTraffic + (target - currentTraffic) * eased);
+      return Math.round(start + (target - start) * eased);
     });
-  }, [result.potentialTraffic, currentTraffic, calculated]);
+  }, [metrics?.potentialTraffic, currentTraffic]);
+
+  const configLine = cfg
+    ? `CTR ${Math.round((cfg.ctr ?? 0) * 100)}% · инфо-трафик +${Math.round((cfg.infoShare ?? 0) * 100)}% · конверсия ${((cfg.conversionRate ?? 0) * 100).toFixed(1)}%`
+    : "Расчёт по данным Яндекс Wordstat";
+
+  const isPlaceholder = status !== "success";
+  const disabled = status === "loading" || segments.length === 0;
 
   return (
     <Section id="calc-section" tag="Калькулятор потенциала" title="Рассчитайте потенциал роста для вашей компании">
       <Reveal>
         <p className="max-w-3xl text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
           Ответьте на несколько вопросов, и мы подготовим предварительную оценку потенциала
-          вашего проекта. Расчёт поможет понять, какие возможности для роста уже существуют
-          и на что стоит обратить внимание в первую очередь.
+          вашего проекта. Расчёт строится на реальных данных Яндекс Wordstat.
         </p>
       </Reveal>
 
@@ -745,16 +822,16 @@ function Calculator() {
             <div>
               <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Категории</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {CATEGORIES.map((c) => {
-                  const active = categories.includes(c);
+                {AGRO_SEGMENTS.map((s) => {
+                  const active = segments.includes(s.slug);
                   return (
                     <button
-                      key={c}
+                      key={s.slug}
                       type="button"
-                      onClick={() => setCategories((prev) => prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c])}
+                      onClick={() => setSegments((prev) => prev.includes(s.slug) ? prev.filter((x) => x !== s.slug) : [...prev, s.slug])}
                       className={`text-left py-2.5 px-3 text-xs ring-1 transition-all leading-tight ${active ? "bg-orange text-navy ring-orange" : "bg-navy ring-white/10 text-offwhite/70 hover:ring-orange/40"}`}
                     >
-                      {c}
+                      {s.label}
                     </button>
                   );
                 })}
@@ -780,23 +857,40 @@ function Calculator() {
                 className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none placeholder:text-offwhite/30"
               />
             </div>
-            <button type="button" onClick={() => setCalculated(true)} className="w-full bg-orange text-navy font-medium tracking-tight py-4 px-6 hover:bg-orange/90 transition-colors">
-              Получить предварительный расчёт
+            <button
+              type="button"
+              onClick={handleCalculate}
+              disabled={disabled}
+              className="w-full bg-orange text-navy font-medium tracking-tight py-4 px-6 hover:bg-orange/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {status === "loading" ? "Считаем…" : "Получить предварительный расчёт"}
             </button>
+            {status === "error" && errorMsg && (
+              <div className="text-xs text-orange bg-orange/10 ring-1 ring-orange/30 px-3 py-2">{errorMsg}</div>
+            )}
             <div className="pt-6 border-t border-white/10 text-[10px] font-mono uppercase tracking-widest text-orange">
-              → Модель на реальных отраслевых проектах
+              → Данные Яндекс Wordstat · обновляются ежемесячно
             </div>
           </div>
         </Reveal>
 
         <div className="lg:col-span-8 space-y-4">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
-            <CalcResult label="Потенциал поискового спроса" value={result.demand} note="целевых запросов / мес" placeholder={!calculated} />
-            <CalcResult label="Потенциал развития каталога" value={result.notCovered} note="товарных запросов не охвачено" placeholder={!calculated} />
-            <CalcResult label="Потенциальный трафик" value={result.potentialTraffic} note="целевых визитов / мес" placeholder={!calculated} />
-            <CalcResult label="Дополнительный трафик" value={result.additionalTraffic} note="сверх текущего / мес" placeholder={!calculated} />
-            <CalcResult label="Прогноз заявок" value={result.forecastLeads} note="обращений / мес на плато" placeholder={!calculated} />
-            <CalcResult label="Приоритетное направление" valueDisplay="Каталог × Артикулы" note="точка входа для роста" accent placeholder={!calculated} />
+            <CalcResult label="Потенциальный трафик" value={metrics?.potentialTraffic ?? 0} note="целевых визитов / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Дополнительный трафик" value={metrics?.additionalTraffic ?? 0} note="сверх текущего / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Коммерческий спрос" value={metrics?.commercialDemand ?? 0} note="запросов / мес по нише" placeholder={isPlaceholder} />
+            <CalcResult label="Текущие заявки" value={metrics?.currentLeads ?? 0} note="из текущего трафика / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Дополнительные заявки" value={metrics?.additionalLeads ?? 0} note="за счёт роста / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Итого заявок / мес" value={metrics?.forecastLeads ?? 0} note="прогноз на плато SEO" accent placeholder={isPlaceholder} />
+          </div>
+          <div className="bg-surface ring-1 ring-white/10 p-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">{configLine}</span>
+            {data?.meta && (
+              <span className="text-[10px] font-mono uppercase tracking-widest text-orange">
+                {data.meta.cacheHit ? "из кэша" : "свежий расчёт"}
+                {data.updatedAt ? ` · ${new Date(data.updatedAt).toLocaleDateString("ru-RU")}` : ""}
+              </span>
+            )}
           </div>
           <div className="bg-surface ring-1 ring-white/10 p-6">
             <div className="flex items-center justify-between mb-4">
@@ -805,9 +899,9 @@ function Calculator() {
             </div>
             <ForecastChart data={forecast} />
           </div>
-          {!calculated && (
+          {status === "idle" && (
             <div className="bg-surface ring-1 ring-white/10 p-6 text-sm text-offwhite/60">
-              Заполните поля слева и нажмите «Получить предварительный расчёт» — покажем оценку потенциала вашего каталога.
+              Выберите регион и категории, задайте текущий трафик и нажмите «Получить предварительный расчёт» — прогноз строится на реальных данных Яндекс Wordstat.
             </div>
           )}
         </div>
