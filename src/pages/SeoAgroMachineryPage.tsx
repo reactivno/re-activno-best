@@ -691,7 +691,7 @@ function Calculator() {
     "Гидравлика",
     "Шины и диски",
   ];
-  const [region, setRegion] = useState(REGIONS[0]);
+  const [region, setRegion] = useState(REGIONS[0].value);
   const [categories, setCategories] = useState<string[]>([]);
   const [site, setSite] = useState("");
   const [currentTraffic, setCurrentTraffic] = useState(1200);
@@ -739,7 +739,7 @@ function Calculator() {
             <div>
               <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Регионы</label>
               <select value={region} onChange={(e) => setRegion(e.target.value)} className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
-                {REGIONS.map((r) => (<option key={r} value={r}>{r}</option>))}
+                {REGIONS.map((r) => (<option key={r.value} value={r.value}>{r.label}</option>))}
               </select>
             </div>
             <div>
