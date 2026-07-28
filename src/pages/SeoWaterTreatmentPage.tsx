@@ -448,6 +448,7 @@ function Calculator() {
   const [cityId, setCityId] = useState<string>("43");
   const [objectType, setObjectType] = useState<ObjectType>("houses_apartments");
   const [currentTraffic, setCurrentTraffic] = useState(600);
+  const [site, setSite] = useState<string>("");
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [data, setData] = useState<WordstatSuccess | null>(null);
