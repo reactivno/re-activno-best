@@ -460,6 +460,12 @@ function Calculator() {
     if (now - lastClickRef.current < 400) return; // debounce
     lastClickRef.current = now;
 
+    if (!site.trim()) {
+      setErrorMsg("Укажите адрес вашего сайта");
+      setStatus("error");
+      return;
+    }
+
     setStatus("loading");
     setErrorMsg(null);
     const regionTitle = CITIES.find((c) => c.id === cityId)?.name ?? cityId;
@@ -588,20 +594,18 @@ function Calculator() {
               <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Ваш сайт</label>
               <input
                 type="url"
+                required
                 value={site}
                 onChange={(e) => setSite(e.target.value)}
                 placeholder="example.ru"
                 className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none"
               />
-              <div className="text-[10px] font-mono text-offwhite/30 mt-2">Необязательно</div>
             </div>
-
-
 
             <button
               type="button"
               onClick={handleCalculate}
-              disabled={status === "loading"}
+              disabled={status === "loading" || !site.trim()}
               className="w-full bg-orange text-navy font-medium tracking-tight py-4 px-6 hover:bg-orange/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {status === "loading" ? "Считаем…" : "Рассчитать"}
