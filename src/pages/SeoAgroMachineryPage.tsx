@@ -734,6 +734,11 @@ function Calculator() {
       setStatus("error");
       return;
     }
+    if (!site.trim()) {
+      setErrorMsg("Укажите адрес вашего сайта");
+      setStatus("error");
+      return;
+    }
     setStatus("loading");
     setErrorMsg(null);
     const regionTitle = REGIONS.find((r) => r.value === region)?.label ?? region;
@@ -799,7 +804,7 @@ function Calculator() {
     : "Расчёт по данным Яндекс Wordstat";
 
   const isPlaceholder = status !== "success";
-  const disabled = status === "loading" || segments.length === 0;
+  const disabled = status === "loading" || segments.length === 0 || !site.trim();
 
   return (
     <Section id="calc-section" tag="Калькулятор потенциала" title="Рассчитайте потенциал роста для вашей компании">
@@ -851,6 +856,7 @@ function Calculator() {
               <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Ваш сайт</label>
               <input
                 type="url"
+                required
                 value={site}
                 onChange={(e) => setSite(e.target.value)}
                 placeholder="https://example.ru"
