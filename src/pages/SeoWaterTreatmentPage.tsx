@@ -466,7 +466,7 @@ function Calculator() {
     const objectTypeLabel = OBJECT_TYPES.find((o) => o.value === objectType)?.label ?? objectType;
     const body: Record<string, unknown> = {
       cityId,
-      segments: [objectTypeScript],
+      segments: [objectType],
       currentTraffic,
       segmentTitles: { [objectType]: objectTypeLabel },
       regionTitle,
