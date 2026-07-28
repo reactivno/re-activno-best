@@ -469,7 +469,7 @@ function Calculator() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${WORDSTAT_API_KEY}`,
         },
-        body: JSON.stringify({ cityId, currentTraffic, objectType }),
+        body: JSON.stringify({ cityId, currentTraffic, objectType, ...(site.trim() ? { site: site.trim() } : {}) }),
       });
       let json: WordstatSuccess | WordstatError | null = null;
       try {
