@@ -843,24 +843,87 @@ function Calculator() {
                 {REGIONS.map((r) => (<option key={r.value} value={r.value}>{r.label}</option>))}
               </select>
             </div>
-            <div>
+            <div className="relative" ref={segRef}>
               <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Категории</label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {AGRO_SEGMENTS.map((s) => {
-                  const active = segments.includes(s.slug);
-                  return (
+              {(() => {
+                const allSelected = segments.length === AGRO_SEGMENTS.length;
+                const triggerText =
+                  segments.length === 0
+                    ? "Выберите категории"
+                    : allSelected
+                      ? "Все категории"
+                      : segments.length === 1
+                        ? (AGRO_SEGMENTS.find((x) => x.slug === segments[0])?.label ?? "1 категория")
+                        : `${AGRO_SEGMENTS.find((x) => x.slug === segments[0])?.label ?? ""} +${segments.length - 1}`;
+                return (
+                  <>
                     <button
-                      key={s.slug}
                       type="button"
-                      onClick={() => setSegments((prev) => prev.includes(s.slug) ? prev.filter((x) => x !== s.slug) : [...prev, s.slug])}
-                      className={`text-left py-2.5 px-3 text-xs ring-1 transition-all leading-tight ${active ? "bg-orange text-navy ring-orange" : "bg-navy ring-white/10 text-offwhite/70 hover:ring-orange/40"}`}
+                      onClick={() => setSegOpen((v) => !v)}
+                      aria-haspopup="listbox"
+                      aria-expanded={segOpen}
+                      className={`w-full flex items-center justify-between gap-3 bg-navy ring-1 ring-white/10 px-4 py-3 text-sm text-left focus:ring-orange outline-none transition-colors ${segOpen ? "ring-orange" : ""}`}
                     >
-                      {s.label}
+                      <span className={`truncate ${segments.length === 0 ? "text-offwhite/40" : "text-offwhite"}`}>
+                        {triggerText}
+                      </span>
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className={`shrink-0 transition-transform ${segOpen ? "rotate-180" : ""}`} aria-hidden="true">
+                        <path d="M2 4L6 8L10 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
                     </button>
-                  );
-                })}
-              </div>
+                    {segOpen && (
+                      <div
+                        role="listbox"
+                        aria-multiselectable="true"
+                        className="absolute z-20 mt-2 w-full max-h-72 overflow-auto bg-navy ring-1 ring-white/10 shadow-xl"
+                      >
+                        <button
+                          type="button"
+                          role="option"
+                          aria-selected={allSelected}
+                          onClick={() =>
+                            setSegments(allSelected ? [] : AGRO_SEGMENTS.map((s) => s.slug))
+                          }
+                          className={`w-full flex items-center gap-3 py-2.5 px-3 text-xs text-left border-b border-white/10 transition-colors hover:bg-white/5 ${allSelected ? "text-orange" : "text-offwhite"}`}
+                        >
+                          <span className={`inline-flex items-center justify-center w-[14px] h-[14px] ring-1 ${allSelected ? "bg-orange ring-orange text-navy" : "ring-white/30 text-transparent"}`}>
+                            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                              <path d="M2 5.2L4 7.2L8 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          </span>
+                          <span className="font-medium uppercase tracking-wider">Все</span>
+                        </button>
+                        {AGRO_SEGMENTS.map((s) => {
+                          const active = segments.includes(s.slug);
+                          return (
+                            <button
+                              key={s.slug}
+                              type="button"
+                              role="option"
+                              aria-selected={active}
+                              onClick={() =>
+                                setSegments((prev) =>
+                                  prev.includes(s.slug) ? prev.filter((x) => x !== s.slug) : [...prev, s.slug]
+                                )
+                              }
+                              className={`w-full flex items-center gap-3 py-2.5 px-3 text-xs text-left leading-tight transition-colors hover:bg-white/5 ${active ? "text-offwhite" : "text-offwhite/70"}`}
+                            >
+                              <span className={`inline-flex items-center justify-center w-[14px] h-[14px] shrink-0 ring-1 ${active ? "bg-orange ring-orange text-navy" : "ring-white/30 text-transparent"}`}>
+                                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                                  <path d="M2 5.2L4 7.2L8 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                              </span>
+                              <span>{s.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
             </div>
+
             <div>
               <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Текущий органический трафик, визитов / мес</label>
               <div className="flex items-center gap-4 mb-3">
