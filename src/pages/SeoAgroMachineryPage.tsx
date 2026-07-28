@@ -680,12 +680,25 @@ const CATALOG_SIZES: { value: CatalogSize; label: string; demand: number; skus: 
 ];
 
 function Calculator() {
+  const CATEGORIES = [
+    "Тракторы",
+    "Комбайны",
+    "Прицепное и навесное оборудование",
+    "Запчасти для тракторов",
+    "Запчасти для комбайнов",
+    "Расходники и фильтры",
+    "Гидравлика",
+    "Шины и диски",
+  ];
   const [region, setRegion] = useState(REGIONS[0]);
-  const [company, setCompany] = useState<CompanyType>("manufacturer");
-  const [catalog, setCatalog] = useState<CatalogSize>("l");
-  const [hasArticleSearch, setHasArticleSearch] = useState(true);
+  const [categories, setCategories] = useState<string[]>([]);
+  const [site, setSite] = useState("");
   const [currentTraffic, setCurrentTraffic] = useState(1200);
   const [calculated, setCalculated] = useState(false);
+  // Fixed defaults — the underlying model still expects these values
+  const company: CompanyType = "manufacturer";
+  const catalog: CatalogSize = "l";
+  const hasArticleSearch = true;
 
   const result = useMemo(() => {
     const cs = CATALOG_SIZES.find((x) => x.value === catalog)!;
