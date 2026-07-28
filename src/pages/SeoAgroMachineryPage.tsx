@@ -898,7 +898,18 @@ function Calculator() {
               <span className="text-[10px] font-mono uppercase tracking-widest text-orange">SEO plateau</span>
             </div>
             <ForecastChart data={forecast} />
+            {status === "success" && (metrics?.potentialTraffic ?? 0) < currentTraffic && (
+              <div className="mt-6 p-5 md:p-6 bg-orange/5 ring-1 ring-orange/30 rounded-lg flex flex-col md:flex-row md:items-center gap-4 justify-between">
+                <p className="text-sm text-offwhite/80 leading-relaxed max-w-2xl">
+                  Ваш случай требует индивидуальной оценки — расчётный потенциал оказался ниже указанного текущего трафика, оставьте заявку и мы бесплатно проверим данные вручную.
+                </p>
+                <Bitrix24Button className="bg-orange text-navy font-medium tracking-tight py-3 px-6 hover:bg-orange/90 transition-colors whitespace-nowrap">
+                  Анализ трафика
+                </Bitrix24Button>
+              </div>
+            )}
           </div>
+
           {status === "idle" && (
             <div className="bg-surface ring-1 ring-white/10 p-6 text-sm text-offwhite/60">
               Выберите регион и категории, задайте текущий трафик и нажмите «Получить предварительный расчёт» — прогноз строится на реальных данных Яндекс Wordstat.
