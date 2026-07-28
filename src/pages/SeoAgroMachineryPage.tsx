@@ -709,11 +709,11 @@ const ERROR_MESSAGES: Record<string, string> = {
 
 const WORDSTAT_API_URL =
   (import.meta.env.VITE_WORDSTAT_API_URL as string | undefined) ??
-  "https://iothxdwmhifhukujqerh.supabase.co/functions/v1/wordstat-forecast";
+  "https://sybqyfunpdxrngfwqqru.supabase.co/functions/v1/wordstat-forecast";
 
 const WORDSTAT_API_KEY =
   (import.meta.env.VITE_WORDSTAT_API_KEY as string | undefined) ??
-  "sb_publishable_vzLf54ALveRnULiQGe6-hQ_rBCwmco_";
+  "sb_publishable_lImDKPMKGLsR64DuFcbN9w_5uj0had5";
 
 function Calculator() {
   const [region, setRegion] = useState(REGIONS[0].value);
