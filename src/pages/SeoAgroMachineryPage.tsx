@@ -718,12 +718,31 @@ const WORDSTAT_API_KEY =
 function Calculator() {
   const [region, setRegion] = useState(REGIONS[0].value);
   const [segments, setSegments] = useState<string[]>([]);
+  const [segOpen, setSegOpen] = useState(false);
+  const segRef = useRef<HTMLDivElement | null>(null);
   const [site, setSite] = useState("");
   const [currentTraffic, setCurrentTraffic] = useState(1200);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [data, setData] = useState<WordstatSuccess | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const lastClickRef = useRef(0);
+
+  useEffect(() => {
+    if (!segOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (segRef.current && !segRef.current.contains(e.target as Node)) setSegOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSegOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [segOpen]);
+
 
   async function handleCalculate() {
     const now = Date.now();
