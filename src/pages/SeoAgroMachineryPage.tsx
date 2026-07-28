@@ -856,6 +856,7 @@ function Calculator() {
               <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Ваш сайт</label>
               <input
                 type="url"
+                required
                 value={site}
                 onChange={(e) => setSite(e.target.value)}
                 placeholder="https://example.ru"
