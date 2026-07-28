@@ -654,14 +654,15 @@ type CompanyType = "manufacturer" | "supplier" | "dealer" | "shop" | "service";
 type CatalogSize = "s" | "m" | "l" | "xl";
 
 const REGIONS = [
-  "Москва и Московская область",
-  "Санкт-Петербург и Ленинградская область",
-  "Юг России (Ростов / Краснодар / Ставрополь)",
-  "Поволжье (Казань / Самара / Волгоград)",
-  "Урал (Екатеринбург / Челябинск / Уфа)",
-  "Сибирь (Новосибирск / Омск / Красноярск)",
-  "Черноземье (Воронеж / Липецк / Белгород)",
-  "Вся Россия",
+  { value: "225", label: "Россия" },
+  { value: "10995", label: "Краснодарский край" },
+  { value: "11029", label: "Ростовская область" },
+  { value: "10672", label: "Воронежская область" },
+  { value: "10645", label: "Белгородская область" },
+  { value: "11119", label: "Татарстан" },
+  { value: "11131", label: "Самарская область" },
+  { value: "11235", label: "Алтайский край" },
+  { value: "11069", label: "Ставропольский край" },
 ];
 
 const COMPANY_TYPES: { value: CompanyType; label: string; multiplier: number }[] = [
@@ -690,7 +691,7 @@ function Calculator() {
     "Гидравлика",
     "Шины и диски",
   ];
-  const [region, setRegion] = useState(REGIONS[0]);
+  const [region, setRegion] = useState(REGIONS[0].value);
   const [categories, setCategories] = useState<string[]>([]);
   const [site, setSite] = useState("");
   const [currentTraffic, setCurrentTraffic] = useState(1200);
@@ -738,7 +739,7 @@ function Calculator() {
             <div>
               <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Регионы</label>
               <select value={region} onChange={(e) => setRegion(e.target.value)} className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
-                {REGIONS.map((r) => (<option key={r} value={r}>{r}</option>))}
+                {REGIONS.map((r) => (<option key={r.value} value={r.value}>{r.label}</option>))}
               </select>
             </div>
             <div>
