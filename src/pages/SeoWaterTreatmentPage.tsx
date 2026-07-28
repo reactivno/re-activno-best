@@ -527,9 +527,6 @@ function Calculator() {
     });
   }, [metrics?.potentialTraffic, currentTraffic]);
 
-  const configLine = cfg
-    ? `CTR ${Math.round((cfg.ctr ?? 0) * 100)}% · инфо-трафик +${Math.round((cfg.infoShare ?? 0) * 100)}% · конверсия ${((cfg.conversionRate ?? 0) * 100).toFixed(1)}%`
-    : "Расчёт по данным Яндекс Wordstat";
 
   return (
     <Section id="calc-section" tag="Калькулятор" title="Рассчитайте потенциал SEO для вашей компании">
@@ -613,9 +610,6 @@ function Calculator() {
               </div>
             )}
 
-            <div className="pt-6 border-t border-white/10 text-[10px] font-mono uppercase tracking-widest text-orange">
-              → Данные Яндекс Wordstat · обновляются ежемесячно
-            </div>
           </div>
         </Reveal>
 
@@ -629,15 +623,6 @@ function Calculator() {
             <AnimatedResult label="Итого заявок / мес" value={metrics?.forecastLeads ?? 0} note="прогноз на плато SEO" accent placeholder={status !== "success"} />
           </div>
 
-          <div className="bg-surface ring-1 ring-white/10 p-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">{configLine}</span>
-            {data?.meta && (
-              <span className="text-[10px] font-mono uppercase tracking-widest text-orange">
-                {data.meta.cacheHit ? "из кэша" : "свежий расчёт"}
-                {data.updatedAt ? ` · ${new Date(data.updatedAt).toLocaleDateString("ru-RU")}` : ""}
-              </span>
-            )}
-          </div>
 
           <div className="bg-surface ring-1 ring-white/10 p-6">
             <div className="flex items-center justify-between mb-4">
