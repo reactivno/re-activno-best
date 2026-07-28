@@ -527,9 +527,6 @@ function Calculator() {
     });
   }, [metrics?.potentialTraffic, currentTraffic]);
 
-  const configLine = cfg
-    ? `CTR ${Math.round((cfg.ctr ?? 0) * 100)}% · инфо-трафик +${Math.round((cfg.infoShare ?? 0) * 100)}% · конверсия ${((cfg.conversionRate ?? 0) * 100).toFixed(1)}%`
-    : "Расчёт по данным Яндекс Wordstat";
 
   return (
     <Section id="calc-section" tag="Калькулятор" title="Рассчитайте потенциал SEO для вашей компании">
