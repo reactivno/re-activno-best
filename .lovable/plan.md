@@ -1,24 +1,28 @@
-## Задача
-На странице `/seo/water-treatment` в калькулятор потенциала добавить необязательное текстовое поле «Ваш сайт» — по аналогии с полем на `/seo/agro-machinery`.
+## Цель
+Привести тело POST-запроса калькулятора на странице `/seo/water-treatment` к формату из примера пользователя, чтобы edge-функция получала поля `segments`, `segmentTitles`, `regionTitle` и `calculator`.
 
-## Файл
-`src/pages/SeoWaterTreatmentPage.tsx`, компонент `Calculator` (строки ~447–595).
+## Текущее состояние
+В `src/pages/SeoWaterTreatmentPage.tsx` в `handleCalculate` отправляется:
+```json
+{ cityId, currentTraffic, objectType, ...(site ? { site } : {}) }
+```
+То есть используется устаревшее поле `objectType` вместо массива `segments`, отсутствуют `segmentTitles`, `regionTitle` и `calculator`.
 
-## Изменения
+## Что изменить
+1. В `handleCalculate` собирать тело запроса в новом формате:
+   - `cityId` — ID выбранного города (как есть)
+   - `segments: [objectType]` — массив из одного выбранного сегмента
+   - `segmentTitles: { [objectType]: label }` — маппинг слага на человекочитаемое название
+   - `regionTitle` — название выбранного города из `CITIES`
+   - `calculator: "Водоочистка"`
+   - `currentTraffic` — как есть
+   - `site` — опционально, если заполнено
+2. Тип `ObjectType` и константу `OBJECT_TYPES` оставить без изменений — они отвечают за UI.
+3. Проверить, что ответ обрабатывается так же, и график/метрики продолжают работать.
 
-1. **Состояние**: добавить `const [site, setSite] = useState<string>("");` рядом с существующими `useState` (после `currentTraffic`).
+## Файлы
+- `src/pages/SeoWaterTreatmentPage.tsx` — изменение тела запроса в `handleCalculate`.
 
-2. **UI поля** — вставить новый блок в форму между слайдером трафика и кнопкой «Рассчитать» (между строками 574 и 577):
-   - Label: «Ваш сайт» (стилистика идентична остальным лейблам: `text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3`).
-   - `<input type="url" placeholder="example.ru" />` с классами как у существующих `select` (`w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none`).
-   - Подпись под полем: «Необязательно» — `text-[10px] font-mono text-offwhite/30 mt-2`.
-
-3. **Отправка в API** — в `handleCalculate` (строка 471) в тело запроса добавить `site` только если строка непустая:
-   ```ts
-   body: JSON.stringify({ cityId, currentTraffic, objectType, ...(site.trim() ? { site: site.trim() } : {}) })
-   ```
-
-## Что НЕ меняется
-- Логика расчёта, формулы, набор метрик, график, плашка отрицательного графика.
-- Селекты «Город», «Тип объекта», слайдер трафика, кнопка и обработка ошибок.
-- Страница `/seo/agro-machinery` и остальные страницы.
+## Проверка
+- Запустить сборку/типчек.
+- Проверить в браузере, что калькулятор на `/seo/water-treatment` отправляет корректный JSON и отображает результаты.

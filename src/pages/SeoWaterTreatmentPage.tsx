@@ -462,6 +462,17 @@ function Calculator() {
 
     setStatus("loading");
     setErrorMsg(null);
+    const regionTitle = CITIES.find((c) => c.id === cityId)?.name ?? cityId;
+    const objectTypeLabel = OBJECT_TYPES.find((o) => o.value === objectType)?.label ?? objectType;
+    const body: Record<string, unknown> = {
+      cityId,
+      segments: [objectType],
+      currentTraffic,
+      segmentTitles: { [objectType]: objectTypeLabel },
+      regionTitle,
+      calculator: "Водоочистка",
+    };
+    if (site.trim()) body.site = site.trim();
     try {
       const res = await fetch(WORDSTAT_API_URL, {
         method: "POST",
@@ -469,7 +480,7 @@ function Calculator() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${WORDSTAT_API_KEY}`,
         },
-        body: JSON.stringify({ cityId, currentTraffic, objectType, ...(site.trim() ? { site: site.trim() } : {}) }),
+        body: JSON.stringify(body),
       });
       let json: WordstatSuccess | WordstatError | null = null;
       try {
