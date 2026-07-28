@@ -736,32 +736,27 @@ function Calculator() {
         <Reveal className="lg:col-span-4">
           <div className="bg-surface ring-1 ring-white/10 p-8 space-y-6 h-full">
             <div>
-              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Регион продвижения</label>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Регионы</label>
               <select value={region} onChange={(e) => setRegion(e.target.value)} className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
                 {REGIONS.map((r) => (<option key={r} value={r}>{r}</option>))}
               </select>
             </div>
             <div>
-              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Тип компании</label>
-              <select value={company} onChange={(e) => setCompany(e.target.value as CompanyType)} className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
-                {COMPANY_TYPES.map((c) => (<option key={c.value} value={c.value}>{c.label}</option>))}
-              </select>
-            </div>
-            <div>
-              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Размер каталога</label>
-              <select value={catalog} onChange={(e) => setCatalog(e.target.value as CatalogSize)} className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
-                {CATALOG_SIZES.map((c) => (<option key={c.value} value={c.value}>{c.label}</option>))}
-              </select>
-            </div>
-            <div>
-              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Поиск по артикулу</label>
-              <div className="flex gap-2">
-                {[{ v: true, l: "Да" }, { v: false, l: "Нет" }].map((o) => (
-                  <button key={o.l} type="button" onClick={() => setHasArticleSearch(o.v)}
-                    className={`flex-1 py-3 text-sm ring-1 transition-all ${hasArticleSearch === o.v ? "bg-orange text-navy ring-orange" : "bg-navy ring-white/10 text-offwhite/70 hover:ring-orange/40"}`}>
-                    {o.l}
-                  </button>
-                ))}
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Категории</label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {CATEGORIES.map((c) => {
+                  const active = categories.includes(c);
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => setCategories((prev) => prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c])}
+                      className={`text-left py-2.5 px-3 text-xs ring-1 transition-all leading-tight ${active ? "bg-orange text-navy ring-orange" : "bg-navy ring-white/10 text-offwhite/70 hover:ring-orange/40"}`}
+                    >
+                      {c}
+                    </button>
+                  );
+                })}
               </div>
             </div>
             <div>
@@ -773,6 +768,16 @@ function Calculator() {
               <div className="flex justify-between text-[10px] font-mono text-offwhite/30">
                 <span>0</span><span>10 000</span><span>20 000</span>
               </div>
+            </div>
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Ваш сайт</label>
+              <input
+                type="url"
+                value={site}
+                onChange={(e) => setSite(e.target.value)}
+                placeholder="https://example.ru"
+                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none placeholder:text-offwhite/30"
+              />
             </div>
             <button type="button" onClick={() => setCalculated(true)} className="w-full bg-orange text-navy font-medium tracking-tight py-4 px-6 hover:bg-orange/90 transition-colors">
               Получить предварительный расчёт
