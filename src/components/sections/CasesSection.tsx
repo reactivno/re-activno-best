@@ -130,8 +130,8 @@ function DevProjectCard() {
     >
       <div className="dev-hero-project-bg">
         <motion.img
-          src="/images/cases/lumfer-hero.png"
-          alt="LumFer — производство светильников"
+          src="/images/cases/china-cargo.jpg"
+          alt="Карго-Групп — доставка грузов из Китая"
           animate={{ scale: hovered ? 1.08 : 1, filter: hovered ? "brightness(0.15)" : "brightness(0.3)" }}
           transition={{ duration: 0.5 }}
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
@@ -144,7 +144,7 @@ function DevProjectCard() {
           animate={{ opacity: hovered ? 0 : 1 }}
           transition={{ duration: 0.3 }}
         >
-          <h3 className="dev-hero-project-title">LumFer</h3>
+          <h3 className="dev-hero-project-title">Карго-Групп</h3>
         </motion.div>
         <motion.div
           className="dev-hero-project-cta-wrap"
