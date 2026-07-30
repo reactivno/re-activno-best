@@ -7,7 +7,6 @@ const departments: { title: string; members: TeamMember[] }[] = [
     title: "SEO-продвижение",
     members: [
       { name: "Анастасия", role: "Руководитель SEO-отдела", desc: "Выстраивает стратегию поискового продвижения так, чтобы SEO приносило прибыль, а не просто трафик.", photo: "/images/team/anastasiya.webp" },
-      { name: "Наталья", role: "Копирайтер", desc: "Создаёт тексты, которые работают на конверсию и отвечают требованиям поисковых систем.", photo: "/images/team/natalya.webp" },
       { name: "Антон", role: "Тим лид SEO", desc: "Работает с техническим и коммерческим SEO, выстраивает семантику и управляет ростом позиций.", photo: "/images/team/anton.jpg" },
     ],
   },
