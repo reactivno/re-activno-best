@@ -12,6 +12,8 @@ const svetocenterImg = { url: "/images/cases/svetocenter.jpg" };
 const diamareImg = { url: "/images/cases/diamare.png" };
 const sokruzImg = { url: "/images/cases/sokruz.jpg" };
 const kmkImg = { url: "/images/cases/kmk.jpg" };
+const chinaCargoImg = { url: "/images/cases/china-cargo.jpg" };
+const hpShowImg = { url: "/images/cases/hp-show.jpg" };
 
 const projects = [
   {
@@ -78,7 +80,24 @@ const projects = [
     image: sokruzImg.url,
     accent: "28 100% 50%",
   },
+  {
+    name: "Карго-Групп",
+    direction: "Разработка сайта для компании по доставке грузов из Китая",
+    task: "Привлечь B2B-клиентов на официальную доставку грузов из Китая и увеличить конверсию в заявки на расчёт стоимости.",
+    url: "xn----7sbhiqhe9d9e.xn--p1ai",
+    image: chinaCargoImg.url,
+    accent: "200 90% 55%",
+  },
+  {
+    name: "HP-Show",
+    direction: "Разработка сайта продюсерского центра шоу-программ",
+    task: "Показать масштаб шоу-программ и увеличить количество заявок на организацию мероприятий.",
+    url: "hp-show.ru",
+    image: hpShowImg.url,
+    accent: "320 85% 58%",
+  },
 ];
+
 
 type Project = typeof projects[0];
 
