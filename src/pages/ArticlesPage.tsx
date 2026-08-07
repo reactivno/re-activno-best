@@ -6,7 +6,18 @@ import SiteFooter from "@/components/SiteFooter";
 import { GlowOrb, FloatingParticles } from "@/components/LightEffects";
 import { BLOG_ARTICLES } from "@/lib/blogArticles";
 
-const categories = ["Все", "SEO", "Контекст"];
+const categories = [
+  "Все",
+  "SEO для водоочистки",
+  "SEO для производителей сельхозтехники и запчастей",
+  "Контекстная реклама для компаний по ландшафтному дизайну",
+];
+
+const CATEGORY_MAP: Record<string, string> = {
+  "SEO для водоочистки": "Водоочистка",
+  "SEO для производителей сельхозтехники и запчастей": "Сельхозтехника",
+  "Контекстная реклама для компаний по ландшафтному дизайну": "Ландшафтный дизайн",
+};
 
 export default function ArticlesPage() {
   const [active, setActive] = useState<string>("Все");
