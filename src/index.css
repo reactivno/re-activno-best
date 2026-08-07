@@ -4331,3 +4331,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   /* Prevent horizontal scroll site-wide from forms */
   body { overflow-x: hidden; }
 }
+
+/* Horizontal scroll for category filters */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

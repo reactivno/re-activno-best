@@ -6,7 +6,18 @@ import SiteFooter from "@/components/SiteFooter";
 import { GlowOrb, FloatingParticles } from "@/components/LightEffects";
 import { BLOG_ARTICLES } from "@/lib/blogArticles";
 
-const categories = ["Все", "SEO", "Контекст"];
+const categories = [
+  "Все",
+  "SEO для водоочистки",
+  "SEO для производителей сельхозтехники и запчастей",
+  "Контекстная реклама для компаний по ландшафтному дизайну",
+];
+
+const CATEGORY_MAP: Record<string, string> = {
+  "SEO для водоочистки": "Водоочистка",
+  "SEO для производителей сельхозтехники и запчастей": "Сельхозтехника",
+  "Контекстная реклама для компаний по ландшафтному дизайну": "Ландшафтный дизайн",
+};
 
 export default function ArticlesPage() {
   const [active, setActive] = useState<string>("Все");
@@ -25,7 +36,9 @@ export default function ArticlesPage() {
 
   const filtered = useMemo(
     () =>
-      BLOG_ARTICLES.filter((a) => active === "Все" || a.category === active),
+      BLOG_ARTICLES.filter(
+        (a) => active === "Все" || a.category === CATEGORY_MAP[active]
+      ),
     [active]
   );
 
@@ -55,43 +68,35 @@ export default function ArticlesPage() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.05 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-foreground max-w-5xl"
+            className="w-full text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-foreground"
           >
-            Статьи, которые{" "}
-            <span className="gradient-text">двигают бизнес</span>, а не метрики ради метрик
+            Практические материалы для <span className="gradient-text">роста бизнеса</span>
           </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="mt-8 text-lg md:text-xl text-muted-foreground max-w-3xl leading-relaxed"
-          >
-            SEO для компаний по водоочистке: стратегия, экономика, структура сайта и путь клиента —
-            то, что мы применяем в клиентских проектах каждый день.
-          </motion.p>
-
           {/* Category filter */}
-          <div className="mt-12 flex flex-wrap gap-2">
-            {categories.map((c) => {
-              const isActive = active === c;
-              return (
-                <button
-                  key={c}
-                  onClick={() => setActive(c)}
-                  className={`px-5 py-2.5 rounded-full text-sm font-medium border transition-all duration-300 ${
-                    isActive
-                      ? "bg-primary text-primary-foreground border-primary shadow-[0_8px_24px_-8px_hsl(28,100%,50%,0.6)]"
-                      : "bg-transparent text-muted-foreground border-border hover:text-foreground hover:border-primary/50"
-                  }`}
-                >
-                  {c}
-                </button>
-              );
-            })}
+          <div className="mt-12 -mx-6 px-6 overflow-x-auto no-scrollbar">
+            <div className="flex gap-2 min-w-max md:min-w-0 md:flex-wrap">
+              {categories.map((c) => {
+                const isActive = active === c;
+                return (
+                  <button
+                    key={c}
+                    onClick={() => setActive(c)}
+                    className={`whitespace-nowrap shrink-0 px-5 py-2.5 rounded-full text-sm font-medium border transition-all duration-300 ${
+                      isActive
+                        ? "bg-primary text-primary-foreground border-primary shadow-[0_8px_24px_-8px_hsl(28,100%,50%,0.6)]"
+                        : "bg-transparent text-muted-foreground border-border hover:text-foreground hover:border-primary/50"
+                    }`}
+                  >
+                    {c}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
+
 
       {/* Grid */}
       <section className="relative pb-32">

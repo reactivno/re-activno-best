@@ -160,17 +160,7 @@ export default function BlogArticlePage() {
           {article.excerpt}
         </p>
 
-        {!article.hideHeroImage && (
-          <div className="rounded-2xl overflow-hidden border border-border mb-14">
-            <img
-              src={article.cover}
-              alt={article.title}
-              width={1280}
-              height={800}
-              className="w-full h-auto object-cover"
-            />
-          </div>
-        )}
+
 
 
         <div>{article.content.map(renderBlock)}</div>

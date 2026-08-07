@@ -910,7 +910,7 @@ function FinalCTA() {
 function Articles() {
   const trackRef = useRef<HTMLDivElement>(null);
   const articles = useMemo(
-    () => BLOG_ARTICLES.filter((a) => a.category === "SEO"),
+    () => BLOG_ARTICLES.filter((a) => a.category === "Водоочистка"),
     [],
   );
 
