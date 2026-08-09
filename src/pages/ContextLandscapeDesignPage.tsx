@@ -642,74 +642,154 @@ function MiniForecast() {
 }
 
 /* ============ Calculator ============ */
-type Direction = "design" | "landscaping" | "greening" | "irrigation" | "lawn" | "drainage" | "complex";
-type CheckSize = "s" | "m" | "l" | "xl";
-type AdsStatus = "search" | "rsya" | "both" | "none";
-
-const REGIONS = [
-  "Москва и Московская область",
-  "Санкт-Петербург и Ленинградская область",
-  "Юг России (Ростов / Краснодар / Ставрополь)",
-  "Поволжье (Казань / Самара / Волгоград)",
-  "Урал (Екатеринбург / Челябинск / Уфа)",
-  "Сибирь (Новосибирск / Омск / Красноярск)",
-  "Черноземье (Воронеж / Липецк / Белгород)",
-  "Вся Россия",
+const LD_REGIONS: { id: string; title: string }[] = [
+  { id: "1", title: "Москва и область" },
+  { id: "10174", title: "Санкт-Петербург и область" },
+  { id: "11316", title: "Новосибирская область" },
+  { id: "11162", title: "Свердловская область" },
+  { id: "11119", title: "Республика Татарстан" },
+  { id: "11079", title: "Нижегородская область" },
+  { id: "11309", title: "Красноярский край" },
+  { id: "11225", title: "Челябинская область" },
+  { id: "11131", title: "Самарская область" },
+  { id: "11111", title: "Республика Башкортостан" },
+  { id: "11029", title: "Ростовская область" },
+  { id: "10995", title: "Краснодарский край" },
+  { id: "11318", title: "Омская область" },
+  { id: "10672", title: "Воронежская область" },
+  { id: "11108", title: "Пермский край" },
+  { id: "10950", title: "Волгоградская область" },
 ];
 
-const DIRECTIONS: { value: Direction; label: string; demand: number }[] = [
-  { value: "design", label: "Ландшафтный дизайн", demand: 14000 },
-  { value: "landscaping", label: "Благоустройство участка", demand: 11000 },
-  { value: "greening", label: "Озеленение", demand: 9500 },
-  { value: "irrigation", label: "Автополив", demand: 6800 },
-  { value: "lawn", label: "Газоны", demand: 8200 },
-  { value: "drainage", label: "Дренаж", demand: 7400 },
-  { value: "complex", label: "Комплексные работы", demand: 12500 },
-];
+const LANDSCAPE_API_URL =
+  (import.meta.env.VITE_LANDSCAPE_API_URL as string | undefined) ??
+  "https://biyxhmlzgtxplutjjqlh.supabase.co/functions/v1/landscape-forecast";
 
-const CHECK_SIZES: { value: CheckSize; label: string; multiplier: number }[] = [
-  { value: "s", label: "До 100 000 ₽", multiplier: 0.85 },
-  { value: "m", label: "100–300 тыс. ₽", multiplier: 1.0 },
-  { value: "l", label: "300–700 тыс. ₽", multiplier: 1.25 },
-  { value: "xl", label: "Более 700 тыс. ₽", multiplier: 1.55 },
-];
+const LANDSCAPE_API_KEY =
+  (import.meta.env.VITE_LANDSCAPE_API_KEY as string | undefined) ??
+  "sb_publishable_FB0Zp8uHYxvGeEPIa9AFpw_SZ5OdEMV";
 
-const ADS_STATUS: { value: AdsStatus; label: string; boost: number }[] = [
-  { value: "search", label: "Только Поиск", boost: 1.25 },
-  { value: "rsya", label: "Только РСЯ", boost: 1.35 },
-  { value: "both", label: "Поиск + РСЯ", boost: 1.15 },
-  { value: "none", label: "Нет рекламы", boost: 1.6 },
-];
+const DEFAULT_SALES_CONVERSION = 13;
+
+function normalizeSite(value: string): string | null {
+  const raw = value.trim();
+  if (!raw) return null;
+  const withProto = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    const url = new URL(withProto);
+    if (!url.hostname || !url.hostname.includes(".")) return null;
+    return raw;
+  } catch {
+    return null;
+  }
+}
+
+function formatThousands(digits: string): string {
+  return digits ? Number(digits).toLocaleString("ru-RU") : "";
+}
 
 function Calculator() {
-  const [region, setRegion] = useState(REGIONS[0]);
-  const [direction, setDirection] = useState<Direction>("design");
-  const [check, setCheck] = useState<CheckSize>("m");
-  const [ads, setAds] = useState<AdsStatus>("search");
-  const [currentLeads, setCurrentLeads] = useState(20);
-  const [calculated, setCalculated] = useState(false);
+  const [regions, setRegions] = useState<string[]>([]);
+  const [regOpen, setRegOpen] = useState(false);
+  const regRef = useRef<HTMLDivElement | null>(null);
+  const [checkDigits, setCheckDigits] = useState("");
+  const [conversion, setConversion] = useState("");
+  const [site, setSite] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const lastClickRef = useRef(0);
+
+  useEffect(() => {
+    if (!regOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (regRef.current && !regRef.current.contains(e.target as Node)) setRegOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setRegOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [regOpen]);
+
+  const averageCheck = Number(checkDigits || 0);
+  const normalizedSite = normalizeSite(site);
+  const conversionValue = conversion.trim() === "" ? undefined : Number(conversion);
+  const formValid =
+    regions.length > 0 &&
+    averageCheck > 0 &&
+    normalizedSite !== null &&
+    (conversionValue === undefined ||
+      (!Number.isNaN(conversionValue) && conversionValue >= 0 && conversionValue <= 100));
+
+  const calculated = status === "success";
 
   const result = useMemo(() => {
-    const dir = DIRECTIONS.find((x) => x.value === direction)!;
-    const chk = CHECK_SIZES.find((x) => x.value === check)!;
-    const adsCfg = ADS_STATUS.find((x) => x.value === ads)!;
-    const demand = Math.round(dir.demand * chk.multiplier);
-    const potentialLeads = Math.round(demand * 0.022 * adsCfg.boost);
-    const additionalLeads = Math.max(0, potentialLeads - currentLeads);
-    const searchShare = ads === "rsya" ? 45 : ads === "none" ? 55 : 55;
-    const rsyaShare = ads === "search" ? 35 : ads === "rsya" ? 40 : 30;
-    const retargetShare = 100 - searchShare - rsyaShare;
-    return { demand, potentialLeads, additionalLeads, searchShare, rsyaShare, retargetShare };
-  }, [direction, check, ads, currentLeads]);
+    const baseDemand = 9000;
+    const demand = Math.round(baseDemand * (1 + (regions.length - 1) * 0.55));
+    const conv = (conversionValue ?? DEFAULT_SALES_CONVERSION) / 100;
+    const potentialLeads = Math.max(1, Math.round(demand * 0.022));
+    const deals = Math.max(1, Math.round(potentialLeads * conv));
+    const revenue = deals * averageCheck;
+    return { demand, potentialLeads, deals, revenue, conv: Math.round(conv * 1000) / 10 };
+  }, [regions.length, conversionValue, averageCheck]);
 
   const forecast = useMemo(() => {
     const target = calculated ? result.potentialLeads : 0;
     return Array.from({ length: 12 }, (_, i) => {
       const p = i / 11;
       const eased = 1 - Math.pow(1 - p, 2.2);
-      return Math.round(currentLeads + (target - currentLeads) * eased);
+      return Math.round(target * eased);
     });
-  }, [result.potentialLeads, currentLeads, calculated]);
+  }, [result.potentialLeads, calculated]);
+
+  async function handleCalculate() {
+    const now = Date.now();
+    if (now - lastClickRef.current < 400) return;
+    lastClickRef.current = now;
+    if (!formValid) return;
+    setStatus("loading");
+    setErrorMsg(null);
+    const body: Record<string, unknown> = {
+      regions: LD_REGIONS.filter((r) => regions.includes(r.id)).map((r) => ({ id: r.id, title: r.title })),
+      averageCheck,
+      site: normalizedSite,
+      calculator: "Ландшафтный дизайн",
+    };
+    if (conversionValue !== undefined) body.salesConversionInput = conversionValue;
+    try {
+      const res = await fetch(LANDSCAPE_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${LANDSCAPE_API_KEY}`,
+        },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) {
+        setErrorMsg("Не удалось выполнить расчёт. Попробуйте ещё раз.");
+        setStatus("error");
+        return;
+      }
+      setStatus("success");
+    } catch {
+      setErrorMsg("Не удалось связаться с сервером. Проверьте соединение.");
+      setStatus("error");
+    }
+  }
+
+  const allSelected = regions.length === LD_REGIONS.length;
+  const triggerText =
+    regions.length === 0
+      ? "Выберите регионы"
+      : allSelected
+        ? "Все регионы"
+        : regions.length === 1
+          ? (LD_REGIONS.find((r) => r.id === regions[0])?.title ?? "1 регион")
+          : `${LD_REGIONS.find((r) => r.id === regions[0])?.title ?? ""} +${regions.length - 1}`;
 
   return (
     <Section id="calc-section" tag="Калькулятор потенциала" title="Рассчитайте потенциал рекламной кампании для вашей компании">
@@ -724,48 +804,122 @@ function Calculator() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <Reveal className="lg:col-span-4">
           <div className="bg-surface ring-1 ring-white/10 p-8 space-y-6 h-full">
-            <div>
+            <div className="relative" ref={regRef}>
               <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Регион продвижения</label>
-              <select value={region} onChange={(e) => setRegion(e.target.value)} className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
-                {REGIONS.map((r) => (<option key={r} value={r}>{r}</option>))}
-              </select>
-            </div>
-            <div>
-              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Основное направление</label>
-              <select value={direction} onChange={(e) => setDirection(e.target.value as Direction)} className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
-                {DIRECTIONS.map((d) => (<option key={d.value} value={d.value}>{d.label}</option>))}
-              </select>
-            </div>
-            <div>
-              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Средний чек проекта</label>
-              <select value={check} onChange={(e) => setCheck(e.target.value as CheckSize)} className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none">
-                {CHECK_SIZES.map((c) => (<option key={c.value} value={c.value}>{c.label}</option>))}
-              </select>
-            </div>
-            <div>
-              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Есть ли сейчас реклама</label>
-              <div className="grid grid-cols-2 gap-2">
-                {ADS_STATUS.map((o) => (
-                  <button key={o.value} type="button" onClick={() => setAds(o.value)}
-                    className={`py-3 text-xs sm:text-sm ring-1 transition-all ${ads === o.value ? "bg-orange text-navy ring-orange" : "bg-navy ring-white/10 text-offwhite/70 hover:ring-orange/40"}`}>
-                    {o.label}
+              <button
+                type="button"
+                onClick={() => setRegOpen((v) => !v)}
+                aria-haspopup="listbox"
+                aria-expanded={regOpen}
+                className={`w-full flex items-center justify-between gap-3 bg-navy ring-1 ring-white/10 px-4 py-3 text-sm text-left focus:ring-orange outline-none transition-colors ${regOpen ? "ring-orange" : ""}`}
+              >
+                <span className={`truncate ${regions.length === 0 ? "text-offwhite/40" : "text-offwhite"}`}>{triggerText}</span>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className={`shrink-0 transition-transform ${regOpen ? "rotate-180" : ""}`} aria-hidden="true">
+                  <path d="M2 4L6 8L10 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              {regOpen && (
+                <div role="listbox" aria-multiselectable="true" className="absolute z-20 mt-2 w-full max-h-72 overflow-auto bg-navy ring-1 ring-white/10 shadow-xl">
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={allSelected}
+                    onClick={() => setRegions(allSelected ? [] : LD_REGIONS.map((r) => r.id))}
+                    className={`w-full flex items-center gap-3 py-2.5 px-3 text-xs text-left border-b border-white/10 transition-colors hover:bg-white/5 ${allSelected ? "text-orange" : "text-offwhite"}`}
+                  >
+                    <span className={`inline-flex items-center justify-center w-[14px] h-[14px] ring-1 ${allSelected ? "bg-orange ring-orange text-navy" : "ring-white/30 text-transparent"}`}>
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                        <path d="M2 5.2L4 7.2L8 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    <span className="font-medium uppercase tracking-wider">Все</span>
                   </button>
-                ))}
-              </div>
+                  {LD_REGIONS.map((r) => {
+                    const active = regions.includes(r.id);
+                    return (
+                      <button
+                        key={r.id}
+                        type="button"
+                        role="option"
+                        aria-selected={active}
+                        onClick={() =>
+                          setRegions((prev) => (prev.includes(r.id) ? prev.filter((x) => x !== r.id) : [...prev, r.id]))
+                        }
+                        className={`w-full flex items-center gap-3 py-2.5 px-3 text-xs text-left leading-tight transition-colors hover:bg-white/5 ${active ? "text-offwhite" : "text-offwhite/70"}`}
+                      >
+                        <span className={`inline-flex items-center justify-center w-[14px] h-[14px] shrink-0 ring-1 ${active ? "bg-orange ring-orange text-navy" : "ring-white/30 text-transparent"}`}>
+                          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                            <path d="M2 5.2L4 7.2L8 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </span>
+                        <span>{r.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              <p className="mt-2 text-[11px] text-offwhite/40 leading-snug">Можно выбрать несколько регионов — показы суммируются.</p>
             </div>
+
             <div>
-              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Среднее количество заявок в месяц</label>
-              <div className="flex items-center gap-4 mb-3">
-                <input type="range" min={0} max={500} step={5} value={currentLeads} onChange={(e) => setCurrentLeads(Number(e.target.value))} className="w-full accent-orange" />
-                <span className="text-sm font-mono tabular-nums text-offwhite min-w-[4rem] text-right">{currentLeads.toLocaleString("ru-RU")}</span>
-              </div>
-              <div className="flex justify-between text-[10px] font-mono text-offwhite/30">
-                <span>0</span><span>250</span><span>500</span>
-              </div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Направление</label>
+              <div className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm text-offwhite">Ландшафтный дизайн</div>
             </div>
-            <button type="button" onClick={() => setCalculated(true)} className="w-full bg-orange text-navy font-medium tracking-tight py-4 px-6 hover:bg-orange/90 transition-colors">
-              Получить предварительный расчёт
+
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Средний чек договора, ₽</label>
+              <input
+                type="text"
+                inputMode="numeric"
+                value={formatThousands(checkDigits)}
+                onChange={(e) => setCheckDigits(e.target.value.replace(/\D/g, "").slice(0, 12))}
+                placeholder="Например: 500000"
+                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none placeholder:text-offwhite/30"
+              />
+              <p className="mt-2 text-[11px] text-offwhite/40 leading-snug">
+                Укажите среднюю стоимость одного заключённого договора. Допускается только положительное число.
+              </p>
+            </div>
+
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Конверсия из лида в договор, %</label>
+              <input
+                type="number"
+                min={0}
+                max={100}
+                value={conversion}
+                onChange={(e) => setConversion(e.target.value)}
+                placeholder="13"
+                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none placeholder:text-offwhite/30"
+              />
+              <p className="mt-2 text-[11px] text-offwhite/40 leading-snug">
+                Если не знаете показатель — оставьте поле пустым. Мы используем среднее значение по рынку — 13%.
+              </p>
+            </div>
+
+            <div>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Ваш сайт</label>
+              <input
+                type="text"
+                value={site}
+                onChange={(e) => setSite(e.target.value)}
+                placeholder="Например: site.ru"
+                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none placeholder:text-offwhite/30"
+              />
+              <p className="mt-2 text-[11px] text-offwhite/40 leading-snug">Допустимо: site.ru, www.site.ru, https://site.ru, http://site.ru</p>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleCalculate}
+              disabled={!formValid || status === "loading"}
+              className="w-full bg-orange text-navy font-medium tracking-tight py-4 px-6 hover:bg-orange/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {status === "loading" ? "Расчёт..." : "Рассчитать потенциал"}
             </button>
+            {status === "error" && errorMsg && (
+              <div className="text-xs text-orange bg-orange/10 ring-1 ring-orange/30 px-3 py-2">{errorMsg}</div>
+            )}
             <div className="pt-6 border-t border-white/10 text-[10px] font-mono uppercase tracking-widest text-orange">
               → Модель на реальных отраслевых проектах
             </div>
@@ -776,10 +930,10 @@ function Calculator() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
             <CalcResult label="Потенциал коммерческого спроса" value={result.demand} note="целевых запросов / мес" placeholder={!calculated} />
             <CalcResult label="Потенциал заявок" value={result.potentialLeads} note="обращений / мес на плато" placeholder={!calculated} />
-            <CalcResult label="Дополнительные заявки" value={result.additionalLeads} note="сверх текущих / мес" placeholder={!calculated} />
-            <CalcResult label="Доля Поиска" value={result.searchShare} note="% бюджета" placeholder={!calculated} suffix="%" />
-            <CalcResult label="Доля РСЯ" value={result.rsyaShare} note="% бюджета" placeholder={!calculated} suffix="%" />
-            <CalcResult label="Доля ретаргетинга" valueDisplay={`${result.retargetShare}%`} note="точка роста" accent placeholder={!calculated} />
+            <CalcResult label="Договоров в месяц" value={result.deals} note="при вашей конверсии" placeholder={!calculated} />
+            <CalcResult label="Конверсия в договор" value={result.conv} note="% из заявки" placeholder={!calculated} suffix="%" />
+            <CalcResult label="Средний чек" value={averageCheck} note="₽ за договор" placeholder={!calculated} />
+            <CalcResult label="Потенциальная выручка" value={result.revenue} note="₽ / мес" accent placeholder={!calculated} />
           </div>
           <div className="bg-surface ring-1 ring-white/10 p-6">
             <div className="flex items-center justify-between mb-4">
@@ -790,42 +944,12 @@ function Calculator() {
           </div>
           {!calculated && (
             <div className="bg-surface ring-1 ring-white/10 p-6 text-sm text-offwhite/60">
-              Заполните поля слева и нажмите «Получить предварительный расчёт» — покажем оценку рекламного потенциала вашей компании.
+              Заполните поля слева и нажмите «Рассчитать потенциал» — покажем оценку рекламного потенциала вашей компании.
             </div>
           )}
         </div>
       </div>
-      <CalculatorLeadForm />
     </Section>
-  );
-}
-
-function CalculatorLeadForm() {
-  return (
-    <div id="ЭкспертныйРазборCTA" className="mt-10 md:mt-14">
-      <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 rounded-2xl p-5 sm:p-8 md:p-12 relative overflow-hidden">
-        <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
-        <div className="absolute -top-24 -right-24 w-80 h-80 bg-orange/10 blur-3xl pointer-events-none" />
-        <div className="relative grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 lg:gap-10 items-center">
-          <Reveal>
-            <div>
-              <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-orange mb-4">// Что дальше</div>
-              <h2 className="text-[1.35rem] sm:text-2xl md:text-3xl lg:text-4xl font-black uppercase tracking-tight sm:tracking-tighter leading-[1.15] text-balance">
-                Мы рассчитали предварительный потенциал вашего проекта. Теперь давайте проверим эти показатели именно для вашей компании.
-              </h2>
-              <p className="mt-4 text-sm md:text-base text-offwhite/60 max-w-[60ch]">
-                На экспертном разборе учтём региональный спрос, текущий сайт, конкурентов и историю кампаний.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={150}>
-            <Bitrix24Button className="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-orange hover:bg-orange/90 text-white font-semibold text-sm sm:text-base md:text-lg px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 md:py-5 rounded-lg transition-all shadow-lg shadow-orange/20 hover:shadow-orange/40 hover:-translate-y-0.5 text-center leading-tight break-words">
-              <span>Записаться на экспертный разбор</span> <span aria-hidden>→</span>
-            </Bitrix24Button>
-          </Reveal>
-        </div>
-      </div>
-    </div>
   );
 }
 
