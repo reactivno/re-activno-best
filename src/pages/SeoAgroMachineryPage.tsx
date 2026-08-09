@@ -694,7 +694,7 @@ type WordstatSuccess = {
   meta?: { cacheHit?: boolean; cachedAt?: string };
 };
 
-type WordstatError = { success: false; error: { code: string; message?: string } };
+type WordstatError = { success: false; error?: { code?: string; message?: string } };
 
 const ERROR_MESSAGES: Record<string, string> = {
   invalid_city: "Такого региона нет в справочнике. Выберите другой.",
@@ -705,6 +705,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   wordstat_unavailable: "Wordstat недоступен. Попробуйте позже.",
   internal_error: "Внутренняя ошибка сервиса. Попробуйте ещё раз.",
   network_error: "Не удалось связаться с сервером. Проверьте соединение.",
+  invalid_response: "Сервис вернул неполный результат. Попробуйте ещё раз.",
 };
 
 const WORDSTAT_API_URL =
@@ -714,6 +715,11 @@ const WORDSTAT_API_URL =
 const WORDSTAT_API_KEY =
   (import.meta.env.VITE_WORDSTAT_API_KEY as string | undefined) ??
   "sb_publishable_FB0Zp8uHYxvGeEPIa9AFpw_SZ5OdEMV";
+
+const isValidWordstatSuccess = (value: WordstatSuccess | WordstatError | null): value is WordstatSuccess =>
+  value?.success === true &&
+  value.metrics != null &&
+  Object.values(value.metrics).every((metric) => typeof metric === "number" && Number.isFinite(metric));
 
 function Calculator() {
   const [region, setRegion] = useState(REGIONS[0].value);
@@ -743,11 +749,11 @@ function Calculator() {
     };
   }, [segOpen]);
 
-
   async function handleCalculate() {
     const now = Date.now();
     if (now - lastClickRef.current < 400) return;
     lastClickRef.current = now;
+    setData(null);
     if (segments.length === 0) {
       setErrorMsg(ERROR_MESSAGES.invalid_object_type);
       setStatus("error");
@@ -788,12 +794,14 @@ function Calculator() {
       try { json = (await res.json()) as WordstatSuccess | WordstatError; } catch { json = null; }
       if (!res.ok || !json || json.success !== true) {
         const code =
-          (json as WordstatError | null)?.error?.code ??
-          (res.status === 401 ? "unauthorized"
-            : res.status === 429 ? "wordstat_rate_limit"
-            : res.status >= 500 ? "wordstat_unavailable"
-            : "internal_error");
-        setErrorMsg(ERROR_MESSAGES[code] ?? (json as WordstatError | null)?.error?.message ?? "Ошибка расчёта.");
+          json?.success === false ? json.error?.code : undefined;
+        const fallbackCode = code ?? (res.status === 401 ? "unauthorized" : res.status === 429 ? "wordstat_rate_limit" : res.status >= 500 ? "wordstat_unavailable" : "internal_error");
+        setErrorMsg(ERROR_MESSAGES[fallbackCode] ?? (json?.success === false ? json.error?.message : undefined) ?? "Ошибка расчёта.");
+        setStatus("error");
+        return;
+      }
+      if (!isValidWordstatSuccess(json)) {
+        setErrorMsg(ERROR_MESSAGES.invalid_response);
         setStatus("error");
         return;
       }
