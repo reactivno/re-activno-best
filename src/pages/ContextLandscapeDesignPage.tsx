@@ -974,13 +974,6 @@ function Calculator() {
               placeholder={!calculated}
             />
             <CalcResult
-              label="Потенциальная выручка"
-              valueDisplay={m ? `от ${fmtMoney(m.revenueMin)} до ${fmtMoney(m.revenueMax)}` : undefined}
-              notes={["в месяц"]}
-              accent
-              placeholder={!calculated}
-            />
-            <CalcResult
               label="Рекомендуемый рекламный бюджет"
               valueDisplay={m ? `≈ ${fmtMoney(m.budget)}` : undefined}
               notes={
@@ -993,6 +986,15 @@ function Calculator() {
               }
               placeholder={!calculated}
             />
+            <div className="md:col-span-2 xl:col-span-2">
+              <CalcResult
+                label="Потенциальная выручка"
+                valueDisplay={m ? `от ${fmtMoney(m.revenueMin)} до ${fmtMoney(m.revenueMax)}` : undefined}
+                notes={["в месяц"]}
+                accent
+                placeholder={!calculated}
+              />
+            </div>
           </div>
           {calculated ? (
             <div className="bg-surface ring-1 ring-white/10 p-6 text-[11px] md:text-xs text-offwhite/50 leading-relaxed">
