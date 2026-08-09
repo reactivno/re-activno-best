@@ -927,22 +927,64 @@ function Calculator() {
         </Reveal>
 
         <div className="lg:col-span-8 space-y-4">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
-            <CalcResult label="Потенциал коммерческого спроса" value={result.demand} note="целевых запросов / мес" placeholder={!calculated} />
-            <CalcResult label="Потенциал заявок" value={result.potentialLeads} note="обращений / мес на плато" placeholder={!calculated} />
-            <CalcResult label="Договоров в месяц" value={result.deals} note="при вашей конверсии" placeholder={!calculated} />
-            <CalcResult label="Конверсия в договор" value={result.conv} note="% из заявки" placeholder={!calculated} suffix="%" />
-            <CalcResult label="Средний чек" value={averageCheck} note="₽ за договор" placeholder={!calculated} />
-            <CalcResult label="Потенциальная выручка" value={result.revenue} note="₽ / мес" accent placeholder={!calculated} />
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
+            <CalcResult
+              label="Количество переходов на сайт"
+              valueDisplay={m ? fmtInt(m.clicks) : undefined}
+              unit="в месяц"
+              notes={cfg ? [`Средний CTR — ${fmtPct(cfg.ctr)}`] : undefined}
+              placeholder={!calculated}
+            />
+            <CalcResult
+              label="Целевые заявки"
+              valueDisplay={m ? `${fmtInt(m.leadsMin)}–${fmtInt(m.leadsMax)}` : undefined}
+              unit="в месяц"
+              notes={cfg ? [`Средняя конверсия сайта в заявку — ${fmtPct(cfg.conversionRate)}`] : undefined}
+              placeholder={!calculated}
+            />
+            <CalcResult
+              label="Новые договоры"
+              valueDisplay={m ? (m.contractsMax < 1 ? "до 1 нового договора в месяц" : `${fmtInt(m.contractsMin)}–${fmtInt(m.contractsMax)}`) : undefined}
+              unit={m && m.contractsMax < 1 ? undefined : "в месяц"}
+              notes={
+                cfg
+                  ? [
+                      userConv != null
+                        ? `В расчёте использована указанная вами конверсия отдела продаж — ${userConv}%`
+                        : `В расчёте использована средняя конверсия отдела продаж — ${fmtPctPlain(cfg.salesConversion)}`,
+                    ]
+                  : undefined
+              }
+              placeholder={!calculated}
+            />
+            <CalcResult
+              label="Потенциальная выручка"
+              valueDisplay={m ? `от ${fmtMoney(m.revenueMin)} до ${fmtMoney(m.revenueMax)}` : undefined}
+              notes={["в месяц"]}
+              accent
+              placeholder={!calculated}
+            />
+            <CalcResult
+              label="Рекомендуемый рекламный бюджет"
+              valueDisplay={m ? `≈ ${fmtMoney(m.budget)}` : undefined}
+              notes={
+                cfg
+                  ? [
+                      `в месяц без НДС · Средняя стоимость клика — ${fmtCpc(cfg.cpc)}`,
+                      "Указан только бюджет рекламной кампании без НДС и без стоимости услуг агентства.",
+                    ]
+                  : undefined
+              }
+              placeholder={!calculated}
+            />
           </div>
-          <div className="bg-surface ring-1 ring-white/10 p-6">
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">Прогноз количества заявок · 12 месяцев</span>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-orange">Ads growth</span>
+          {calculated ? (
+            <div className="bg-surface ring-1 ring-white/10 p-6 text-[11px] md:text-xs text-offwhite/50 leading-relaxed">
+              Расчёт является предварительным прогнозом и не гарантирует фактическое количество кликов, заявок, договоров
+              или выручки. Итоговые показатели зависят от конкуренции, сезонности, качества сайта, рекламных предложений
+              и работы отдела продаж.
             </div>
-            <ForecastChart data={forecast} />
-          </div>
-          {!calculated && (
+          ) : (
             <div className="bg-surface ring-1 ring-white/10 p-6 text-sm text-offwhite/60">
               Заполните поля слева и нажмите «Рассчитать потенциал» — покажем оценку рекламного потенциала вашей компании.
             </div>
