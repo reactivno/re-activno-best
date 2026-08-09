@@ -688,6 +688,28 @@ function formatThousands(digits: string): string {
   return digits ? Number(digits).toLocaleString("ru-RU") : "";
 }
 
+type LandscapeForecastResponse = {
+  success?: boolean;
+  input?: { salesConversionInput?: number | null };
+  metrics?: {
+    clicks: number;
+    leadsMin: number;
+    leadsMax: number;
+    contractsMin: number;
+    contractsMax: number;
+    revenueMin: number;
+    revenueMax: number;
+    budget: number;
+  };
+  config?: { ctr: number; cpc: number; conversionRate: number; salesConversion: number };
+};
+
+const fmtInt = (n: number) => Math.round(n).toLocaleString("ru-RU");
+const fmtMoney = (n: number) => `${Math.round(n).toLocaleString("ru-RU")} ₽`;
+const fmtPct = (frac: number) => `${(frac * 100).toFixed(2).replace(".", ",")}%`;
+const fmtPctPlain = (frac: number) => `${String(Math.round(frac * 1000) / 10).replace(".", ",")}%`;
+const fmtCpc = (n: number) => `${n.toFixed(2).replace(".", ",")} ₽`;
+
 function Calculator() {
   const [regions, setRegions] = useState<string[]>([]);
   const [regOpen, setRegOpen] = useState(false);
@@ -696,6 +718,7 @@ function Calculator() {
   const [conversion, setConversion] = useState("");
   const [site, setSite] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [data, setData] = useState<LandscapeForecastResponse | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const lastClickRef = useRef(0);
 
@@ -725,26 +748,11 @@ function Calculator() {
     (conversionValue === undefined ||
       (!Number.isNaN(conversionValue) && conversionValue >= 0 && conversionValue <= 100));
 
-  const calculated = status === "success";
+  const calculated = status === "success" && data?.success === true;
+  const m = calculated ? data?.metrics : undefined;
+  const cfg = calculated ? data?.config : undefined;
+  const userConv = calculated ? (data?.input?.salesConversionInput ?? null) : null;
 
-  const result = useMemo(() => {
-    const baseDemand = 9000;
-    const demand = Math.round(baseDemand * (1 + (regions.length - 1) * 0.55));
-    const conv = (conversionValue ?? DEFAULT_SALES_CONVERSION) / 100;
-    const potentialLeads = Math.max(1, Math.round(demand * 0.022));
-    const deals = Math.max(1, Math.round(potentialLeads * conv));
-    const revenue = deals * averageCheck;
-    return { demand, potentialLeads, deals, revenue, conv: Math.round(conv * 1000) / 10 };
-  }, [regions.length, conversionValue, averageCheck]);
-
-  const forecast = useMemo(() => {
-    const target = calculated ? result.potentialLeads : 0;
-    return Array.from({ length: 12 }, (_, i) => {
-      const p = i / 11;
-      const eased = 1 - Math.pow(1 - p, 2.2);
-      return Math.round(target * eased);
-    });
-  }, [result.potentialLeads, calculated]);
 
   async function handleCalculate() {
     const now = Date.now();
@@ -752,6 +760,7 @@ function Calculator() {
     lastClickRef.current = now;
     if (!formValid) return;
     setStatus("loading");
+    setData(null);
     setErrorMsg(null);
     const body: Record<string, unknown> = {
       regions: LD_REGIONS.filter((r) => regions.includes(r.id)).map((r) => ({ id: r.id, title: r.title })),
@@ -774,6 +783,13 @@ function Calculator() {
         setStatus("error");
         return;
       }
+      const json = (await res.json()) as LandscapeForecastResponse;
+      if (!json?.success || !json.metrics || !json.config) {
+        setErrorMsg("Не удалось выполнить расчёт. Попробуйте ещё раз.");
+        setStatus("error");
+        return;
+      }
+      setData(json);
       setStatus("success");
     } catch {
       setErrorMsg("Не удалось связаться с сервером. Проверьте соединение.");
@@ -927,22 +943,64 @@ function Calculator() {
         </Reveal>
 
         <div className="lg:col-span-8 space-y-4">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
-            <CalcResult label="Потенциал коммерческого спроса" value={result.demand} note="целевых запросов / мес" placeholder={!calculated} />
-            <CalcResult label="Потенциал заявок" value={result.potentialLeads} note="обращений / мес на плато" placeholder={!calculated} />
-            <CalcResult label="Договоров в месяц" value={result.deals} note="при вашей конверсии" placeholder={!calculated} />
-            <CalcResult label="Конверсия в договор" value={result.conv} note="% из заявки" placeholder={!calculated} suffix="%" />
-            <CalcResult label="Средний чек" value={averageCheck} note="₽ за договор" placeholder={!calculated} />
-            <CalcResult label="Потенциальная выручка" value={result.revenue} note="₽ / мес" accent placeholder={!calculated} />
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
+            <CalcResult
+              label="Количество переходов на сайт"
+              valueDisplay={m ? fmtInt(m.clicks) : undefined}
+              unit="в месяц"
+              notes={cfg ? [`Средний CTR — ${fmtPct(cfg.ctr)}`] : undefined}
+              placeholder={!calculated}
+            />
+            <CalcResult
+              label="Целевые заявки"
+              valueDisplay={m ? `${fmtInt(m.leadsMin)}–${fmtInt(m.leadsMax)}` : undefined}
+              unit="в месяц"
+              notes={cfg ? [`Средняя конверсия сайта в заявку — ${fmtPct(cfg.conversionRate)}`] : undefined}
+              placeholder={!calculated}
+            />
+            <CalcResult
+              label="Новые договоры"
+              valueDisplay={m ? (m.contractsMax < 1 ? "до 1 нового договора в месяц" : `${fmtInt(m.contractsMin)}–${fmtInt(m.contractsMax)}`) : undefined}
+              unit={m && m.contractsMax < 1 ? undefined : "в месяц"}
+              notes={
+                cfg
+                  ? [
+                      userConv != null
+                        ? `В расчёте использована указанная вами конверсия отдела продаж — ${userConv}%`
+                        : `В расчёте использована средняя конверсия отдела продаж — ${fmtPctPlain(cfg.salesConversion)}`,
+                    ]
+                  : undefined
+              }
+              placeholder={!calculated}
+            />
+            <CalcResult
+              label="Потенциальная выручка"
+              valueDisplay={m ? `от ${fmtMoney(m.revenueMin)} до ${fmtMoney(m.revenueMax)}` : undefined}
+              notes={["в месяц"]}
+              accent
+              placeholder={!calculated}
+            />
+            <CalcResult
+              label="Рекомендуемый рекламный бюджет"
+              valueDisplay={m ? `≈ ${fmtMoney(m.budget)}` : undefined}
+              notes={
+                cfg
+                  ? [
+                      `в месяц без НДС · Средняя стоимость клика — ${fmtCpc(cfg.cpc)}`,
+                      "Указан только бюджет рекламной кампании без НДС и без стоимости услуг агентства.",
+                    ]
+                  : undefined
+              }
+              placeholder={!calculated}
+            />
           </div>
-          <div className="bg-surface ring-1 ring-white/10 p-6">
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">Прогноз количества заявок · 12 месяцев</span>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-orange">Ads growth</span>
+          {calculated ? (
+            <div className="bg-surface ring-1 ring-white/10 p-6 text-[11px] md:text-xs text-offwhite/50 leading-relaxed">
+              Расчёт является предварительным прогнозом и не гарантирует фактическое количество кликов, заявок, договоров
+              или выручки. Итоговые показатели зависят от конкуренции, сезонности, качества сайта, рекламных предложений
+              и работы отдела продаж.
             </div>
-            <ForecastChart data={forecast} />
-          </div>
-          {!calculated && (
+          ) : (
             <div className="bg-surface ring-1 ring-white/10 p-6 text-sm text-offwhite/60">
               Заполните поля слева и нажмите «Рассчитать потенциал» — покажем оценку рекламного потенциала вашей компании.
             </div>
@@ -953,38 +1011,35 @@ function Calculator() {
   );
 }
 
-function CalcResult({ label, value, valueDisplay, note, accent, placeholder, suffix }: { label: string; value?: number; valueDisplay?: string; note: string; accent?: boolean; placeholder?: boolean; suffix?: string }) {
-  const animated = useCountUp(value ?? 0, { duration: 900 });
-  const rendered = placeholder ? "—" : valueDisplay ?? `${Math.round(animated).toLocaleString("ru-RU")}${suffix ?? ""}`;
+function CalcResult({
+  label,
+  valueDisplay,
+  unit,
+  notes,
+  accent,
+  placeholder,
+}: {
+  label: string;
+  valueDisplay?: string;
+  unit?: string;
+  notes?: string[];
+  accent?: boolean;
+  placeholder?: boolean;
+}) {
   return (
     <div className={`bg-navy p-6 relative overflow-hidden ${accent ? "ring-1 ring-orange/40" : ""}`}>
       {accent && <div className="absolute top-0 left-0 right-0 h-0.5 bg-orange" />}
       <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-4">{label}</div>
-      <div className={`text-2xl md:text-3xl font-medium tracking-tighter tabular-nums ${accent ? "text-orange" : "text-offwhite"}`}>{rendered}</div>
-      <div className="text-[10px] uppercase tracking-widest text-offwhite/40 mt-3">{note}</div>
-    </div>
-  );
-}
-
-function ForecastChart({ data }: { data: number[] }) {
-  const max = Math.max(...data, 1);
-  const w = 100, h = 40;
-  const points = data.map((v, i) => `${(i / (data.length - 1)) * w},${h - (v / max) * (h - 4) - 2}`).join(" ");
-  return (
-    <div className="relative h-40">
-      <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full h-full">
-        <defs>
-          <linearGradient id="fcLand" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#FF6B1A" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#FF6B1A" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <polygon fill="url(#fcLand)" points={`0,${h} ${points} ${w},${h}`} />
-        <polyline fill="none" stroke="#FF6B1A" strokeWidth="0.8" points={points} strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <div className="absolute inset-x-0 bottom-0 flex justify-between text-[9px] font-mono text-offwhite/30">
-        {data.map((_, i) => (<span key={i}>M{i + 1}</span>))}
+      <div className={`text-2xl md:text-3xl font-medium tracking-tighter tabular-nums ${accent ? "text-orange" : "text-offwhite"}`}>
+        {placeholder ? "—" : valueDisplay}
+        {!placeholder && unit && <span className="text-sm md:text-base text-offwhite/50 ml-2 tracking-normal">{unit}</span>}
       </div>
+      {!placeholder &&
+        notes?.filter(Boolean).map((n, i) => (
+          <div key={i} className="text-[11px] leading-snug text-offwhite/40 mt-3">
+            {n}
+          </div>
+        ))}
     </div>
   );
 }
