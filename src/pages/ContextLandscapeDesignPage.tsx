@@ -702,6 +702,18 @@ type LandscapeForecastResponse = {
     budget: number;
   };
   config?: { ctr: number; cpc: number; conversionRate: number; salesConversion: number };
+  error?: { code?: string; message?: string };
+};
+
+const LANDSCAPE_ERROR_MESSAGES: Record<string, string> = {
+  invalid_regions: "Выберите хотя бы один регион.",
+  invalid_average_check: "Укажите корректный средний чек.",
+  invalid_site: "Укажите корректный адрес сайта.",
+  invalid_conversion: "Укажите конверсию от 0 до 100%.",
+  unauthorized: "Ошибка авторизации сервиса. Мы уже разбираемся.",
+  rate_limit: "Сервис временно ограничивает запросы. Попробуйте через минуту.",
+  internal_error: "Внутренняя ошибка сервиса. Попробуйте ещё раз.",
+  invalid_response: "Сервис вернул неполный результат. Попробуйте ещё раз.",
 };
 
 const fmtInt = (n: number) => Math.round(n).toLocaleString("ru-RU");
@@ -709,6 +721,17 @@ const fmtMoney = (n: number) => `${Math.round(n).toLocaleString("ru-RU")} ₽`;
 const fmtPct = (frac: number) => `${(frac * 100).toFixed(2).replace(".", ",")}%`;
 const fmtPctPlain = (frac: number) => `${String(Math.round(frac * 1000) / 10).replace(".", ",")}%`;
 const fmtCpc = (n: number) => `${n.toFixed(2).replace(".", ",")} ₽`;
+
+const isValidLandscapeResponse = (value: LandscapeForecastResponse | null): value is LandscapeForecastResponse & {
+  success: true;
+  metrics: NonNullable<LandscapeForecastResponse["metrics"]>;
+  config: NonNullable<LandscapeForecastResponse["config"]>;
+} => {
+  if (value?.success !== true || !value.metrics || !value.config) return false;
+  return [...Object.values(value.metrics), ...Object.values(value.config)].every(
+    (metric) => typeof metric === "number" && Number.isFinite(metric),
+  );
+};
 
 function Calculator() {
   const [regions, setRegions] = useState<string[]>([]);
@@ -753,7 +776,6 @@ function Calculator() {
   const cfg = calculated ? data?.config : undefined;
   const userConv = calculated ? (data?.input?.salesConversionInput ?? null) : null;
 
-
   async function handleCalculate() {
     const now = Date.now();
     if (now - lastClickRef.current < 400) return;
@@ -778,14 +800,26 @@ function Calculator() {
         },
         body: JSON.stringify(body),
       });
-      if (!res.ok) {
-        setErrorMsg("Не удалось выполнить расчёт. Попробуйте ещё раз.");
+      let json: LandscapeForecastResponse | null = null;
+      try {
+        json = (await res.json()) as LandscapeForecastResponse;
+      } catch {
+        json = null;
+      }
+      if (!res.ok || !json) {
+        const code = res.status === 401 ? "unauthorized" : res.status === 429 ? "rate_limit" : res.status >= 500 ? "internal_error" : undefined;
+        setErrorMsg((code && LANDSCAPE_ERROR_MESSAGES[code]) ?? "Не удалось выполнить расчёт. Попробуйте ещё раз.");
         setStatus("error");
         return;
       }
-      const json = (await res.json()) as LandscapeForecastResponse;
-      if (!json?.success || !json.metrics || !json.config) {
-        setErrorMsg("Не удалось выполнить расчёт. Попробуйте ещё раз.");
+      if (json.success !== true) {
+        const code = json.error?.code;
+        setErrorMsg(LANDSCAPE_ERROR_MESSAGES[code ?? ""] ?? json.error?.message ?? "Не удалось выполнить расчёт. Попробуйте ещё раз.");
+        setStatus("error");
+        return;
+      }
+      if (!isValidLandscapeResponse(json)) {
+        setErrorMsg(LANDSCAPE_ERROR_MESSAGES.invalid_response);
         setStatus("error");
         return;
       }
