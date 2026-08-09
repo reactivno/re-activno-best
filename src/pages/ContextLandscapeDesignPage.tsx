@@ -759,6 +759,13 @@ function Calculator() {
         setStatus("error");
         return;
       }
+      const json = (await res.json()) as LandscapeForecastResponse;
+      if (!json?.success || !json.metrics || !json.config) {
+        setErrorMsg("Не удалось выполнить расчёт. Попробуйте ещё раз.");
+        setStatus("error");
+        return;
+      }
+      setData(json);
       setStatus("success");
     } catch {
       setErrorMsg("Не удалось связаться с сервером. Проверьте соединение.");
