@@ -725,26 +725,11 @@ function Calculator() {
     (conversionValue === undefined ||
       (!Number.isNaN(conversionValue) && conversionValue >= 0 && conversionValue <= 100));
 
-  const calculated = status === "success";
+  const calculated = status === "success" && data?.success === true;
+  const m = calculated ? data?.metrics : undefined;
+  const cfg = calculated ? data?.config : undefined;
+  const userConv = calculated ? (data?.input?.salesConversionInput ?? null) : null;
 
-  const result = useMemo(() => {
-    const baseDemand = 9000;
-    const demand = Math.round(baseDemand * (1 + (regions.length - 1) * 0.55));
-    const conv = (conversionValue ?? DEFAULT_SALES_CONVERSION) / 100;
-    const potentialLeads = Math.max(1, Math.round(demand * 0.022));
-    const deals = Math.max(1, Math.round(potentialLeads * conv));
-    const revenue = deals * averageCheck;
-    return { demand, potentialLeads, deals, revenue, conv: Math.round(conv * 1000) / 10 };
-  }, [regions.length, conversionValue, averageCheck]);
-
-  const forecast = useMemo(() => {
-    const target = calculated ? result.potentialLeads : 0;
-    return Array.from({ length: 12 }, (_, i) => {
-      const p = i / 11;
-      const eased = 1 - Math.pow(1 - p, 2.2);
-      return Math.round(target * eased);
-    });
-  }, [result.potentialLeads, calculated]);
 
   async function handleCalculate() {
     const now = Date.now();
