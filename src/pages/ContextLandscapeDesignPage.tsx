@@ -953,38 +953,35 @@ function Calculator() {
   );
 }
 
-function CalcResult({ label, value, valueDisplay, note, accent, placeholder, suffix }: { label: string; value?: number; valueDisplay?: string; note: string; accent?: boolean; placeholder?: boolean; suffix?: string }) {
-  const animated = useCountUp(value ?? 0, { duration: 900 });
-  const rendered = placeholder ? "—" : valueDisplay ?? `${Math.round(animated).toLocaleString("ru-RU")}${suffix ?? ""}`;
+function CalcResult({
+  label,
+  valueDisplay,
+  unit,
+  notes,
+  accent,
+  placeholder,
+}: {
+  label: string;
+  valueDisplay?: string;
+  unit?: string;
+  notes?: string[];
+  accent?: boolean;
+  placeholder?: boolean;
+}) {
   return (
     <div className={`bg-navy p-6 relative overflow-hidden ${accent ? "ring-1 ring-orange/40" : ""}`}>
       {accent && <div className="absolute top-0 left-0 right-0 h-0.5 bg-orange" />}
       <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-4">{label}</div>
-      <div className={`text-2xl md:text-3xl font-medium tracking-tighter tabular-nums ${accent ? "text-orange" : "text-offwhite"}`}>{rendered}</div>
-      <div className="text-[10px] uppercase tracking-widest text-offwhite/40 mt-3">{note}</div>
-    </div>
-  );
-}
-
-function ForecastChart({ data }: { data: number[] }) {
-  const max = Math.max(...data, 1);
-  const w = 100, h = 40;
-  const points = data.map((v, i) => `${(i / (data.length - 1)) * w},${h - (v / max) * (h - 4) - 2}`).join(" ");
-  return (
-    <div className="relative h-40">
-      <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full h-full">
-        <defs>
-          <linearGradient id="fcLand" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#FF6B1A" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#FF6B1A" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <polygon fill="url(#fcLand)" points={`0,${h} ${points} ${w},${h}`} />
-        <polyline fill="none" stroke="#FF6B1A" strokeWidth="0.8" points={points} strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <div className="absolute inset-x-0 bottom-0 flex justify-between text-[9px] font-mono text-offwhite/30">
-        {data.map((_, i) => (<span key={i}>M{i + 1}</span>))}
+      <div className={`text-2xl md:text-3xl font-medium tracking-tighter tabular-nums ${accent ? "text-orange" : "text-offwhite"}`}>
+        {placeholder ? "—" : valueDisplay}
+        {!placeholder && unit && <span className="text-sm md:text-base text-offwhite/50 ml-2 tracking-normal">{unit}</span>}
       </div>
+      {!placeholder &&
+        notes?.filter(Boolean).map((n, i) => (
+          <div key={i} className="text-[11px] leading-snug text-offwhite/40 mt-3">
+            {n}
+          </div>
+        ))}
     </div>
   );
 }
