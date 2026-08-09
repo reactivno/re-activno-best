@@ -760,6 +760,7 @@ function Calculator() {
     lastClickRef.current = now;
     if (!formValid) return;
     setStatus("loading");
+    setData(null);
     setErrorMsg(null);
     const body: Record<string, unknown> = {
       regions: LD_REGIONS.filter((r) => regions.includes(r.id)).map((r) => ({ id: r.id, title: r.title })),
