@@ -688,6 +688,28 @@ function formatThousands(digits: string): string {
   return digits ? Number(digits).toLocaleString("ru-RU") : "";
 }
 
+type LandscapeForecastResponse = {
+  success?: boolean;
+  input?: { salesConversionInput?: number | null };
+  metrics?: {
+    clicks: number;
+    leadsMin: number;
+    leadsMax: number;
+    contractsMin: number;
+    contractsMax: number;
+    revenueMin: number;
+    revenueMax: number;
+    budget: number;
+  };
+  config?: { ctr: number; cpc: number; conversionRate: number; salesConversion: number };
+};
+
+const fmtInt = (n: number) => Math.round(n).toLocaleString("ru-RU");
+const fmtMoney = (n: number) => `${Math.round(n).toLocaleString("ru-RU")} ₽`;
+const fmtPct = (frac: number) => `${(frac * 100).toFixed(2).replace(".", ",")}%`;
+const fmtPctPlain = (frac: number) => `${String(Math.round(frac * 1000) / 10).replace(".", ",")}%`;
+const fmtCpc = (n: number) => `${n.toFixed(2).replace(".", ",")} ₽`;
+
 function Calculator() {
   const [regions, setRegions] = useState<string[]>([]);
   const [regOpen, setRegOpen] = useState(false);
@@ -696,6 +718,7 @@ function Calculator() {
   const [conversion, setConversion] = useState("");
   const [site, setSite] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [data, setData] = useState<LandscapeForecastResponse | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const lastClickRef = useRef(0);
 
