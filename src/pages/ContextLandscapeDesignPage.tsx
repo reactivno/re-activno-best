@@ -690,9 +690,10 @@ function formatThousands(digits: string): string {
 
 type LandscapeForecastResponse = {
   success?: boolean;
-  input?: { salesConversionInput?: number | null };
+  input?: { salesConversionInput?: number | null; averageCheck?: number };
   metrics?: {
     clicks: number;
+    leadsRaw?: number;
     leadsMin: number;
     leadsMax: number;
     contractsMin: number;
@@ -721,6 +722,39 @@ const fmtMoney = (n: number) => `${Math.round(n).toLocaleString("ru-RU")} ₽`;
 const fmtPct = (frac: number) => `${(frac * 100).toFixed(2).replace(".", ",")}%`;
 const fmtPctPlain = (frac: number) => `${String(Math.round(frac * 1000) / 10).replace(".", ",")}%`;
 const fmtCpc = (n: number) => `${n.toFixed(2).replace(".", ",")} ₽`;
+
+type LandscapeMetrics = NonNullable<LandscapeForecastResponse["metrics"]>;
+
+const pluralContracts = (n: number) => {
+  const mod100 = n % 100;
+  const mod10 = n % 10;
+  if (mod10 === 1 && mod100 !== 11) return "нового договора";
+  if (mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14)) return "новых договора";
+  return "новых договоров";
+};
+
+const leadsDisplay = (m: LandscapeMetrics) => {
+  const raw = typeof m.leadsRaw === "number" && Number.isFinite(m.leadsRaw) ? m.leadsRaw : m.leadsMin;
+  if (raw < 1) return "до 1";
+  if (m.leadsMin === m.leadsMax) return `около ${fmtInt(m.leadsMin)}`;
+  return `${fmtInt(m.leadsMin)}–${fmtInt(m.leadsMax)}`;
+};
+
+const contractsDisplay = (m: LandscapeMetrics) => {
+  if (m.contractsMin < 1) {
+    const x = Math.max(1, Math.round(m.contractsMax));
+    return `до ${fmtInt(x)} ${pluralContracts(x)} в месяц`;
+  }
+  return `${fmtInt(m.contractsMin)}–${fmtInt(m.contractsMax)} в месяц`;
+};
+
+const revenueDisplay = (m: LandscapeMetrics, averageCheck?: number) => {
+  if (m.contractsMin < 1) {
+    const sum = m.revenueMax > 0 ? m.revenueMax : (averageCheck ?? 0);
+    return { value: `до ${fmtMoney(sum)}`, note: "в месяц" };
+  }
+  return { value: `от ${fmtMoney(m.revenueMin)}`, note: `до ${fmtMoney(m.revenueMax)} в месяц` };
+};
 
 const isValidLandscapeResponse = (value: LandscapeForecastResponse | null): value is LandscapeForecastResponse & {
   success: true;
