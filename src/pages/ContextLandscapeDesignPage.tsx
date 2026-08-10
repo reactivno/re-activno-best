@@ -195,10 +195,9 @@ function Hero() {
           <div className="lg:col-span-7">
             <Reveal delay={80}>
               <h1 className="text-[2rem] sm:text-[2.25rem] md:text-5xl lg:text-6xl font-bold uppercase leading-[1.05] tracking-tight text-balance">
-              Контекстная реклама для студий{" "}
+              Комплексная настройка контекстной рекламы для {" "}
                 <span className="text-orange">ландшафтного дизайна</span> <br/>
-                Приводим заказчиков, которые ищут не просто газон, а комплексное
-              благоустройство и «вторую жизнь» участка.
+                с прозрачной отчетностью по каждой заявке
               </h1>
             </Reveal>
             <Reveal delay={180}>
