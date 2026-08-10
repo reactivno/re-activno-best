@@ -1061,7 +1061,7 @@ function Calculator() {
               <CalcResult
                 label="Потенциальная выручка"
                 valueDisplay={m ? revenueDisplay(m, data?.input?.averageCheck ?? averageCheck).value : undefined}
-                notes={m ? [revenueDisplay(m, data?.input?.averageCheck ?? averageCheck).note] : ["в месяц"]}
+                notes={m ? revenueDisplay(m, data?.input?.averageCheck ?? averageCheck).notes : ["в месяц"]}
                 accent
                 placeholder={!calculated}
               />
