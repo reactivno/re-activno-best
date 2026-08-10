@@ -749,12 +749,16 @@ const contractsDisplay = (m: LandscapeMetrics) => {
 };
 
 const revenueDisplay = (m: LandscapeMetrics, averageCheck?: number) => {
+  const check = averageCheck && Number.isFinite(averageCheck) ? averageCheck : 0;
   if (m.contractsMin < 1) {
-    const sum = m.revenueMax > 0 ? m.revenueMax : (averageCheck ?? 0);
-    return { value: `до ${fmtMoney(sum)}`, note: "в месяц" };
+    return { value: `до ${fmtMoney(check)}`, notes: ["в месяц", "При заключении до 1 прогнозного договора"] };
   }
-  return { value: `от ${fmtMoney(m.revenueMin)}`, note: `до ${fmtMoney(m.revenueMax)} в месяц` };
+  const min = Math.round(m.contractsMin) * check;
+  const max = Math.round(m.contractsMax) * check;
+  if (min === max) return { value: `около ${fmtMoney(min)}`, notes: ["в месяц"] };
+  return { value: `от ${fmtMoney(min)} до ${fmtMoney(max)}`, notes: ["в месяц"] };
 };
+
 
 const isValidLandscapeResponse = (value: LandscapeForecastResponse | null): value is LandscapeForecastResponse & {
   success: true;
@@ -1057,7 +1061,7 @@ function Calculator() {
               <CalcResult
                 label="Потенциальная выручка"
                 valueDisplay={m ? revenueDisplay(m, data?.input?.averageCheck ?? averageCheck).value : undefined}
-                notes={m ? [revenueDisplay(m, data?.input?.averageCheck ?? averageCheck).note] : ["в месяц"]}
+                notes={m ? revenueDisplay(m, data?.input?.averageCheck ?? averageCheck).notes : ["в месяц"]}
                 accent
                 placeholder={!calculated}
               />
