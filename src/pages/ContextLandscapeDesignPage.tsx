@@ -1021,21 +1021,20 @@ function Calculator() {
             />
             <CalcResult
               label="Целевые заявки"
-              valueDisplay={m ? `${fmtInt(m.leadsMin)}–${fmtInt(m.leadsMax)}` : undefined}
+              valueDisplay={m ? leadsDisplay(m) : undefined}
               unit="в месяц"
-              notes={cfg ? [`Средняя конверсия сайта в заявку — ${fmtPct(cfg.conversionRate)}`] : undefined}
+              notes={cfg ? [`Конверсия сайта — ${fmtPct(cfg.conversionRate)}`] : undefined}
               placeholder={!calculated}
             />
             <CalcResult
               label="Новые договоры"
-              valueDisplay={m ? (m.contractsMax < 1 ? "до 1 нового договора в месяц" : `${fmtInt(m.contractsMin)}–${fmtInt(m.contractsMax)}`) : undefined}
-              unit={m && m.contractsMax < 1 ? undefined : "в месяц"}
+              valueDisplay={m ? contractsDisplay(m) : undefined}
               notes={
                 cfg
                   ? [
                       userConv != null
-                        ? `В расчёте использована указанная вами конверсия отдела продаж — ${userConv}%`
-                        : `В расчёте использована средняя конверсия отдела продаж — ${fmtPctPlain(cfg.salesConversion)}`,
+                        ? `Использована ваша конверсия отдела продаж — ${Math.round(userConv)}%`
+                        : `Средняя конверсия отдела продаж — ${fmtPctPlain(cfg.salesConversion)}`,
                     ]
                   : undefined
               }
@@ -1057,8 +1056,8 @@ function Calculator() {
             <div className="md:col-span-2 xl:col-span-2 h-full">
               <CalcResult
                 label="Потенциальная выручка"
-                valueDisplay={m ? `от ${fmtMoney(m.revenueMin)} до ${fmtMoney(m.revenueMax)}` : undefined}
-                notes={["в месяц"]}
+                valueDisplay={m ? revenueDisplay(m, data?.input?.averageCheck ?? averageCheck).value : undefined}
+                notes={m ? [revenueDisplay(m, data?.input?.averageCheck ?? averageCheck).note] : ["в месяц"]}
                 accent
                 placeholder={!calculated}
               />
