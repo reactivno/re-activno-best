@@ -1020,7 +1020,7 @@ function Calculator() {
               }
               placeholder={!calculated}
             />
-            <div className="md:col-span-2 xl:col-span-2">
+            <div className="md:col-span-2 xl:col-span-2 h-full">
               <CalcResult
                 label="Потенциальная выручка"
                 valueDisplay={m ? `от ${fmtMoney(m.revenueMin)} до ${fmtMoney(m.revenueMax)}` : undefined}
