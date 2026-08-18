@@ -4,6 +4,7 @@ import { useReveal } from "@/hooks/use-reveal";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BitrixForm from "@/components/BitrixForm";
+import { CHINA_CASES } from "@/lib/chinaCases";
 
 const anastasiyaPhoto = "/images/team/anastasiya.webp";
 const antonPhoto = "/images/team/anton.jpg";
@@ -1023,89 +1024,46 @@ function Benefits() {
 
 /* ============ 11. Cases ============ */
 function Cases() {
-  const cases = [
-    {
-      tag: "Портфолио",
-      name: "Карго-Групп",
-      note: "Проект компании по доставке грузов из Китая, представленный в портфолио Re:активно.",
-      before: ["Место для подтвержденного описания исходной ситуации.", "Место для данных по сайту, каналам и заявкам до начала проекта."],
-      done: [
-        "Спроектировали структуру сайта под ключевые услуги и сценарии клиента.",
-        "Подготовили отраслевую упаковку и понятные точки обращения.",
-        "Заложили техническую основу для дальнейшего SEO-развития.",
-      ],
-      result: "Подтвержденные показатели будут добавлены после согласования с командой Re:активно.",
-      link: "/cases",
-    },
-    {
-      tag: "NDA",
-      name: "Кейс 2",
-      note: "Место под будущий отраслевой кейс. Структура карточки сохраняется.",
-      before: ["Место для подтвержденного описания исходной ситуации.", "Место для данных по сайту, каналам и заявкам до начала проекта."],
-      done: ["Место для описания выполненных работ."],
-      result: "Показатели будут добавлены после согласования.",
-      link: null,
-    },
-    {
-      tag: "NDA",
-      name: "Кейс 3",
-      note: "Место под будущий отраслевой кейс. Структура карточки сохраняется.",
-      before: ["Место для подтвержденного описания исходной ситуации.", "Место для данных по сайту, каналам и заявкам до начала проекта."],
-      done: ["Место для описания выполненных работ."],
-      result: "Показатели будут добавлены после согласования.",
-      link: null,
-    },
-  ];
   return (
-    <Section id="Кейсы" tag="Кейсы" title="Этот подход уже работает">
+    <Section id="Кейсы" tag="Кейсы" title="Это уже работает">
       <Reveal>
         <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы применяем системный подход в проектах со сложным B2B-спросом, длинным циклом сделки
           и большим количеством сценариев поиска.
         </p>
       </Reveal>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {cases.map((c, i) => (
-          <Reveal key={c.name} delay={i * 120}>
-            <div className="bg-surface ring-1 ring-white/10 p-6 md:p-8 flex flex-col justify-between h-full hover:ring-orange/40 transition-all duration-300 hover:-translate-y-1">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {CHINA_CASES.map((c, i) => (
+          <Reveal key={c.slug} delay={i * 120}>
+            <div className="bg-surface ring-1 ring-white/10 p-8 flex flex-col justify-between min-h-[380px] h-full group hover:ring-orange/40 transition-all duration-300 hover:-translate-y-1">
               <div>
                 <div className="inline-block px-2 py-1 bg-orange/10 text-orange text-[10px] font-mono uppercase tracking-widest mb-6">{c.tag}</div>
-                <h3 className="text-xl md:text-2xl font-bold uppercase tracking-tighter mb-3">{c.name}</h3>
-                <p className="text-sm text-offwhite/60 leading-relaxed mb-6">{c.note}</p>
-                <div className="space-y-5 border-t border-white/10 pt-6">
+                <h3 className="text-xl md:text-2xl font-bold uppercase tracking-tighter mb-8">{c.name}</h3>
+                <div className="space-y-4 border-t border-white/10 pt-6">
                   <div>
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-2">Было</div>
-                    <ul className="space-y-1.5">
-                      {c.before.map((b) => (
-                        <li key={b} className="text-sm text-offwhite/60 leading-relaxed">{b}</li>
-                      ))}
-                    </ul>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Было</div>
+                    <div className="text-base font-medium text-offwhite/60 tabular-nums">{c.before}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-2">Что сделали</div>
-                    <ul className="space-y-1.5">
-                      {c.done.map((d) => (
-                        <li key={d} className="text-sm text-offwhite/75 leading-relaxed flex gap-2">
-                          <span className="text-orange shrink-0">→</span>
-                          <span>{d}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Сделали</div>
+                    <div className="text-xs text-offwhite/70">Расчёт потенциала → структура → контент → SEO</div>
                   </div>
                   <div>
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-2">Результат</div>
-                    <p className="text-sm text-offwhite/70 leading-relaxed">{c.result}</p>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-1">Получили</div>
+                    <div className="text-base font-medium tabular-nums">{c.after}</div>
                   </div>
                 </div>
               </div>
               <div className="mt-8">
-                {c.link ? (
-                  <Link to={c.link} className="btn-orange w-full justify-center">Подробнее о кейсе →</Link>
-                ) : (
-                  <span className="inline-flex w-full justify-center items-center text-[10px] font-mono uppercase tracking-widest text-offwhite/40 ring-1 ring-white/10 py-3">
-                    Кейс под NDA
-                  </span>
-                )}
+                <div className="flex items-end justify-between mb-6">
+                  <div>
+                    <div className="text-5xl font-medium text-orange tracking-tighter tabular-nums">{c.metric}</div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mt-2">{c.note}</div>
+                  </div>
+                </div>
+                <Link to={`/seo/china-delivery/cases/${c.slug}`} className="btn-orange w-full justify-center">
+                  Подробнее о кейсе →
+                </Link>
               </div>
             </div>
           </Reveal>
