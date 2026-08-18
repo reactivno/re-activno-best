@@ -1123,54 +1123,50 @@ function WhyReactivno() {
 
 /* ============ 13. Team ============ */
 function Team() {
-  const members = [
+  const seo = [
     { name: "Анастасия", role: "Стратегия · Руководитель SEO-отдела", desc: "Выстраивает стратегию поискового продвижения так, чтобы SEO приносило прибыль, а не просто трафик.", photo: anastasiyaPhoto },
-    { name: "Елена-Лилиана", role: "Проектный менеджер", desc: "Координирует команду и следит за тем, чтобы проект двигался по плану и по срокам.", photo: elenaPhoto },
     { name: "Антон", role: "SEO · Тим лид", desc: "Работает с техническим и коммерческим SEO, выстраивает семантику и управляет ростом видимости.", photo: antonPhoto },
+  ];
+  const dev = [
+    { name: "Елена-Лилиана", role: "Проектный менеджер", desc: "Координирует команду и следит за тем, чтобы проект двигался по плану и по срокам.", photo: elenaPhoto },
     { name: "Ярослав", role: "Разработка · Lead Веб-разработчик", desc: "Обеспечивает скорость, безопасность, техническую устойчивость и готовность сайта к масштабированию.", photo: yaroslavPhoto },
   ];
-  const flow = ["Стратегия", "Проектный менеджер", "SEO", "Разработка", "Контент", "Аналитика", "Рост количества заявок"];
   return (
-    <Section id="Команда" tag="Команда" title="Над вашим проектом работает единая команда">
-      <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
-          Рост количества заявок невозможен усилиями одного специалиста. Каждый проект сопровождает
-          команда экспертов, объединенных общей стратегией развития.
-        </p>
-      </Reveal>
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-          {members.map((m, i) => (
-            <Reveal key={m.name} delay={i * 80}>
-              <article className="group bg-surface ring-1 ring-white/10 rounded-2xl overflow-hidden hover:ring-orange/40 transition-colors h-full flex flex-col">
-                <div className="relative aspect-[3/4] overflow-hidden bg-navy-deep">
-                  <img src={m.photo} alt={m.name} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" />
-                </div>
-                <div className="p-5 flex flex-col gap-2">
-                  <h3 className="text-lg font-bold tracking-tight">{m.name}</h3>
-                  <div className="text-[11px] font-mono uppercase tracking-widest text-orange">{m.role}</div>
-                  <p className="text-sm text-offwhite/60 leading-relaxed mt-1">{m.desc}</p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-        <Reveal className="lg:col-span-4" delay={120}>
-          <div className="bg-surface ring-1 ring-white/10 p-6 md:p-8 h-full">
-            <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-6">Схема работы команды</div>
-            <ol className="relative">
-              {flow.map((f, i) => (
-                <li key={f} className="relative pl-8 pb-5 last:pb-0">
-                  {i < flow.length - 1 && <span className="absolute left-[7px] top-4 bottom-0 w-px bg-orange/30" aria-hidden />}
-                  <span className={`absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full ring-1 ${i === flow.length - 1 ? "bg-orange ring-orange" : "bg-navy ring-orange/50"}`} aria-hidden />
-                  <span className={`text-sm ${i === flow.length - 1 ? "text-orange font-bold" : "text-offwhite/80"}`}>{f}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Reveal>
+    <Section id="Команда" tag="Команда" title="С вами работает команда, а не «один специалист»">
+      <div className="max-w-4xl space-y-14">
+        <TeamGroup label="SEO-ПРОДВИЖЕНИЕ" members={seo} />
+        <TeamGroup label="РАЗРАБОТКА" members={dev} />
       </div>
     </Section>
+  );
+}
+
+function TeamGroup({ label, members }: { label: string; members: { name: string; role: string; desc: string; photo: string }[] }) {
+  return (
+    <div>
+      <Reveal>
+        <div className="flex items-center gap-4 mb-6">
+          <span className="w-4 h-px bg-orange" />
+          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-orange">{label}</h3>
+        </div>
+      </Reveal>
+      <div className="grid-2col">
+        {members.map((m, i) => (
+          <Reveal key={m.name} delay={i * 80}>
+            <article className="group bg-surface ring-1 ring-white/10 rounded-2xl overflow-hidden hover:ring-orange/40 transition-colors h-full flex flex-col">
+              <div className="relative aspect-[3/4] overflow-hidden bg-navy-deep">
+                <img src={m.photo} alt={m.name} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" />
+              </div>
+              <div className="p-5 flex flex-col gap-2">
+                <h4 className="text-lg font-bold tracking-tight">{m.name}</h4>
+                <div className="text-[11px] font-mono uppercase tracking-widest text-orange">{m.role}</div>
+                <p className="text-sm text-offwhite/60 leading-relaxed mt-1">{m.desc}</p>
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </div>
   );
 }
 
