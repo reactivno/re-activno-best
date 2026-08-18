@@ -4,6 +4,7 @@ import { useReveal } from "@/hooks/use-reveal";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BitrixForm from "@/components/BitrixForm";
+import { CHINA_CASES } from "@/lib/chinaCases";
 
 const anastasiyaPhoto = "/images/team/anastasiya.webp";
 const antonPhoto = "/images/team/anton.jpg";
