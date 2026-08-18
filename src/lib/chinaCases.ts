@@ -1,6 +1,6 @@
 import type { CaseData } from "./waterCases";
 
-export type { CaseData };
+export type { CaseData, CaseSection, CaseChart, MediaPlan, CaseCardData, ChartPoint } from "./waterCases";
 
 export const CHINA_CASES: CaseData[] = [
   {
