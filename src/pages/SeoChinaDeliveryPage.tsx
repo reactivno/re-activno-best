@@ -1133,7 +1133,7 @@ function Team() {
   ];
   return (
     <Section id="Команда" tag="Команда" title="С вами работает команда, а не «один специалист»">
-      <div className="max-w-4xl space-y-14">
+      <div className="max-w-4xl mx-0 space-y-14">
         <TeamGroup label="SEO-ПРОДВИЖЕНИЕ" members={seo} />
         <TeamGroup label="РАЗРАБОТКА" members={dev} />
       </div>
