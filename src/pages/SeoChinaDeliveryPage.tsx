@@ -17,12 +17,15 @@ const B24_CLICK_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_24
 // Inline form embedded inside the "Экспертный разбор" block
 const B24_INLINE_FORM = "inline/238/whhdbh";
 const B24_INLINE_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
+// Popup form for the "Что дальше" expert-review CTA
+const B24_EXPERT_FORM = "click/248/bz3cwa";
+const B24_EXPERT_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_248.js";
 
-function Bitrix24Button({ children, className }: { children: ReactNode; className: string }) {
+function Bitrix24Button({ children, className, form = B24_CLICK_FORM, loader = B24_CLICK_LOADER }: { children: ReactNode; className: string; form?: string; loader?: string }) {
   return (
     <>
-      <BitrixForm src={B24_CLICK_LOADER} data={B24_CLICK_FORM} />
-      <button type="button" data-b24-form={B24_CLICK_FORM} data-skip-moving="true" className={className}>
+      <BitrixForm src={loader} data={form} />
+      <button type="button" data-b24-form={form} data-skip-moving="true" className={className}>
         {children}
       </button>
     </>
@@ -934,7 +937,7 @@ function CalculatorLeadCTA() {
             </div>
           </Reveal>
           <Reveal delay={150}>
-            <Bitrix24Button className="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-orange hover:bg-orange/90 text-white font-semibold text-sm sm:text-base md:text-lg px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 md:py-5 rounded-lg transition-all shadow-lg shadow-orange/20 hover:shadow-orange/40 hover:-translate-y-0.5 text-center leading-tight">
+            <Bitrix24Button form={B24_EXPERT_FORM} loader={B24_EXPERT_LOADER} className="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-orange hover:bg-orange/90 text-white font-semibold text-sm sm:text-base md:text-lg px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 md:py-5 rounded-lg transition-all shadow-lg shadow-orange/20 hover:shadow-orange/40 hover:-translate-y-0.5 text-center leading-tight">
               <span>Записаться на экспертный разбор</span> <span aria-hidden>→</span>
             </Bitrix24Button>
           </Reveal>
