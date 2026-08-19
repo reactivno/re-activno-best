@@ -15,8 +15,8 @@ const yaroslavPhoto = "/images/team/yaroslav.webp";
 const B24_CLICK_FORM = "click/240/uwbjjg";
 const B24_CLICK_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_240.js";
 // Inline form embedded inside the "Экспертный разбор" block
-const B24_INLINE_FORM = "inline/238/whhdbh";
-const B24_INLINE_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
+const B24_INLINE_FORM = "inline/248/bz3cwa";
+const B24_INLINE_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_248.js";
 // Popup form for the "Что дальше" expert-review CTA
 const B24_EXPERT_FORM = "click/248/bz3cwa";
 const B24_EXPERT_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_248.js";
@@ -33,9 +33,20 @@ function Bitrix24Button({ children, className, form = B24_CLICK_FORM, loader = B
 }
 
 function Bitrix24InlineForm() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const container = ref.current;
+    if (!container || container.querySelector("script[data-b24-form]")) return;
+    const script = document.createElement("script");
+    script.setAttribute("data-b24-form", "inline/248/bz3cwa");
+    script.setAttribute("data-skip-moving", "true");
+    script.async = true;
+    script.src = `${B24_INLINE_LOADER}?${(Date.now() / 180000) | 0}`;
+    container.appendChild(script);
+  }, []);
   return (
-    <div className="w-full bg-navy/40 ring-1 ring-white/10 rounded-2xl p-2 md:p-3">
-      <BitrixForm src={B24_INLINE_LOADER} data={B24_INLINE_FORM} />
+    <div ref={ref} className="w-full bg-surface ring-1 ring-white/10 rounded-2xl p-3 md:p-4 overflow-hidden">
+      <div className="b24-form-inline" data-b24-form="inline/248/bz3cwa" />
     </div>
   );
 }
