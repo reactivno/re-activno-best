@@ -55,13 +55,13 @@ function Articles() {
       <div className="max-w-[1600px] mx-auto">
         <Reveal>
           <div className="mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <div>
+            <div className="min-w-0">
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-orange block mb-4">// Экспертиза</span>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.95] max-w-[26ch] text-balance">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.95] text-balance">
                 Материалы для компаний по продаже запчастей для сельхозтехники
               </h2>
             </div>
-            <p className="text-sm text-offwhite/60">
+            <p className="text-sm text-offwhite/60 min-w-0">
               Практические материалы по SEO, структуре каталогов и привлечению прямых заявок для производителей сельскохозяйственной техники и запчастей.
             </p>
           </div>
@@ -315,7 +315,7 @@ function Section({ id, tag, title, children }: { id: string; tag: string; title:
                 <span className="w-4 h-px bg-orange" aria-hidden="true" />
                 {tag}
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.95] max-w-[28ch] text-balance">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.95] text-balance">
                 {title}
               </h2>
             </div>
