@@ -1227,9 +1227,9 @@ function FAQ() {
                   aria-expanded={isOpen}
                   className="w-full flex items-center justify-between gap-4 p-5 md:p-6 text-left hover:bg-surface transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-orange"
                 >
-                  <div className="flex items-center gap-4 md:gap-6">
+                  <div className="flex items-center gap-4 md:gap-6 min-w-0 flex-1">
                     <span className="text-[10px] font-mono text-orange tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="text-sm md:text-base font-bold uppercase tracking-tight">{it.q}</span>
+                    <span className="text-sm md:text-base font-bold uppercase tracking-tight break-words">{it.q}</span>
                   </div>
                   <span className={`text-orange text-2xl leading-none transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
                 </button>
