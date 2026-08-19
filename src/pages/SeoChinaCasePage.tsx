@@ -223,7 +223,7 @@ export default function SeoChinaCasePage() {
           <span className="inline-block px-2.5 py-1 bg-orange/10 text-orange text-[10px] font-mono uppercase tracking-widest rounded">{c.tag}</span>
           {c.nda && <span className="inline-block px-2.5 py-1 bg-white/5 text-offwhite/60 text-[10px] font-mono uppercase tracking-widest rounded">NDA</span>}
         </div>
-        <h1 className={`${titleClass} font-extrabold uppercase tracking-tighter leading-[1.05] text-balance mb-8 max-w-5xl`}>{c.title}</h1>
+        <h1 className={`${titleClass} font-extrabold uppercase tracking-tighter leading-[1.05] text-balance mb-8 w-full`}>{c.title}</h1>
         <p className="text-xl md:text-2xl text-offwhite/75 leading-[1.55] border-l-2 border-orange pl-5 md:pl-6 max-w-4xl mb-12">{c.subtitle}</p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-10">
