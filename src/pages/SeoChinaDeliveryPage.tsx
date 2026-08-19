@@ -64,7 +64,7 @@ function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; 
 /* ============ Section shell ============ */
 function Section({ id, tag, title, children }: { id: string; tag: string; title: ReactNode; children: ReactNode }) {
   return (
-    <section id={id} className="py-24 md:py-36 px-4 md:px-6 bg-navy">
+    <section id={id} className="py-12 md:py-20 px-4 md:px-6 bg-navy">
       <div className="max-w-[1600px] mx-auto">
         <Reveal>
           <div className="mb-14 md:mb-20">
@@ -1257,7 +1257,7 @@ function FinalCTA() {
     "подготовим рекомендации по развитию проекта.",
   ];
   return (
-    <section id="cta" className="px-4 md:px-6 py-24 bg-navy">
+    <section id="cta" className="px-4 md:px-6 py-12 md:py-20 bg-navy">
       <div className="max-w-[1600px] mx-auto bg-surface ring-1 ring-orange/30 p-6 sm:p-8 md:p-16 relative overflow-hidden">
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
         <div className="absolute top-0 right-0 w-64 h-64 bg-orange/10 blur-3xl pointer-events-none" />
