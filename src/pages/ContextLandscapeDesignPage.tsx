@@ -61,7 +61,7 @@ function Articles() {
                 Материалы для компаний по ландшафтному дизайну
               </h2>
             </div>
-            <p className="text-sm text-offwhite/60 max-w-[36ch]">
+            <p className="text-sm text-offwhite/60">
               Практические материалы по контекстной рекламе, сайтам и привлечению заявок для компаний по ландшафтному дизайну.
             </p>
           </div>
@@ -201,11 +201,11 @@ function Hero() {
               </h1>
             </Reveal>
             <Reveal delay={180}>
-              <p className="mt-5 md:mt-8 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed max-w-[62ch]">
+              <p className="mt-5 md:mt-8 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed">
                 До запуска рекламной кампании мы анализируем структуру спроса, определяем наиболее прибыльные направления,
                 рассчитываем потенциальный объём обращений и показываем, как распределить бюджет между Поиском, РСЯ и ретаргетингом.
               </p>
-              <p className="mt-4 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed max-w-[62ch]">
+              <p className="mt-4 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed">
                 Каждый проект начинается с прогноза, понятных KPI и дорожной карты развития рекламной системы.
               </p>
             </Reveal>
@@ -455,7 +455,7 @@ function WhyItHappens() {
   return (
     <Section id="Почему" tag="Почему это происходит" title="Клиенты ищут не «ландшафтный дизайн». Они ищут решение своей конкретной задачи">
       <Reveal>
-        <div className="max-w-4xl">
+        <div className="w-full">
           <p className="text-base md:text-lg text-offwhite/75 leading-relaxed">
             Пользователь редко вводит общий запрос «ландшафтный дизайн». Гораздо чаще он уже знает, что ему необходимо:
             устройство газона, монтаж автополива, благоустройство участка, проектирование сада, дренаж, мощение дорожек.
@@ -1146,7 +1146,7 @@ function WorkStages() {
         ))}
       </div>
       <Reveal delay={200}>
-        <p className="mt-10 max-w-3xl text-sm md:text-base text-orange leading-relaxed">
+        <p className="mt-10 text-sm md:text-base text-orange leading-relaxed">
           Мы последовательно выстраиваем рекламную систему, которая развивается вместе с вашим бизнесом и обеспечивает
           прогнозируемый поток заявок.
         </p>
@@ -1280,7 +1280,7 @@ function WhyReactivno() {
         ))}
       </div>
       <Reveal delay={200}>
-        <blockquote className="mt-10 bg-surface ring-1 ring-orange/30 p-8 md:p-10 max-w-4xl">
+        <blockquote className="mt-10 bg-surface ring-1 ring-orange/30 p-8 md:p-10">
           <p className="text-lg md:text-2xl font-bold uppercase tracking-tight leading-snug text-balance">
             «Мы не начинаем работу с рекламного кабинета. Мы начинаем её с понимания вашего рынка и расчёта потенциала роста.»
           </p>
@@ -1371,7 +1371,7 @@ function FAQ() {
                 </button>
                 <div className="overflow-hidden transition-[grid-template-rows] duration-500 ease-out grid" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
                   <div className="overflow-hidden">
-                    <div className="px-6 pb-6 pl-[74px] text-sm text-offwhite/70 leading-relaxed max-w-[76ch]">{it.a}</div>
+                    <div className="px-6 pb-6 pl-[74px] text-sm text-offwhite/70 leading-relaxed">{it.a}</div>
                   </div>
                 </div>
               </div>
@@ -1406,7 +1406,7 @@ function FinalCTA() {
             <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-[0.95] text-balance">
               Узнайте, какой потенциал роста есть у вашей <span className="text-orange">рекламной системы</span>
             </h2>
-            <p className="text-sm text-offwhite/60 mt-6 max-w-[52ch]">
+            <p className="text-sm text-offwhite/60 mt-6">
               После встречи вы получите понимание текущей ситуации и возможных точек роста без каких-либо обязательств.
             </p>
             <div className="mt-8 text-left">

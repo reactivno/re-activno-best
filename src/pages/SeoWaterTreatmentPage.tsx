@@ -72,7 +72,7 @@ function Hero() {
               </h1>
             </Reveal>
             <Reveal delay={180}>
-              <p className="mt-5 md:mt-8 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed max-w-[52ch]">
+              <p className="mt-5 md:mt-8 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed">
                 Строим систему привлечения через поисковый спрос: анализ воды, обезжелезивание,
                 умягчение, промышленная водоподготовка. До начала работ считаем потенциал,
                 фиксируем KPI в договоре и берём на себя ответственность за результат.
@@ -653,7 +653,7 @@ function Calculator() {
             <ForecastChart data={forecast} />
             {status === "success" && (metrics?.potentialTraffic ?? 0) < currentTraffic && (
               <div className="mt-6 p-5 md:p-6 bg-orange/5 ring-1 ring-orange/30 rounded-lg flex flex-col md:flex-row md:items-center gap-4 justify-between">
-                <p className="text-sm text-offwhite/80 leading-relaxed max-w-2xl">
+                <p className="text-sm text-offwhite/80 leading-relaxed">
                   Ваш случай требует индивидуальной оценки — расчётный потенциал оказался ниже указанного текущего трафика, оставьте заявку и мы бесплатно проверим данные вручную.
                 </p>
                 <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js" data="click/238/whhdbh" />
@@ -849,7 +849,7 @@ function FAQ() {
                 <div className="overflow-hidden transition-[grid-template-rows] duration-500 ease-out grid"
                   style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
                   <div className="overflow-hidden">
-                    <div className="px-6 pb-6 pl-[74px] text-sm text-offwhite/60 leading-relaxed max-w-[76ch]">{it.a}</div>
+                    <div className="px-6 pb-6 pl-[74px] text-sm text-offwhite/60 leading-relaxed">{it.a}</div>
                   </div>
                 </div>
               </div>
@@ -884,7 +884,7 @@ function FinalCTA() {
             <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-[0.95] text-balance">
               Узнайте, какой потенциал роста есть у вашей <span className="text-orange">компании</span>
             </h2>
-            <p className="text-sm text-offwhite/60 mt-6 max-w-[48ch]">
+            <p className="text-sm text-offwhite/60 mt-6">
               Мы не продаём SEO по телефону. На встрече показываем расчёт потенциала для вашего региона и ниши, прогноз заявок и черновой план работ.
             </p>
             <div className="mt-8">
@@ -947,7 +947,7 @@ function Articles() {
                 Материалы для компаний водоочистки
               </h2>
             </div>
-            <p className="text-sm text-offwhite/60 max-w-[36ch]">
+            <p className="text-sm text-offwhite/60">
               Практические гайды по SEO, контенту и конверсии: как привлекать заявки без роста бюджета на рекламу.
             </p>
           </div>
@@ -1059,7 +1059,7 @@ function CalculatorLeadForm() {
               <h2 className="text-[1.35rem] sm:text-2xl md:text-3xl lg:text-4xl font-black uppercase tracking-tight sm:tracking-tighter leading-[1.15] text-balance">
                 Мы рассчитали предварительный потенциал вашего проекта. Теперь давайте проверим эти показатели именно для вашей компании.
               </h2>
-              <p className="mt-4 text-sm md:text-base text-offwhite/60 max-w-[60ch]">
+              <p className="mt-4 text-sm md:text-base text-offwhite/60">
                 На экспертном разборе учтём региональный спрос, текущий сайт, конкурентов и историю кампаний.
               </p>
             </div>

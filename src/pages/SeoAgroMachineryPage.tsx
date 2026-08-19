@@ -61,7 +61,7 @@ function Articles() {
                 Материалы для компаний по продаже запчастей для сельхозтехники
               </h2>
             </div>
-            <p className="text-sm text-offwhite/60 max-w-[36ch]">
+            <p className="text-sm text-offwhite/60">
               Практические материалы по SEO, структуре каталогов и привлечению прямых заявок для производителей сельскохозяйственной техники и запчастей.
             </p>
           </div>
@@ -204,7 +204,7 @@ function Hero() {
               </h1>
             </Reveal>
             <Reveal delay={180}>
-              <p className="mt-5 md:mt-8 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed max-w-[60ch]">
+              <p className="mt-5 md:mt-8 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed">
                 До начала проекта рассчитываем потенциал роста, анализируем структуру каталога,
                 оцениваем поисковый спрос и показываем, сколько заказов может приносить органический
                 поиск. Формируем план развития с измеримыми KPI и прозрачной дорожной картой.
@@ -474,7 +474,7 @@ function WhyItHappens() {
   return (
     <Section id="Почему" tag="Почему так происходит" title="Клиенты ищут не каталог. Они ищут конкретную деталь, которую нужно найти за несколько секунд">
       <Reveal>
-        <div className="max-w-4xl">
+        <div className="w-full">
           <p className="text-base md:text-lg text-offwhite/75 leading-relaxed">
             Когда выходит из строя техника, решение принимается быстро. Покупатель не изучает
             десятки страниц сайта. Он знает: артикул, модель техники, производителя, название узла.
@@ -564,7 +564,7 @@ function HowWeSolve() {
         </div>
       </div>
       <Reveal delay={200}>
-        <p className="mt-8 max-w-3xl text-base md:text-lg font-bold text-orange leading-snug">
+        <p className="mt-8 text-base md:text-lg font-bold text-orange leading-snug">
           Мы строим систему, которая развивается вместе с вашим каталогом и становится
           долгосрочным источником новых заказов.
         </p>
@@ -996,7 +996,7 @@ function Calculator() {
             <ForecastChart data={forecast} />
             {status === "success" && (metrics?.potentialTraffic ?? 0) < currentTraffic && (
               <div className="mt-6 p-5 md:p-6 bg-orange/5 ring-1 ring-orange/30 rounded-lg flex flex-col md:flex-row md:items-center gap-4 justify-between">
-                <p className="text-sm text-offwhite/80 leading-relaxed max-w-2xl">
+                <p className="text-sm text-offwhite/80 leading-relaxed">
                   Ваш случай требует индивидуальной оценки — расчётный потенциал оказался ниже указанного текущего трафика, оставьте заявку и мы бесплатно проверим данные вручную.
                 </p>
                 <Bitrix24Button className="bg-orange text-navy font-medium tracking-tight py-3 px-6 hover:bg-orange/90 transition-colors whitespace-nowrap">
@@ -1032,7 +1032,7 @@ function CalculatorLeadForm() {
               <h2 className="text-[1.35rem] sm:text-2xl md:text-3xl lg:text-4xl font-black uppercase tracking-tight sm:tracking-tighter leading-[1.15] text-balance">
                 Мы рассчитали предварительный потенциал вашего проекта. Теперь давайте проверим эти показатели именно для вашей компании.
               </h2>
-              <p className="mt-4 text-sm md:text-base text-offwhite/60 max-w-[60ch]">
+              <p className="mt-4 text-sm md:text-base text-offwhite/60">
                 На экспертном разборе учтём региональный спрос, текущий сайт, конкурентов и историю кампаний.
               </p>
             </div>
@@ -1119,7 +1119,7 @@ function WorkStages() {
         ))}
       </div>
       <Reveal delay={200}>
-        <p className="mt-10 max-w-3xl text-sm md:text-base text-orange leading-relaxed">
+        <p className="mt-10 text-sm md:text-base text-orange leading-relaxed">
           Каждый следующий этап усиливает предыдущий и постепенно превращает сайт в стабильный
           канал привлечения новых заказов.
         </p>
@@ -1249,7 +1249,7 @@ function WhyReactivno() {
         ))}
       </div>
       <Reveal delay={200}>
-        <blockquote className="mt-10 bg-surface ring-1 ring-orange/30 p-8 md:p-10 max-w-4xl">
+        <blockquote className="mt-10 bg-surface ring-1 ring-orange/30 p-8 md:p-10">
           <p className="text-lg md:text-2xl font-bold uppercase tracking-tight leading-snug text-balance">
             «Мы не начинаем работу с обещаний. Мы начинаем её с понимания вашего бизнеса
             и расчёта потенциала роста.»
@@ -1337,7 +1337,7 @@ function FAQ() {
                 </button>
                 <div className="overflow-hidden transition-[grid-template-rows] duration-500 ease-out grid" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
                   <div className="overflow-hidden">
-                    <div className="px-6 pb-6 pl-[74px] text-sm text-offwhite/70 leading-relaxed max-w-[76ch]">{it.a}</div>
+                    <div className="px-6 pb-6 pl-[74px] text-sm text-offwhite/70 leading-relaxed">{it.a}</div>
                   </div>
                 </div>
               </div>
@@ -1372,7 +1372,7 @@ function FinalCTA() {
             <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-[0.95] text-balance">
               Узнайте, какой потенциал роста есть у вашей <span className="text-orange">компании</span>
             </h2>
-            <p className="text-sm text-offwhite/60 mt-6 max-w-[52ch]">
+            <p className="text-sm text-offwhite/60 mt-6">
               На экспертном разборе мы разберём ваш каталог и покажем, где теряется поисковый спрос.
               После встречи вы получите понятное представление о текущей ситуации и возможностях
               развития без каких-либо обязательств.
