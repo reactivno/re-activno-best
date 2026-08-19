@@ -127,7 +127,7 @@ function SectionHeader({ kicker, title }: { kicker: string; title: string }) {
   return (
     <div className="mb-10 md:mb-12">
       <div className="text-[11px] md:text-xs font-mono uppercase tracking-[0.2em] text-orange mb-3">// {kicker}</div>
-      <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tighter leading-[1.05] text-balance">{title}</h2>
+      <h2 className="w-full text-3xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tighter leading-[1.05] text-balance">{title}</h2>
       <div className="mt-5 h-[2px] w-16 bg-orange/70" />
     </div>
   );
@@ -223,7 +223,7 @@ export default function SeoChinaCasePage() {
           <span className="inline-block px-2.5 py-1 bg-orange/10 text-orange text-[10px] font-mono uppercase tracking-widest rounded">{c.tag}</span>
           {c.nda && <span className="inline-block px-2.5 py-1 bg-white/5 text-offwhite/60 text-[10px] font-mono uppercase tracking-widest rounded">NDA</span>}
         </div>
-        <h1 className={`${titleClass} font-extrabold uppercase tracking-tighter leading-[1.05] text-balance mb-8 max-w-5xl`}>{c.title}</h1>
+        <h1 className={`${titleClass} font-extrabold uppercase tracking-tighter leading-[1.05] text-balance mb-8 w-full`}>{c.title}</h1>
         <p className="text-xl md:text-2xl text-offwhite/75 leading-[1.55] border-l-2 border-orange pl-5 md:pl-6 max-w-4xl mb-12">{c.subtitle}</p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-10">
@@ -312,7 +312,7 @@ export default function SeoChinaCasePage() {
 
       <section className="max-w-[1600px] mx-auto px-6 pb-20">
         <div className="bg-surface ring-1 ring-white/10 p-8 md:p-14 rounded-[24px] text-center">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tighter leading-[1.05] mb-5 text-balance">Хотите получить похожий результат?</h2>
+          <h2 className="w-full text-3xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tighter leading-[1.05] mb-5 text-balance">Хотите получить похожий результат?</h2>
           <p className="text-lg md:text-xl text-offwhite/75 mb-8 max-w-2xl mx-auto leading-[1.6]">Получите прогноз по вашему проекту ещё до начала работ.</p>
           <Bitrix24ClickButton className="btn-orange inline-flex">Получить прогноз проекта →</Bitrix24ClickButton>
           
