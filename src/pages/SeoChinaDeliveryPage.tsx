@@ -72,7 +72,7 @@ function Section({ id, tag, title, children }: { id: string; tag: string; title:
               <span className="w-4 h-px bg-orange" aria-hidden="true" />
               {tag}
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.98] max-w-[28ch] text-balance">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.98] text-balance">
               {title}
             </h2>
           </div>
