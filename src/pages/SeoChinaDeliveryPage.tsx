@@ -1328,7 +1328,7 @@ export default function SeoChinaDeliveryPage() {
       <WhyItHappens />
       <HowWeSolve />
       <PreProjectForecast />
-      <Calculator />
+      <CalculatorLeadCTA />
       <WorkStages />
       <Benefits />
       <Cases />
