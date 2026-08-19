@@ -243,16 +243,6 @@ function ForWhom() {
           </Reveal>
         ))}
       </div>
-      <Reveal delay={160}>
-        <div className="mt-10">
-          <a
-            href="#calc-section"
-            className="inline-flex items-center gap-2 bg-orange text-white font-bold text-sm px-6 py-3.5 rounded-xl hover:-translate-y-0.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-orange"
-          >
-            Найти свой сегмент <span aria-hidden>→</span>
-          </a>
-        </div>
-      </Reveal>
     </Section>
   );
 }
