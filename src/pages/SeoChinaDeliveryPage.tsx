@@ -108,7 +108,7 @@ function Hero() {
               </h1>
             </Reveal>
             <Reveal delay={180}>
-              <p className="mt-5 md:mt-8 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed max-w-[62ch]">
+              <p className="mt-5 md:mt-8 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed">
                 До начала проекта рассчитываем потенциал роста, анализируем направления и способы
                 доставки, оцениваем поисковый спрос и показываем, сколько целевых обращений может
                 приносить органический поиск. Формируем план развития с измеримыми KPI и прозрачной
@@ -406,7 +406,7 @@ function WhyItHappens() {
       title="Клиент ищет не логистическую компанию. Он ищет способ доставить конкретный груз на понятных условиях."
     >
       <Reveal>
-        <div className="max-w-4xl">
+        <div className="w-full">
           <p className="text-base md:text-lg text-offwhite/75 leading-relaxed">
             Когда компании нужно привезти товар из Китая, решение начинается с конкретной задачи. Клиент знает:
           </p>
@@ -486,7 +486,7 @@ function HowWeSolve() {
       title="Мы превращаем сайт компании по доставке грузов из Китая в систему получения заявок"
     >
       <Reveal>
-        <p className="max-w-4xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы начинаем не с продвижения отдельных страниц. Мы начинаем с анализа того, какие услуги
           и направления приносят компании прибыль, как клиенты ищут доставку и где сайт теряет
           потенциальные обращения. После этого строим систему, которая масштабируется вместе
@@ -513,7 +513,7 @@ function HowWeSolve() {
         </div>
       </div>
       <Reveal delay={200}>
-        <p className="mt-8 max-w-3xl text-base md:text-lg font-bold text-orange leading-snug">
+        <p className="mt-8 text-base md:text-lg font-bold text-orange leading-snug">
           Мы строим систему, которая развивается вместе с направлениями компании и становится
           долгосрочным источником новых заявок.
         </p>
@@ -537,7 +537,7 @@ function PreProjectForecast() {
       title="Перед стартом проекта мы рассчитываем потенциал роста именно для вашей компании"
     >
       <Reveal>
-        <p className="max-w-4xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы изучаем текущий сайт, направления и способы доставки, конкурентов, поисковый спрос
           и данные аналитики, чтобы определить реальные точки роста. До начала работ вы получаете
           предварительный прогноз и понимаете, за счет каких страниц и кластеров спроса можно
@@ -730,7 +730,7 @@ function Calculator() {
   return (
     <Section id="calc-section" tag="Калькулятор потенциала" title="Рассчитайте потенциал роста для вашей компании">
       <Reveal>
-        <p className="max-w-3xl text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
+        <p className="text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
           Ответьте на несколько вопросов, и мы подготовим предварительную оценку потенциала проекта.
           Расчет поможет понять, какие возможности для роста уже существуют и на что обратить
           внимание в первую очередь.
@@ -942,7 +942,7 @@ function CalculatorLeadCTA() {
               <h3 className="text-[1.35rem] sm:text-2xl md:text-3xl font-black uppercase tracking-tight leading-[1.15] text-balance">
                 Проверим предварительную оценку на данных вашего проекта
               </h3>
-              <p className="mt-4 text-sm md:text-base text-offwhite/60 max-w-[60ch]">
+              <p className="mt-4 text-sm md:text-base text-offwhite/60">
                 На экспертном разборе учтем направления, способы доставки, текущий сайт и конкурентов.
               </p>
             </div>
@@ -971,7 +971,7 @@ function WorkStages() {
   return (
     <Section id="Этапы" tag="Из чего состоит работа" title="Пошаговая работа над ростом количества заявок">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы не начинаем с продвижения одной общей страницы. Мы последовательно выстраиваем систему,
           которая позволяет сайту охватывать больше целевых сценариев и масштабироваться вместе
           с бизнесом.
@@ -991,7 +991,7 @@ function WorkStages() {
         ))}
       </div>
       <Reveal delay={200}>
-        <p className="mt-10 max-w-3xl text-sm md:text-base text-orange leading-relaxed">
+        <p className="mt-10 text-sm md:text-base text-orange leading-relaxed">
           Каждый следующий этап усиливает предыдущий и постепенно превращает сайт в стабильный канал
           привлечения новых заявок.
         </p>
@@ -1013,7 +1013,7 @@ function Benefits() {
   return (
     <Section id="Результат" tag="Что получит бизнес" title="Вы получаете не SEO, а работающий канал привлечения заявок">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы помогаем превратить сайт компании по доставке грузов из Китая в цифровую систему продаж,
           которая развивается вместе с географией и набором услуг и регулярно привлекает новых
           клиентов из поиска.
@@ -1041,7 +1041,7 @@ function Cases() {
   return (
     <Section id="Кейсы" tag="Кейсы" title="Это уже работает">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы применяем системный подход в проектах со сложным B2B-спросом, длинным циклом сделки
           и большим количеством сценариев поиска.
         </p>
@@ -1099,7 +1099,7 @@ function WhyReactivno() {
   return (
     <Section id="ПочемуМы" tag="Почему выбирают Re:активно" title="Почему компании по доставке грузов из Китая выбирают Re:активно">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Большинство агентств начинают работу с подбора ключевых слов и технических рекомендаций.
           Мы начинаем с понимания услуг, экономики, направлений доставки и того, как клиент выбирает
           логистического партнера.
@@ -1124,7 +1124,7 @@ function WhyReactivno() {
         ))}
       </div>
       <Reveal delay={200}>
-        <blockquote className="mt-10 bg-surface ring-1 ring-orange/30 p-6 md:p-10 max-w-4xl">
+        <blockquote className="mt-10 bg-surface ring-1 ring-orange/30 p-6 md:p-10">
           <p className="text-lg md:text-2xl font-bold uppercase tracking-tight leading-snug text-balance">
             «Мы не начинаем работу с обещаний. Мы начинаем ее с понимания вашего бизнеса и расчета
             потенциала роста.»
@@ -1227,15 +1227,15 @@ function FAQ() {
                   aria-expanded={isOpen}
                   className="w-full flex items-center justify-between gap-4 p-5 md:p-6 text-left hover:bg-surface transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-orange"
                 >
-                  <div className="flex items-center gap-4 md:gap-6">
+                  <div className="flex items-center gap-4 md:gap-6 min-w-0 flex-1">
                     <span className="text-[10px] font-mono text-orange tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="text-sm md:text-base font-bold uppercase tracking-tight">{it.q}</span>
+                    <span className="text-sm md:text-base font-bold uppercase tracking-tight break-words">{it.q}</span>
                   </div>
                   <span className={`text-orange text-2xl leading-none transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
                 </button>
                 <div className="overflow-hidden transition-[grid-template-rows] duration-500 ease-out grid" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
                   <div className="overflow-hidden">
-                    <div className="px-5 md:px-6 pb-6 md:pl-[74px] text-sm text-offwhite/70 leading-relaxed max-w-[76ch]">{it.a}</div>
+                    <div className="px-5 md:px-6 pb-6 md:pl-[74px] text-sm text-offwhite/70 leading-relaxed">{it.a}</div>
                   </div>
                 </div>
               </div>
@@ -1281,7 +1281,7 @@ function FinalCTA() {
                 ))}
               </ul>
             </div>
-            <p className="text-sm text-offwhite/60 mt-6 max-w-[52ch]">
+            <p className="text-sm text-offwhite/60 mt-6">
               После встречи вы получите понятное представление о текущей ситуации и возможностях
               развития без каких-либо обязательств.
             </p>

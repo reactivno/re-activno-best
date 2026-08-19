@@ -61,7 +61,7 @@ function Articles() {
                 Материалы для компаний по ландшафтному дизайну
               </h2>
             </div>
-            <p className="text-sm text-offwhite/60 max-w-[36ch]">
+            <p className="text-sm text-offwhite/60">
               Практические материалы по контекстной рекламе, сайтам и привлечению заявок для компаний по ландшафтному дизайну.
             </p>
           </div>
@@ -201,11 +201,11 @@ function Hero() {
               </h1>
             </Reveal>
             <Reveal delay={180}>
-              <p className="mt-5 md:mt-8 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed max-w-[62ch]">
+              <p className="mt-5 md:mt-8 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed">
                 До запуска рекламной кампании мы анализируем структуру спроса, определяем наиболее прибыльные направления,
                 рассчитываем потенциальный объём обращений и показываем, как распределить бюджет между Поиском, РСЯ и ретаргетингом.
               </p>
-              <p className="mt-4 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed max-w-[62ch]">
+              <p className="mt-4 text-sm md:text-base lg:text-lg text-offwhite/60 leading-relaxed">
                 Каждый проект начинается с прогноза, понятных KPI и дорожной карты развития рекламной системы.
               </p>
             </Reveal>
@@ -455,7 +455,7 @@ function WhyItHappens() {
   return (
     <Section id="Почему" tag="Почему это происходит" title="Клиенты ищут не «ландшафтный дизайн». Они ищут решение своей конкретной задачи">
       <Reveal>
-        <div className="max-w-4xl">
+        <div className="w-full">
           <p className="text-base md:text-lg text-offwhite/75 leading-relaxed">
             Пользователь редко вводит общий запрос «ландшафтный дизайн». Гораздо чаще он уже знает, что ему необходимо:
             устройство газона, монтаж автополива, благоустройство участка, проектирование сада, дренаж, мощение дорожек.
@@ -574,7 +574,7 @@ function PreProjectForecast() {
   return (
     <Section id="Прогноз" tag="Перед запуском проекта" title="Перед запуском рекламной кампании мы рассчитываем потенциал именно вашей компании">
       <Reveal>
-        <p className="max-w-4xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Каждый проект начинается с экспертной диагностики. Мы изучаем ваш сайт, перечень услуг, регион продвижения,
           конкурентов и коммерческий спрос, чтобы определить, какие направления принесут наибольшее количество заявок.
           Мы не обещаем фиксированное количество заявок — мы показываем, за счёт каких действий можно получить прогнозируемый результат.
@@ -881,7 +881,7 @@ function Calculator() {
   return (
     <Section id="calc-section" tag="Калькулятор потенциала" title="Рассчитайте потенциал рекламной кампании для вашей компании">
       <Reveal>
-        <p className="max-w-3xl text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
+        <p className="text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
           Рассчитайте рекламный потенциал вашей компании в выбранных регионах. Укажите средний чек и конверсию отдела продаж — калькулятор покажет прогноз переходов на сайт, целевых заявок, новых договоров, потенциальной выручки и необходимого рекламного бюджета.
         </p>
       </Reveal>
@@ -1127,7 +1127,7 @@ function WorkStages() {
   return (
     <Section id="Этапы" tag="Из чего состоит работа" title="Пошаговая работа над системой привлечения заявок">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы не начинаем с запуска объявлений. Сначала определяем, как потенциальные клиенты ищут ваши услуги, какие сценарии
           приводят к заявкам и какие изменения необходимы, чтобы реклама стала стабильным источником обращений.
         </p>
@@ -1146,7 +1146,7 @@ function WorkStages() {
         ))}
       </div>
       <Reveal delay={200}>
-        <p className="mt-10 max-w-3xl text-sm md:text-base text-orange leading-relaxed">
+        <p className="mt-10 text-sm md:text-base text-orange leading-relaxed">
           Мы последовательно выстраиваем рекламную систему, которая развивается вместе с вашим бизнесом и обеспечивает
           прогнозируемый поток заявок.
         </p>
@@ -1168,7 +1168,7 @@ function Benefits() {
   return (
     <Section id="Результат" tag="Что получает бизнес" title="Вы получаете не контекстную рекламу, а прогнозируемый канал привлечения клиентов">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы создаём рекламную систему, которая помогает получать стабильный поток обращений, эффективно распределять бюджет
           и масштабировать привлечение клиентов по мере развития бизнеса.
         </p>
@@ -1198,7 +1198,7 @@ function Cases() {
   return (
     <Section id="Кейсы" tag="Кейсы" title="Этот подход уже приносит компаниям прогнозируемый поток заявок">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы оцениваем результат не количеством кликов или показов. Главный показатель эффективности — количество обращений,
           стоимость привлечения клиента и влияние рекламы на развитие бизнеса.
         </p>
@@ -1259,7 +1259,7 @@ function WhyReactivno() {
   return (
     <Section id="ПочемуМы" tag="Почему выбирают Re:активно" title="Почему компании по ландшафтному дизайну выбирают Re:активно">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Большинство агентств начинают работу с настройки рекламного кабинета. Мы начинаем с понимания бизнеса, поведения
           клиентов и коммерческого спроса. Нас интересует не количество кликов, а то, каким образом реклама становится
           прогнозируемым источником новых клиентов.
@@ -1280,7 +1280,7 @@ function WhyReactivno() {
         ))}
       </div>
       <Reveal delay={200}>
-        <blockquote className="mt-10 bg-surface ring-1 ring-orange/30 p-8 md:p-10 max-w-4xl">
+        <blockquote className="mt-10 bg-surface ring-1 ring-orange/30 p-8 md:p-10">
           <p className="text-lg md:text-2xl font-bold uppercase tracking-tight leading-snug text-balance">
             «Мы не начинаем работу с рекламного кабинета. Мы начинаем её с понимания вашего рынка и расчёта потенциала роста.»
           </p>
@@ -1362,16 +1362,16 @@ function FAQ() {
             const isOpen = open === i;
             return (
               <div key={i} className="border-b border-white/5 last:border-b-0">
-                <button onClick={() => setOpen(isOpen ? null : i)} className="w-full flex items-center justify-between p-6 text-left hover:bg-surface transition-colors">
-                  <div className="flex items-center gap-6">
+                <button onClick={() => setOpen(isOpen ? null : i)} className="w-full flex items-center justify-between gap-4 p-6 text-left hover:bg-surface transition-colors">
+                  <div className="flex items-center gap-6 min-w-0 flex-1">
                     <span className="text-[10px] font-mono text-orange tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="text-base font-bold uppercase tracking-tight">{it.q}</span>
+                    <span className="text-base font-bold uppercase tracking-tight break-words">{it.q}</span>
                   </div>
                   <span className={`text-orange text-2xl leading-none transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
                 </button>
                 <div className="overflow-hidden transition-[grid-template-rows] duration-500 ease-out grid" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
                   <div className="overflow-hidden">
-                    <div className="px-6 pb-6 pl-[74px] text-sm text-offwhite/70 leading-relaxed max-w-[76ch]">{it.a}</div>
+                    <div className="px-6 pb-6 pl-[74px] text-sm text-offwhite/70 leading-relaxed">{it.a}</div>
                   </div>
                 </div>
               </div>
@@ -1406,7 +1406,7 @@ function FinalCTA() {
             <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-[0.95] text-balance">
               Узнайте, какой потенциал роста есть у вашей <span className="text-orange">рекламной системы</span>
             </h2>
-            <p className="text-sm text-offwhite/60 mt-6 max-w-[52ch]">
+            <p className="text-sm text-offwhite/60 mt-6">
               После встречи вы получите понимание текущей ситуации и возможных точек роста без каких-либо обязательств.
             </p>
             <div className="mt-8 text-left">
