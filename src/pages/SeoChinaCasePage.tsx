@@ -286,12 +286,15 @@ export default function SeoChinaCasePage() {
         </section>
       </article>
 
-      <section className="max-w-[1600px] mx-auto px-6 pb-20">
-        <SectionHeader kicker="06" title="Графики и динамика" />
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {c.charts.map((ch) => (<Chart key={ch.title} {...ch} />))}
-        </div>
-      </section>
+      {c.charts.length > 0 && (
+        <section className="max-w-[1600px] mx-auto px-6 pb-20">
+          <SectionHeader kicker="06" title="Графики и динамика" />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {c.charts.map((ch) => (<Chart key={ch.title} {...ch} />))}
+          </div>
+        </section>
+      )}
+
 
       {c.sections.influence && (
         <section className="max-w-[1600px] mx-auto px-6 pb-20">
