@@ -103,8 +103,7 @@ function Hero() {
           <div className="lg:col-span-7">
             <Reveal delay={80}>
               <h1 className="text-[1.9rem] sm:text-[2.25rem] md:text-5xl lg:text-[3.4rem] font-bold uppercase leading-[1.06] tracking-tight text-balance">
-                Строим прогнозируемый канал привлечения заявок для компаний по{" "}
-                <span className="text-orange">доставке грузов из Китая</span> через поисковый спрос
+                SEO ДЛЯ <span className="text-orange">РОСТА ЗАЯВОК</span> НА ДОСТАВКУ ГРУЗОВ ИЗ КИТАЯ
               </h1>
             </Reveal>
             <Reveal delay={180}>
