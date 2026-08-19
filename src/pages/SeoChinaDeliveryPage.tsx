@@ -1328,7 +1328,13 @@ export default function SeoChinaDeliveryPage() {
       <WhyItHappens />
       <HowWeSolve />
       <PreProjectForecast />
-      <CalculatorLeadCTA />
+
+      <section className="px-4 md:px-6 bg-navy">
+        <div className="max-w-[1600px] mx-auto flex flex-col -mt-10 md:-mt-14">
+          <CalculatorLeadCTA />
+        </div>
+      </section>
+
       <WorkStages />
       <Benefits />
       <Cases />
