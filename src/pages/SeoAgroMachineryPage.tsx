@@ -540,7 +540,7 @@ function HowWeSolve() {
   return (
     <Section id="Решение" tag="Как мы решаем задачу" title="Мы превращаем каталог запасных частей в систему получения заказов">
       <Reveal>
-        <p className="max-w-4xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы начинаем не с продвижения сайта. Мы начинаем с анализа того, как устроен ваш каталог,
           какие запросы используют покупатели и где компания теряет потенциальных клиентов.
           После этого строим систему, которая масштабируется вместе с ассортиментом и помогает
@@ -584,7 +584,7 @@ function PreProjectForecast() {
   return (
     <Section id="Прогноз" tag="Перед началом проекта" title="Перед стартом проекта мы рассчитываем потенциал роста именно для вашей компании">
       <Reveal>
-        <p className="max-w-4xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Каждый проект начинается с анализа текущей ситуации. Мы изучаем структуру каталога,
           поисковый спрос, конкурентов и текущее состояние сайта, чтобы определить реальные
           точки роста. До начала работ вы получаете предварительный прогноз развития проекта
@@ -836,7 +836,7 @@ function Calculator() {
   return (
     <Section id="calc-section" tag="Калькулятор потенциала" title="Рассчитайте потенциал роста для вашей компании">
       <Reveal>
-        <p className="max-w-3xl text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
+        <p className="text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
           Ответьте на несколько вопросов, и мы подготовим предварительную оценку потенциала
           вашего проекта. Расчёт строится на реальных данных Яндекс Wordstat.
         </p>
@@ -1099,7 +1099,7 @@ function WorkStages() {
   return (
     <Section id="Этапы" tag="Из чего состоит работа" title="Пошаговая работа над ростом количества заказов">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы не начинаем с продвижения отдельных страниц. Мы последовательно выстраиваем систему,
           которая позволяет каталогу привлекать больше целевых клиентов и масштабироваться вместе
           с развитием бизнеса.
@@ -1141,7 +1141,7 @@ function Benefits() {
   return (
     <Section id="Результат" tag="Что получит бизнес" title="Вы получаете не SEO, а работающий канал привлечения заказов">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы помогаем превратить сайт и каталог запасных частей в цифровую систему продаж,
           которая развивается вместе с вашим ассортиментом и регулярно привлекает новых клиентов
           из поиска.
@@ -1224,7 +1224,7 @@ function WhyReactivno() {
   return (
     <Section id="ПочемуМы" tag="Почему выбирают Re:активно" title="Почему производители и поставщики сельхоззапчастей выбирают Re:активно">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Большинство агентств начинают работу с подбора ключевых слов и технических рекомендаций.
           Мы начинаем с понимания того, как устроен ваш бизнес, как развивается каталог и каким
           образом клиенты ищут запасные части.

@@ -574,7 +574,7 @@ function PreProjectForecast() {
   return (
     <Section id="Прогноз" tag="Перед запуском проекта" title="Перед запуском рекламной кампании мы рассчитываем потенциал именно вашей компании">
       <Reveal>
-        <p className="max-w-4xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Каждый проект начинается с экспертной диагностики. Мы изучаем ваш сайт, перечень услуг, регион продвижения,
           конкурентов и коммерческий спрос, чтобы определить, какие направления принесут наибольшее количество заявок.
           Мы не обещаем фиксированное количество заявок — мы показываем, за счёт каких действий можно получить прогнозируемый результат.
@@ -881,7 +881,7 @@ function Calculator() {
   return (
     <Section id="calc-section" tag="Калькулятор потенциала" title="Рассчитайте потенциал рекламной кампании для вашей компании">
       <Reveal>
-        <p className="max-w-3xl text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
+        <p className="text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
           Рассчитайте рекламный потенциал вашей компании в выбранных регионах. Укажите средний чек и конверсию отдела продаж — калькулятор покажет прогноз переходов на сайт, целевых заявок, новых договоров, потенциальной выручки и необходимого рекламного бюджета.
         </p>
       </Reveal>
@@ -1127,7 +1127,7 @@ function WorkStages() {
   return (
     <Section id="Этапы" tag="Из чего состоит работа" title="Пошаговая работа над системой привлечения заявок">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы не начинаем с запуска объявлений. Сначала определяем, как потенциальные клиенты ищут ваши услуги, какие сценарии
           приводят к заявкам и какие изменения необходимы, чтобы реклама стала стабильным источником обращений.
         </p>
@@ -1168,7 +1168,7 @@ function Benefits() {
   return (
     <Section id="Результат" tag="Что получает бизнес" title="Вы получаете не контекстную рекламу, а прогнозируемый канал привлечения клиентов">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы создаём рекламную систему, которая помогает получать стабильный поток обращений, эффективно распределять бюджет
           и масштабировать привлечение клиентов по мере развития бизнеса.
         </p>
@@ -1198,7 +1198,7 @@ function Cases() {
   return (
     <Section id="Кейсы" tag="Кейсы" title="Этот подход уже приносит компаниям прогнозируемый поток заявок">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы оцениваем результат не количеством кликов или показов. Главный показатель эффективности — количество обращений,
           стоимость привлечения клиента и влияние рекламы на развитие бизнеса.
         </p>
@@ -1259,7 +1259,7 @@ function WhyReactivno() {
   return (
     <Section id="ПочемуМы" tag="Почему выбирают Re:активно" title="Почему компании по ландшафтному дизайну выбирают Re:активно">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Большинство агентств начинают работу с настройки рекламного кабинета. Мы начинаем с понимания бизнеса, поведения
           клиентов и коммерческого спроса. Нас интересует не количество кликов, а то, каким образом реклама становится
           прогнозируемым источником новых клиентов.

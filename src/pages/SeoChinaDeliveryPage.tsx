@@ -486,7 +486,7 @@ function HowWeSolve() {
       title="Мы превращаем сайт компании по доставке грузов из Китая в систему получения заявок"
     >
       <Reveal>
-        <p className="max-w-4xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы начинаем не с продвижения отдельных страниц. Мы начинаем с анализа того, какие услуги
           и направления приносят компании прибыль, как клиенты ищут доставку и где сайт теряет
           потенциальные обращения. После этого строим систему, которая масштабируется вместе
@@ -537,7 +537,7 @@ function PreProjectForecast() {
       title="Перед стартом проекта мы рассчитываем потенциал роста именно для вашей компании"
     >
       <Reveal>
-        <p className="max-w-4xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы изучаем текущий сайт, направления и способы доставки, конкурентов, поисковый спрос
           и данные аналитики, чтобы определить реальные точки роста. До начала работ вы получаете
           предварительный прогноз и понимаете, за счет каких страниц и кластеров спроса можно
@@ -730,7 +730,7 @@ function Calculator() {
   return (
     <Section id="calc-section" tag="Калькулятор потенциала" title="Рассчитайте потенциал роста для вашей компании">
       <Reveal>
-        <p className="max-w-3xl text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
+        <p className="text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
           Ответьте на несколько вопросов, и мы подготовим предварительную оценку потенциала проекта.
           Расчет поможет понять, какие возможности для роста уже существуют и на что обратить
           внимание в первую очередь.
@@ -971,7 +971,7 @@ function WorkStages() {
   return (
     <Section id="Этапы" tag="Из чего состоит работа" title="Пошаговая работа над ростом количества заявок">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы не начинаем с продвижения одной общей страницы. Мы последовательно выстраиваем систему,
           которая позволяет сайту охватывать больше целевых сценариев и масштабироваться вместе
           с бизнесом.
@@ -1013,7 +1013,7 @@ function Benefits() {
   return (
     <Section id="Результат" tag="Что получит бизнес" title="Вы получаете не SEO, а работающий канал привлечения заявок">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы помогаем превратить сайт компании по доставке грузов из Китая в цифровую систему продаж,
           которая развивается вместе с географией и набором услуг и регулярно привлекает новых
           клиентов из поиска.
@@ -1041,7 +1041,7 @@ function Cases() {
   return (
     <Section id="Кейсы" tag="Кейсы" title="Это уже работает">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Мы применяем системный подход в проектах со сложным B2B-спросом, длинным циклом сделки
           и большим количеством сценариев поиска.
         </p>
@@ -1099,7 +1099,7 @@ function WhyReactivno() {
   return (
     <Section id="ПочемуМы" tag="Почему выбирают Re:активно" title="Почему компании по доставке грузов из Китая выбирают Re:активно">
       <Reveal>
-        <p className="max-w-3xl text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
+        <p className="text-base md:text-lg text-offwhite/75 leading-relaxed mb-10">
           Большинство агентств начинают работу с подбора ключевых слов и технических рекомендаций.
           Мы начинаем с понимания услуг, экономики, направлений доставки и того, как клиент выбирает
           логистического партнера.
