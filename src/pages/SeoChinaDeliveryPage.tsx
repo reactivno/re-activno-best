@@ -116,7 +116,6 @@ function Hero() {
               </p>
             </Reveal>
               <RouteSchematic />
-            </Reveal>
           </div>
 
           <div className="lg:col-span-5">
