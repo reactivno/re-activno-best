@@ -312,7 +312,7 @@ export default function SeoChinaCasePage() {
 
       <section className="max-w-[1600px] mx-auto px-6 pb-20">
         <div className="bg-surface ring-1 ring-white/10 p-8 md:p-14 rounded-[24px] text-center">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tighter leading-[1.05] mb-5 text-balance">Хотите получить похожий результат?</h2>
+          <h2 className="w-full text-3xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tighter leading-[1.05] mb-5 text-balance">Хотите получить похожий результат?</h2>
           <p className="text-lg md:text-xl text-offwhite/75 mb-8 max-w-2xl mx-auto leading-[1.6]">Получите прогноз по вашему проекту ещё до начала работ.</p>
           <Bitrix24ClickButton className="btn-orange inline-flex">Получить прогноз проекта →</Bitrix24ClickButton>
           
