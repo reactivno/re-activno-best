@@ -127,7 +127,7 @@ function SectionHeader({ kicker, title }: { kicker: string; title: string }) {
   return (
     <div className="mb-10 md:mb-12">
       <div className="text-[11px] md:text-xs font-mono uppercase tracking-[0.2em] text-orange mb-3">// {kicker}</div>
-      <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tighter leading-[1.05] text-balance">{title}</h2>
+      <h2 className="w-full text-3xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tighter leading-[1.05] text-balance">{title}</h2>
       <div className="mt-5 h-[2px] w-16 bg-orange/70" />
     </div>
   );
