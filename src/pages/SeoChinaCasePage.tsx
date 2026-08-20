@@ -7,8 +7,8 @@ import { getChinaCase, getChinaCaseNav, type CaseSection, type CaseChart, type M
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
-const B24_FORM_ID = "click/238/whhdbh";
-const B24_LOADER_URL = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_238.js";
+const B24_FORM_ID = "click/248/bz3cwa";
+const B24_LOADER_URL = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_248.js";
 
 const NUM_RE =
   /ТОП-\d+|×\d+(?:[.,]\d+)?|-?\d[\d\u00A0 ]*(?:[.,]\d+)?(?:\s?[–-]\s?\d[\d\u00A0 ]*(?:[.,]\d+)?)?\s?(?:%|₽|тыс\.?(?:\s?₽)?|млн\.?(?:\s?₽)?|k|К|раз|месяцев|месяца|мес\.?)|\d{1,3}(?:[\u00A0 ]\d{3})+|\b\d{2,}(?:[.,]\d+)?\b/g;
@@ -157,7 +157,7 @@ function Bitrix24ClickButton({ children, className }: { children: ReactNode; cla
 
   return (
     <span ref={wrapperRef} className="contents">
-      <button type="button" className={className}>{children}</button>
+      <button type="button" data-b24-form={B24_FORM_ID} data-skip-moving="true" className={className}>{children}</button>
     </span>
   );
 }
