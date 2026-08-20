@@ -157,7 +157,7 @@ function Bitrix24ClickButton({ children, className }: { children: ReactNode; cla
 
   return (
     <span ref={wrapperRef} className="contents">
-      <button type="button" className={className}>{children}</button>
+      <button type="button" data-b24-form={B24_FORM_ID} data-skip-moving="true" className={className}>{children}</button>
     </span>
   );
 }
