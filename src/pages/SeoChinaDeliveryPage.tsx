@@ -580,133 +580,144 @@ function MiniForecast() {
 }
 
 /* ============ 8. Calculator ============ */
-const CHINA_REGIONS = [
-  "Россия",
-  "Москва и область",
-  "Санкт-Петербург и область",
-  "Приморский край",
-  "Новосибирская область",
-  "Свердловская область",
-  "Краснодарский край",
-  "Республика Татарстан",
-  "Иркутская область",
-  "Забайкальский край",
-];
+const CHINA_CITY_ID = "225";
+const CHINA_REGION_TITLE = "Россия";
+const CHINA_SEGMENT_SLUG = "china_delivery";
+const CHINA_SEGMENT_TITLE = "Доставка из Китая";
 
-const COMPANY_TYPES = [
-  "Карго-компания",
-  "Транспортно-логистическая компания",
-  "Экспедитор",
-  "Таможенный представитель",
-  "Сорсинговая компания",
-];
-
-const DELIVERY_METHODS = ["Автомобильная", "Железнодорожная", "Морская", "Авиа", "Мультимодальная"];
-
-const PAGE_RANGES = ["1–5", "6–20", "21–50", "Более 50"];
-
-type CalcResultData = {
-  region: string;
-  companyType: string;
-  methods: string[];
-  uncovered: string[];
-  pages: string;
-  traffic: number;
+type WordstatSuccess = {
+  success: true;
+  source?: string;
+  updatedAt?: string;
+  metrics: {
+    commercialDemand: number;
+    commercialTraffic: number;
+    infoTraffic: number;
+    potentialTraffic: number;
+    additionalTraffic: number;
+    currentLeads: number;
+    additionalLeads: number;
+    forecastLeads: number;
+  };
+  config?: { ctr?: number; infoShare?: number; conversionRate?: number };
+  meta?: { cacheHit?: boolean; cachedAt?: string };
 };
 
+type WordstatError = { success: false; error?: { code?: string; message?: string } };
+
+const ERROR_MESSAGES: Record<string, string> = {
+  invalid_city: "Такого региона нет в справочнике. Выберите другой.",
+  invalid_object_type: "Выберите хотя бы одну категорию.",
+  invalid_traffic: "Укажите корректное значение текущего трафика.",
+  unauthorized: "Ошибка авторизации сервиса. Мы уже разбираемся.",
+  wordstat_rate_limit: "Wordstat временно ограничивает запросы. Попробуйте через минуту.",
+  wordstat_unavailable: "Wordstat недоступен. Попробуйте позже.",
+  internal_error: "Внутренняя ошибка сервиса. Попробуйте ещё раз.",
+  network_error: "Не удалось связаться с сервером. Проверьте соединение.",
+  invalid_response: "Сервис вернул неполный результат. Попробуйте ещё раз.",
+};
+
+const WORDSTAT_API_URL =
+  (import.meta.env.VITE_WORDSTAT_API_URL as string | undefined) ??
+  "https://biyxhmlzgtxplutjjqlh.supabase.co/functions/v1/wordstat-forecast";
+
+const WORDSTAT_API_KEY =
+  (import.meta.env.VITE_WORDSTAT_API_KEY as string | undefined) ??
+  "sb_publishable_FB0Zp8uHYxvGeEPIa9AFpw_SZ5OdEMV";
+
+const isValidWordstatSuccess = (value: WordstatSuccess | WordstatError | null): value is WordstatSuccess =>
+  value?.success === true &&
+  value.metrics != null &&
+  Object.values(value.metrics).every((metric) => typeof metric === "number" && Number.isFinite(metric));
+
 function Calculator() {
-  const [region, setRegion] = useState(CHINA_REGIONS[0]);
-  const [companyType, setCompanyType] = useState(COMPANY_TYPES[0]);
-  const [methods, setMethods] = useState<string[]>([]);
-  const [methodsOpen, setMethodsOpen] = useState(false);
-  const methodsRef = useRef<HTMLDivElement | null>(null);
-  const [pages, setPages] = useState(PAGE_RANGES[0]);
-  const [traffic, setTraffic] = useState<string>("");
+  const [site, setSite] = useState("");
+  const [currentTraffic, setCurrentTraffic] = useState(1200);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [data, setData] = useState<WordstatSuccess | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [result, setResult] = useState<CalcResultData | null>(null);
+  const lastClickRef = useRef(0);
 
-  useEffect(() => {
-    if (!methodsOpen) return;
-    const onDown = (e: MouseEvent) => {
-      if (methodsRef.current && !methodsRef.current.contains(e.target as Node)) setMethodsOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMethodsOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [methodsOpen]);
-
-  const allSelected = methods.length === DELIVERY_METHODS.length;
-  const triggerText =
-    methods.length === 0
-      ? "Выберите способы доставки"
-      : allSelected
-        ? "Все способы доставки"
-        : methods.length === 1
-          ? methods[0]
-          : `${methods[0]} +${methods.length - 1}`;
-
-  function handleCalculate() {
-    setResult(null);
-    if (methods.length === 0) {
-      setErrorMsg("Выберите хотя бы один способ доставки.");
+  async function handleCalculate() {
+    const now = Date.now();
+    if (now - lastClickRef.current < 400) return;
+    lastClickRef.current = now;
+    setData(null);
+    if (!site.trim()) {
+      setErrorMsg("Укажите адрес вашего сайта");
       setStatus("error");
       return;
     }
-    const trafficValue = traffic.trim() === "" ? NaN : Number(traffic);
-    if (!Number.isFinite(trafficValue) || trafficValue < 0) {
-      setErrorMsg("Укажите корректное значение текущего органического трафика.");
-      setStatus("error");
-      return;
-    }
-    setErrorMsg(null);
     setStatus("loading");
-    window.setTimeout(() => {
-      setResult({
-        region,
-        companyType,
-        methods,
-        uncovered: DELIVERY_METHODS.filter((m) => !methods.includes(m)),
-        pages,
-        traffic: trafficValue,
+    setErrorMsg(null);
+    const body: Record<string, unknown> = {
+      cityId: CHINA_CITY_ID,
+      regionTitle: CHINA_REGION_TITLE,
+      calculator: "Доставка грузов из Китая",
+      segments: [CHINA_SEGMENT_SLUG],
+      segmentTitles: { [CHINA_SEGMENT_SLUG]: CHINA_SEGMENT_TITLE },
+      currentTraffic,
+      site: site.trim(),
+    };
+    try {
+      const res = await fetch(WORDSTAT_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${WORDSTAT_API_KEY}`,
+        },
+        body: JSON.stringify(body),
       });
+      let json: WordstatSuccess | WordstatError | null = null;
+      try { json = (await res.json()) as WordstatSuccess | WordstatError; } catch { json = null; }
+      if (!res.ok || !json || json.success !== true) {
+        const code = json?.success === false ? json.error?.code : undefined;
+        const fallbackCode =
+          code ??
+          (res.status === 401 ? "unauthorized" : res.status === 429 ? "wordstat_rate_limit" : res.status >= 500 ? "wordstat_unavailable" : "internal_error");
+        setErrorMsg(ERROR_MESSAGES[fallbackCode] ?? (json?.success === false ? json.error?.message : undefined) ?? "Ошибка расчёта.");
+        setStatus("error");
+        return;
+      }
+      if (!isValidWordstatSuccess(json)) {
+        setErrorMsg(ERROR_MESSAGES.invalid_response);
+        setStatus("error");
+        return;
+      }
+      setData(json);
       setStatus("success");
-    }, 500);
+    } catch {
+      setErrorMsg(ERROR_MESSAGES.network_error);
+      setStatus("error");
+    }
   }
 
-  const isPlaceholder = status !== "success" || !result;
+  const metrics = data?.metrics;
+  const cfg = data?.config;
 
-  const demandText = useMemo(() => {
-    if (!result) return "—";
-    return `Оцениваем объем коммерческих запросов по нише «${result.companyType.toLowerCase()}» в регионе «${result.region}» и по выбранным способам доставки.`;
-  }, [result]);
+  const forecast = useMemo(() => {
+    const target = metrics?.potentialTraffic ?? 0;
+    const start = currentTraffic;
+    return Array.from({ length: 12 }, (_, i) => {
+      const p = i / 11;
+      const eased = 1 - Math.pow(1 - p, 2.2);
+      return Math.round(start + (target - start) * eased);
+    });
+  }, [metrics?.potentialTraffic, currentTraffic]);
 
-  const uncoveredText = useMemo(() => {
-    if (!result) return "—";
-    if (result.uncovered.length === 0) {
-      return `Выбраны все способы доставки. Проверим маршруты, типы грузов и дополнительные услуги, под которые еще нет отдельных страниц (сейчас на сайте ${result.pages} посадочных страниц).`;
-    }
-    return `Не охвачены способы доставки: ${result.uncovered.join(", ").toLowerCase()}. Дополнительно проверим маршруты, типы грузов и услуги, под которые нет отдельных страниц (сейчас ${result.pages} посадочных страниц).`;
-  }, [result]);
+  const configLine = cfg
+    ? `CTR ${Math.round((cfg.ctr ?? 0) * 100)}% · инфо-трафик +${Math.round((cfg.infoShare ?? 0) * 100)}% · конверсия ${((cfg.conversionRate ?? 0) * 100).toFixed(1)}%`
+    : "Расчёт по данным Яндекс Wordstat";
 
-  const priorityText = useMemo(() => {
-    if (!result) return "—";
-    return `Кластеры, которые могут дать дополнительный целевой спрос: ${result.methods.join(", ").toLowerCase()}, а также маршруты, типы грузов и сопутствующие услуги.`;
-  }, [result]);
+  const isPlaceholder = status !== "success";
+  const disabled = status === "loading" || !site.trim();
 
   return (
     <Section id="calc-section" tag="Калькулятор потенциала" title="Рассчитайте потенциал роста для вашей компании">
       <Reveal>
         <p className="text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
-          Ответьте на несколько вопросов, и мы подготовим предварительную оценку потенциала проекта.
-          Расчет поможет понять, какие возможности для роста уже существуют и на что обратить
-          внимание в первую очередь.
+          Ответьте на несколько вопросов, и мы подготовим предварительную оценку потенциала
+          вашего проекта. Расчёт строится на реальных данных Яндекс Wordstat.
         </p>
       </Reveal>
 
@@ -714,113 +725,47 @@ function Calculator() {
         <Reveal className="lg:col-span-4">
           <div className="bg-surface ring-1 ring-white/10 p-6 md:p-8 space-y-6 h-full">
             <div>
-              <label htmlFor="china-region" className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">
-                Регион продвижения
-              </label>
-              <select
-                id="china-region"
-                value={region}
-                onChange={(e) => setRegion(e.target.value)}
-                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none"
-              >
-                {CHINA_REGIONS.map((r) => (<option key={r} value={r}>{r}</option>))}
-              </select>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Регион</span>
+              <div className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm text-offwhite">{CHINA_REGION_TITLE}</div>
             </div>
 
             <div>
-              <label htmlFor="china-company" className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">
-                Тип компании
-              </label>
-              <select
-                id="china-company"
-                value={companyType}
-                onChange={(e) => setCompanyType(e.target.value)}
-                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none"
-              >
-                {COMPANY_TYPES.map((t) => (<option key={t} value={t}>{t}</option>))}
-              </select>
-            </div>
-
-            <div className="relative" ref={methodsRef}>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Способы доставки</span>
-              <button
-                type="button"
-                onClick={() => setMethodsOpen((v) => !v)}
-                aria-haspopup="listbox"
-                aria-expanded={methodsOpen}
-                className={`w-full flex items-center justify-between gap-3 bg-navy ring-1 ring-white/10 px-4 py-3 text-sm text-left outline-none transition-colors focus-visible:ring-orange ${methodsOpen ? "ring-orange" : ""}`}
-              >
-                <span className={`truncate ${methods.length === 0 ? "text-offwhite/40" : "text-offwhite"}`}>{triggerText}</span>
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className={`shrink-0 transition-transform ${methodsOpen ? "rotate-180" : ""}`} aria-hidden="true">
-                  <path d="M2 4L6 8L10 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-              {methodsOpen && (
-                <div role="listbox" aria-multiselectable="true" className="absolute z-20 mt-2 w-full max-h-72 overflow-auto bg-navy ring-1 ring-white/10 shadow-xl">
-                  <button
-                    type="button"
-                    role="option"
-                    aria-selected={allSelected}
-                    onClick={() => setMethods(allSelected ? [] : [...DELIVERY_METHODS])}
-                    className={`w-full flex items-center gap-3 py-3 px-3 text-xs text-left border-b border-white/10 transition-colors hover:bg-white/5 ${allSelected ? "text-orange" : "text-offwhite"}`}
-                  >
-                    <span className={`inline-flex items-center justify-center w-[14px] h-[14px] ring-1 ${allSelected ? "bg-orange ring-orange text-navy" : "ring-white/30 text-transparent"}`}>
-                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                        <path d="M2 5.2L4 7.2L8 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
-                    <span className="font-medium uppercase tracking-wider">Все</span>
-                  </button>
-                  {DELIVERY_METHODS.map((m) => {
-                    const active = methods.includes(m);
-                    return (
-                      <button
-                        key={m}
-                        type="button"
-                        role="option"
-                        aria-selected={active}
-                        onClick={() => setMethods((prev) => (prev.includes(m) ? prev.filter((x) => x !== m) : [...prev, m]))}
-                        className={`w-full flex items-center gap-3 py-3 px-3 text-xs text-left leading-tight transition-colors hover:bg-white/5 ${active ? "text-offwhite" : "text-offwhite/70"}`}
-                      >
-                        <span className={`inline-flex items-center justify-center w-[14px] h-[14px] shrink-0 ring-1 ${active ? "bg-orange ring-orange text-navy" : "ring-white/30 text-transparent"}`}>
-                          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                            <path d="M2 5.2L4 7.2L8 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </span>
-                        <span>{m}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="china-pages" className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">
-                Количество существующих посадочных страниц
-              </label>
-              <select
-                id="china-pages"
-                value={pages}
-                onChange={(e) => setPages(e.target.value)}
-                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none"
-              >
-                {PAGE_RANGES.map((p) => (<option key={p} value={p}>{p}</option>))}
-              </select>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Категория</span>
+              <div className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm text-offwhite">{CHINA_SEGMENT_TITLE}</div>
             </div>
 
             <div>
               <label htmlFor="china-traffic" className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">
                 Текущий органический трафик, визитов / мес
               </label>
+              <div className="flex items-center gap-4 mb-3">
+                <input
+                  id="china-traffic"
+                  type="range"
+                  min={0}
+                  max={20000}
+                  step={100}
+                  value={currentTraffic}
+                  onChange={(e) => setCurrentTraffic(Number(e.target.value))}
+                  className="w-full accent-orange"
+                />
+                <span className="text-sm font-mono tabular-nums text-offwhite min-w-[5rem] text-right">{currentTraffic.toLocaleString("ru-RU")}</span>
+              </div>
+              <div className="flex justify-between text-[10px] font-mono text-offwhite/30">
+                <span>0</span><span>10 000</span><span>20 000</span>
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="china-site" className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">
+                Ваш сайт
+              </label>
               <input
-                id="china-traffic"
-                type="number"
-                min={0}
-                inputMode="numeric"
-                value={traffic}
-                onChange={(e) => setTraffic(e.target.value)}
-                placeholder="Например, 1200"
+                id="china-site"
+                type="text"
+                value={site}
+                onChange={(e) => setSite(e.target.value)}
+                placeholder="https://example.ru"
                 className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none placeholder:text-offwhite/30"
               />
             </div>
@@ -828,54 +773,59 @@ function Calculator() {
             <button
               type="button"
               onClick={handleCalculate}
-              disabled={status === "loading"}
-              className="w-full bg-orange text-navy font-medium tracking-tight py-4 px-6 hover:bg-orange/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-orange"
+              disabled={disabled}
+              className="w-full bg-orange text-navy font-medium tracking-tight py-4 px-6 hover:bg-orange/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {status === "loading" ? "Считаем…" : "Получить предварительный расчет"}
+              {status === "loading" ? "Считаем…" : "Получить предварительный расчёт"}
             </button>
-
             {status === "error" && errorMsg && (
               <div className="text-xs text-orange bg-orange/10 ring-1 ring-orange/30 px-3 py-2">{errorMsg}</div>
             )}
-
-            <Bitrix24Button className="w-full inline-flex items-center justify-center gap-2 bg-transparent ring-1 ring-orange/40 text-orange font-medium tracking-tight py-3.5 px-6 hover:bg-orange/10 transition-colors">
-              Записаться на экспертный разбор <span aria-hidden>→</span>
-            </Bitrix24Button>
+            <div className="pt-6 border-t border-white/10 text-[10px] font-mono uppercase tracking-widest text-orange">
+              → Данные Яндекс Wordstat · обновляются ежемесячно
+            </div>
           </div>
         </Reveal>
 
         <div className="lg:col-span-8 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 ring-1 ring-white/10">
-            <CalcCard label="Потенциал поискового спроса" text={isPlaceholder ? "—" : demandText} placeholderHint="Оценка объема коммерческих запросов по нише и направлениям." />
-            <CalcCard label="Неохваченные сценарии" text={isPlaceholder ? "—" : uncoveredText} placeholderHint="Способы доставки, маршруты и услуги, под которые нет отдельных страниц." />
-            <CalcCard label="Приоритетные направления" text={isPlaceholder ? "—" : priorityText} placeholderHint="Кластеры, которые могут дать дополнительный целевой спрос." />
-            <CalcCard
-              label="Следующий шаг"
-              accent
-              text={isPlaceholder ? "—" : "Получить экспертный разбор с детальным анализом: проверим сайт, спрос и точки роста вручную."}
-              placeholderHint="Получить экспертный разбор с детальным анализом."
-            />
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
+            <CalcResult label="Потенциальный трафик" value={metrics?.potentialTraffic ?? 0} note="целевых визитов / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Дополнительный трафик" value={metrics?.additionalTraffic ?? 0} note="сверх текущего / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Коммерческий спрос" value={metrics?.commercialDemand ?? 0} note="запросов / мес по нише" placeholder={isPlaceholder} />
+            <CalcResult label="Текущие заявки" value={metrics?.currentLeads ?? 0} note="из текущего трафика / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Дополнительные заявки" value={metrics?.additionalLeads ?? 0} note="за счёт роста / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Итого заявок / мес" value={metrics?.forecastLeads ?? 0} note="прогноз на плато SEO" accent placeholder={isPlaceholder} />
           </div>
-
-          <div className="bg-surface ring-1 ring-white/10 p-6">
-            <div className="flex items-center justify-between gap-3 mb-4">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">Потенциал роста · схема</span>
+          <div className="bg-surface ring-1 ring-white/10 p-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">{configLine}</span>
+            {data?.meta && (
               <span className="text-[10px] font-mono uppercase tracking-widest text-orange">
-                {status === "success" ? "расчет обновлен" : "ожидает данных"}
+                {data.meta.cacheHit ? "из кэша" : "свежий расчёт"}
+                {data.updatedAt ? ` · ${new Date(data.updatedAt).toLocaleDateString("ru-RU")}` : ""}
               </span>
+            )}
+          </div>
+          <div className="bg-surface ring-1 ring-white/10 p-6">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">Прогноз трафика · 12 месяцев</span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-orange">SEO plateau</span>
             </div>
-            <MiniForecast />
-            <p className="mt-4 text-xs text-offwhite/50 leading-relaxed">
-              Схема показывает характер роста поискового охвата при последовательном развитии
-              структуры сайта. Точные показатели рассчитываются на экспертном разборе по данным
-              вашего проекта.
-            </p>
+            <ForecastChart data={forecast} />
+            {status === "success" && (metrics?.potentialTraffic ?? 0) < currentTraffic && (
+              <div className="mt-6 p-5 md:p-6 bg-orange/5 ring-1 ring-orange/30 rounded-lg flex flex-col md:flex-row md:items-center gap-4 justify-between">
+                <p className="text-sm text-offwhite/80 leading-relaxed">
+                  Ваш случай требует индивидуальной оценки — расчётный потенциал оказался ниже указанного текущего трафика, оставьте заявку и мы бесплатно проверим данные вручную.
+                </p>
+                <Bitrix24Button className="bg-orange text-navy font-medium tracking-tight py-3 px-6 hover:bg-orange/90 transition-colors whitespace-nowrap">
+                  Анализ трафика
+                </Bitrix24Button>
+              </div>
+            )}
           </div>
 
           {status === "idle" && (
             <div className="bg-surface ring-1 ring-white/10 p-6 text-sm text-offwhite/60">
-              Выберите регион, тип компании и способы доставки, укажите количество посадочных страниц
-              и текущий органический трафик — результат появится сразу, без перезагрузки страницы.
+              Задайте текущий трафик, укажите сайт и нажмите «Получить предварительный расчёт» — прогноз строится на реальных данных Яндекс Wordstat.
             </div>
           )}
         </div>
@@ -886,18 +836,38 @@ function Calculator() {
   );
 }
 
-function CalcCard({ label, text, placeholderHint, accent }: { label: string; text: string; placeholderHint: string; accent?: boolean }) {
-  const isEmpty = text === "—";
+function CalcResult({ label, value, valueDisplay, note, accent, placeholder }: { label: string; value?: number; valueDisplay?: string; note: string; accent?: boolean; placeholder?: boolean }) {
+  const animated = useCountUp(value ?? 0, { duration: 900 });
+  const rendered = placeholder ? "—" : valueDisplay ?? Math.round(animated).toLocaleString("ru-RU");
   return (
-    <div className={`bg-navy p-6 relative overflow-hidden h-full ${accent ? "ring-1 ring-orange/40" : ""}`}>
+    <div className={`bg-navy p-6 relative overflow-hidden ${accent ? "ring-1 ring-orange/40" : ""}`}>
       {accent && <div className="absolute top-0 left-0 right-0 h-0.5 bg-orange" />}
       <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-4">{label}</div>
-      <p className={`text-sm leading-relaxed ${accent ? "text-orange" : "text-offwhite/85"}`}>
-        {isEmpty ? placeholderHint : text}
-      </p>
-      {isEmpty && (
-        <div className="text-[10px] uppercase tracking-widest text-offwhite/30 mt-3">Заполните форму слева</div>
-      )}
+      <div className={`text-2xl md:text-3xl font-medium tracking-tighter tabular-nums ${accent ? "text-orange" : "text-offwhite"}`}>{rendered}</div>
+      <div className="text-[10px] uppercase tracking-widest text-offwhite/40 mt-3">{note}</div>
+    </div>
+  );
+}
+
+function ForecastChart({ data }: { data: number[] }) {
+  const max = Math.max(...data, 1);
+  const w = 100, h = 40;
+  const points = data.map((v, i) => `${(i / (data.length - 1)) * w},${h - (v / max) * (h - 4) - 2}`).join(" ");
+  return (
+    <div className="relative h-40">
+      <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full h-full">
+        <defs>
+          <linearGradient id="fcChina" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#FF6B1A" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#FF6B1A" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <polygon fill="url(#fcChina)" points={`0,${h} ${points} ${w},${h}`} />
+        <polyline fill="none" stroke="#FF6B1A" strokeWidth="0.8" points={points} strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <div className="absolute inset-x-0 bottom-0 flex justify-between text-[9px] font-mono text-offwhite/30">
+        {data.map((_, i) => (<span key={i}>M{i + 1}</span>))}
+      </div>
     </div>
   );
 }
