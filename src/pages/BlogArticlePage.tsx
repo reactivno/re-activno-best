@@ -189,6 +189,7 @@ export default function BlogArticlePage() {
                   to={`/blog/${a.slug}`}
                   className="group block rounded-2xl overflow-hidden border border-border bg-card/40 hover:border-primary/50 transition-all duration-500"
                 >
+                  {a.cover && (
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <img
                       src={a.cover}
@@ -199,6 +200,7 @@ export default function BlogArticlePage() {
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-110"
                     />
                   </div>
+                  )}
                   <div className="p-6">
                     <h3 className="text-lg font-semibold leading-snug text-foreground group-hover:text-primary transition-colors mb-3">
                       {a.title}
@@ -224,7 +226,7 @@ export default function BlogArticlePage() {
             "@type": "BlogPosting",
             headline: article.title,
             description: article.excerpt,
-            image: article.cover,
+            ...(article.cover ? { image: article.cover } : {}),
             articleSection: article.category,
           }),
         }}
