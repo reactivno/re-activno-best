@@ -976,7 +976,7 @@ function Calculator() {
 
         <div className="lg:col-span-8 space-y-4">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
-            <CalcResult label="Потенциальный трафик" value={metrics?.potentialTraffic ?? 0} note="целевых визитов / мес" placeholder={isPlaceholder} />
+            <CalcResult label="ТЕКУЩИЙ ТРАФИК" value={metrics?.potentialTraffic ?? 0} note="целевых визитов / мес" placeholder={isPlaceholder} />
             <CalcResult label="Дополнительный трафик" value={metrics?.additionalTraffic ?? 0} note="сверх текущего / мес" placeholder={isPlaceholder} />
             <CalcResult label="Коммерческий спрос" value={metrics?.commercialDemand ?? 0} note="запросов / мес по нише" placeholder={isPlaceholder} />
             <CalcResult label="Текущие заявки" value={metrics?.currentLeads ?? 0} note="из текущего трафика / мес" placeholder={isPlaceholder} />
