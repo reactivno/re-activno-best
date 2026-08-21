@@ -631,12 +631,12 @@ function Calculator() {
 
         <div className="lg:col-span-8 space-y-4">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
-            <AnimatedResult label="Потенциальный трафик" value={metrics?.potentialTraffic ?? 0} note="целевых визитов / мес" placeholder={status !== "success"} />
-            <AnimatedResult label="Дополнительный трафик" value={metrics?.additionalTraffic ?? 0} note="сверх текущего / мес" placeholder={status !== "success"} />
-            <AnimatedResult label="Коммерческий спрос" value={metrics?.commercialDemand ?? 0} note="запросов / мес по нише" placeholder={status !== "success"} />
-            <AnimatedResult label="Текущие заявки" value={metrics?.currentLeads ?? 0} note="из текущего трафика / мес" placeholder={status !== "success"} />
-            <AnimatedResult label="Дополнительные заявки" value={metrics?.additionalLeads ?? 0} note="за счёт роста / мес" placeholder={status !== "success"} />
-            <AnimatedResult label="Итого заявок / мес" value={metrics?.forecastLeads ?? 0} note="прогноз на плато SEO" accent placeholder={status !== "success"} />
+            <AnimatedResult label="Текущий трафик" value={metrics?.potentialTraffic ?? 0} note="посетителей сайта / мес" placeholder={status !== "success"} />
+            <AnimatedResult label="Потенциал роста трафика" value={metrics?.additionalTraffic ?? 0} note="возможный прирост / мес" placeholder={status !== "success"} />
+            <AnimatedResult label="Потенциальный спрос" value={metrics?.commercialDemand ?? 0} note="поисковых запросов / мес" placeholder={status !== "success"} />
+            <AnimatedResult label="Текущие заявки" value={metrics?.currentLeads ?? 0} note="заявок сейчас / мес" placeholder={status !== "success"} />
+            <AnimatedResult label="Потенциальные заявки" value={metrics?.additionalLeads ?? 0} note="дополнительных заявок / мес" placeholder={status !== "success"} />
+            <AnimatedResult label="Прогноз заявок / мес" value={metrics?.forecastLeads ?? 0} note="прогноз на плато SEO" accent placeholder={status !== "success"} />
           </div>
 
           <div className="bg-surface ring-1 ring-white/10 p-4 flex flex-wrap items-center justify-between gap-2">
