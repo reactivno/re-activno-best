@@ -104,7 +104,9 @@ export default function ArticlesPage() {
       <section className="relative pb-32">
         <div className="mx-auto px-6">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((a, i) => (
+            {filtered.map((a, i) => {
+              const cardImg = a.cover || a.cardImage;
+              return (
               <motion.div
                 key={a.slug}
                 initial={{ opacity: 0, y: 30 }}
@@ -113,11 +115,11 @@ export default function ArticlesPage() {
                 transition={{ duration: 0.6, delay: i * 0.06 }}
                 className="group flex flex-col rounded-2xl overflow-hidden border border-border bg-card/40 backdrop-blur-sm hover:border-primary/50 hover:-translate-y-1 transition-all duration-500"
               >
-                {a.cover && (
+                {cardImg && (
                   <Link to={`/blog/${a.slug}`} className="relative aspect-[16/10] overflow-hidden block">
                     <img
-                      src={a.cover}
-                      alt={a.title}
+                      src={cardImg}
+                      alt={a.cardImageAlt || a.title}
                       loading="lazy"
                       width={1280}
                       height={800}
@@ -130,11 +132,12 @@ export default function ArticlesPage() {
                   </Link>
                 )}
                 <div className="p-7 flex flex-col flex-1">
-                  {!a.cover && (
+                  {!cardImg && (
                     <span className="self-start mb-4 px-3 py-1.5 rounded-full text-xs font-medium bg-background/70 backdrop-blur-md text-foreground border border-border">
                       {a.category}
                     </span>
                   )}
+
                   <Link to={`/blog/${a.slug}`}>
                     <h3 className="text-xl md:text-2xl font-semibold leading-snug text-foreground mb-4 group-hover:text-primary transition-colors duration-300">
                       {a.title}
