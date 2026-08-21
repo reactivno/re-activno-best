@@ -661,11 +661,11 @@ const LD_REGIONS: { id: string; title: string }[] = [
 
 const LANDSCAPE_API_URL =
   (import.meta.env.VITE_LANDSCAPE_API_URL as string | undefined) ??
-  "https://biyxhmlzgtxplutjjqlh.supabase.co/functions/v1/landscape-forecast";
+  "https://oeixwfzlcpwjycdvhsku.supabase.co/functions/v1/landscape-forecast";
 
 const LANDSCAPE_API_KEY =
   (import.meta.env.VITE_LANDSCAPE_API_KEY as string | undefined) ??
-  "sb_publishable_FB0Zp8uHYxvGeEPIa9AFpw_SZ5OdEMV";
+  "sb_publishable_4UTk8unsUu5434sU2d3c6Q_sgkUPw6K";
 
 const DEFAULT_SALES_CONVERSION = 13;
 
