@@ -710,11 +710,11 @@ const ERROR_MESSAGES: Record<string, string> = {
 
 const WORDSTAT_API_URL =
   (import.meta.env.VITE_WORDSTAT_API_URL as string | undefined) ??
-  "https://biyxhmlzgtxplutjjqlh.supabase.co/functions/v1/wordstat-forecast";
+  "https://oeixwfzlcpwjycdvhsku.supabase.co/functions/v1/wordstat-forecast";
 
 const WORDSTAT_API_KEY =
   (import.meta.env.VITE_WORDSTAT_API_KEY as string | undefined) ??
-  "sb_publishable_FB0Zp8uHYxvGeEPIa9AFpw_SZ5OdEMV";
+  "sb_publishable_4UTk8unsUu5434sU2d3c6Q_sgkUPw6K";
 
 const isValidWordstatSuccess = (value: WordstatSuccess | WordstatError | null): value is WordstatSuccess =>
   value?.success === true &&
@@ -789,6 +789,7 @@ function Calculator() {
           Authorization: `Bearer ${WORDSTAT_API_KEY}`,
         },
         body: JSON.stringify(body),
+        signal: AbortSignal.timeout(180000),
       });
       let json: WordstatSuccess | WordstatError | null = null;
       try { json = (await res.json()) as WordstatSuccess | WordstatError; } catch { json = null; }
