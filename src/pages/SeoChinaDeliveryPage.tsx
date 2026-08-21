@@ -582,7 +582,7 @@ function MiniForecast() {
 /* ============ 8. Calculator ============ */
 const CHINA_CITY_ID = "225";
 const CHINA_REGION_TITLE = "Россия";
-const CHINA_SEGMENT_SLUG = "china_delivery";
+const CHINA_SEGMENT_SLUG = "delivery_china";
 const CHINA_SEGMENT_TITLE = "Доставка из Китая";
 
 type WordstatSuccess = {
@@ -613,17 +613,17 @@ const ERROR_MESSAGES: Record<string, string> = {
   wordstat_rate_limit: "Wordstat временно ограничивает запросы. Попробуйте через минуту.",
   wordstat_unavailable: "Wordstat недоступен. Попробуйте позже.",
   internal_error: "Внутренняя ошибка сервиса. Попробуйте ещё раз.",
-  network_error: "Не удалось связаться с сервером. Проверьте соединение.",
+  network_error: "Не удалось подключиться к серверу. Проверьте интернет соединение.",
   invalid_response: "Сервис вернул неполный результат. Попробуйте ещё раз.",
 };
 
 const WORDSTAT_API_URL =
   (import.meta.env.VITE_WORDSTAT_API_URL as string | undefined) ??
-  "https://biyxhmlzgtxplutjjqlh.supabase.co/functions/v1/wordstat-forecast";
+  "https://oeixwfzlcpwjycdvhsku.supabase.co/functions/v1/wordstat-forecast";
 
 const WORDSTAT_API_KEY =
   (import.meta.env.VITE_WORDSTAT_API_KEY as string | undefined) ??
-  "sb_publishable_FB0Zp8uHYxvGeEPIa9AFpw_SZ5OdEMV";
+  "sb_publishable_4UTk8unsUu5434sU2d3c6Q_sgkUPw6K";
 
 const isValidWordstatSuccess = (value: WordstatSuccess | WordstatError | null): value is WordstatSuccess =>
   value?.success === true &&
@@ -633,6 +633,7 @@ const isValidWordstatSuccess = (value: WordstatSuccess | WordstatError | null): 
 function Calculator() {
   const [site, setSite] = useState("");
   const [currentTraffic, setCurrentTraffic] = useState(1200);
+  const CALC_TIMEOUT_MS = 180000;
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [data, setData] = useState<WordstatSuccess | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -648,15 +649,20 @@ function Calculator() {
       setStatus("error");
       return;
     }
+    if (!Number.isFinite(currentTraffic) || currentTraffic < 1) {
+      setErrorMsg(ERROR_MESSAGES.invalid_traffic);
+      setStatus("error");
+      return;
+    }
     setStatus("loading");
     setErrorMsg(null);
     const body: Record<string, unknown> = {
       cityId: CHINA_CITY_ID,
       regionTitle: CHINA_REGION_TITLE,
-      calculator: "Доставка грузов из Китая",
+      calculator: CHINA_SEGMENT_TITLE,
       segments: [CHINA_SEGMENT_SLUG],
       segmentTitles: { [CHINA_SEGMENT_SLUG]: CHINA_SEGMENT_TITLE },
-      currentTraffic,
+      currentTraffic: Math.round(currentTraffic),
       site: site.trim(),
     };
     try {
@@ -667,6 +673,7 @@ function Calculator() {
           Authorization: `Bearer ${WORDSTAT_API_KEY}`,
         },
         body: JSON.stringify(body),
+        signal: AbortSignal.timeout(CALC_TIMEOUT_MS),
       });
       let json: WordstatSuccess | WordstatError | null = null;
       try { json = (await res.json()) as WordstatSuccess | WordstatError; } catch { json = null; }
@@ -710,7 +717,7 @@ function Calculator() {
     : "Расчёт по данным Яндекс Wordstat";
 
   const isPlaceholder = status !== "success";
-  const disabled = status === "loading" || !site.trim();
+  const disabled = status === "loading" || !site.trim() || currentTraffic < 1;
 
   return (
     <Section id="calc-section" tag="Калькулятор потенциала" title="Рассчитайте потенциал роста для вашей компании">
@@ -742,17 +749,17 @@ function Calculator() {
                 <input
                   id="china-traffic"
                   type="range"
-                  min={0}
+                  min={100}
                   max={20000}
                   step={100}
                   value={currentTraffic}
-                  onChange={(e) => setCurrentTraffic(Number(e.target.value))}
+                  onChange={(e) => setCurrentTraffic(Math.max(1, Number(e.target.value)))}
                   className="w-full accent-orange"
                 />
                 <span className="text-sm font-mono tabular-nums text-offwhite min-w-[5rem] text-right">{currentTraffic.toLocaleString("ru-RU")}</span>
               </div>
               <div className="flex justify-between text-[10px] font-mono text-offwhite/30">
-                <span>0</span><span>10 000</span><span>20 000</span>
+                <span>100</span><span>10 000</span><span>20 000</span>
               </div>
             </div>
 
@@ -778,6 +785,11 @@ function Calculator() {
             >
               {status === "loading" ? "Считаем…" : "Получить предварительный расчёт"}
             </button>
+            {status === "loading" && (
+              <div className="text-xs text-offwhite/60 bg-white/5 ring-1 ring-white/10 px-3 py-2">
+                Первый расчёт по нише может занять до 2 минут — собираем данные Яндекс Wordstat. Повторные расчёты выдаются за секунды.
+              </div>
+            )}
             {status === "error" && errorMsg && (
               <div className="text-xs text-orange bg-orange/10 ring-1 ring-orange/30 px-3 py-2">{errorMsg}</div>
             )}
