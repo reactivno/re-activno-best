@@ -7,7 +7,7 @@
 
 ### 1. URL edge-функции
 - **Текущее значение:** `https://biyxhmlzgtxplutjjqlh.supabase.co/functions/v1/landscape-forecast`
-- **Новое значение:** `https://oeixwfzlcpwjycdvhsku.supabase.co/functions/v1/wordstat-forecast`
+- **Новое значение:** `https://oeixwfzlcpwjycdvhsku.supabase.co/functions/v1/landscape-forecast`
 
 ### 2. Publishable-ключ
 - **Текущее значение:** `sb_publishable_FB0Zp8uHYxvGeEPIa9AFpw_SZ5OdEMV`
