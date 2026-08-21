@@ -115,7 +115,30 @@ function Hero() {
                 дорожной картой.
               </p>
             </Reveal>
-              <RouteSchematic />
+            <Reveal delay={280}>
+              <div className="mt-8 md:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <a
+                  href="#calc-section"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    const el = document.getElementById("calc-section");
+                    const header = document.querySelector(".site-header");
+                    if (!el) return;
+                    const offset = header ? header.getBoundingClientRect().height + 16 : 80;
+                    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top, behavior: "smooth" });
+                  }}
+                  className="group inline-flex items-center justify-center gap-3 bg-orange text-white text-sm sm:text-base font-bold px-5 sm:px-8 py-3 sm:py-4 rounded-xl w-full sm:w-auto hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(255,107,26,0.35)] shadow-[0_4px_20px_rgba(255,107,26,0.3)] transition-all"
+                >
+                  Рассчитать потенциал проекта
+                  <span className="transition-transform group-hover:translate-x-1">→</span>
+                </a>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 text-center sm:text-left">
+                  Без обязательств · 3 минуты
+                </span>
+              </div>
+            </Reveal>
+            <RouteSchematic />
           </div>
 
           <div className="lg:col-span-5">
