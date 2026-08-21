@@ -1298,11 +1298,7 @@ export default function SeoChinaDeliveryPage() {
       <HowWeSolve />
       <PreProjectForecast />
 
-      <section className="px-4 md:px-6 bg-navy">
-        <div className="max-w-[1600px] mx-auto flex flex-col -mt-10 md:-mt-14">
-          <CalculatorLeadCTA />
-        </div>
-      </section>
+      <Calculator />
 
       <WorkStages />
       <Benefits />
