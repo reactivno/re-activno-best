@@ -785,11 +785,6 @@ function Calculator() {
             >
               {status === "loading" ? "Считаем…" : "Получить предварительный расчёт"}
             </button>
-            {status === "loading" && (
-              <div className="text-xs text-offwhite/60 bg-white/5 ring-1 ring-white/10 px-3 py-2">
-                Первый расчёт по нише может занять до 2 минут — собираем данные Яндекс Wordstat. Повторные расчёты выдаются за секунды.
-              </div>
-            )}
             {status === "error" && errorMsg && (
               <div className="text-xs text-orange bg-orange/10 ring-1 ring-orange/30 px-3 py-2">{errorMsg}</div>
             )}
