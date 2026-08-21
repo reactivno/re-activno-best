@@ -113,21 +113,28 @@ export default function ArticlesPage() {
                 transition={{ duration: 0.6, delay: i * 0.06 }}
                 className="group flex flex-col rounded-2xl overflow-hidden border border-border bg-card/40 backdrop-blur-sm hover:border-primary/50 hover:-translate-y-1 transition-all duration-500"
               >
-                <Link to={`/blog/${a.slug}`} className="relative aspect-[16/10] overflow-hidden block">
-                  <img
-                    src={a.cover}
-                    alt={a.title}
-                    loading="lazy"
-                    width={1280}
-                    height={800}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
-                  <span className="absolute top-4 left-4 px-3 py-1.5 rounded-full text-xs font-medium bg-background/70 backdrop-blur-md text-foreground border border-border">
-                    {a.category}
-                  </span>
-                </Link>
+                {a.cover && (
+                  <Link to={`/blog/${a.slug}`} className="relative aspect-[16/10] overflow-hidden block">
+                    <img
+                      src={a.cover}
+                      alt={a.title}
+                      loading="lazy"
+                      width={1280}
+                      height={800}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
+                    <span className="absolute top-4 left-4 px-3 py-1.5 rounded-full text-xs font-medium bg-background/70 backdrop-blur-md text-foreground border border-border">
+                      {a.category}
+                    </span>
+                  </Link>
+                )}
                 <div className="p-7 flex flex-col flex-1">
+                  {!a.cover && (
+                    <span className="self-start mb-4 px-3 py-1.5 rounded-full text-xs font-medium bg-background/70 backdrop-blur-md text-foreground border border-border">
+                      {a.category}
+                    </span>
+                  )}
                   <Link to={`/blog/${a.slug}`}>
                     <h3 className="text-xl md:text-2xl font-semibold leading-snug text-foreground mb-4 group-hover:text-primary transition-colors duration-300">
                       {a.title}
