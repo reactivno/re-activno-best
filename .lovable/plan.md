@@ -21,7 +21,7 @@
 - Файл: `src/pages/SeoChinaDeliveryPage.tsx`.
 - На странице уже объявлен старый статический компонент `Calculator` (строки ~582–900) — он нигде не рендерится и не делает реальных расчётов. Удаляем его вместе с его константами (`CHINA_REGIONS`, `COMPANY_TYPES`, `DELIVERY_METHODS`, `PAGE_RANGES`, тип `CalcResultData`).
 - Вместо него переносим реализацию калькулятора из `SeoAgroMachineryPage.tsx` (строки ~652–1020): типы `WordstatSuccess`/`WordstatError`, `ERROR_MESSAGES`, валидация ответа, `WORDSTAT_API_URL` / `WORDSTAT_API_KEY` (те же значения и те же переопределения через `VITE_WORDSTAT_API_URL` / `VITE_WORDSTAT_API_KEY`).
-- Списки под нишу: `REGIONS = [{ value: "225", label: "Россия" }]`, `SEGMENTS = [{ slug: "china_delivery", label: "Доставка из Китая" }]` (предвыбрана). Так как вариант один, вместо мультиселекта — простое неизменяемое поле/селект с одним пунктом.
+- Регион и категория зафиксированы в коде: `cityId = "225"` / «Россия», `segment = "china_delivery"` / «Доставка из Китая». Селекты и мультиселект не нужны — оба поля рендерятся как неинтерактивные плашки по образцу поля «Направление» в `ContextLandscapeDesignPage.tsx` (тот же лейбл-стиль и оформление блока). Состояния `region`, `segments`, `segOpen` и обработчики клика вне/Esc не переносим.
 - Payload запроса: `cityId: "225"`, `regionTitle: "Россия"`, `calculator: "Доставка грузов из Китая"`, `segments: ["china_delivery"]`, `segmentTitles`, `currentTraffic`, `site`.
 - Рендер в `SeoChinaDeliveryPage`: в существующей секции перед `<CalculatorLeadCTA />` добавляем `<Calculator />`, порядок остальных блоков не трогаем.
 - Стили — токены и компоненты текущей страницы (`Section`, `Reveal`, `bg-surface`, `ring-white/10`, `text-orange`), без хардкода цветов.
