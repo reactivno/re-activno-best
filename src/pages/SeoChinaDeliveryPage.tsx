@@ -717,7 +717,7 @@ function Calculator() {
     : "Расчёт по данным Яндекс Wordstat";
 
   const isPlaceholder = status !== "success";
-  const disabled = status === "loading" || !site.trim();
+  const disabled = status === "loading" || !site.trim() || currentTraffic < 1;
 
   return (
     <Section id="calc-section" tag="Калькулятор потенциала" title="Рассчитайте потенциал роста для вашей компании">
@@ -749,17 +749,17 @@ function Calculator() {
                 <input
                   id="china-traffic"
                   type="range"
-                  min={0}
+                  min={100}
                   max={20000}
                   step={100}
                   value={currentTraffic}
-                  onChange={(e) => setCurrentTraffic(Number(e.target.value))}
+                  onChange={(e) => setCurrentTraffic(Math.max(1, Number(e.target.value)))}
                   className="w-full accent-orange"
                 />
                 <span className="text-sm font-mono tabular-nums text-offwhite min-w-[5rem] text-right">{currentTraffic.toLocaleString("ru-RU")}</span>
               </div>
               <div className="flex justify-between text-[10px] font-mono text-offwhite/30">
-                <span>0</span><span>10 000</span><span>20 000</span>
+                <span>100</span><span>10 000</span><span>20 000</span>
               </div>
             </div>
 
@@ -785,6 +785,11 @@ function Calculator() {
             >
               {status === "loading" ? "Считаем…" : "Получить предварительный расчёт"}
             </button>
+            {status === "loading" && (
+              <div className="text-xs text-offwhite/60 bg-white/5 ring-1 ring-white/10 px-3 py-2">
+                Первый расчёт по нише может занять до 2 минут — собираем данные Яндекс Wordstat. Повторные расчёты выдаются за секунды.
+              </div>
+            )}
             {status === "error" && errorMsg && (
               <div className="text-xs text-orange bg-orange/10 ring-1 ring-orange/30 px-3 py-2">{errorMsg}</div>
             )}
