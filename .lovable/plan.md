@@ -1,25 +1,48 @@
-# Обновление endpoint и ключа Wordstat-калькуляторов
+# Подключение калькуляторов к Calculator V4
 
-Меняем fallback URL и publishable-ключ для всех Wordstat-калькуляторов SEO-страниц.
+По инструкции переключаем Wordstat-калькуляторы на новый бэкенд-проект V4 и приводим запрос страницы «Доставка грузов из Китая» к формату, который ожидает функция.
 
 ## Что меняется
 
-- Новый URL: `https://oeixwfzlcpwjycdvhsku.supabase.co/functions/v1/wordstat-forecast`
-- Новый ключ: `sb_publishable_4UTk8unsUu5434sU2d3c6Q_sgkUPw6K`
-- Сохраняем переопределение через `VITE_WORDSTAT_API_URL` / `VITE_WORDSTAT_API_KEY`.
+### 1. Новый бэкенд для всех SEO-калькуляторов
+
+- URL: `https://oeixwfzlcpwjycdvhsku.supabase.co/functions/v1/wordstat-forecast`
+- Publishable-ключ: `sb_publishable_4UTk8unsUu5434sU2d3c6Q_sgkUPw6K`
+- Переопределение через `VITE_WORDSTAT_API_URL` / `VITE_WORDSTAT_API_KEY` сохраняется.
+
+Страницы: `/seo/china-delivery`, `/seo/agro-machinery`, `/seo/water-treatment`.
+
+Важно: инструкция описывает только сегмент `delivery_china`. Сегменты водоочистки и сельхозтехники в проекте V4 могут быть не заведены — тогда их расчёт вернёт `invalid_object_type` (400). Это нужно будет проверить после переключения; если так — сегменты добавляются на стороне edge-функции.
+
+### 2. Приведение запроса страницы «Доставка из Китая» к спецификации
+
+- Slug сегмента: `china_delivery` → `delivery_china` (иначе 400).
+- Поле `calculator`: «Доставка грузов из Китая» → «Доставка из Китая».
+- `segmentTitles`: `{"delivery_china": "Доставка из Китая"}`.
+- Минимум трафика: слайдер начинается с 1 (сейчас 0), кнопка неактивна при трафике < 1 — бэкенд отклоняет `0` как `invalid_traffic`.
+
+### 3. Долгий первый расчёт
+
+Первый расчёт по региону может занимать до ~2 минут (Wordstat, 63 запроса батчами). Ставим таймаут запроса 180 секунд через `AbortSignal.timeout(180000)` и показываем во время загрузки подсказку, что первый расчёт может занять до двух минут; повторные берутся из кэша.
+
+### 4. Источник данных под результатами
+
+Под карточками метрик выводим `meta.cacheHit ? «Данные из кэша» : «Свежие данные Wordstat»`.
+
+### 5. Тексты ошибок
+
+Сообщения по кодам (`invalid_city`, `invalid_traffic`, `invalid_object_type`, `unauthorized`, `wordstat_rate_limit`, `wordstat_unavailable`, `internal_error`) остаются; для сетевой ошибки — «Не удалось подключиться к серверу. Проверьте интернет соединение.». Если бэкенд прислал свой `error.message`, показываем его.
 
 ## Файлы
 
-- `src/pages/SeoWaterTreatmentPage.tsx` (строки ~440–446)
-- `src/pages/SeoAgroMachineryPage.tsx` (строки ~711–717)
-- `src/pages/SeoChinaDeliveryPage.tsx` (строки ~620–626)
+- `src/pages/SeoChinaDeliveryPage.tsx` — endpoint/ключ, slug, `calculator`, минимум трафика, таймаут, `cacheHit`, тексты ошибок.
+- `src/pages/SeoAgroMachineryPage.tsx` — endpoint/ключ, таймаут.
+- `src/pages/SeoWaterTreatmentPage.tsx` — endpoint/ключ, таймаут.
 
-## Что не трогаем
-
-- `src/pages/ContextLandscapeDesignPage.tsx` — там отдельный endpoint `landscape-forecast` и тот же старый ключ. Если нужно, обновим отдельно.
-- Логика payload, валидация ответа, обработка ошибок и UI калькуляторов остаются без изменений.
+Не трогаем: `src/pages/ContextLandscapeDesignPage.tsx` — у него отдельная функция `landscape-forecast` в старом проекте.
 
 ## Проверка
 
-- Открыть `/seo/water-treatment`, `/seo/agro-machinery`, `/seo/china-delivery`.
-- Выполнить расчёт на каждой и убедиться, что запрос уходит на новый домен и возвращает данные.
+- На `/seo/china-delivery` выполнить расчёт с реальным сайтом и трафиком ≥ 1: ожидаем HTTP 200 и `success: true`, карточки метрик и график заполняются, под ними — статус источника данных.
+- Повторный расчёт должен отвечать быстро и показывать «Данные из кэша».
+- Проверить `/seo/agro-machinery` и `/seo/water-treatment` на новом бэкенде и сообщить, если их сегменты пока не поддерживаются в V4.
