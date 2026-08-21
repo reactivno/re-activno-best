@@ -163,7 +163,9 @@ export default function ArticlesPage() {
                   </Link>
                 </div>
               </motion.div>
-            ))}
+              );
+            })}
+
           </div>
 
           {filtered.length === 0 && (
