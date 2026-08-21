@@ -582,7 +582,7 @@ function MiniForecast() {
 /* ============ 8. Calculator ============ */
 const CHINA_CITY_ID = "225";
 const CHINA_REGION_TITLE = "Россия";
-const CHINA_SEGMENT_SLUG = "china_delivery";
+const CHINA_SEGMENT_SLUG = "delivery_china";
 const CHINA_SEGMENT_TITLE = "Доставка из Китая";
 
 type WordstatSuccess = {
@@ -613,17 +613,17 @@ const ERROR_MESSAGES: Record<string, string> = {
   wordstat_rate_limit: "Wordstat временно ограничивает запросы. Попробуйте через минуту.",
   wordstat_unavailable: "Wordstat недоступен. Попробуйте позже.",
   internal_error: "Внутренняя ошибка сервиса. Попробуйте ещё раз.",
-  network_error: "Не удалось связаться с сервером. Проверьте соединение.",
+  network_error: "Не удалось подключиться к серверу. Проверьте интернет соединение.",
   invalid_response: "Сервис вернул неполный результат. Попробуйте ещё раз.",
 };
 
 const WORDSTAT_API_URL =
   (import.meta.env.VITE_WORDSTAT_API_URL as string | undefined) ??
-  "https://biyxhmlzgtxplutjjqlh.supabase.co/functions/v1/wordstat-forecast";
+  "https://oeixwfzlcpwjycdvhsku.supabase.co/functions/v1/wordstat-forecast";
 
 const WORDSTAT_API_KEY =
   (import.meta.env.VITE_WORDSTAT_API_KEY as string | undefined) ??
-  "sb_publishable_FB0Zp8uHYxvGeEPIa9AFpw_SZ5OdEMV";
+  "sb_publishable_4UTk8unsUu5434sU2d3c6Q_sgkUPw6K";
 
 const isValidWordstatSuccess = (value: WordstatSuccess | WordstatError | null): value is WordstatSuccess =>
   value?.success === true &&
@@ -633,6 +633,7 @@ const isValidWordstatSuccess = (value: WordstatSuccess | WordstatError | null): 
 function Calculator() {
   const [site, setSite] = useState("");
   const [currentTraffic, setCurrentTraffic] = useState(1200);
+  const CALC_TIMEOUT_MS = 180000;
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [data, setData] = useState<WordstatSuccess | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
