@@ -1001,6 +1001,9 @@ function Calculator() {
             >
               {status === "loading" ? "Расчёт..." : "Рассчитать потенциал"}
             </button>
+            <p className="text-center text-[11px] text-offwhite/40">
+              После нажатия на кнопку вы получите предварительный расчёт
+            </p>
             {status === "error" && errorMsg && (
               <div className="text-xs text-orange bg-orange/10 ring-1 ring-orange/30 px-3 py-2">{errorMsg}</div>
             )}
