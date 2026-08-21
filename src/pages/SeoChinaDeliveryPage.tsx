@@ -649,15 +649,20 @@ function Calculator() {
       setStatus("error");
       return;
     }
+    if (!Number.isFinite(currentTraffic) || currentTraffic < 1) {
+      setErrorMsg(ERROR_MESSAGES.invalid_traffic);
+      setStatus("error");
+      return;
+    }
     setStatus("loading");
     setErrorMsg(null);
     const body: Record<string, unknown> = {
       cityId: CHINA_CITY_ID,
       regionTitle: CHINA_REGION_TITLE,
-      calculator: "Доставка грузов из Китая",
+      calculator: CHINA_SEGMENT_TITLE,
       segments: [CHINA_SEGMENT_SLUG],
       segmentTitles: { [CHINA_SEGMENT_SLUG]: CHINA_SEGMENT_TITLE },
-      currentTraffic,
+      currentTraffic: Math.round(currentTraffic),
       site: site.trim(),
     };
     try {
@@ -668,6 +673,7 @@ function Calculator() {
           Authorization: `Bearer ${WORDSTAT_API_KEY}`,
         },
         body: JSON.stringify(body),
+        signal: AbortSignal.timeout(CALC_TIMEOUT_MS),
       });
       let json: WordstatSuccess | WordstatError | null = null;
       try { json = (await res.json()) as WordstatSuccess | WordstatError; } catch { json = null; }
