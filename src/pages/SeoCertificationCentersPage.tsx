@@ -101,7 +101,7 @@ function Hero() {
           <div className="lg:col-span-7">
             <Reveal delay={80}>
               <h1 className="text-[1.9rem] sm:text-[2.25rem] md:text-5xl lg:text-[3.4rem] font-bold uppercase leading-[1.06] tracking-tight text-balance">
-                Строим прогнозируемый канал привлечения <span className="text-orange">квалифицированных заявок</span> для сертификационных центров через поисковый спрос
+                Поисковая оптимизация (SEO) для <span className="text-orange">роста заявок</span> в сертификационные центры
               </h1>
             </Reveal>
             <Reveal delay={180}>
