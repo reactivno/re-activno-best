@@ -435,9 +435,9 @@ const SeoPage = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    document.title = "SEO-продвижение, которое приносит заявки и продажи | Re:activno";
+    document.title = "Поисковая оптимизация (SEO), которая приносит заявки и продажи | Re:activno";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "SEO как канал продаж для производства, e-commerce и компаний услуг. Считаем экономику, строим стратегию роста, приводим заявки.");
+    if (meta) meta.setAttribute("content", "Поисковая оптимизация (SEO) как канал продаж для производства, e-commerce и компаний услуг. Считаем экономику, строим стратегию роста, приводим заявки.");
   }, []);
 
   useEffect(() => {
@@ -510,12 +510,12 @@ const SeoPage = () => {
             <AnimatedSection>
               <div className="section-label">
                 <div className="section-label-line" />
-                <span className="section-label-text">SEO-продвижение</span>
+                <span className="section-label-text">Поисковая оптимизация (SEO)</span>
               </div>
             </AnimatedSection>
             <AnimatedSection>
               <h1 className="seo-hero-title">
-                SEO-продвижение, которое приносит <span className="gradient-text">заявки и продажи</span>
+                Поисковая оптимизация (SEO), которая приносит <span className="gradient-text">заявки и продажи</span>
               </h1>
             </AnimatedSection>
             <AnimatedSection delay={0.1}>

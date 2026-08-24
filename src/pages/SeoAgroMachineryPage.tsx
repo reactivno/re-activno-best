@@ -1277,7 +1277,7 @@ function Team() {
   return (
     <Section id="Команда" tag="Команда" title="С вами работает команда, а не «один специалист»">
       <div className="space-y-14">
-        <TeamGroup label="SEO-продвижение" members={seo} />
+        <TeamGroup label="Поисковая оптимизация (SEO)" members={seo} />
         <TeamGroup label="Разработка" members={dev} />
       </div>
     </Section>
@@ -1411,9 +1411,9 @@ function Breadcrumbs() {
         <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
           <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
           <span className="text-offwhite/30">/</span>
-          <Link to="/seo" className="hover:text-orange transition-colors">SEO</Link>
+          <Link to="/seo" className="hover:text-orange transition-colors">Поисковая оптимизация (SEO)</Link>
           <span className="text-offwhite/30">/</span>
-          <span className="text-offwhite/80">SEO для производителей сельхозтехники и запчастей</span>
+          <span className="text-offwhite/80">Поисковая оптимизация (SEO) для производителей сельскохозяйственной техники и запчастей</span>
         </nav>
         <button type="button" onClick={() => navigate(-1)} className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-offwhite/70 hover:text-orange transition-colors border-l border-white/10 pl-3 md:pl-4">
           <span aria-hidden>←</span> Назад
@@ -1428,7 +1428,7 @@ export default function SeoAgroMachineryPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
     const prevTitle = document.title;
-    document.title = "SEO для производителей сельхозтехники и запчастей | Re:активно";
+    document.title = "Поисковая оптимизация (SEO) для производителей сельскохозяйственной техники и запчастей | Re:активно";
     const meta = document.querySelector('meta[name="description"]');
     const prevDesc = meta?.getAttribute("content") ?? null;
     if (meta) {

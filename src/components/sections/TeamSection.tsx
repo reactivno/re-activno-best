@@ -4,7 +4,7 @@ type TeamMember = { name: string; role: string; desc: string; photo: string };
 
 const departments: { title: string; members: TeamMember[] }[] = [
   {
-    title: "SEO-продвижение",
+    title: "Поисковая оптимизация (SEO)",
     members: [
       { name: "Анастасия", role: "Руководитель SEO-отдела", desc: "Выстраивает стратегию поискового продвижения так, чтобы SEO приносило прибыль, а не просто трафик.", photo: "/images/team/anastasiya.webp" },
       { name: "Антон", role: "Тим лид SEO", desc: "Работает с техническим и коммерческим SEO, выстраивает семантику и управляет ростом позиций.", photo: "/images/team/anton.jpg" },

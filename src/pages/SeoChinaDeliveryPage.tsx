@@ -104,7 +104,7 @@ function Hero() {
           <div className="lg:col-span-7">
             <Reveal delay={80}>
               <h1 className="text-[1.9rem] sm:text-[2.25rem] md:text-5xl lg:text-[3.4rem] font-bold uppercase leading-[1.06] tracking-tight text-balance">
-                SEO ДЛЯ <span className="text-orange">РОСТА ЗАЯВОК</span> НА ДОСТАВКУ ГРУЗОВ ИЗ КИТАЯ
+                ПОИСКОВАЯ ОПТИМИЗАЦИЯ (SEO) ДЛЯ <span className="text-orange">РОСТА ЗАЯВОК</span> НА ДОСТАВКУ ГРУЗОВ ИЗ КИТАЯ
               </h1>
             </Reveal>
             <Reveal delay={180}>
@@ -1125,7 +1125,7 @@ function Team() {
   return (
     <Section id="Команда" tag="Команда" title="С вами работает команда, а не «один специалист»">
       <div className="max-w-4xl mx-0 space-y-14">
-        <TeamGroup label="SEO-ПРОДВИЖЕНИЕ" members={seo} />
+        <TeamGroup label="ПОИСКОВАЯ ОПТИМИЗАЦИЯ (SEO)" members={seo} />
         <TeamGroup label="РАЗРАБОТКА" members={dev} />
       </div>
     </Section>
@@ -1284,9 +1284,9 @@ function Breadcrumbs() {
         <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
           <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
           <span className="text-offwhite/30">/</span>
-          <Link to="/seo" className="hover:text-orange transition-colors">SEO</Link>
+          <Link to="/seo" className="hover:text-orange transition-colors">Поисковая оптимизация (SEO)</Link>
           <span className="text-offwhite/30">/</span>
-          <span className="text-offwhite/80">SEO для компаний по доставке грузов из Китая</span>
+          <span className="text-offwhite/80">Поисковая оптимизация (SEO) для компаний по доставке грузов из Китая</span>
         </nav>
         <button
           type="button"
@@ -1404,7 +1404,7 @@ function Articles() {
                 style={{ scrollSnapAlign: "start" }}
               >
                 <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-5">
-                  SEO для компаний по доставке грузов из Китая
+                  Поисковая оптимизация (SEO) для компаний по доставке грузов из Китая
                 </div>
                 <h3 className="text-lg md:text-xl font-bold leading-snug tracking-tight mb-3 group-hover:text-orange transition-colors">
                   {a.title}
@@ -1429,7 +1429,7 @@ export default function SeoChinaDeliveryPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
     const prevTitle = document.title;
-    document.title = "SEO для компаний по доставке грузов из Китая | Re:активно";
+    document.title = "Поисковая оптимизация (SEO) для компаний по доставке грузов из Китая | Re:активно";
     const meta = document.querySelector('meta[name="description"]');
     const prevDesc = meta?.getAttribute("content") ?? null;
     if (meta) {

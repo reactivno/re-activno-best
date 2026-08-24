@@ -201,9 +201,9 @@ export default function SeoAgroCasePage() {
           <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
             <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
             <span className="text-offwhite/30">/</span>
-            <Link to="/seo" className="hover:text-orange transition-colors">SEO</Link>
+            <Link to="/seo" className="hover:text-orange transition-colors">Поисковая оптимизация (SEO)</Link>
             <span className="text-offwhite/30">/</span>
-            <Link to="/seo/agro-machinery" className="hover:text-orange transition-colors">SEO для сельхозтехники</Link>
+            <Link to="/seo/agro-machinery" className="hover:text-orange transition-colors">Поисковая оптимизация (SEO) для производителей сельскохозяйственной техники и запчастей</Link>
             <span className="text-offwhite/30">/</span>
             <Link to="/seo/agro-machinery#Кейсы" className="hover:text-orange transition-colors">Кейсы</Link>
             <span className="text-offwhite/30">/</span>

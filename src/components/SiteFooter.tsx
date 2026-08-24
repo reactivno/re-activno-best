@@ -35,7 +35,7 @@ export default function SiteFooter() {
             </div>
           </div>
           <div className="footer-links">
-            <Link to="/seo" className="footer-link">SEO</Link>
+            <Link to="/seo" className="footer-link">Поисковая оптимизация (SEO)</Link>
             <Link to="/context" className="footer-link">Контекст</Link>
             <Link to="/development" className="footer-link">Разработка</Link>
             <Link to="/cases" className="footer-link">Проекты</Link>
