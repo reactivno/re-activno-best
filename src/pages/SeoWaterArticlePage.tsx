@@ -40,9 +40,9 @@ export default function SeoWaterArticlePage() {
           <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
             <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
             <span className="text-offwhite/30">/</span>
-            <Link to="/seo" className="hover:text-orange transition-colors">SEO</Link>
+            <Link to="/seo" className="hover:text-orange transition-colors">Поисковая оптимизация (SEO)</Link>
             <span className="text-offwhite/30">/</span>
-            <Link to="/seo/water-treatment" className="hover:text-orange transition-colors">SEO для водоочистки</Link>
+            <Link to="/seo/water-treatment" className="hover:text-orange transition-colors">Поисковая оптимизация (SEO) для компаний по водоочистке</Link>
             <span className="text-offwhite/30">/</span>
             <Link to={`/seo/water-treatment/blog/${article.slug}`} className="text-offwhite/80 hover:text-orange transition-colors">Статья</Link>
           </nav>

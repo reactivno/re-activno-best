@@ -787,7 +787,7 @@ function Team() {
   return (
     <Section id="Команда" tag="Команда" title="С вами работает команда, а не «один специалист»">
       <div className="space-y-14">
-        <TeamGroup label="SEO-продвижение" members={seo} />
+        <TeamGroup label="Поисковая оптимизация (SEO)" members={seo} />
         <TeamGroup label="Разработка" members={dev} />
       </div>
     </Section>
@@ -1033,9 +1033,9 @@ function Breadcrumbs() {
         <nav aria-label="breadcrumb" className="text-[11px] font-mono uppercase tracking-widest text-offwhite/50 flex flex-wrap items-center gap-2">
           <Link to="/" className="hover:text-orange transition-colors">Главная</Link>
           <span className="text-offwhite/30">/</span>
-          <Link to="/seo" className="hover:text-orange transition-colors">SEO</Link>
+          <Link to="/seo" className="hover:text-orange transition-colors">Поисковая оптимизация (SEO)</Link>
           <span className="text-offwhite/30">/</span>
-          <Link to="/seo/water-treatment" className="text-offwhite/80 hover:text-orange transition-colors">SEO для водоочистки</Link>
+          <Link to="/seo/water-treatment" className="text-offwhite/80 hover:text-orange transition-colors">Поисковая оптимизация (SEO) для компаний по водоочистке</Link>
         </nav>
         <button
           type="button"
@@ -1094,7 +1094,7 @@ export default function SeoWaterTreatmentPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const pageTitle = "SEO для водоочистки: привлечение клиентов на услуги водоочистки";
+    const pageTitle = "Поисковая оптимизация (SEO) для компаний по водоочистке: привлечение клиентов на услуги водоочистки";
     const pageDescr = "Хотите получать заявки на водоочистку от компаний и частников? Настроим SEO и приведём клиентов на ваш сайт. Кейсы и расчёт стоимости";
     const prevTitle = document.title;
     const prevDescr = (document.querySelector('meta[name="description"]') as HTMLMetaElement | null)?.content ?? "";

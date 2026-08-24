@@ -210,7 +210,7 @@ const CasesSection = () => {
         </AnimatedSection>
         <div className="cases-carousel-track" ref={seoTrackRef}>
           {seoCases.map((c, i) => (
-            <CaseCard key={i} c={c} index={i} tag="SEO" />
+            <CaseCard key={i} c={c} index={i} tag="Поисковая оптимизация (SEO)" />
           ))}
         </div>
 

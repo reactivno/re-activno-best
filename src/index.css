@@ -3917,7 +3917,12 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   background: hsl(28 100% 50% / 0.1);
   backdrop-filter: blur(8px);
   z-index: 5;
+  max-width: calc(100% - 2rem);
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: break-word;
 }
+
 
 /* ─── Dev hero project card (homepage) ─── */
 .dev-hero-project-card {
