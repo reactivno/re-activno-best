@@ -20,6 +20,7 @@ const SeoAgroMachineryPage = lazy(() => import("./pages/SeoAgroMachineryPage"));
 const SeoChinaDeliveryPage = lazy(() => import("./pages/SeoChinaDeliveryPage"));
 const SeoChinaCasePage = lazy(() => import("./pages/SeoChinaCasePage"));
 const SeoAgroCasePage = lazy(() => import("./pages/SeoAgroCasePage"));
+const SeoCertificationCentersPage = lazy(() => import("./pages/SeoCertificationCentersPage"));
 const BlogArticlePage = lazy(() => import("./pages/BlogArticlePage"));
 const ContextLandscapeDesignPage = lazy(() => import("./pages/ContextLandscapeDesignPage"));
 const ContextLandscapeCasePage = lazy(() => import("./pages/ContextLandscapeCasePage"));
