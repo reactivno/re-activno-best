@@ -49,6 +49,7 @@ const App = () => (
             <Route path="/seo/china-delivery" element={<SeoChinaDeliveryPage />} />
             <Route path="/seo/china-delivery/cases/:slug" element={<SeoChinaCasePage />} />
             <Route path="/seo/agro-machinery/cases/:slug" element={<SeoAgroCasePage />} />
+            <Route path="/seo/certification-centers" element={<SeoCertificationCentersPage />} />
             <Route path="/blog/:slug" element={<BlogArticlePage />} />
             <Route path="/context/landscape-design" element={<ContextLandscapeDesignPage />} />
             <Route path="/context/landscape-design/cases/:slug" element={<ContextLandscapeCasePage />} />
