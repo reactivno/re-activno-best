@@ -16,6 +16,7 @@ const burgerLinks: BurgerLink[] = [
   { to: "/seo/water-treatment", label: "Поисковая оптимизация (SEO) для компаний по водоочистке", letter: "В", sub: true },
   { to: "/seo/agro-machinery", label: "Поисковая оптимизация (SEO) для производителей сельскохозяйственной техники и запчастей", letter: "А", sub: true },
   { to: "/seo/china-delivery", label: "Поисковая оптимизация (SEO) для компаний по доставке грузов из Китая", letter: "Д", sub: true },
+  { to: "/seo/certification-centers", label: "Поисковая оптимизация (SEO) для сертификационных центров", letter: "Ц", sub: true },
   { to: "/context", label: "Контекстная реклама", letter: "К" },
   { to: "/context/landscape-design", label: "Контекстная реклама для компаний по ландшафтному дизайну", letter: "Л", sub: true },
   { to: "/development", label: "Разработка сайтов", letter: "Р" },
