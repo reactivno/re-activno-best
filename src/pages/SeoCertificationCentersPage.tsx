@@ -103,7 +103,7 @@ function Hero() {
               </div>
             </Reveal>
             <Reveal delay={100}>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.98]">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tighter leading-[0.98] hyphens-auto break-words">
                 Строим прогнозируемый канал привлечения <span className="text-orange">квалифицированных заявок</span> для сертификационных центров через поисковый спрос
               </h1>
             </Reveal>
