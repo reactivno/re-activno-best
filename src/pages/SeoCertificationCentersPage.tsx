@@ -16,8 +16,8 @@ const B24_CLICK_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_24
 // Inline form embedded inside the "Экспертный разбор" block
 const B24_INLINE_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_248.js";
 // Popup form for the "Что дальше" expert-review CTA
-const B24_EXPERT_FORM = "click/248/bz3cwa";
-const B24_EXPERT_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_248.js";
+const B24_EXPERT_FORM = "click/250/ea3l04";
+const B24_EXPERT_LOADER = "https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_250.js";
 
 function Bitrix24Button({ children, className, form = B24_CLICK_FORM, loader = B24_CLICK_LOADER }: { children: ReactNode; className: string; form?: string; loader?: string }) {
   return (
