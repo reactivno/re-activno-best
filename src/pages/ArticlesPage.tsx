@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -24,7 +24,11 @@ const CATEGORY_MAP: Record<string, string> = {
 };
 
 export default function ArticlesPage() {
-  const [active, setActive] = useState<string>("Все");
+  const [searchParams] = useSearchParams();
+  const initial = searchParams.get("category") ?? "";
+  const [active, setActive] = useState<string>(
+    categories.includes(initial) ? initial : "Все"
+  );
 
   useEffect(() => {
     document.title = "Статьи и блог — Re:activno";
