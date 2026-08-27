@@ -146,7 +146,11 @@ export default function BlogArticlePage() {
     );
   }
 
-  const related = BLOG_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
+  const others = BLOG_ARTICLES.filter((a) => a.slug !== article.slug);
+  const related = [
+    ...others.filter((a) => a.category === article.category),
+    ...others.filter((a) => a.category !== article.category),
+  ].slice(0, 3);
 
   return (
     <div className="page-wrapper">
