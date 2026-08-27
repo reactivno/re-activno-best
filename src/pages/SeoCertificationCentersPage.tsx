@@ -4,6 +4,7 @@ import { useReveal } from "@/hooks/use-reveal";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BitrixForm from "@/components/BitrixForm";
+import { CERTIFICATION_CASES } from "@/lib/certificationCases";
 
 const anastasiyaPhoto = "/images/team/anastasiya.webp";
 const antonPhoto = "/images/team/anton.jpg";
@@ -1061,6 +1062,53 @@ function WhyReactivno() {
   );
 }
 
+/* ============ Cases ============ */
+function Cases() {
+  return (
+    <Section id="Кейсы" tag="Кейсы" title="Это уже работает">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {CERTIFICATION_CASES.map((c, i) => (
+          <Reveal key={c.slug} delay={i * 120}>
+            <div className="bg-surface ring-1 ring-white/10 p-8 flex flex-col justify-between min-h-[380px] h-full group hover:ring-orange/40 transition-all duration-300 hover:-translate-y-1">
+              <div>
+                <div className="inline-block px-2 py-1 bg-orange/10 text-orange text-[10px] font-mono uppercase tracking-widest mb-6">{c.tag}</div>
+                <h3 className="text-xl md:text-2xl font-bold uppercase tracking-tighter mb-8">{c.name}</h3>
+                <div className="space-y-4 border-t border-white/10 pt-6">
+                  <div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Было</div>
+                    <div className="text-base font-medium text-offwhite/60">{c.before}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-1">Сделали</div>
+                    <div className="text-xs text-offwhite/70">
+                      {c.slug === "razvitie-sushchestvuyushchego-sayta"
+                        ? "Аналитика → структура → коммерческие страницы → формы → CRM"
+                        : "Спрос → архитектура → разработка → аналитика → продвижение"}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-1">Результат</div>
+                    <div className="text-base font-medium">{c.after}</div>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-8">
+                <div className="mb-6">
+                  <div className="text-5xl font-medium text-orange tracking-tighter tabular-nums">{c.metric}</div>
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mt-2">{c.note}</div>
+                </div>
+                <Link to={`/seo/certification-centers/cases/${c.slug}`} className="btn-orange w-full justify-center">
+                  Подробнее →
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 /* ============ 13. Team ============ */
 function Team() {
   const seo = [
@@ -1289,8 +1337,8 @@ export default function SeoCertificationCentersPage() {
 
       <WorkStages />
       <Benefits />
-      {/* Секция кейсов скрыта: подтвержденных кейсов по сертификационным центрам пока нет */}
       <WhyReactivno />
+      <Cases />
       <Team />
       <FAQ />
       <FinalCTA />
