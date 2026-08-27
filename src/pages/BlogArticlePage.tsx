@@ -64,6 +64,39 @@ function renderBlock(block: Block, i: number) {
           ))}
         </ul>
       );
+    case "table":
+      return (
+        <div key={i} className="my-8 w-full overflow-x-auto">
+          <table className="w-full min-w-[520px] border-collapse text-sm md:text-base">
+            <thead>
+              <tr>
+                {block.rows[0].map((c, k) => (
+                  <th
+                    key={k}
+                    className="border-b border-border px-4 py-3 text-left font-semibold text-foreground"
+                  >
+                    {renderInline(c)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.slice(1).map((r, k) => (
+                <tr key={k}>
+                  {r.map((c, j) => (
+                    <td
+                      key={j}
+                      className="border-b border-border/50 px-4 py-3 text-muted-foreground align-top"
+                    >
+                      {renderInline(c)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     case "quote":
       return (
         <blockquote
