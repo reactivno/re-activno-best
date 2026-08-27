@@ -1467,7 +1467,7 @@ export default function SeoCertificationCentersPage() {
       <Team />
       <FAQ />
       <FinalCTA />
-      {/* Секция материалов скрыта: отраслевые статьи пока не подготовлены */}
+      <Articles />
       <SiteFooter />
     </div>
   );
