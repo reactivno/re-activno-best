@@ -1301,6 +1301,130 @@ function Breadcrumbs() {
   );
 }
 
+/* ============ Articles ============ */
+const CERT_ARTICLE_ORDER = [
+  "kak-klienty-ishchut-sertifikaciyu-produkcii",
+  "kak-rasschitat-potencial-seo-sertifikacionnogo-centra",
+  "pochemu-sayt-sertifikacionnogo-centra-ne-prinosit-zayavki",
+  "struktura-sayta-sertifikacionnogo-centra",
+  "menshe-netselevyh-zayavok-sertifikaciya",
+  "seo-i-yandex-direct-dlya-sertifikacionnogo-centra",
+  "stranitsy-pod-dokumenty-i-kategorii-produkcii",
+  "15-oshibok-saytov-sertifikacionnyh-centrov",
+  "sayt-sertifikacionnogo-centra-doverie",
+  "sayt-sertifikacionnogo-centra-prognoziruemyy-kanal",
+];
+
+function Articles() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const articles = CERT_ARTICLE_ORDER.map((s) =>
+    BLOG_ARTICLES.find((a) => a.slug === s),
+  ).filter(Boolean) as typeof BLOG_ARTICLES;
+
+  const scroll = (dir: "left" | "right") => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>(".water-article-card");
+    const step = (card?.clientWidth || el.clientWidth / 3) + 24;
+    if (dir === "right") {
+      if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 20) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: step, behavior: "smooth" });
+      }
+    } else {
+      if (el.scrollLeft < 20) {
+        el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: -step, behavior: "smooth" });
+      }
+    }
+  };
+
+  return (
+    <section id="Статьи" className="py-12 md:py-20 px-6 border-t border-white/5 bg-navy-deep/40">
+      <div className="max-w-[1600px] mx-auto">
+        <Reveal>
+          <div className="mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div className="min-w-0">
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-orange block mb-4">// Экспертиза</span>
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.95] text-balance">
+                Материалы для сертификационных центров
+              </h2>
+            </div>
+            <p className="text-sm text-offwhite/60 min-w-0">
+              Практические материалы по поисковой оптимизации, структуре сайта, качеству заявок и аналитике для сертификационных центров.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="flex items-center justify-end gap-3 mb-4">
+          <Link
+            to="/articles?category=SEO%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D1%85%20%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%BE%D0%B2"
+            className="btn-orange inline-flex"
+            style={{ fontSize: "0.8rem", padding: "0.55rem 1.1rem" }}
+          >
+            Все статьи →
+          </Link>
+          <button
+            type="button"
+            onClick={() => scroll("left")}
+            aria-label="Назад"
+            className="w-11 h-11 rounded-md bg-surface ring-1 ring-white/10 hover:ring-orange/50 hover:text-orange text-offwhite/80 transition-colors flex items-center justify-center"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            onClick={() => scroll("right")}
+            aria-label="Вперёд"
+            className="w-11 h-11 rounded-md bg-surface ring-1 ring-white/10 hover:ring-orange/50 hover:text-orange text-offwhite/80 transition-colors flex items-center justify-center"
+          >
+            →
+          </button>
+        </div>
+
+        <div
+          ref={trackRef}
+          className="flex gap-6 overflow-x-auto pb-4 -mx-6 px-6"
+          style={{
+            scrollSnapType: "x mandatory",
+            scrollbarWidth: "none",
+            WebkitOverflowScrolling: "touch",
+          }}
+        >
+          {articles.map((a, i) => (
+            <Reveal
+              key={a.slug}
+              delay={i * 80}
+              className="water-article-card flex-shrink-0"
+            >
+              <Link
+                to={`/blog/${a.slug}`}
+                className="group flex h-full min-h-[280px] flex-col bg-surface ring-1 ring-white/10 hover:ring-orange/40 p-7 rounded-md transition-all hover:-translate-y-0.5"
+                style={{ scrollSnapAlign: "start" }}
+              >
+                <div className="text-[10px] font-mono uppercase tracking-widest text-orange mb-5">
+                  SEO
+                </div>
+                <h3 className="text-lg md:text-xl font-bold leading-snug tracking-tight mb-3 group-hover:text-orange transition-colors">
+                  {a.title}
+                </h3>
+                <p className="text-sm text-offwhite/60 leading-relaxed line-clamp-4">
+                  {a.excerpt}
+                </p>
+                <div className="mt-auto pt-6 text-[11px] font-mono uppercase tracking-widest text-orange group-hover:translate-x-1 transition-transform">
+                  Читать →
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ============ Page ============ */
 export default function SeoCertificationCentersPage() {
   useEffect(() => {
