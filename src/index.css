@@ -45,8 +45,10 @@
   max-height: 85dvh !important;
 }
 .b24-window-panel .b24-window-scrollable {
-  max-height: 85dvh !important;
+  max-height: 75dvh !important;
+  overflow-y: auto !important;
 }
+
 .b24-window-panel .b24-form-header {
   padding: 10px 20px 5px !important;
 }
