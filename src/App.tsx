@@ -21,6 +21,7 @@ const SeoChinaDeliveryPage = lazy(() => import("./pages/SeoChinaDeliveryPage"));
 const SeoChinaCasePage = lazy(() => import("./pages/SeoChinaCasePage"));
 const SeoAgroCasePage = lazy(() => import("./pages/SeoAgroCasePage"));
 const SeoCertificationCentersPage = lazy(() => import("./pages/SeoCertificationCentersPage"));
+const SeoCertificationCasePage = lazy(() => import("./pages/SeoCertificationCasePage"));
 const BlogArticlePage = lazy(() => import("./pages/BlogArticlePage"));
 const ContextLandscapeDesignPage = lazy(() => import("./pages/ContextLandscapeDesignPage"));
 const ContextLandscapeCasePage = lazy(() => import("./pages/ContextLandscapeCasePage"));
@@ -50,6 +51,7 @@ const App = () => (
             <Route path="/seo/china-delivery/cases/:slug" element={<SeoChinaCasePage />} />
             <Route path="/seo/agro-machinery/cases/:slug" element={<SeoAgroCasePage />} />
             <Route path="/seo/certification-centers" element={<SeoCertificationCentersPage />} />
+            <Route path="/seo/certification-centers/cases/:slug" element={<SeoCertificationCasePage />} />
             <Route path="/blog/:slug" element={<BlogArticlePage />} />
             <Route path="/context/landscape-design" element={<ContextLandscapeDesignPage />} />
             <Route path="/context/landscape-design/cases/:slug" element={<ContextLandscapeCasePage />} />

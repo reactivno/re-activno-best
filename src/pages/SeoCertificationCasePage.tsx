@@ -226,7 +226,7 @@ export default function SeoCertificationCasePage() {
         <h1 className={`${titleClass} font-extrabold uppercase tracking-tighter leading-[1.05] text-balance mb-8 w-full`}>{c.title}</h1>
         <p className="text-xl md:text-2xl text-offwhite/75 leading-[1.55] border-l-2 border-orange pl-5 md:pl-6 max-w-4xl mb-12">{c.subtitle}</p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 mb-10">
           {c.hero.highlights.map((h, i) => (
             <div key={i} className="bg-surface ring-1 ring-white/10 hover:ring-orange/40 transition-all p-6 md:p-7 rounded-[20px]">
               <div className="text-4xl md:text-5xl font-extrabold text-orange tabular-nums tracking-tighter leading-none">{h.value}</div>
