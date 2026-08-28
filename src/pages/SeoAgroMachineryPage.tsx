@@ -710,11 +710,11 @@ const ERROR_MESSAGES: Record<string, string> = {
 
 const WORDSTAT_API_URL =
   (import.meta.env.VITE_WORDSTAT_API_URL as string | undefined) ??
-  "https://oeixwfzlcpwjycdvhsku.supabase.co/functions/v1/wordstat-forecast";
+  "https://jvszjhyjmlurwblnwwzl.supabase.co/functions/v1/wordstat-forecast";
 
 const WORDSTAT_API_KEY =
   (import.meta.env.VITE_WORDSTAT_API_KEY as string | undefined) ??
-  "sb_publishable_4UTk8unsUu5434sU2d3c6Q_sgkUPw6K";
+  "sb_publishable__cTOq3yXH---9tEpi0c-wQ_tNeSVN-Q";
 
 const isValidWordstatSuccess = (value: WordstatSuccess | WordstatError | null): value is WordstatSuccess =>
   value?.success === true &&
