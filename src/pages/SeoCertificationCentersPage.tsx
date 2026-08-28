@@ -1002,7 +1002,6 @@ function Calculator() {
             <CalcResult label="Текущий трафик" value={currentTraffic} note="посетителей сайта / мес" placeholder={isPlaceholder} />
             <CalcResult label="Потенциальный трафик" value={metrics?.potentialTraffic ?? 0} note="возможный трафик / мес" placeholder={isPlaceholder} />
             <CalcResult label="Потенциал роста трафика" value={metrics?.additionalTraffic ?? 0} note="прирост / мес" placeholder={isPlaceholder} />
-            <CalcResult label="Потенциальный спрос" value={metrics?.commercialDemand ?? 0} note="поисковых запросов / мес" placeholder={isPlaceholder} />
             <CalcResult label="Текущие заявки" value={metrics?.currentLeads ?? 0} note="заявок сейчас / мес" placeholder={isPlaceholder} />
             <CalcResult label="Потенциальные заявки" value={metrics?.additionalLeads ?? 0} note="дополнительных заявок / мес" placeholder={isPlaceholder} />
             <CalcResult label="Прогноз заявок / мес" value={metrics?.forecastLeads ?? 0} note="прогноз на плато SEO" accent placeholder={isPlaceholder} />
