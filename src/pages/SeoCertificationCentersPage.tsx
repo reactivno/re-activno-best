@@ -754,10 +754,8 @@ function Calculator() {
       if (found) segmentTitles[s] = found.label;
     }
     const body: Record<string, unknown> = {
-      cityId: selectedRegions[0]?.id ?? "225",
-      regionTitle: selectedRegions[0]?.title ?? "Вся Россия",
       regions: selectedRegions.map((r) => ({ id: r.id, title: r.title })),
-      calculator: "Сертификационные центры",
+      calculator: "Центры сертификации",
       segments,
       segmentTitles,
       currentTraffic,
