@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useReveal } from "@/hooks/use-reveal";
+import { useReveal, useCountUp } from "@/hooks/use-reveal";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BitrixForm from "@/components/BitrixForm";
@@ -625,171 +625,356 @@ function MiniForecast() {
 }
 
 /* ============ 8. Calculator (качественная предварительная оценка) ============ */
-const COMPANY_TYPES = [
-  "Аккредитованный орган по сертификации",
-  "Центр сопровождения сертификации",
-  "Испытательная лаборатория",
-  "Орган по сертификации систем менеджмента",
-  "Компания по специализированной или технической документации",
-  "Комбинированная модель",
+const CERT_REGIONS: { id: string; title: string }[] = [
+  { id: "225", title: "Вся Россия" },
+  { id: "1", title: "Москва и Московская область" },
+  { id: "10174", title: "Санкт-Петербург и Ленинградская область" },
+  { id: "3", title: "Центральная Россия" },
+  { id: "17", title: "Северо-Запад" },
+  { id: "40", title: "Поволжье" },
+  { id: "52", title: "Урал" },
+  { id: "59", title: "Сибирь" },
+  { id: "26", title: "Юг России" },
+  { id: "102444", title: "Северный Кавказ" },
+  { id: "73", title: "Дальний Восток" },
 ];
 
-const DIRECTIONS = [
-  "Сертификаты и декларации",
-  "Испытания продукции",
-  "Сертификация систем менеджмента",
-  "СГР и специализированные документы",
-  "Отказные и добровольные документы",
-  "Техническая документация",
+const CERT_SEGMENTS: { slug: string; label: string }[] = [
+  { slug: "cert_product_certification", label: "Сертификация и декларирование продукции" },
+  { slug: "cert_sgr", label: "Государственная регистрация продукции (СГР)" },
+  { slug: "cert_iso", label: "Сертификация ISO" },
+  { slug: "cert_lab_tests", label: "Лабораторные испытания и экспертиза продукции" },
+  { slug: "cert_sout", label: "СОУТ и охрана труда" },
+  { slug: "cert_industrial_safety", label: "Промышленная безопасность и технический контроль" },
 ];
 
-const PAGE_RANGES = ["1–5", "6–20", "21–50", "Более 50"];
+type WordstatSuccess = {
+  success: true;
+  source?: string;
+  updatedAt?: string;
+  metrics: {
+    commercialDemand: number;
+    commercialTraffic: number;
+    infoTraffic: number;
+    potentialTraffic: number;
+    additionalTraffic: number;
+    currentLeads: number;
+    additionalLeads: number;
+    forecastLeads: number;
+  };
+  config?: { ctr?: number; infoShare?: number; conversionRate?: number };
+  meta?: { cacheHit?: boolean; cachedAt?: string };
+};
+
+type WordstatError = { success: false; error?: { code?: string; message?: string } };
+
+const ERROR_MESSAGES: Record<string, string> = {
+  invalid_city: "Такого региона нет в справочнике. Выберите другой.",
+  invalid_regions: "Выберите хотя бы один регион продвижения.",
+  invalid_object_type: "Выберите хотя бы одно направление услуг.",
+  invalid_traffic: "Укажите корректное значение текущего трафика.",
+  unauthorized: "Ошибка авторизации сервиса. Мы уже разбираемся.",
+  wordstat_rate_limit: "Wordstat временно ограничивает запросы. Попробуйте через минуту.",
+  wordstat_unavailable: "Wordstat недоступен. Попробуйте позже.",
+  internal_error: "Внутренняя ошибка сервиса. Попробуйте ещё раз.",
+  network_error: "Не удалось связаться с сервером. Проверьте соединение.",
+  invalid_response: "Сервис вернул неполный результат. Попробуйте ещё раз.",
+};
+
+const WORDSTAT_API_URL =
+  (import.meta.env.VITE_WORDSTAT_API_URL as string | undefined) ??
+  "https://oeixwfzlcpwjycdvhsku.supabase.co/functions/v1/wordstat-forecast";
+
+const WORDSTAT_API_KEY =
+  (import.meta.env.VITE_WORDSTAT_API_KEY as string | undefined) ??
+  "sb_publishable_4UTk8unsUu5434sU2d3c6Q_sgkUPw6K";
+
+const isValidWordstatSuccess = (value: WordstatSuccess | WordstatError | null): value is WordstatSuccess =>
+  value?.success === true &&
+  value.metrics != null &&
+  Object.values(value.metrics).every((metric) => typeof metric === "number" && Number.isFinite(metric));
 
 function Calculator() {
-  const [region, setRegion] = useState("");
-  const [companyType, setCompanyType] = useState(COMPANY_TYPES[0]);
-  const [directions, setDirections] = useState<string[]>([]);
-  const [categories, setCategories] = useState("");
-  const [pages, setPages] = useState(PAGE_RANGES[0]);
-  const [traffic, setTraffic] = useState("");
+  const [regions, setRegions] = useState<string[]>([]);
+  const [regOpen, setRegOpen] = useState(false);
+  const regRef = useRef<HTMLDivElement | null>(null);
+  const [segments, setSegments] = useState<string[]>([]);
+  const [segOpen, setSegOpen] = useState(false);
+  const segRef = useRef<HTMLDivElement | null>(null);
   const [site, setSite] = useState("");
-  const [shown, setShown] = useState(false);
+  const [currentTraffic, setCurrentTraffic] = useState(1200);
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [data, setData] = useState<WordstatSuccess | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const lastClickRef = useRef(0);
 
-  const toggleDirection = (d: string) =>
-    setDirections((prev) => (prev.includes(d) ? prev.filter((x) => x !== d) : [...prev, d]));
+  useEffect(() => {
+    if (!regOpen && !segOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (regRef.current && !regRef.current.contains(e.target as Node)) setRegOpen(false);
+      if (segRef.current && !segRef.current.contains(e.target as Node)) setSegOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setRegOpen(false); setSegOpen(false); }
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [regOpen, segOpen]);
 
-  const handleCalculate = () => {
+  async function handleCalculate() {
+    const now = Date.now();
+    if (now - lastClickRef.current < 400) return;
+    lastClickRef.current = now;
+    setData(null);
+    if (regions.length === 0) {
+      setErrorMsg(ERROR_MESSAGES.invalid_regions);
+      setStatus("error");
+      return;
+    }
+    if (segments.length === 0) {
+      setErrorMsg(ERROR_MESSAGES.invalid_object_type);
+      setStatus("error");
+      return;
+    }
     if (!site.trim()) {
       setErrorMsg("Укажите адрес вашего сайта");
-      setShown(false);
+      setStatus("error");
       return;
     }
-    if (directions.length === 0) {
-      setErrorMsg("Выберите хотя бы одно приоритетное направление");
-      setShown(false);
-      return;
-    }
+    setStatus("loading");
     setErrorMsg(null);
-    setShown(true);
-  };
+    const selectedRegions = CERT_REGIONS.filter((r) => regions.includes(r.id));
+    const segmentTitles: Record<string, string> = {};
+    for (const s of segments) {
+      const found = CERT_SEGMENTS.find((x) => x.slug === s);
+      if (found) segmentTitles[s] = found.label;
+    }
+    const body: Record<string, unknown> = {
+      cityId: selectedRegions[0]?.id ?? "225",
+      regionTitle: selectedRegions[0]?.title ?? "Вся Россия",
+      regions: selectedRegions.map((r) => ({ id: r.id, title: r.title })),
+      calculator: "Сертификационные центры",
+      segments,
+      segmentTitles,
+      currentTraffic,
+      site: site.trim(),
+    };
+    try {
+      const res = await fetch(WORDSTAT_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${WORDSTAT_API_KEY}`,
+        },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(180000),
+      });
+      let json: WordstatSuccess | WordstatError | null = null;
+      try { json = (await res.json()) as WordstatSuccess | WordstatError; } catch { json = null; }
+      if (!res.ok || !json || json.success !== true) {
+        const code = json?.success === false ? json.error?.code : undefined;
+        const fallbackCode = code ?? (res.status === 401 ? "unauthorized" : res.status === 429 ? "wordstat_rate_limit" : res.status >= 500 ? "wordstat_unavailable" : "internal_error");
+        setErrorMsg(ERROR_MESSAGES[fallbackCode] ?? (json?.success === false ? json.error?.message : undefined) ?? "Ошибка расчёта.");
+        setStatus("error");
+        return;
+      }
+      if (!isValidWordstatSuccess(json)) {
+        setErrorMsg(ERROR_MESSAGES.invalid_response);
+        setStatus("error");
+        return;
+      }
+      setData(json);
+      setStatus("success");
+    } catch {
+      setErrorMsg(ERROR_MESSAGES.network_error);
+      setStatus("error");
+    }
+  }
 
-  const uncovered = directions.filter((d) => !categories.toLowerCase().includes(d.toLowerCase()));
+  const metrics = data?.metrics;
+  const cfg = data?.config;
+
+  const forecast = useMemo(() => {
+    const target = metrics?.potentialTraffic ?? 0;
+    const start = currentTraffic;
+    return Array.from({ length: 12 }, (_, i) => {
+      const p = i / 11;
+      const eased = 1 - Math.pow(1 - p, 2.2);
+      return Math.round(start + (target - start) * eased);
+    });
+  }, [metrics?.potentialTraffic, currentTraffic]);
+
+  const configLine = cfg
+    ? `CTR ${Math.round((cfg.ctr ?? 0) * 100)}% · инфо-трафик +${Math.round((cfg.infoShare ?? 0) * 100)}% · конверсия ${((cfg.conversionRate ?? 0) * 100).toFixed(1)}%`
+    : "Расчёт по данным Яндекс Wordstat";
+
+  const isPlaceholder = status !== "success";
+  const disabled = status === "loading" || regions.length === 0 || segments.length === 0 || !site.trim();
+
+  const allRegionsSelected = regions.length === CERT_REGIONS.length;
+  const regionTrigger =
+    regions.length === 0
+      ? "Выберите регионы"
+      : allRegionsSelected
+        ? "Все регионы"
+        : regions.length === 1
+          ? (CERT_REGIONS.find((r) => r.id === regions[0])?.title ?? "1 регион")
+          : `${CERT_REGIONS.find((r) => r.id === regions[0])?.title ?? ""} +${regions.length - 1}`;
+
+  const allSegSelected = segments.length === CERT_SEGMENTS.length;
+  const segTrigger =
+    segments.length === 0
+      ? "Выберите направления"
+      : allSegSelected
+        ? "Все направления"
+        : segments.length === 1
+          ? (CERT_SEGMENTS.find((x) => x.slug === segments[0])?.label ?? "1 направление")
+          : `${CERT_SEGMENTS.find((x) => x.slug === segments[0])?.label ?? ""} +${segments.length - 1}`;
 
   return (
     <Section id="calc-section" tag="Калькулятор потенциала" title="Рассчитайте потенциал роста для вашего сертификационного центра">
       <Reveal>
         <p className="text-sm md:text-base text-offwhite/60 mb-10 leading-relaxed">
-          Ответьте на несколько вопросов, и мы подготовим предварительную оценку потенциала проекта.
-          Расчет поможет понять, какие направления требуют анализа и на что обратить внимание
-          в первую очередь.
+          Ответьте на несколько вопросов, и мы подготовим предварительную оценку потенциала
+          вашего проекта. Расчёт строится на реальных данных Яндекс Wordstat.
         </p>
       </Reveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <Reveal className="lg:col-span-4">
           <div className="bg-surface ring-1 ring-white/10 p-6 md:p-8 space-y-6 h-full">
-            <div>
-              <label htmlFor="cert-region" className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">
-                Регион продвижения
-              </label>
-              <input
-                id="cert-region"
-                type="text"
-                value={region}
-                onChange={(e) => setRegion(e.target.value)}
-                placeholder="Выберите один или несколько регионов"
-                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none placeholder:text-offwhite/30"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="cert-type" className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">
-                Тип компании
-              </label>
-              <select
-                id="cert-type"
-                value={companyType}
-                onChange={(e) => setCompanyType(e.target.value)}
-                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none"
+            <div className="relative" ref={regRef}>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Регионы продвижения</label>
+              <button
+                type="button"
+                onClick={() => { setRegOpen((v) => !v); setSegOpen(false); }}
+                aria-haspopup="listbox"
+                aria-expanded={regOpen}
+                className={`w-full flex items-center justify-between gap-3 bg-navy ring-1 ring-white/10 px-4 py-3 text-sm text-left focus:ring-orange outline-none transition-colors ${regOpen ? "ring-orange" : ""}`}
               >
-                {COMPANY_TYPES.map((t) => (<option key={t} value={t}>{t}</option>))}
-              </select>
+                <span className={`truncate ${regions.length === 0 ? "text-offwhite/40" : "text-offwhite"}`}>{regionTrigger}</span>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className={`shrink-0 transition-transform ${regOpen ? "rotate-180" : ""}`} aria-hidden="true">
+                  <path d="M2 4L6 8L10 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              {regOpen && (
+                <div role="listbox" aria-multiselectable="true" className="absolute z-20 mt-2 w-full max-h-72 overflow-auto bg-navy ring-1 ring-white/10 shadow-xl">
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={allRegionsSelected}
+                    onClick={() => setRegions(allRegionsSelected ? [] : CERT_REGIONS.map((r) => r.id))}
+                    className={`w-full flex items-center gap-3 py-2.5 px-3 text-xs text-left border-b border-white/10 transition-colors hover:bg-white/5 ${allRegionsSelected ? "text-orange" : "text-offwhite"}`}
+                  >
+                    <span className={`inline-flex items-center justify-center w-[14px] h-[14px] ring-1 ${allRegionsSelected ? "bg-orange ring-orange text-navy" : "ring-white/30 text-transparent"}`}>
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                        <path d="M2 5.2L4 7.2L8 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    <span className="font-medium uppercase tracking-wider">Все</span>
+                  </button>
+                  {CERT_REGIONS.map((r) => {
+                    const active = regions.includes(r.id);
+                    return (
+                      <button
+                        key={r.id}
+                        type="button"
+                        role="option"
+                        aria-selected={active}
+                        onClick={() => setRegions((prev) => (prev.includes(r.id) ? prev.filter((x) => x !== r.id) : [...prev, r.id]))}
+                        className={`w-full flex items-center gap-3 py-2.5 px-3 text-xs text-left leading-tight transition-colors hover:bg-white/5 ${active ? "text-offwhite" : "text-offwhite/70"}`}
+                      >
+                        <span className={`inline-flex items-center justify-center w-[14px] h-[14px] shrink-0 ring-1 ${active ? "bg-orange ring-orange text-navy" : "ring-white/30 text-transparent"}`}>
+                          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                            <path d="M2 5.2L4 7.2L8 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </span>
+                        <span>{r.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              <p className="mt-2 text-[11px] text-offwhite/40">Можно выбрать несколько регионов — показы суммируются.</p>
+            </div>
+
+            <div className="relative" ref={segRef}>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Направления услуг</label>
+              <button
+                type="button"
+                onClick={() => { setSegOpen((v) => !v); setRegOpen(false); }}
+                aria-haspopup="listbox"
+                aria-expanded={segOpen}
+                className={`w-full flex items-center justify-between gap-3 bg-navy ring-1 ring-white/10 px-4 py-3 text-sm text-left focus:ring-orange outline-none transition-colors ${segOpen ? "ring-orange" : ""}`}
+              >
+                <span className={`truncate ${segments.length === 0 ? "text-offwhite/40" : "text-offwhite"}`}>{segTrigger}</span>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className={`shrink-0 transition-transform ${segOpen ? "rotate-180" : ""}`} aria-hidden="true">
+                  <path d="M2 4L6 8L10 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              {segOpen && (
+                <div role="listbox" aria-multiselectable="true" className="absolute z-20 mt-2 w-full max-h-72 overflow-auto bg-navy ring-1 ring-white/10 shadow-xl">
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={allSegSelected}
+                    onClick={() => setSegments(allSegSelected ? [] : CERT_SEGMENTS.map((s) => s.slug))}
+                    className={`w-full flex items-center gap-3 py-2.5 px-3 text-xs text-left border-b border-white/10 transition-colors hover:bg-white/5 ${allSegSelected ? "text-orange" : "text-offwhite"}`}
+                  >
+                    <span className={`inline-flex items-center justify-center w-[14px] h-[14px] ring-1 ${allSegSelected ? "bg-orange ring-orange text-navy" : "ring-white/30 text-transparent"}`}>
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                        <path d="M2 5.2L4 7.2L8 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    <span className="font-medium uppercase tracking-wider">Все</span>
+                  </button>
+                  {CERT_SEGMENTS.map((s) => {
+                    const active = segments.includes(s.slug);
+                    return (
+                      <button
+                        key={s.slug}
+                        type="button"
+                        role="option"
+                        aria-selected={active}
+                        onClick={() => setSegments((prev) => (prev.includes(s.slug) ? prev.filter((x) => x !== s.slug) : [...prev, s.slug]))}
+                        className={`w-full flex items-center gap-3 py-2.5 px-3 text-xs text-left leading-tight transition-colors hover:bg-white/5 ${active ? "text-offwhite" : "text-offwhite/70"}`}
+                      >
+                        <span className={`inline-flex items-center justify-center w-[14px] h-[14px] shrink-0 ring-1 ${active ? "bg-orange ring-orange text-navy" : "ring-white/30 text-transparent"}`}>
+                          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                            <path d="M2 5.2L4 7.2L8 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </span>
+                        <span>{s.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Приоритетные направления</span>
-              <div className="space-y-2">
-                {DIRECTIONS.map((d) => {
-                  const active = directions.includes(d);
-                  return (
-                    <button
-                      key={d}
-                      type="button"
-                      onClick={() => toggleDirection(d)}
-                      aria-pressed={active}
-                      className={`w-full text-left px-4 py-2.5 text-sm ring-1 transition-colors focus:outline-none focus-visible:ring-orange ${active ? "bg-orange/10 ring-orange/50 text-offwhite" : "bg-navy ring-white/10 text-offwhite/70 hover:ring-orange/40"}`}
-                    >
-                      {d}
-                    </button>
-                  );
-                })}
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Текущий органический трафик, визитов / мес</label>
+              <div className="flex items-center gap-4 mb-3">
+                <input type="range" min={0} max={20000} step={100} value={currentTraffic} onChange={(e) => setCurrentTraffic(Number(e.target.value))} className="w-full accent-orange" />
+                <span className="text-sm font-mono tabular-nums text-offwhite min-w-[5rem] text-right">{currentTraffic.toLocaleString("ru-RU")}</span>
+              </div>
+              <div className="flex justify-between text-[10px] font-mono text-offwhite/30">
+                <span>0</span><span>10 000</span><span>20 000</span>
               </div>
             </div>
 
             <div>
-              <label htmlFor="cert-categories" className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">
-                Категории продукции
-              </label>
+              <label className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">Ваш сайт</label>
               <input
-                id="cert-categories"
-                type="text"
-                value={categories}
-                onChange={(e) => setCategories(e.target.value)}
-                placeholder="Укажите категории продукции"
-                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none placeholder:text-offwhite/30"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="cert-pages" className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">
-                Количество существующих посадочных страниц
-              </label>
-              <select
-                id="cert-pages"
-                value={pages}
-                onChange={(e) => setPages(e.target.value)}
-                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none"
-              >
-                {PAGE_RANGES.map((p) => (<option key={p} value={p}>{p}</option>))}
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="cert-traffic" className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">
-                Текущий органический трафик
-              </label>
-              <input
-                id="cert-traffic"
-                type="text"
-                inputMode="numeric"
-                value={traffic}
-                onChange={(e) => setTraffic(e.target.value)}
-                placeholder="Если не знаете, оставьте поле пустым"
-                className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none placeholder:text-offwhite/30"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="cert-site" className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 block mb-3">
-                Ваш сайт
-              </label>
-              <input
-                id="cert-site"
-                type="text"
+                type="url"
+                required
                 value={site}
                 onChange={(e) => setSite(e.target.value)}
-                placeholder="Укажите адрес сайта"
+                placeholder="https://example.ru"
                 className="w-full bg-navy ring-1 ring-white/10 px-4 py-3 text-sm focus:ring-orange outline-none placeholder:text-offwhite/30"
               />
             </div>
@@ -797,76 +982,55 @@ function Calculator() {
             <button
               type="button"
               onClick={handleCalculate}
-              className="w-full bg-orange text-navy font-medium tracking-tight py-4 px-6 hover:bg-orange/90 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-orange"
+              disabled={disabled}
+              className="w-full bg-orange text-navy font-medium tracking-tight py-4 px-6 hover:bg-orange/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              Получить предварительную оценку
+              {status === "loading" ? "Расчёт..." : "Рассчитать потенциал"}
             </button>
             <p className="text-center text-[11px] text-offwhite/40">
               После нажатия на кнопку вы получите предварительный расчёт
             </p>
-            {errorMsg && (
+            {status === "error" && errorMsg && (
               <div className="text-xs text-orange bg-orange/10 ring-1 ring-orange/30 px-3 py-2">{errorMsg}</div>
             )}
             <div className="pt-6 border-t border-white/10 text-[10px] font-mono uppercase tracking-widest text-orange">
-              → Предварительная оценка · без гарантии фиксированного результата
+              → Данные Яндекс Wordstat · обновляются ежемесячно
             </div>
           </div>
         </Reveal>
 
         <div className="lg:col-span-8 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
-            <CalcResult
-              label="Потенциал поискового спроса"
-              value={shown ? `${directions.length} направл.` : "—"}
-              note="Предварительная оценка охвата по выбранным направлениям."
-              placeholder={!shown}
-            />
-            <CalcResult
-              label="Неохваченные сценарии"
-              value={shown ? `${uncovered.length} к проверке` : "—"}
-              note="Документы, категории продукции и задачи, для которых необходимо проверить наличие отдельных страниц."
-              placeholder={!shown}
-            />
-            <CalcResult
-              label="Приоритетные направления"
-              value={shown ? "требуют анализа" : "—"}
-              note="Указанные вами кластеры, которые требуют экспертного анализа."
-              accent
-              placeholder={!shown}
-            />
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
+            <CalcResult label="Текущий трафик" value={metrics?.potentialTraffic ?? 0} note="посетителей сайта / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Потенциал роста трафика" value={metrics?.additionalTraffic ?? 0} note="возможный прирост / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Потенциальный спрос" value={metrics?.commercialDemand ?? 0} note="поисковых запросов / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Текущие заявки" value={metrics?.currentLeads ?? 0} note="заявок сейчас / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Потенциальные заявки" value={metrics?.additionalLeads ?? 0} note="дополнительных заявок / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Прогноз заявок / мес" value={metrics?.forecastLeads ?? 0} note="прогноз на плато SEO" accent placeholder={isPlaceholder} />
           </div>
 
           <div className="bg-surface ring-1 ring-white/10 p-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">
-              Тип компании · {companyType}
-            </span>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-orange">
-              Посадочные страницы · {pages}
-            </span>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">{configLine}</span>
+            {data?.meta && (
+              <span className="text-[10px] font-mono uppercase tracking-widest text-orange">
+                {data.meta.cacheHit ? "из кэша" : "свежий расчёт"}
+                {data.updatedAt ? ` · ${new Date(data.updatedAt).toLocaleDateString("ru-RU")}` : ""}
+              </span>
+            )}
           </div>
 
           <div className="bg-surface ring-1 ring-white/10 p-6">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">Карта выбранных направлений</span>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-orange">Предварительная оценка</span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40">Прогноз трафика · 12 месяцев</span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-orange">SEO plateau</span>
             </div>
-            <DirectionsMap selected={directions} shown={shown} />
-            {shown && (
-              <div className="mt-6 p-5 md:p-6 bg-orange/5 ring-1 ring-orange/30 rounded-lg flex flex-col md:flex-row md:items-center gap-4 justify-between">
-                <p className="text-sm text-offwhite/80 leading-relaxed">
-                  Следующий шаг — получить экспертный разбор с детальным анализом сайта и спроса.
-                </p>
-                <Bitrix24Button className="bg-orange text-navy font-medium tracking-tight py-3 px-6 hover:bg-orange/90 transition-colors whitespace-nowrap">
-                  Получить экспертный расчет
-                </Bitrix24Button>
-              </div>
-            )}
+            <ForecastChart data={forecast} />
           </div>
 
-          {!shown && (
+          {isPlaceholder && (
             <div className="bg-surface ring-1 ring-white/10 p-6 text-sm text-offwhite/60">
-              Укажите регион, тип компании, приоритетные направления, категории продукции и адрес
-              сайта — мы покажем, какие направления требуют экспертного анализа.
+              Выберите регионы продвижения и направления услуг, задайте текущий трафик и укажите сайт —
+              прогноз строится на реальных данных Яндекс Wordstat.
             </div>
           )}
         </div>
@@ -877,37 +1041,42 @@ function Calculator() {
   );
 }
 
-function CalcResult({ label, value, note, accent, placeholder }: { label: string; value: string; note: string; accent?: boolean; placeholder?: boolean }) {
+function CalcResult({ label, value, note, accent, placeholder }: { label: string; value: number; note: string; accent?: boolean; placeholder?: boolean }) {
+  const animated = useCountUp(value ?? 0, { duration: 900 });
+  const rendered = placeholder ? "—" : Math.round(animated).toLocaleString("ru-RU");
   return (
     <div className={`bg-navy p-6 relative overflow-hidden ${accent ? "ring-1 ring-orange/40" : ""}`}>
       {accent && <div className="absolute top-0 left-0 right-0 h-0.5 bg-orange" />}
       <div className="text-[10px] font-mono uppercase tracking-widest text-offwhite/40 mb-4">{label}</div>
-      <div className={`text-xl md:text-2xl font-medium tracking-tight ${accent ? "text-orange" : "text-offwhite"} ${placeholder ? "opacity-60" : ""}`}>{value}</div>
-      <div className="text-[11px] text-offwhite/50 leading-relaxed mt-3">{note}</div>
+      <div className={`text-2xl md:text-3xl font-medium tracking-tighter tabular-nums ${accent ? "text-orange" : "text-offwhite"}`}>{rendered}</div>
+      <div className="text-[10px] uppercase tracking-widest text-offwhite/40 mt-3">{note}</div>
     </div>
   );
 }
 
-function DirectionsMap({ selected, shown }: { selected: string[]; shown: boolean }) {
+function ForecastChart({ data }: { data: number[] }) {
+  const max = Math.max(...data, 1);
+  const w = 100, h = 40;
+  const points = data.map((v, i) => `${(i / (data.length - 1)) * w},${h - (v / max) * (h - 4) - 2}`).join(" ");
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-      {DIRECTIONS.map((d) => {
-        const active = shown && selected.includes(d);
-        return (
-          <div
-            key={d}
-            className={`px-4 py-4 text-sm ring-1 transition-all duration-500 ${active ? "bg-orange/10 ring-orange/40 text-offwhite" : "bg-navy ring-white/10 text-offwhite/45"}`}
-          >
-            <div className="text-[10px] font-mono uppercase tracking-widest mb-2 text-offwhite/40">
-              {active ? "в приоритете" : "требует проверки"}
-            </div>
-            {d}
-          </div>
-        );
-      })}
+    <div className="relative h-40">
+      <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full h-full">
+        <defs>
+          <linearGradient id="fcCert" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#FF6B1A" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#FF6B1A" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <polygon fill="url(#fcCert)" points={`0,${h} ${points} ${w},${h}`} />
+        <polyline fill="none" stroke="#FF6B1A" strokeWidth="0.8" points={points} strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <div className="absolute inset-x-0 bottom-0 flex justify-between text-[9px] font-mono text-offwhite/30">
+        {data.map((_, i) => (<span key={i}>M{i + 1}</span>))}
+      </div>
     </div>
   );
 }
+
 
 function CalculatorLeadCTA() {
   return (
