@@ -669,7 +669,7 @@ type WordstatSuccess = {
 type WordstatError = { success: false; error?: { code?: string; message?: string } };
 
 const ERROR_MESSAGES: Record<string, string> = {
-  invalid_city: "Такого региона нет в справочнике. Выберите другой.",
+  invalid_city: "Выберите хотя бы один регион продвижения.",
   invalid_regions: "Выберите хотя бы один регион продвижения.",
   invalid_object_type: "Выберите хотя бы одно направление услуг.",
   invalid_traffic: "Укажите корректное значение текущего трафика.",
@@ -683,11 +683,11 @@ const ERROR_MESSAGES: Record<string, string> = {
 
 const WORDSTAT_API_URL =
   (import.meta.env.VITE_WORDSTAT_API_URL as string | undefined) ??
-  "https://oeixwfzlcpwjycdvhsku.supabase.co/functions/v1/wordstat-forecast";
+  "https://jvszjhyjmlurwblnwwzl.supabase.co/functions/v1/wordstat-forecast";
 
 const WORDSTAT_API_KEY =
   (import.meta.env.VITE_WORDSTAT_API_KEY as string | undefined) ??
-  "sb_publishable_4UTk8unsUu5434sU2d3c6Q_sgkUPw6K";
+  "sb_publishable__cTOq3yXH---9tEpi0c-wQ_tNeSVN-Q";
 
 const isValidWordstatSuccess = (value: WordstatSuccess | WordstatError | null): value is WordstatSuccess =>
   value?.success === true &&
@@ -754,10 +754,8 @@ function Calculator() {
       if (found) segmentTitles[s] = found.label;
     }
     const body: Record<string, unknown> = {
-      cityId: selectedRegions[0]?.id ?? "225",
-      regionTitle: selectedRegions[0]?.title ?? "Вся Россия",
       regions: selectedRegions.map((r) => ({ id: r.id, title: r.title })),
-      calculator: "Сертификационные центры",
+      calculator: "Центры сертификации",
       segments,
       segmentTitles,
       currentTraffic,
@@ -1001,9 +999,9 @@ function Calculator() {
 
         <div className="lg:col-span-8 space-y-4">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
-            <CalcResult label="Текущий трафик" value={metrics?.potentialTraffic ?? 0} note="посетителей сайта / мес" placeholder={isPlaceholder} />
-            <CalcResult label="Потенциал роста трафика" value={metrics?.additionalTraffic ?? 0} note="возможный прирост / мес" placeholder={isPlaceholder} />
-            <CalcResult label="Потенциальный спрос" value={metrics?.commercialDemand ?? 0} note="поисковых запросов / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Текущий трафик" value={currentTraffic} note="посетителей сайта / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Потенциальный трафик" value={metrics?.potentialTraffic ?? 0} note="возможный трафик / мес" placeholder={isPlaceholder} />
+            <CalcResult label="Потенциал роста трафика" value={metrics?.additionalTraffic ?? 0} note="прирост / мес" placeholder={isPlaceholder} />
             <CalcResult label="Текущие заявки" value={metrics?.currentLeads ?? 0} note="заявок сейчас / мес" placeholder={isPlaceholder} />
             <CalcResult label="Потенциальные заявки" value={metrics?.additionalLeads ?? 0} note="дополнительных заявок / мес" placeholder={isPlaceholder} />
             <CalcResult label="Прогноз заявок / мес" value={metrics?.forecastLeads ?? 0} note="прогноз на плато SEO" accent placeholder={isPlaceholder} />
