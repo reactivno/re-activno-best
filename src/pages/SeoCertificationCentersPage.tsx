@@ -669,7 +669,7 @@ type WordstatSuccess = {
 type WordstatError = { success: false; error?: { code?: string; message?: string } };
 
 const ERROR_MESSAGES: Record<string, string> = {
-  invalid_city: "Такого региона нет в справочнике. Выберите другой.",
+  invalid_city: "Выберите хотя бы один регион продвижения.",
   invalid_regions: "Выберите хотя бы один регион продвижения.",
   invalid_object_type: "Выберите хотя бы одно направление услуг.",
   invalid_traffic: "Укажите корректное значение текущего трафика.",
