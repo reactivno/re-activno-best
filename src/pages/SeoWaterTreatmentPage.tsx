@@ -631,9 +631,9 @@ function Calculator() {
 
         <div className="lg:col-span-8 space-y-4">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 ring-1 ring-white/10">
-            <AnimatedResult label="Текущий трафик" value={currentTraffic} note="посетителей сайта / мес" placeholder={status !== "success"} />
-            <AnimatedResult label="Потенциальный трафик" value={metrics?.potentialTraffic ?? 0} note="возможный трафик / мес" placeholder={status !== "success"} />
-            <AnimatedResult label="Потенциал роста трафика" value={metrics?.additionalTraffic ?? 0} note="прирост / мес" placeholder={status !== "success"} />
+            <AnimatedResult label="Текущий трафик" value={metrics?.potentialTraffic ?? 0} note="посетителей сайта / мес" placeholder={status !== "success"} />
+            <AnimatedResult label="Потенциал роста трафика" value={metrics?.additionalTraffic ?? 0} note="возможный прирост / мес" placeholder={status !== "success"} />
+            <AnimatedResult label="Потенциальный спрос" value={metrics?.commercialDemand ?? 0} note="поисковых запросов / мес" placeholder={status !== "success"} />
             <AnimatedResult label="Текущие заявки" value={metrics?.currentLeads ?? 0} note="заявок сейчас / мес" placeholder={status !== "success"} />
             <AnimatedResult label="Потенциальные заявки" value={metrics?.additionalLeads ?? 0} note="дополнительных заявок / мес" placeholder={status !== "success"} />
             <AnimatedResult label="Прогноз заявок / мес" value={metrics?.forecastLeads ?? 0} note="прогноз на плато SEO" accent placeholder={status !== "success"} />
