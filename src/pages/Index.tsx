@@ -31,6 +31,7 @@ const burgerLinks = [
   { to: "/context", label: "Контекстная реклама", letter: "К" },
   { to: "/context/landscape-design", label: "Контекстная реклама для компаний по ландшафтному дизайну", letter: "Л", sub: true },
   { to: "/development", label: "Разработка сайтов", letter: "Р" },
+  { to: "/site-support", label: "Техническое сопровождение и обслуживание сайтов", letter: "Т" },
   { to: "/cases", label: "Портфолио", letter: "П" },
   { to: "/articles", label: "Статьи и блог", letter: "С" },
 ];
