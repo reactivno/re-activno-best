@@ -758,7 +758,7 @@ export default function SiteSupportPage() {
             </FadeIn>
             <FadeIn delay={0.1} className="ss-final-form">
               <div className="ss-form-card">
-                <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_150.js" data="inline/150/phobwd" />
+                <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_252.js" data="inline/252/4yg4hn" />
                 <p className="ss-micro">Для предварительной проверки не нужны логины, пароли и доступы к сайту.</p>
               </div>
             </FadeIn>
@@ -786,7 +786,7 @@ export default function SiteSupportPage() {
                 Сайт под присмотром — <span className="gradient-text">проверка сайта</span>
               </h3>
               <p className="modal-subtitle">Оставьте адрес сайта и контакты — сообщим, подходит ли он для стандартного тарифа.</p>
-              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_150.js" data="inline/150/phobwd" />
+              <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_252.js" data="inline/252/4yg4hn" />
               <p className="ss-micro">Для предварительной проверки не нужны логины, пароли и доступы к сайту.</p>
             </motion.div>
           </motion.div>
