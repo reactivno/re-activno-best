@@ -4609,8 +4609,9 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
+  text-align: center;
   min-width: 0;
 }
 .ss-price-section .ss-list-item { color: hsl(var(--foreground)); }
