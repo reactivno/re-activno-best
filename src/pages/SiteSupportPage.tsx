@@ -420,12 +420,14 @@ export default function SiteSupportPage() {
         {/* ═══ HERO ═══ */}
         <section className="dev-section ss-hero" id="hero">
           <div className="dev-section-inner ss-hero-grid">
+            <FadeIn className="ss-hero-title-wrap">
+              <p className="dev-section-tag">Техническое сопровождение сайтов</p>
+              <h1 className="dev-heading ss-h1">
+                Сайт есть. Постоянных задач нет. Но оставлять его <span className="dev-heading-accent">без присмотра</span> не стоит.
+              </h1>
+            </FadeIn>
             <div className="ss-hero-copy">
               <FadeIn>
-                <p className="dev-section-tag">Техническое сопровождение сайтов</p>
-                <h1 className="dev-heading ss-h1">
-                  Сайт есть. Постоянных задач нет. Но оставлять его <span className="dev-heading-accent">без присмотра</span> не стоит.
-                </h1>
                 <p className="dev-text-lead">
                   Возьмём сайт под технический контроль за 13 900 ₽ в год: будем следить за его доступностью, резервными копиями, доменом, SSL и базовым техническим
                   состоянием.
