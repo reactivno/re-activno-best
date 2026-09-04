@@ -666,8 +666,8 @@ export default function SiteSupportPage() {
           <div className="dev-section-inner">
             <FadeIn>
               <div className="ss-price-block">
-                <p className="dev-section-tag dev-section-tag-light">Стоимость</p>
-                <h2 className="dev-heading dev-heading-light ss-price-heading">
+                <p className="dev-section-tag">Стоимость</p>
+                <h2 className="dev-heading ss-price-heading">
                   <span className="dev-heading-accent">13 900 ₽</span> в год за один сайт
                 </h2>
                 <p className="ss-price-text">
@@ -683,7 +683,7 @@ export default function SiteSupportPage() {
                   ))}
                 </ul>
                 <Cta place="price" />
-                <p className="ss-micro ss-micro-light">
+                <p className="ss-micro ss-price-micro">
                   Сначала бесплатно проверим сайт. Если стандартный тариф ему не подходит, честно скажем об этом и предложим другой вариант.
                 </p>
               </div>
@@ -747,8 +747,8 @@ export default function SiteSupportPage() {
 
         {/* ═══ FINAL CTA ═══ */}
         <section className="dev-section" id="cta-final">
-          <div className="dev-section-inner">
-            <FadeIn>
+          <div className="dev-section-inner ss-final-inner">
+            <FadeIn className="ss-final-text">
               <p className="dev-section-tag">Бесплатная предварительная проверка</p>
               <h2 className="dev-heading">Проверим, подходит ли ваш сайт для тарифа «Сайт под присмотром»</h2>
               <p className="dev-text-lead">
@@ -756,7 +756,7 @@ export default function SiteSupportPage() {
                 потребуются дополнительные работы.
               </p>
             </FadeIn>
-            <FadeIn delay={0.1}>
+            <FadeIn delay={0.1} className="ss-final-form">
               <div className="ss-form-card">
                 <BitrixForm src="https://cdn-ru.bitrix24.ru/b2952919/crm/form/loader_150.js" data="inline/150/phobwd" />
                 <p className="ss-micro">Для предварительной проверки не нужны логины, пароли и доступы к сайту.</p>
