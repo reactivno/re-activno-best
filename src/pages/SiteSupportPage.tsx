@@ -668,26 +668,34 @@ export default function SiteSupportPage() {
           <div className="dev-section-inner">
             <FadeIn>
               <div className="ss-price-block">
-                <p className="dev-section-tag">Стоимость</p>
-                <h2 className="dev-heading ss-price-heading">
-                  <span className="dev-heading-accent">13 900 ₽</span> в год за один сайт
-                </h2>
-                <p className="ss-price-text">
-                  Вы платите не за часы программиста и не только за размещение сайта. Вы передаёте команде Re:activno ответственность за его базовое техническое
-                  состояние.
-                </p>
-                <ul className="ss-price-list">
-                  {priceIncludes.map((p) => (
-                    <li key={p} className="ss-list-item">
-                      <CheckIcon />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Cta place="price" />
-                <p className="ss-micro ss-price-micro">
-                  Сначала бесплатно проверим сайт. Если стандартный тариф ему не подходит, честно скажем об этом и предложим другой вариант.
-                </p>
+                <div className="ss-price-header">
+                  <p className="dev-section-tag">Стоимость</p>
+                  <h2 className="dev-heading ss-price-heading">
+                    <span className="dev-heading-accent">13 900 ₽</span> в год за один сайт
+                  </h2>
+                </div>
+                <div className="ss-price-body">
+                  <div className="ss-price-main">
+                    <p className="ss-price-text">
+                      Вы платите не за часы программиста и не только за размещение сайта. Вы передаёте команде Re:activno ответственность за его базовое техническое
+                      состояние.
+                    </p>
+                    <ul className="ss-price-list">
+                      {priceIncludes.map((p) => (
+                        <li key={p} className="ss-list-item">
+                          <CheckIcon />
+                          <span>{p}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="ss-price-action">
+                    <Cta place="price" />
+                    <p className="ss-micro ss-price-micro">
+                      Сначала бесплатно проверим сайт. Если стандартный тариф ему не подходит, честно скажем об этом и предложим другой вариант.
+                    </p>
+                  </div>
+                </div>
               </div>
             </FadeIn>
           </div>
