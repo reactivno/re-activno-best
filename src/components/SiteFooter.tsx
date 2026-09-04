@@ -38,6 +38,7 @@ export default function SiteFooter() {
             <Link to="/seo" className="footer-link">Поисковая оптимизация (SEO)</Link>
             <Link to="/context" className="footer-link">Контекст</Link>
             <Link to="/development" className="footer-link">Разработка</Link>
+            <Link to="/site-support" className="footer-link">Техническое сопровождение сайтов</Link>
             <Link to="/cases" className="footer-link">Проекты</Link>
             <a href="https://telegram.me/By_Dyapina" target="_blank" rel="noopener noreferrer" className="footer-tg-btn" aria-label="Telegram">
               <TelegramIcon />

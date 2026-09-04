@@ -24,6 +24,7 @@ const SeoCertificationCentersPage = lazy(() => import("./pages/SeoCertificationC
 const SeoCertificationCasePage = lazy(() => import("./pages/SeoCertificationCasePage"));
 const BlogArticlePage = lazy(() => import("./pages/BlogArticlePage"));
 const ContextLandscapeDesignPage = lazy(() => import("./pages/ContextLandscapeDesignPage"));
+const SiteSupportPage = lazy(() => import("./pages/SiteSupportPage"));
 const ContextLandscapeCasePage = lazy(() => import("./pages/ContextLandscapeCasePage"));
 
 const queryClient = new QueryClient();
@@ -39,6 +40,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/seo" element={<SeoPage />} />
             <Route path="/context" element={<ContextPage />} />
+            <Route path="/site-support" element={<SiteSupportPage />} />
             <Route path="/development" element={<DevelopmentPage />} />
             <Route path="/cases" element={<CasesPage />} />
             <Route path="/thanks" element={<ThanksPage />} />
