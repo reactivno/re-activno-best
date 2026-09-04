@@ -4568,13 +4568,18 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .ss-compare-price { margin-top: 1.5rem; font-size: 1.5rem; font-weight: 900; color: hsl(var(--primary)); }
 
 /* Price block */
-.ss-price-section { background: #0a0a0a; color: #fff; }
+.ss-price-section {
+  background: hsl(var(--section-alt));
+  border-top: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--border));
+}
 .ss-price-block { max-width: 62rem; }
 .ss-price-heading { margin-bottom: 1.25rem; }
-.ss-price-text { color: hsl(0 0% 100% / 0.7); line-height: 1.75; font-size: 1.05rem; margin-bottom: 2rem; max-width: 52rem; }
+.ss-price-text { color: hsl(var(--muted-foreground)); line-height: 1.75; font-size: 1.05rem; margin-bottom: 2rem; max-width: 52rem; }
 .ss-price-list { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 0.7rem; }
 @media (min-width: 768px) { .ss-price-list { grid-template-columns: repeat(2, 1fr); } }
-.ss-price-section .ss-list-item { color: hsl(0 0% 100% / 0.85); }
+.ss-price-section .ss-list-item { color: hsl(var(--foreground)); }
+.ss-price-micro { color: hsl(var(--muted-foreground)); }
 
 /* Steps */
 .ss-steps { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
