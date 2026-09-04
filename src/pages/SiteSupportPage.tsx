@@ -420,12 +420,14 @@ export default function SiteSupportPage() {
         {/* ═══ HERO ═══ */}
         <section className="dev-section ss-hero" id="hero">
           <div className="dev-section-inner ss-hero-grid">
+            <FadeIn className="ss-hero-title-wrap">
+              <p className="dev-section-tag">Техническое сопровождение сайтов</p>
+              <h1 className="dev-heading ss-h1">
+                Сайт есть. Постоянных задач нет. Но оставлять его <span className="dev-heading-accent">без присмотра</span> не стоит.
+              </h1>
+            </FadeIn>
             <div className="ss-hero-copy">
               <FadeIn>
-                <p className="dev-section-tag">Техническое сопровождение сайтов</p>
-                <h1 className="dev-heading ss-h1">
-                  Сайт есть. Постоянных задач нет. Но оставлять его <span className="dev-heading-accent">без присмотра</span> не стоит.
-                </h1>
                 <p className="dev-text-lead">
                   Возьмём сайт под технический контроль за 13 900 ₽ в год: будем следить за его доступностью, резервными копиями, доменом, SSL и базовым техническим
                   состоянием.
@@ -666,26 +668,34 @@ export default function SiteSupportPage() {
           <div className="dev-section-inner">
             <FadeIn>
               <div className="ss-price-block">
-                <p className="dev-section-tag">Стоимость</p>
-                <h2 className="dev-heading ss-price-heading">
-                  <span className="dev-heading-accent">13 900 ₽</span> в год за один сайт
-                </h2>
-                <p className="ss-price-text">
-                  Вы платите не за часы программиста и не только за размещение сайта. Вы передаёте команде Re:activno ответственность за его базовое техническое
-                  состояние.
-                </p>
-                <ul className="ss-price-list">
-                  {priceIncludes.map((p) => (
-                    <li key={p} className="ss-list-item">
-                      <CheckIcon />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Cta place="price" />
-                <p className="ss-micro ss-price-micro">
-                  Сначала бесплатно проверим сайт. Если стандартный тариф ему не подходит, честно скажем об этом и предложим другой вариант.
-                </p>
+                <div className="ss-price-header">
+                  <p className="dev-section-tag">Стоимость</p>
+                  <h2 className="dev-heading ss-price-heading">
+                    <span className="dev-heading-accent">13 900 ₽</span> в год за один сайт
+                  </h2>
+                </div>
+                <div className="ss-price-body">
+                  <div className="ss-price-main">
+                    <p className="ss-price-text">
+                      Вы платите не за часы программиста и не только за размещение сайта. Вы передаёте команде Re:activno ответственность за его базовое техническое
+                      состояние.
+                    </p>
+                    <ul className="ss-price-list">
+                      {priceIncludes.map((p) => (
+                        <li key={p} className="ss-list-item">
+                          <CheckIcon />
+                          <span>{p}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="ss-price-action">
+                    <Cta place="price" />
+                    <p className="ss-micro ss-price-micro">
+                      Сначала бесплатно проверим сайт. Если стандартный тариф ему не подходит, честно скажем об этом и предложим другой вариант.
+                    </p>
+                  </div>
+                </div>
               </div>
             </FadeIn>
           </div>
