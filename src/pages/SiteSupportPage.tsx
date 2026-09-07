@@ -424,14 +424,13 @@ export default function SiteSupportPage() {
             <FadeIn className="ss-hero-title-wrap">
               <p className="dev-section-tag">Техническое сопровождение сайтов</p>
               <h1 className="dev-heading ss-h1">
-                Сайт есть. Постоянных задач нет. Но оставлять его <span className="dev-heading-accent">без присмотра</span> не стоит.
+                Возьмём ваш сайт под технический контроль, даже если постоянные доработки ему не требуются
               </h1>
             </FadeIn>
             <div className="ss-hero-copy">
               <FadeIn>
                 <p className="dev-text-lead">
-                  Возьмём сайт под технический контроль за 13 900 ₽ в год: будем следить за его доступностью, резервными копиями, доменом, SSL и базовым техническим
-                  состоянием.
+                  Следим, чтобы сайт продолжал работать, важные данные не потерялись, а о возможных проблемах вы узнали до того, как они повлияют на клиентов и заявки.
                 </p>
               </FadeIn>
               <FadeIn delay={0.1}>
@@ -460,7 +459,7 @@ export default function SiteSupportPage() {
               <div className="ss-panel" aria-label="Сайт под контролем">
                 <div className="ss-panel-head">
                   <span className="ss-panel-dot" />
-                  <span className="ss-panel-title">Сайт под контролем</span>
+                  <span className="ss-panel-title">Что находится под контролем</span>
                 </div>
                 <ul className="ss-panel-list">
                   {statusPanel.map((s, i) => (
@@ -488,11 +487,10 @@ export default function SiteSupportPage() {
         <section className="dev-section dev-section-alt" id="risks">
           <div className="dev-section-inner">
             <FadeIn>
-              <p className="dev-section-tag">Сайт работает — но это не значит, что с ним всё в порядке</p>
-              <h2 className="dev-heading">Технические проблемы часто становятся заметны только тогда, когда сайт уже перестаёт работать</h2>
+              <p className="dev-section-tag">Почему это важно</p>
+              <h2 className="dev-heading">О сайте обычно вспоминают, когда он уже перестал работать и начал терять клиентов</h2>
               <p className="dev-text-lead">
-                Даже если информация на сайте меняется всего несколько раз в год, у сайта остаются домен, хостинг, SSL-сертификат, система управления, резервные копии
-                и формы заявок. Всё это требует периодического контроля.
+                Сегодня сайт может работать нормально, а завтра посетители увидят ошибку или предупреждение об опасности. Если за сайтом никто не следит, компания может узнать о проблеме только после того, как перестанут приходить заявки или начнут звонить клиенты.
               </p>
             </FadeIn>
             <div className="ss-grid ss-grid-3">
@@ -506,6 +504,11 @@ export default function SiteSupportPage() {
                 </FadeIn>
               ))}
             </div>
+            <FadeIn>
+              <p className="ss-after-text">
+                Пока сайт работает, кажется, что заниматься им не нужно. Но одна незамеченная проблема может привести к простою, потере заявок, данных и дополнительным расходам на срочное восстановление.
+              </p>
+            </FadeIn>
           </div>
         </section>
 
@@ -513,8 +516,9 @@ export default function SiteSupportPage() {
         <section className="dev-section" id="included">
           <div className="dev-section-inner">
             <FadeIn>
-              <p className="dev-section-tag">Сайт под присмотром</p>
-              <h2 className="dev-heading">Базовый технический контроль без оплаты полноценного ежемесячного сопровождения</h2>
+              <p className="dev-section-tag">Что мы контролируем</p>
+              <h2 className="dev-heading">Следим за сайтом, чтобы вам не приходилось разбираться в технических вопросах</h2>
+              <p className="dev-text-lead">Контролируем всё, что необходимо для стабильной работы сайта, и предупреждаем, если требуется ваше решение или отдельные работы.</p>
             </FadeIn>
             <div className="ss-grid ss-grid-2">
               {included.map((item, i) => (
@@ -523,16 +527,6 @@ export default function SiteSupportPage() {
                     <span className="ss-card-num">{item.num}</span>
                     <h3 className="ss-card-title">{item.title}</h3>
                     <p className="ss-card-desc">{item.desc}</p>
-                    {item.list && (
-                      <ul className="ss-inner-list">
-                        {item.list.map((l) => (
-                          <li key={l} className="ss-list-item ss-list-item--sm">
-                            <CheckIcon />
-                            <span>{l}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
                     {item.note && <p className="ss-note">{item.note}</p>}
                   </div>
                 </FadeIn>
@@ -546,8 +540,8 @@ export default function SiteSupportPage() {
         <section className="dev-section dev-section-alt" id="compare">
           <div className="dev-section-inner">
             <FadeIn>
-              <p className="dev-section-tag">Не просто хостинг</p>
-              <h2 className="dev-heading">Чем «Сайт под присмотром» отличается от других форматов</h2>
+              <p className="dev-section-tag">Какой формат выбрать</p>
+              <h2 className="dev-heading">Чем «Сайт под присмотром» отличается от обычного хостинга и полного обслуживания</h2>
             </FadeIn>
             <div className="ss-compare-grid">
               {compare.map((c, i) => (
@@ -555,6 +549,7 @@ export default function SiteSupportPage() {
                   <div className={`ss-compare-card${c.featured ? " ss-compare-card--featured" : ""}`}>
                     {c.featured && <span className="ss-badge">Рекомендуем</span>}
                     <h3 className="ss-compare-title">{c.title}</h3>
+                    <p className="ss-card-desc">{c.desc}</p>
                     <ul className="ss-inner-list">
                       {c.items.map((it) => (
                         <li key={it} className="ss-list-item ss-list-item--sm">
@@ -570,8 +565,7 @@ export default function SiteSupportPage() {
             </div>
             <FadeIn>
               <p className="ss-after-text">
-                Если сайту постоянно нужны новые страницы, функции, интеграции или регулярное обновление каталога, мы предложим полноценное обслуживание или
-                индивидуальный тариф.
+                Если сайту регулярно нужны новые страницы, функции, интеграции или обновление каталога, мы предложим полноценное обслуживание или индивидуальный тариф.
               </p>
             </FadeIn>
           </div>
@@ -582,12 +576,13 @@ export default function SiteSupportPage() {
           <div className="dev-section-inner">
             <FadeIn>
               <p className="dev-section-tag">Для кого</p>
-              <h2 className="dev-heading">Подходит компаниям, у которых сайт работает, но им почти никто не занимается</h2>
+              <h2 className="dev-heading">Подходит компаниям, у которых сайт работает, но отвечать за него некому</h2>
+              <p className="dev-text-lead">Сайт используется в работе компании, на нём размещены услуги, контакты и формы заявок, но постоянного специалиста нет. Пока всё работает, о сайте не вспоминают, а при возникновении проблемы начинается срочный поиск того, кто сможет помочь.</p>
             </FadeIn>
             <div className="ss-two-col">
               <FadeIn>
                 <div className="ss-card ss-card--full">
-                  <h3 className="ss-col-title">Подходит</h3>
+                  <h3 className="ss-col-title">Подходит, если:</h3>
                   <ul className="ss-inner-list">
                     {fits.map((f) => (
                       <li key={f} className="ss-list-item">
@@ -600,7 +595,7 @@ export default function SiteSupportPage() {
               </FadeIn>
               <FadeIn delay={0.1}>
                 <div className="ss-card ss-card--full ss-card--muted">
-                  <h3 className="ss-col-title">Потребуется другой формат</h3>
+                  <h3 className="ss-col-title">Потребуется другой формат, если:</h3>
                   <ul className="ss-inner-list">
                     {notFits.map((f) => (
                       <li key={f} className="ss-list-item">
@@ -614,8 +609,7 @@ export default function SiteSupportPage() {
             </div>
             <FadeIn>
               <p className="ss-after-text">
-                Если стандартный тариф не подходит, после проверки мы предложим предварительное восстановление, полноценное обслуживание или индивидуальный формат
-                работы.
+                Если стандартный тариф не подходит, после проверки предложим предварительное восстановление, полноценное обслуживание или индивидуальный формат работы.
               </p>
             </FadeIn>
           </div>
@@ -631,7 +625,7 @@ export default function SiteSupportPage() {
             <div className="ss-two-col">
               <FadeIn>
                 <div className="ss-card ss-card--full">
-                  <h3 className="ss-col-title">В тариф входит</h3>
+                  <h3 className="ss-col-title">В стоимость входит</h3>
                   <ul className="ss-inner-list">
                     {inPrice.map((f) => (
                       <li key={f} className="ss-list-item ss-list-item--sm">
@@ -644,7 +638,7 @@ export default function SiteSupportPage() {
               </FadeIn>
               <FadeIn delay={0.1}>
                 <div className="ss-card ss-card--full ss-card--muted">
-                  <h3 className="ss-col-title">Оценивается и оплачивается отдельно</h3>
+                  <h3 className="ss-col-title">Отдельно оцениваются</h3>
                   <ul className="ss-inner-list">
                     {notInPrice.map((f) => (
                       <li key={f} className="ss-list-item ss-list-item--sm">
@@ -658,7 +652,7 @@ export default function SiteSupportPage() {
             </div>
             <FadeIn>
               <p className="ss-after-text">
-                Если во время проверки обнаружатся проблемы, которые нужно устранить до подключения, мы сначала отдельно оценим эти работы.
+                Если во время проверки обнаружатся серьёзные проблемы, которые необходимо устранить до подключения, мы отдельно оценим эти работы и заранее согласуем их с вами.
               </p>
             </FadeIn>
           </div>
@@ -678,8 +672,7 @@ export default function SiteSupportPage() {
                 <div className="ss-price-body">
                   <div className="ss-price-main">
                     <p className="ss-price-text">
-                      Вы платите не за часы программиста и не только за размещение сайта. Вы передаёте команде Re:activno ответственность за его базовое техническое
-                      состояние.
+                      За эту стоимость у сайта появляется ответственная команда, которая следит за его работой, резервными копиями, доменом и возможными проблемами. Вам не придётся самостоятельно разбираться, что и когда необходимо проверять.
                     </p>
                     <ul className="ss-price-list">
                       {priceIncludes.map((p) => (
@@ -693,7 +686,7 @@ export default function SiteSupportPage() {
                   <div className="ss-price-action">
                     <Cta place="price" />
                     <p className="ss-micro ss-price-micro">
-                      Сначала бесплатно проверим сайт. Если стандартный тариф ему не подходит, честно скажем об этом и предложим другой вариант.
+                      Сначала бесплатно посмотрим сайт и скажем, подходит ли ему этот формат. Если перед подключением потребуется восстановление или серьёзное обновление, отдельно предупредим об этом.
                     </p>
                   </div>
                 </div>
@@ -706,8 +699,8 @@ export default function SiteSupportPage() {
         <section className="dev-section" id="connect">
           <div className="dev-section-inner">
             <FadeIn>
-              <p className="dev-section-tag">Подключение</p>
-              <h2 className="dev-heading">Сначала проверяем сайт — затем принимаем решение</h2>
+              <p className="dev-section-tag">Как начать</p>
+              <h2 className="dev-heading">Сначала проверим сайт, а затем скажем, подходит ли ему этот формат</h2>
             </FadeIn>
             <div className="ss-steps">
               {steps.map((s, i) => (
@@ -763,8 +756,7 @@ export default function SiteSupportPage() {
               <p className="dev-section-tag">Бесплатная предварительная проверка</p>
               <h2 className="dev-heading">Проверим, подходит ли ваш сайт для тарифа «Сайт под присмотром»</h2>
               <p className="dev-text-lead">
-                Оставьте адрес сайта и контактные данные. Мы посмотрим его базовое техническое состояние и сообщим, можно ли подключить стандартный тариф или сначала
-                потребуются дополнительные работы.
+                Оставьте адрес сайта и контактные данные. Мы посмотрим его состояние и скажем, можно ли подключить стандартный тариф или сначала потребуется устранить проблемы.
               </p>
             </FadeIn>
             <FadeIn delay={0.1} className="ss-final-form">
