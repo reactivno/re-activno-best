@@ -4433,6 +4433,20 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
    ═══════════════════════════════════════ */
 
 .ss-hero { padding-top: 9rem; }
+.ss-page .dev-section-inner,
+.ss-page .dev-heading,
+.ss-page .dev-text-lead,
+.ss-page .ss-card-title,
+.ss-page .ss-card-desc,
+.ss-page .ss-note,
+.ss-page .ss-after-text,
+.ss-page .ss-micro,
+.ss-page .ss-price-text,
+.ss-page .seo-faq-q,
+.ss-page .seo-faq-a {
+  width: 100%;
+  max-width: none;
+}
 .ss-hero-grid {
   display: grid;
   grid-template-columns: 1fr;
