@@ -45,6 +45,45 @@ function collectUtm() {
   return utm;
 }
 
+/* Keeps short Russian service words with the word that follows them. */
+const shortRussianWords = /(^|[\s([{«„"—–-])(а|в|и|к|о|с|у|не|но|во|до|за|из|на|от|по|под|при|для)\s+(?=\S)/giu;
+
+function fixRussianLineBreaks(root: HTMLElement) {
+  const formatTextNode = (node: Text) => {
+    const parent = node.parentElement;
+    if (!parent || parent.closest(".b24-form, script, style")) return;
+
+    const formatted = (node.nodeValue ?? "")
+      .replace(shortRussianWords, "$1$2\u00a0")
+      .replace(/того,\s+кто/giu, "того,\u00a0кто");
+
+    if (formatted !== node.nodeValue) node.nodeValue = formatted;
+  };
+
+  const formatTree = (target: Node) => {
+    if (target.nodeType === Node.TEXT_NODE) {
+      formatTextNode(target as Text);
+      return;
+    }
+    const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+    let node = walker.nextNode();
+    while (node) {
+      formatTextNode(node as Text);
+      node = walker.nextNode();
+    }
+  };
+
+  formatTree(root);
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      if (mutation.type === "characterData") formatTree(mutation.target);
+      mutation.addedNodes.forEach(formatTree);
+    });
+  });
+  observer.observe(root, { childList: true, subtree: true, characterData: true });
+  return () => observer.disconnect();
+}
+
 /* ─── Animated helper ─── */
 
 function FadeIn({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -386,10 +425,17 @@ function useSeoHead() {
 
 export default function SiteSupportPage() {
   const [modalOpen, setModalOpen] = useState(false);
+  const pageRef = useRef<HTMLDivElement>(null);
   useSeoHead();
 
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    const page = pageRef.current;
+    if (!page) return;
+    return fixRussianLineBreaks(page);
   }, []);
 
   useEffect(() => {
@@ -414,7 +460,7 @@ export default function SiteSupportPage() {
   );
 
   return (
-    <div className="page-wrapper">
+    <div ref={pageRef} className="page-wrapper ss-page">
       <SiteHeader variant="seo" navLinks={navAnchors} />
 
       <main>
