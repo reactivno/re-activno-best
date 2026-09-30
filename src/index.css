@@ -2150,13 +2150,27 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .home-kinetic {
-  --home-ink: 230 48% 12%;
-  --home-deep: 233 43% 17%;
-  --home-blue: 233 33% 31%;
-  --home-violet: 259 50% 42%;
-  --home-signal: 28 100% 50%;
-  --home-paper: 36 33% 96%;
-  --home-rule: 225 28% 92%;
+  --home-ink: 120 7% 5%;
+  --home-deep: 120 9% 9%;
+  --home-blue: 120 13% 20%;
+  --home-violet: 120 13% 12%;
+  --home-signal: 23 52% 54%;
+  --home-paper: 60 15% 95%;
+  --home-rule: 120 10% 60%;
+  --background: 120 7% 5%;
+  --foreground: 60 15% 95%;
+  --card: 120 9% 9%;
+  --card-foreground: 60 15% 95%;
+  --primary: 23 52% 54%;
+  --primary-foreground: 60 15% 95%;
+  --secondary: 120 13% 14%;
+  --secondary-foreground: 60 15% 95%;
+  --muted: 120 10% 14%;
+  --muted-foreground: 120 10% 60%;
+  --accent: 120 13% 20%;
+  --accent-foreground: 60 15% 95%;
+  --border: 120 13% 20%;
+  --ring: 23 52% 54%;
   position: relative;
   isolation: isolate;
   background: hsl(var(--home-ink));
@@ -2325,9 +2339,9 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   justify-content: flex-end;
   padding: 8.5rem clamp(1.25rem, 4.8vw, 6.5rem) 3.5rem;
   background:
-    radial-gradient(ellipse at 79% 40%, hsl(var(--home-violet) / 0.5), transparent 34%),
-    radial-gradient(ellipse at 68% 72%, hsl(var(--home-signal) / 0.19), transparent 26%),
-    linear-gradient(128deg, hsl(var(--home-ink)) 0 43%, hsl(var(--home-deep)) 73%, hsl(var(--home-blue)) 125%);
+    radial-gradient(ellipse at 79% 40%, hsl(var(--home-blue) / 0.72), transparent 34%),
+    radial-gradient(ellipse at 68% 72%, hsl(var(--home-signal) / 0.12), transparent 26%),
+    linear-gradient(128deg, hsl(var(--home-ink)) 0 43%, hsl(var(--home-deep)) 76%, hsl(var(--home-blue)) 132%);
 }
 
 .home-kinetic .hero::before {
@@ -2345,7 +2359,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .home-kinetic .hero-3d-bg {
   inset: -5% -8% 0 34%;
   mix-blend-mode: screen;
-  filter: saturate(1.2) contrast(1.08);
+  filter: sepia(0.25) hue-rotate(62deg) saturate(0.72) contrast(1.08);
 }
 
 .home-kinetic .hero-content {
@@ -2510,7 +2524,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 
 .home-kinetic .icon-card::before,
 .home-kinetic .glass-card::before {
-  background: linear-gradient(110deg, transparent 20%, hsl(var(--home-violet) / 0.2) 66%, hsl(var(--home-signal) / 0.08));
+  background: linear-gradient(110deg, transparent 20%, hsl(var(--home-blue) / 0.3) 66%, hsl(var(--home-signal) / 0.07));
   border-radius: 0;
   opacity: 0;
 }
@@ -2621,7 +2635,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 /* Process as one continuous signal path. */
 .home-kinetic #approach {
   background:
-    linear-gradient(120deg, hsl(var(--home-violet) / 0.15), transparent 36%),
+    linear-gradient(120deg, hsl(var(--home-blue) / 0.28), transparent 36%),
     hsl(var(--home-ink));
 }
 
@@ -2889,8 +2903,8 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 /* Conversion finale: bright field around the existing Bitrix form. */
 .home-kinetic #cta {
   background:
-    linear-gradient(125deg, hsl(var(--home-violet) / 0.42), transparent 38%),
-    linear-gradient(305deg, hsl(var(--home-signal) / 0.22), transparent 42%),
+    linear-gradient(125deg, hsl(var(--home-blue) / 0.52), transparent 38%),
+    linear-gradient(305deg, hsl(var(--home-signal) / 0.14), transparent 42%),
     hsl(var(--home-ink));
 }
 
