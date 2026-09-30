@@ -3108,7 +3108,13 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 
   .home-kinetic .cta-heading {
     max-width: none;
-    font-size: clamp(2.35rem, 11vw, 3.6rem);
+    font-size: clamp(2.2rem, 9.4vw, 3.6rem);
+    overflow-wrap: anywhere;
+  }
+
+  .home-kinetic .cta-inner > .glass-card {
+    min-height: 24rem;
+    margin-top: 1rem;
   }
 
   .home-kinetic #cta::after {
