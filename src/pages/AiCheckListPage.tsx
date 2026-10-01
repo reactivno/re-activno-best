@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { Button } from "@/components/ui/button";
 import "./AiCheckListPage.css";
 
 const PAGE_TITLE = "Самоаудит бизнеса в ответах ИИ — Пенза · Re:activno";
@@ -69,9 +68,14 @@ export default function AiCheckListPage() {
           <p className="aic-lead">
             Практический чек-лист к выступлению Дарьи Дяпиной «Бизнес как ответ». Возьмите один запрос клиента и пройдите путь от ответа нейросети до первой правки на сайте.
           </p>
-          <Button type="button" size="lg" className="aic-download" aria-disabled="true">
+          <a
+            href="/pdf/AI_checklist_Reactivno.pdf"
+            download="Re-activno_AI-check-list.pdf"
+            className="aic-download"
+            role="button"
+          >
             Скачать чек-лист в PDF
-          </Button>
+          </a>
         </header>
 
         <section className="aic-steps" aria-labelledby="aic-steps-title">
