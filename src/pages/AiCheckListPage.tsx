@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import checklistPdf from "@/assets/AI_checklist_Reactivno.pdf.asset.json";
 import "./AiCheckListPage.css";
 
 const PAGE_TITLE = "Самоаудит бизнеса в ответах ИИ — Пенза · Re:activno";
@@ -70,7 +69,7 @@ export default function AiCheckListPage() {
             Практический чек-лист к выступлению Дарьи Дяпиной «Бизнес как ответ». Возьмите один запрос клиента и пройдите путь от ответа нейросети до первой правки на сайте.
           </p>
           <a
-            href={checklistPdf.url}
+            href="/pdf/AI_checklist_Reactivno.pdf"
             download="Re-activno_AI-check-list.pdf"
             className="aic-download"
             role="button"
