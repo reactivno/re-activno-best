@@ -3239,9 +3239,9 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 
 .home-kinetic .heading-lg {
   max-width: 13ch;
-  font-size: clamp(4.6rem, 8.9vw, 11rem);
-  line-height: 0.78;
-  margin-bottom: clamp(4rem, 8vw, 8rem);
+  font-size: clamp(2.3rem, 4.45vw, 5.5rem);
+  line-height: 0.82;
+  margin-bottom: clamp(2.5rem, 5vw, 5rem);
 }
 
 .home-kinetic #why .heading-lg,
@@ -3321,10 +3321,10 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   grid-column: 4 / -1;
   grid-row: 1 / 3;
   align-self: start;
-  max-width: 11.4ch;
+  max-width: 14ch;
   margin: 0;
-  font-size: clamp(5.5rem, 8.5vw, 10.75rem);
-  line-height: 0.8;
+  font-size: clamp(2.75rem, 4.25vw, 5.4rem);
+  line-height: 0.88;
   text-transform: uppercase;
   text-wrap: normal;
 }
@@ -3459,7 +3459,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 .home-kinetic .problems-footer {
   margin-top: 8rem;
   font-family: 'Bebas Neue Local', sans-serif;
-  font-size: clamp(1.7rem, 3vw, 3.4rem);
+  font-size: clamp(1rem, 1.5vw, 1.7rem);
 }
 
 .home-kinetic #why .stack-6 {
@@ -3495,13 +3495,13 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 .home-kinetic #why .cause-number {
-  font-size: clamp(4rem, 8vw, 9rem);
-  line-height: 0.7;
+  font-size: clamp(2rem, 4vw, 4.5rem);
+  line-height: 0.8;
 }
 
 .home-kinetic #why .cause-title {
-  font-size: clamp(2rem, 4vw, 4.5rem);
-  line-height: 0.9;
+  font-size: clamp(1.1rem, 2vw, 2.25rem);
+  line-height: 0.95;
 }
 
 .home-kinetic #approach {
@@ -3538,14 +3538,14 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 
 .home-kinetic .roadmap-step-number {
   font-family: 'Bebas Neue Local', sans-serif;
-  font-size: clamp(5rem, 10vw, 12rem);
-  line-height: 0.65;
+  font-size: clamp(2.5rem, 5vw, 6rem);
+  line-height: 0.72;
   opacity: 0.42;
 }
 
 .home-kinetic .roadmap-card-title {
-  font-size: clamp(2.8rem, 5vw, 6rem);
-  line-height: 0.82;
+  font-size: clamp(1.5rem, 2.5vw, 3rem);
+  line-height: 0.9;
 }
 
 .home-kinetic .roadmap-card-desc,
@@ -3579,14 +3579,14 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 .home-kinetic .industry-tag {
-  min-height: 10rem;
+  min-height: 7rem;
   display: flex;
   align-items: flex-end;
   padding: 1.4rem;
   border: 0;
   background: hsl(var(--home-blue) / 0.55);
-  font-size: clamp(2rem, 4vw, 4.6rem);
-  line-height: 0.85;
+  font-size: clamp(1.15rem, 2vw, 2.3rem);
+  line-height: 0.9;
 }
 
 .home-kinetic .industry-tag:nth-child(2) {
@@ -3658,8 +3658,8 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 .home-kinetic .case-title {
-  font-size: clamp(3rem, 6vw, 7rem);
-  line-height: 0.82;
+  font-size: clamp(1.6rem, 3vw, 3.5rem);
+  line-height: 0.9;
 }
 
 .home-kinetic .metrics-grid {
@@ -3716,8 +3716,8 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 .home-kinetic #trust .icon-card-title {
-  font-size: clamp(2.4rem, 5vw, 5.5rem);
-  line-height: 0.82;
+  font-size: clamp(1.2rem, 2.5vw, 2.75rem);
+  line-height: 0.9;
 }
 
 .home-kinetic .team-lead {
@@ -3728,7 +3728,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 .home-kinetic .team-lead-name {
-  font-size: clamp(4rem, 8vw, 9rem);
+  font-size: clamp(2rem, 4vw, 4.5rem);
 }
 
 .home-kinetic #team .grid-4col {
@@ -3758,7 +3758,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 .home-kinetic .team-member-name {
-  font-size: 2rem;
+  font-size: 1.15rem;
 }
 
 .home-kinetic #cta {
@@ -3789,9 +3789,9 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 .home-kinetic .cta-heading {
-  max-width: 9ch;
-  font-size: clamp(5rem, 8vw, 10rem);
-  line-height: 0.78;
+  max-width: 12ch;
+  font-size: clamp(2.5rem, 4vw, 5rem);
+  line-height: 0.88;
 }
 
 .home-kinetic #cta .cta-heading .gradient-text {
