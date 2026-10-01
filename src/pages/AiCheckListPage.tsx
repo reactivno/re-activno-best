@@ -73,7 +73,6 @@ export default function AiCheckListPage() {
             href={checklistPdf.url}
             download="Re-activno_AI-check-list.pdf"
             className="aic-download"
-            type="button"
             role="button"
           >
             Скачать чек-лист в PDF
