@@ -2306,14 +2306,14 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   display: none;
 }
 
-/* Section bands: strict ink / paper alternation */
+/* Section bands: mostly ink, paper only as 2 accents */
 .home-kinetic .section-alt-bg,
 .home-kinetic #trust,
-.home-kinetic #for-whom {
+.home-kinetic #for-whom,
+.home-kinetic #approach {
   background: var(--ag-ink);
 }
 .home-kinetic #problems,
-.home-kinetic #approach,
 .home-kinetic #team {
   background: var(--ag-paper);
   color: #17171a;
@@ -2348,7 +2348,6 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   text-transform: none;
 }
 .home-kinetic #problems .section-label-text,
-.home-kinetic #approach .section-label-text,
 .home-kinetic #team .section-label-text {
   color: var(--ag-fog-ink);
 }
