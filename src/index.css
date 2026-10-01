@@ -3879,7 +3879,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
     order: 1;
     width: 100%;
     max-width: none;
-    font-size: clamp(3rem, 13vw, 5.25rem);
+    font-size: clamp(2.6rem, 11.6vw, 5.25rem);
     line-height: 0.8;
     overflow-wrap: normal;
     word-break: normal;
