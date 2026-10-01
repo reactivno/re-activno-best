@@ -2743,7 +2743,8 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   top: 0;
   width: 2.9rem;
   height: 2.9rem;
-  border-radius: 0;
+  border-radius: 50%;
+  background: #f1efe9;
   background: transparent;
   border: 1px solid rgba(11, 11, 12, 0.35);
   display: flex;
