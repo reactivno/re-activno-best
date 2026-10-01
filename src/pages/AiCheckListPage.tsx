@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import checklistPdf from "@/assets/AI_checklist_Reactivno.pdf.asset.json";
 import "./AiCheckListPage.css";
 
 const PAGE_TITLE = "Самоаудит бизнеса в ответах ИИ — Пенза · Re:activno";
