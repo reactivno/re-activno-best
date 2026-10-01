@@ -14,7 +14,7 @@ function isWebGLAvailable() {
 }
 
 const GradientFallback = () => (
-  <div style={{ width: "100%", height: "100%", background: "radial-gradient(circle at 50% 50%, hsl(120 13% 24% / 0.45), transparent 70%)" }} />
+  <div style={{ width: "100%", height: "100%", background: "radial-gradient(circle at 50% 50%, hsl(230 80% 30% / 0.3), transparent 70%)" }} />
 );
 
 class WebGLErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
@@ -33,7 +33,7 @@ function GlassCore({ scrollProgress }: { mouse: { x: number; y: number }; scroll
   const glassMaterial = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color("hsl(120, 13%, 36%)"),
+        color: new THREE.Color("hsl(230, 80%, 55%)"),
         metalness: 0.1,
         roughness: 0.05,
         transmission: 0.92,
@@ -49,7 +49,7 @@ function GlassCore({ scrollProgress }: { mouse: { x: number; y: number }; scroll
   const metalMaterial = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color("hsl(23, 52%, 54%)"),
+        color: new THREE.Color("hsl(28, 100%, 50%)"),
         metalness: 0.95,
         roughness: 0.15,
         envMapIntensity: 1.5,
@@ -108,8 +108,8 @@ function GlassCore({ scrollProgress }: { mouse: { x: number; y: number }; scroll
       <mesh>
         <sphereGeometry args={[0.1, 24, 24]} />
         <meshPhysicalMaterial
-          color={new THREE.Color("hsl(23, 52%, 62%)")}
-          emissive={new THREE.Color("hsl(23, 52%, 54%)")}
+          color={new THREE.Color("hsl(28, 100%, 60%)")}
+          emissive={new THREE.Color("hsl(28, 100%, 50%)")}
           emissiveIntensity={2}
           metalness={0}
           roughness={0}
@@ -117,7 +117,7 @@ function GlassCore({ scrollProgress }: { mouse: { x: number; y: number }; scroll
       </mesh>
 
       {/* Point light inside */}
-      <pointLight color="hsl(23, 52%, 54%)" intensity={0.6} distance={4} />
+      <pointLight color="hsl(28, 100%, 50%)" intensity={0.6} distance={4} />
     </group>
   );
 }

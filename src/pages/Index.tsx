@@ -89,7 +89,7 @@ const Index = () => {
   };
 
   return (
-    <div className="page-wrapper home-kinetic">
+    <div className="page-wrapper">
       <header className={`site-header ${scrolled ? "site-header--scrolled" : "site-header--transparent"}`}>
         <div className="header-inner">
           <div className="header-left">
