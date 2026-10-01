@@ -44,6 +44,9 @@
 }
 
 .aic-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 56px;
   margin-top: 36px;
   padding-inline: 24px;
@@ -51,7 +54,8 @@
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0;
-  cursor: default;
+  text-decoration: none;
+  cursor: pointer;
   background: #eb5b40;
   color: #ffffff;
 }
