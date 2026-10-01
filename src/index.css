@@ -3858,8 +3858,8 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   .home-kinetic #trust .heading-lg {
     max-width: 100%;
     margin-left: 0;
-    font-size: clamp(3.5rem, 17vw, 6rem);
-    line-height: 0.82;
+    font-size: clamp(2rem, 9vw, 3.2rem);
+    line-height: 0.9;
   }
 
   .home-kinetic .hero {
@@ -3879,8 +3879,8 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
     order: 1;
     width: 100%;
     max-width: none;
-    font-size: clamp(2.6rem, 11.6vw, 5.25rem);
-    line-height: 0.8;
+    font-size: clamp(1.8rem, 7vw, 2.8rem);
+    line-height: 0.9;
     overflow-wrap: normal;
     word-break: normal;
   }
@@ -3955,7 +3955,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   }
 
   .home-kinetic .roadmap-step-number {
-    font-size: 6rem;
+    font-size: 3.2rem;
   }
 
   .home-kinetic .roadmap-card-result {
@@ -4000,7 +4000,7 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   }
 
   .home-kinetic .case-title {
-    font-size: clamp(2.8rem, 14vw, 5rem);
+    font-size: clamp(1.6rem, 8vw, 2.8rem);
   }
 
   .home-kinetic .dev-hero-project-card {
@@ -4031,9 +4031,9 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   }
 
   .home-kinetic .cta-heading {
-    max-width: 8ch;
-    font-size: clamp(4.2rem, 18vw, 6.5rem);
-    line-height: 0.78;
+    max-width: 12ch;
+    font-size: clamp(2.2rem, 10vw, 3.4rem);
+    line-height: 0.9;
   }
 
   .home-kinetic .cta-inner > .glass-card {
