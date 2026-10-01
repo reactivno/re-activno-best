@@ -26,6 +26,7 @@ const BlogArticlePage = lazy(() => import("./pages/BlogArticlePage"));
 const ContextLandscapeDesignPage = lazy(() => import("./pages/ContextLandscapeDesignPage"));
 const SiteSupportPage = lazy(() => import("./pages/SiteSupportPage"));
 const ContextLandscapeCasePage = lazy(() => import("./pages/ContextLandscapeCasePage"));
+const AiCheckListPage = lazy(() => import("./pages/AiCheckListPage"));
 
 const queryClient = new QueryClient();
 
@@ -57,6 +58,7 @@ const App = () => (
             <Route path="/blog/:slug" element={<BlogArticlePage />} />
             <Route path="/context/landscape-design" element={<ContextLandscapeDesignPage />} />
             <Route path="/context/landscape-design/cases/:slug" element={<ContextLandscapeCasePage />} />
+            <Route path="/ai-check-list" element={<AiCheckListPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
