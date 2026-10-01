@@ -69,9 +69,15 @@ export default function AiCheckListPage() {
           <p className="aic-lead">
             Практический чек-лист к выступлению Дарьи Дяпиной «Бизнес как ответ». Возьмите один запрос клиента и пройдите путь от ответа нейросети до первой правки на сайте.
           </p>
-          <Button type="button" size="lg" className="aic-download" aria-disabled="true">
+          <a
+            href={checklistPdf.url}
+            download="Re-activno_AI-check-list.pdf"
+            className="aic-download"
+            type="button"
+            role="button"
+          >
             Скачать чек-лист в PDF
-          </Button>
+          </a>
         </header>
 
         <section className="aic-steps" aria-labelledby="aic-steps-title">
