@@ -3103,10 +3103,9 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 
 .home-kinetic .cta-heading {
-  max-width: 13ch;
+  max-width: none;
   font-size: clamp(2.1rem, 3.6vw, 4rem);
   line-height: 1.05;
-  overflow-wrap: break-word;
 }
 
 .home-kinetic .cta-check-item {
