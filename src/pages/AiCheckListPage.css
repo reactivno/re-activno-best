@@ -1,7 +1,7 @@
 .aic-page {
   min-height: 100vh;
-  background: hsl(var(--foreground));
-  color: hsl(var(--background));
+  background: #faf8f4;
+  color: #152033;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -13,12 +13,12 @@
 
 .aic-intro {
   padding-bottom: 34px;
-  border-bottom: 1px solid hsl(var(--background) / 0.12);
+  border-bottom: 1px solid rgba(21, 32, 51, 0.12);
 }
 
 .aic-eyebrow {
   margin: 0 0 26px;
-  color: hsl(var(--primary));
+  color: #eb5b40;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.4;
@@ -38,7 +38,7 @@
 .aic-lead {
   max-width: 730px;
   margin: 25px 0 0;
-  color: hsl(var(--background) / 0.88);
+  color: rgba(21, 32, 51, 0.88);
   font-size: 18px;
   line-height: 1.5;
 }
@@ -52,6 +52,12 @@
   font-weight: 700;
   letter-spacing: 0;
   cursor: default;
+  background: #eb5b40;
+  color: #ffffff;
+}
+
+.aic-download:hover {
+  background: #d94e35;
 }
 
 .aic-steps {
@@ -74,7 +80,7 @@
 .aic-steps li {
   margin-bottom: 18px;
   padding-left: 4px;
-  color: hsl(var(--primary));
+  color: #eb5b40;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.55;
@@ -82,28 +88,28 @@
 
 .aic-steps li p {
   margin: 0;
-  color: hsl(var(--background) / 0.9);
+  color: rgba(21, 32, 51, 0.9);
   font-weight: 400;
 }
 
 .aic-steps li strong {
-  color: hsl(var(--background));
+  color: #152033;
   font-weight: 700;
 }
 
 .aic-note {
   margin-top: 24px;
   padding: 8px 0 8px 20px;
-  border-left: 3px solid hsl(var(--primary));
-  color: hsl(var(--background) / 0.58);
+  border-left: 3px solid #eb5b40;
+  color: rgba(21, 32, 51, 0.58);
   font-size: 15px;
   line-height: 1.55;
 }
 
 .aic-signature {
   padding-top: 24px;
-  border-top: 1px solid hsl(var(--background) / 0.12);
-  color: hsl(var(--background) / 0.58);
+  border-top: 1px solid rgba(21, 32, 51, 0.12);
+  color: rgba(21, 32, 51, 0.58);
   font-size: 12px;
   line-height: 1.5;
 }
