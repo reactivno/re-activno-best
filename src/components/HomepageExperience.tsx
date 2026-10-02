@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import TeamSection from "@/components/sections/TeamSection";
 import CtaSection from "@/components/sections/CtaSection";
+import polevoyCase from "@/assets/polevoy-agro-case.png.asset.json";
+import dmtCase from "@/assets/dmt-industrial-recorders.png.asset.json";
+import motorCase from "@/assets/motor-china-logistics.png.asset.json";
 import "./HomepageExperience.css";
 
 const reveal = {
@@ -46,7 +49,7 @@ const projects = [
   {
     service: "Поисковая оптимизация",
     title: "Запчасти для сельскохозяйственной техники",
-    image: "/images/cases/gaoksa-home.png",
+    image: polevoyCase.url,
     alt: "Сайт компании по продаже запчастей для сельскохозяйственной техники",
     metrics: [["18,7×", "рост трафика"], ["25×", "рост заявок"], ["150", "заявок после роста"]],
     to: "/seo/agro-machinery",
@@ -54,18 +57,18 @@ const projects = [
   {
     service: "Контекстная реклама",
     title: "Производитель промышленных видеорегистраторов",
-    image: "/images/cases/dmt.webp",
+    image: dmtCase.url,
     alt: "Проект производителя промышленных видеорегистраторов",
     metrics: [["838", "заявок за год"], ["−75%", "стоимость лида"], ["1 745 ₽", "итоговый CPL"]],
     to: "/context",
   },
   {
-    service: "Контекстная реклама",
-    title: "Производство мебельных опор и каркасов",
-    image: "/images/cases/kmk.jpg",
-    alt: "Проект производителя мебельных опор и каркасов",
-    metrics: [["164", "B2B-заявки"], ["1 286 ₽", "стоимость лида"], ["с нуля", "запуск канала"]],
-    to: "/context",
+    service: "Разработка сайта",
+    title: "Мотор — доставка грузов из Китая",
+    image: motorCase.url,
+    alt: "Сайт компании Мотор по доставке грузов из Китая",
+    metrics: [["B2B", "аудитория проекта"], ["Китай — Россия", "направление доставки"], ["с нуля", "разработка сайта"]],
+    to: "/cases",
   },
 ];
 
@@ -128,11 +131,14 @@ export default function HomepageExperience() {
 
         <motion.div
           className="hr-hero-visual"
-          initial={{ opacity: 0, rotate: 5, scale: 0.92 }}
-          animate={{ opacity: 1, rotate: -3, scale: 1 }}
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
         >
-          <img src="/images/cases/lumfer-hero.png" alt="Проект сайта LumFer" />
+          <motion.span className="hr-abstract-ring hr-abstract-ring--large" animate={{ rotate: 360 }} transition={{ duration: 32, repeat: Infinity, ease: "linear" }} />
+          <motion.span className="hr-abstract-ring hr-abstract-ring--small" animate={{ rotate: -360 }} transition={{ duration: 24, repeat: Infinity, ease: "linear" }} />
+          <motion.span className="hr-abstract-line" animate={{ x: [0, 28, 0], y: [0, -18, 0] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }} />
         </motion.div>
         <div className="hr-hero-footer">
           <span>Экономика до запуска</span>
@@ -214,7 +220,16 @@ export default function HomepageExperience() {
       </section>
 
       <section id="cases" className="hr-cases hr-band">
-        <SectionIntro label="Выбранные проекты" title="Сначала — результат, детали — внутри кейса" />
+        <motion.h2
+          className="hr-cases-title"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={reveal}
+          transition={{ duration: 0.65 }}
+        >
+          Сначала результат
+        </motion.h2>
         <div className="hr-projects">
           {projects.map((project, index) => (
             <motion.article
