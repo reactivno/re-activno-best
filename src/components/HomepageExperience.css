@@ -21,7 +21,7 @@
 .homepage-redesign .header-nav a:hover { color: hsl(0 0% 100%); }
 .homepage-redesign .header-tg-icon { color: hsl(0 0% 100%); }
 .homepage-redesign .header-tg-icon:hover { color: hsl(0 0% 100%); }
-.homepage-redesign .header-cta { background: hsl(var(--home-orange)); color: hsl(var(--home-ink)); }
+.homepage-redesign .header-cta { background: hsl(var(--home-paper)); color: hsl(var(--home-ink)); }
 .homepage-redesign .header-cta { border-radius: 999px; }
 
 .homepage-redesign .hr-band { padding: 7rem clamp(1.25rem, 5vw, 6rem); }
@@ -68,10 +68,13 @@
 .homepage-redesign .hr-fit { color: hsl(var(--home-ink)); }
 .homepage-redesign .hr-problems-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(20rem, 0.65fr); gap: clamp(2rem, 7vw, 8rem); align-items: start; }
 .homepage-redesign .hr-problem-list { border-top: 2px solid hsl(var(--home-ink)); }
-.homepage-redesign .hr-problem-row { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; align-items: center; min-height: 7rem; border-bottom: 1px solid hsl(var(--home-line)); }
+.homepage-redesign .hr-problem-row { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; align-items: center; min-height: 5rem; border-bottom: 1px solid hsl(var(--home-line)); }
 .homepage-redesign .hr-problem-row > span { color: hsl(var(--home-orange)); font-size: 0.8rem; font-weight: 800; }
 .homepage-redesign .hr-problem-row p { margin: 0; max-width: 44rem; font-size: clamp(1.2rem, 2vw, 2rem); line-height: 1.15; font-weight: 600; }
-.homepage-redesign .hr-causes-panel { background: hsl(var(--home-orange)); color: hsl(var(--home-ink)); padding: clamp(1.75rem, 3vw, 3rem); position: sticky; top: 6rem; }
+.homepage-redesign .hr-causes-panel { background: hsl(var(--home-orange)); color: hsl(var(--home-ink)); padding: clamp(1.25rem, 2vw, 1.75rem); position: sticky; top: 6rem; font-size: 0.92rem; }
+.homepage-redesign .hr-problems-layout { grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 0.5fr); }
+.homepage-redesign .hr-causes-panel h3 { font-size: clamp(1.2rem, 1.6vw, 1.5rem); }
+.homepage-redesign .hr-causes-panel p { font-size: 0.88rem; line-height: 1.4; }
 .homepage-redesign .hr-panel-lead { margin: 0 0 3rem; font-size: clamp(1.6rem, 2.6vw, 2.7rem); line-height: 1.05; font-weight: 800; }
 .homepage-redesign .hr-cause { padding: 1.15rem 0; border-top: 1px solid hsl(var(--home-ink) / 0.28); }
 .homepage-redesign .hr-cause h3, .homepage-redesign .hr-cause p { margin: 0; }
@@ -220,3 +223,44 @@
 @media (prefers-reduced-motion: reduce) {
   .homepage-redesign *, .homepage-redesign *::before, .homepage-redesign *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+.homepage-redesign .hr-handshake { position: absolute; width: 70%; left: 15%; top: 50%; transform: translateY(-50%); opacity: 0.55; overflow: visible; }
+.homepage-redesign .hr-handshake path { stroke: hsl(var(--home-ink) / 0.6); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.homepage-redesign .hr-handshake-accent path { stroke: hsl(var(--home-orange)); }
+/* compact team */
+.homepage-redesign #team { padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.homepage-redesign #team .heading-lg { font-size: clamp(2rem, 3.6vw, 3.6rem); margin-bottom: 2rem; max-width: 22ch; }
+.homepage-redesign #team .team-lead { margin-bottom: 1.5rem; }
+.homepage-redesign #team .team-lead-photo-wrap { max-width: 9rem; }
+.homepage-redesign #team .team-dept-title { margin: 1.5rem 0 0.75rem; font-size: 1rem; }
+.homepage-redesign #team .grid-4col { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.75rem; }
+.homepage-redesign #team .team-member-photo { aspect-ratio: 1 / 1; height: auto; }
+.homepage-redesign #team .team-member-photo img { width: 100%; height: 100%; object-fit: cover; }
+.homepage-redesign #team .team-member-info { padding: 0.6rem 0.7rem; }
+.homepage-redesign #team .team-member-name { font-size: 0.95rem; }
+.homepage-redesign #team .team-member-role { font-size: 0.75rem; }
+.homepage-redesign #team .team-member-desc { display: none; }
+/* compact cta */
+.homepage-redesign #cta { padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.homepage-redesign #cta .cta-inner { grid-template-columns: 1fr 1fr; gap: 0.75rem 3rem; align-items: start; }
+.homepage-redesign #cta .cta-heading { font-size: clamp(1.8rem, 3vw, 3rem); }
+.homepage-redesign #cta .cta-subtitle { font-size: 0.95rem; margin: 0; }
+.homepage-redesign #cta .cta-checklist { gap: 0.4rem; margin: 0; }
+.homepage-redesign #cta .cta-inner > .glass-card { padding: 1.25rem; box-shadow: 0.5rem 0.5rem 0 hsl(var(--home-blue)); }
+.homepage-redesign #cta .cta-contacts { margin-top: 1rem; padding-top: 1rem; }
+@media (max-width: 767px) { .homepage-redesign #cta .cta-inner { grid-template-columns: 1fr; } .homepage-redesign #team .grid-4col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.homepage-redesign #team .team-depts { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; margin-top: 1rem; }
+.homepage-redesign #team .team-dept { margin-top: 0 !important; }
+.homepage-redesign #team .team-dept .grid-4col { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.homepage-redesign #team .team-member-card { width: 8.5rem; }
+.homepage-redesign #team .team-lead-inner { gap: 1.5rem; }
+.homepage-redesign #team .team-lead-info { padding: 1rem 1.25rem; }
+@media (max-width: 767px) { .homepage-redesign #team .team-member-card { width: 7.5rem; } }
+.homepage-redesign .hr-causes-panel .hr-panel-lead { margin: 0 0 0.75rem; font-size: 0.9rem; }
+.homepage-redesign .hr-cause { padding: 0.6rem 0; }
+.homepage-redesign .hr-cause h3 { font-size: 0.95rem; margin-bottom: 0.15rem; }
+.homepage-redesign .hr-cause p { font-size: 0.8rem; line-height: 1.35; }
+.homepage-redesign #cta .cta-inner { align-content: start; grid-auto-rows: min-content; }
+.homepage-redesign #cta .cta-inner > .glass-card { grid-row: 1 / span 5; }
+.homepage-redesign #cta .cta-label-center, .homepage-redesign #cta .cta-heading, .homepage-redesign #cta .cta-subtitle, .homepage-redesign #cta .cta-checklist { margin-top: 0; margin-bottom: 0; }
+.homepage-redesign #cta .cta-check-text { font-size: 0.95rem; }
