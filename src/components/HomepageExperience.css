@@ -19,6 +19,9 @@
 
 .homepage-redesign .header-nav a { color: hsl(0 0% 100% / 0.68); }
 .homepage-redesign .header-nav a:hover { color: hsl(0 0% 100%); }
+.homepage-redesign .header-tg-icon { color: hsl(var(--home-orange)); }
+.homepage-redesign .header-tg-icon:hover { color: hsl(0 0% 100%); }
+.homepage-redesign .header-cta { background: hsl(var(--home-orange)); color: hsl(var(--home-ink)); }
 .homepage-redesign .header-cta { border-radius: 999px; }
 
 .homepage-redesign .hr-band { padding: 7rem clamp(1.25rem, 5vw, 6rem); }
