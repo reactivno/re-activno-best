@@ -57,12 +57,15 @@
 .homepage-redesign .hr-hero-footer { grid-column: 1 / -1; display: flex; justify-content: space-between; position: relative; z-index: 3; padding-top: 1.5rem; border-top: 1px solid hsl(var(--home-ink) / 0.35); font-size: 0.86rem; font-weight: 700; }
 
 .homepage-redesign .hr-problems { background: hsl(var(--home-paper)); }
+.homepage-redesign .hr-problems,
+.homepage-redesign .hr-cases,
+.homepage-redesign .hr-fit { color: hsl(var(--home-ink)); }
 .homepage-redesign .hr-problems-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(20rem, 0.65fr); gap: clamp(2rem, 7vw, 8rem); align-items: start; }
 .homepage-redesign .hr-problem-list { border-top: 2px solid hsl(var(--home-ink)); }
 .homepage-redesign .hr-problem-row { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; align-items: center; min-height: 7rem; border-bottom: 1px solid hsl(var(--home-line)); }
 .homepage-redesign .hr-problem-row > span { color: hsl(var(--home-orange)); font-size: 0.8rem; font-weight: 800; }
 .homepage-redesign .hr-problem-row p { margin: 0; max-width: 44rem; font-size: clamp(1.2rem, 2vw, 2rem); line-height: 1.15; font-weight: 600; }
-.homepage-redesign .hr-causes-panel { background: hsl(var(--home-orange)); padding: clamp(1.75rem, 3vw, 3rem); position: sticky; top: 6rem; }
+.homepage-redesign .hr-causes-panel { background: hsl(var(--home-orange)); color: hsl(var(--home-ink)); padding: clamp(1.75rem, 3vw, 3rem); position: sticky; top: 6rem; }
 .homepage-redesign .hr-panel-lead { margin: 0 0 3rem; font-size: clamp(1.6rem, 2.6vw, 2.7rem); line-height: 1.05; font-weight: 800; }
 .homepage-redesign .hr-cause { padding: 1.15rem 0; border-top: 1px solid hsl(var(--home-ink) / 0.28); }
 .homepage-redesign .hr-cause h3, .homepage-redesign .hr-cause p { margin: 0; }
@@ -81,7 +84,7 @@
 .homepage-redesign .hr-service-row:hover { background: hsl(var(--home-orange)); padding-inline: 1.25rem; }
 .homepage-redesign .hr-service-row:hover small { color: inherit; }
 
-.homepage-redesign .hr-approach { background: hsl(var(--home-orange)); }
+.homepage-redesign .hr-approach { background: hsl(var(--home-orange)); color: hsl(var(--home-ink)); }
 .homepage-redesign .hr-approach .hr-section-kicker { color: hsl(var(--home-blue)); }
 .homepage-redesign .hr-steps { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid hsl(var(--home-ink)); border-bottom: 2px solid hsl(var(--home-ink)); }
 .homepage-redesign .hr-step { min-height: 22rem; padding: 1.5rem; border-right: 1px solid hsl(var(--home-ink) / 0.3); display: flex; flex-direction: column; }
@@ -129,6 +132,9 @@
 
 /* Existing team and contact content, restyled only on the homepage. */
 .homepage-redesign #team { background: hsl(var(--home-paper)); color: hsl(var(--home-ink)); }
+.homepage-redesign #team h2,
+.homepage-redesign #team h3,
+.homepage-redesign #team p { color: hsl(var(--home-ink)); }
 .homepage-redesign #team .absolute { display: none; }
 .homepage-redesign #team .section-label-line { display: none; }
 .homepage-redesign #team .section-label-text { color: hsl(var(--home-orange)); text-transform: none; letter-spacing: 0; font-weight: 700; }
@@ -142,6 +148,10 @@
 .homepage-redesign #team .team-dept-title, .homepage-redesign #team .team-lead-role, .homepage-redesign #team .team-member-role { color: hsl(var(--home-orange)); }
 
 .homepage-redesign #cta { background: hsl(var(--home-orange)); color: hsl(var(--home-ink)); }
+.homepage-redesign #cta .cta-heading,
+.homepage-redesign #cta .cta-subtitle,
+.homepage-redesign #cta .cta-check-text,
+.homepage-redesign #cta .cta-contact-item { color: hsl(var(--home-ink)); }
 .homepage-redesign #cta > .absolute, .homepage-redesign #cta .cta-3d-bg { display: none; }
 .homepage-redesign #cta .cta-inner { max-width: none; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 1.25rem 6rem; }
 .homepage-redesign #cta .cta-label-center, .homepage-redesign #cta .cta-heading, .homepage-redesign #cta .cta-subtitle, .homepage-redesign #cta .cta-checklist { grid-column: 1; text-align: left; justify-content: flex-start; }

@@ -35,7 +35,10 @@ const departments: { title: string; members: TeamMember[] }[] = [
   },
 ];
 
-const TeamSection = () => (
+const TeamSection = ({ removeDots = false }: { removeDots?: boolean }) => {
+  const text = (value: string) => removeDots ? value.replace(/\s*·\s*/g, ", ").replace(/\.\s*/g, " ").trim() : value;
+
+  return (
   <section id="team" className="section-padding section-divider section-relative">
     <div className="section-inner">
       <AnimatedSection>
@@ -59,8 +62,8 @@ const TeamSection = () => (
             </div>
             <div className="team-lead-info">
               <h3 className="team-lead-name">Дарья Дяпина</h3>
-              <p className="team-lead-role">Руководитель · Стратегия и performance-подход</p>
-              <p className="team-lead-desc">12 лет в digital, фокус на окупаемости и росте. Лично руководит стратегией каждого проекта.</p>
+              <p className="team-lead-role">{text("Руководитель · Стратегия и performance-подход")}</p>
+              <p className="team-lead-desc">{text("12 лет в digital, фокус на окупаемости и росте. Лично руководит стратегией каждого проекта.")}</p>
             </div>
           </div>
         </div>
@@ -82,7 +85,7 @@ const TeamSection = () => (
                   <div className="team-member-info">
                     <h3 className="team-member-name">{member.name}</h3>
                     <p className="team-member-role">{member.role}</p>
-                    <p className="team-member-desc">{member.desc}</p>
+                    <p className="team-member-desc">{text(member.desc)}</p>
                   </div>
                 </div>
               </StaggerItem>
@@ -92,6 +95,7 @@ const TeamSection = () => (
       ))}
     </div>
   </section>
-);
+  );
+};
 
 export default TeamSection;

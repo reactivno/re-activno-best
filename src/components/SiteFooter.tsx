@@ -10,7 +10,7 @@ const TelegramIcon = () => (
   </svg>
 );
 
-export default function SiteFooter() {
+export default function SiteFooter({ removeDots = false }: { removeDots?: boolean }) {
   const [modalOpen, setModalOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -23,7 +23,7 @@ export default function SiteFooter() {
       <footer className="site-footer">
         <div className="footer-inner">
           <div>
-            <p className="footer-copy">© 2026 Re:activno. Digital-продвижение, которое окупается.</p>
+            <p className="footer-copy">{removeDots ? "© 2026 Re:activno, digital-продвижение, которое окупается" : "© 2026 Re:activno. Digital-продвижение, которое окупается."}</p>
             <p className="footer-address">г. Пенза, ул. Красная, 9</p>
             <div className="footer-contacts">
               <a href="tel:+78412461415" className="footer-contact-link">+7 (841) 246-14-15</a>
@@ -70,7 +70,7 @@ export default function SiteFooter() {
             >
               <button className="modal-close" onClick={() => setModalOpen(false)} aria-label="Закрыть">✕</button>
               <h3 className="modal-heading">Обсудить <span className="gradient-text">ваш проект</span></h3>
-              <p className="modal-subtitle">Покажем, где теряются деньги и что реально окупится.</p>
+              <p className="modal-subtitle">{removeDots ? "Покажем, где теряются деньги и что реально окупится" : "Покажем, где теряются деньги и что реально окупится."}</p>
               <div className="cta-checklist modal-checklist">
                 {["Найдём главное ограничение роста", "Оценим канал по экономике", "Предложим сценарий масштабирования"].map((item, i) => (
                   <div key={i} className="cta-check-item">
