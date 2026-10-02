@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import TeamSection from "@/components/sections/TeamSection";
-import CtaSection from "@/components/sections/CtaSection";
+// import CtaSection from "@/components/sections/CtaSection"; // скрыто по просьбе клиента — вернуть вместе с блоком ниже
 import polevoyCase from "@/assets/polevoy-agro-case.png.asset.json";
 import dmtCase from "@/assets/dmt-industrial-recorders.png.asset.json";
 import motorCase from "@/assets/motor-china-logistics.png.asset.json";
@@ -298,7 +298,8 @@ export default function HomepageExperience() {
       </section>
 
       <TeamSection removeDots />
-      <CtaSection removeDots />
+      {/* Блок с формой скрыт по просьбе клиента — вернуть: <CtaSection removeDots /> */}
+      {/* <CtaSection removeDots /> */}
     </>
   );
 }
