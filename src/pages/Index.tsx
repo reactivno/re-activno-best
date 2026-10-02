@@ -2,15 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 const logoSvg = "/images/logo-reactivno.svg";
-import HeroSection from "@/components/sections/HeroSection";
-import ProblemsSection from "@/components/sections/ProblemsSection";
-import WhyNotGrowingSection from "@/components/sections/WhyNotGrowingSection";
-import HowItWorksSection from "@/components/sections/HowItWorksSection";
-import ForWhomSection from "@/components/sections/ForWhomSection";
-import CasesSection from "@/components/sections/CasesSection";
-import TrustSection from "@/components/sections/TrustSection";
-import TeamSection from "@/components/sections/TeamSection";
-import CtaSection from "@/components/sections/CtaSection";
+import HomepageExperience from "@/components/HomepageExperience";
 import BitrixForm from '@/components/BitrixForm';
 import SiteFooter from '@/components/SiteFooter';
 
@@ -40,7 +32,6 @@ const Index = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const [formData, setFormData] = useState({ name: "", contact: "", niche: "" });
   const menuRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -81,15 +72,8 @@ const Index = () => {
     return () => window.removeEventListener("open-modal-form", handler);
   }, []);
 
-  const handleFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    alert("Спасибо! Мы свяжемся с вами в ближайшее время.");
-    setModalOpen(false);
-    setFormData({ name: "", contact: "", niche: "" });
-  };
-
   return (
-    <div className="page-wrapper">
+    <div className="page-wrapper homepage-redesign">
       <header className={`site-header ${scrolled ? "site-header--scrolled" : "site-header--transparent"}`}>
         <div className="header-inner">
           <div className="header-left">
@@ -165,15 +149,7 @@ const Index = () => {
         )}
       </AnimatePresence>
 
-      <HeroSection />
-      <ProblemsSection />
-      <WhyNotGrowingSection />
-      <HowItWorksSection />
-      <ForWhomSection />
-      <CasesSection />
-      <TrustSection />
-      <TeamSection />
-      <CtaSection />
+      <HomepageExperience />
 
       <SiteFooter />
 
