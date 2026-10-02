@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import TeamSection from "@/components/sections/TeamSection";
 import CtaSection from "@/components/sections/CtaSection";
 import "./HomepageExperience.css";
@@ -59,12 +60,12 @@ const projects = [
     to: "/context",
   },
   {
-    service: "Разработка сайта",
-    title: "Карго-Групп — доставка грузов из Китая",
-    image: "/images/cases/china-cargo.jpg",
-    alt: "Сайт Карго-Групп для доставки грузов из Китая",
-    metrics: [["B2B", "фокус проекта"], ["1", "единый маршрут"], ["24/7", "доступ к расчёту"]],
-    to: "/cases",
+    service: "Контекстная реклама",
+    title: "Производство мебельных опор и каркасов",
+    image: "/images/cases/kmk.jpg",
+    alt: "Проект производителя мебельных опор и каркасов",
+    metrics: [["164", "B2B-заявки"], ["1 286 ₽", "стоимость лида"], ["с нуля", "запуск канала"]],
+    to: "/context",
   },
 ];
 
@@ -121,7 +122,7 @@ export default function HomepageExperience() {
           </h1>
           <motion.div variants={reveal} className="hr-hero-bottom">
             <p>Выстраиваем управляемый маркетинг для производства, e-commerce и сферы услуг.</p>
-            <button type="button" className="hr-pill-button" onClick={openForm}>Обсудить проект</button>
+            <Button type="button" className="hr-pill-button" onClick={openForm}>Обсудить проект</Button>
           </motion.div>
         </motion.div>
 
