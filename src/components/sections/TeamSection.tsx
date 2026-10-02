@@ -37,7 +37,7 @@ const TeamSection = ({ removeDots = false }: { removeDots?: boolean }) => {
       </AnimatedSection>
 
       <AnimatedSection>
-        <h2 className="heading-lg">С вами работает <span className="gradient-text">команда, а не «один директолог»</span></h2>
+        <h2 className="heading-lg">С вами работает <span className="gradient-text">команда</span></h2>
       </AnimatedSection>
 
       {/* Lead */}
