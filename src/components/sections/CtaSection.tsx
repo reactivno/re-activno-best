@@ -11,7 +11,7 @@ const CheckSvg = () => (
   </svg>
 );
 
-const CtaSection = () => {
+const CtaSection = ({ removeDots = false }: { removeDots?: boolean }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const navigate = useNavigate();
@@ -41,7 +41,7 @@ const CtaSection = () => {
           Получите предложение на <span className="gradient-text">рост и масштабирование</span>
         </motion.h2>
         <motion.p initial={{ opacity: 0 }} animate={isInView ? { opacity: 1 } : {}} transition={{ duration: 0.6, delay: 0.4 }} className="cta-subtitle">
-          Покажем, где теряются деньги и что реально окупится в вашем случае.
+          {removeDots ? "Покажем, где теряются деньги и что реально окупится в вашем случае" : "Покажем, где теряются деньги и что реально окупится в вашем случае."}
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 0.5 }} className="cta-checklist">
           {["Найдём главное ограничение роста", "Оценим канал по экономике", "Предложим сценарий масштабирования"].map((item, i) => (

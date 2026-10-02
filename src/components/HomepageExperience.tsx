@@ -20,11 +20,11 @@ const problems = [
 ];
 
 const causes = [
-  ["Экономика", "Каналы запускаются без понимания допустимой цены клиента."],
-  ["Сайт", "Трафик приходит на страницы, которые не доводят посетителя до заявки."],
-  ["Аналитика", "Непонятно, какой канал приносит прибыль, а какой расходует бюджет."],
-  ["Система", "Контекст, поисковая оптимизация, сайт и продажи работают разрозненно."],
-  ["Масштаб", "Нет последовательного плана: что запускать первым и при каких цифрах."],
+  ["Экономика", "Каналы запускаются без понимания допустимой цены клиента"],
+  ["Сайт", "Трафик приходит на страницы, которые не доводят посетителя до заявки"],
+  ["Аналитика", "Непонятно, какой канал приносит прибыль, а какой расходует бюджет"],
+  ["Система", "Контекст, поисковая оптимизация, сайт и продажи работают разрозненно"],
+  ["Масштаб", "Нет последовательного плана: что запускать первым и при каких цифрах"],
 ];
 
 const services = [
@@ -35,11 +35,11 @@ const services = [
 ];
 
 const steps = [
-  ["Диагностика", "Разбираем цели, маржу, средний чек, текущие каналы, сайт и аналитику."],
-  ["Экономика", "Определяем допустимую цену клиента и условия окупаемости."],
-  ["Ограничение", "Находим одну точку, которая сильнее всего тормозит рост."],
-  ["План роста", "Выбираем приоритетные каналы и конкретные шаги по сайту и рекламе."],
-  ["Внедрение", "Настраиваем, измеряем и масштабируем то, что приносит прибыль."],
+  ["Диагностика", "Разбираем цели, маржу, средний чек, текущие каналы, сайт и аналитику"],
+  ["Экономика", "Определяем допустимую цену клиента и условия окупаемости"],
+  ["Ограничение", "Находим одну точку, которая сильнее всего тормозит рост"],
+  ["План роста", "Выбираем приоритетные каналы и конкретные шаги по сайту и рекламе"],
+  ["Внедрение", "Настраиваем, измеряем и масштабируем то, что приносит прибыль"],
 ];
 
 const projects = [
@@ -77,9 +77,9 @@ const fitPoints = [
 ];
 
 const principles = [
-  ["Сначала считаем", "До запуска оцениваем экономику канала."],
-  ["Связываем систему", "Реклама, поиск, сайт и аналитика работают вместе."],
-  ["Говорим прямо", "Если канал не окупится, не предлагаем его запускать."],
+  ["Сначала считаем", "До запуска оцениваем экономику канала"],
+  ["Связываем систему", "Реклама, поиск, сайт и аналитика работают вместе"],
+  ["Говорим прямо", "Если канал не окупится, не предлагаем его запускать"],
 ];
 
 const SectionIntro = ({ label, title }: { label: string; title: string }) => (
@@ -114,14 +114,14 @@ export default function HomepageExperience() {
           animate="visible"
           variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
         >
-          <motion.p variants={reveal} className="hr-hero-meta">Контекст · поисковая оптимизация · сайты</motion.p>
+          <motion.p variants={reveal} className="hr-hero-meta">Контекст, поисковая оптимизация, сайты</motion.p>
           <h1>
             <motion.span variants={reveal}>Онлайн-</motion.span>
             <motion.span variants={reveal}>привлечение</motion.span>
             <motion.span variants={reveal}>клиентов</motion.span>
           </h1>
           <motion.div variants={reveal} className="hr-hero-bottom">
-            <p>Выстраиваем управляемый маркетинг для производства, e-commerce и сферы услуг.</p>
+            <p>Выстраиваем управляемый маркетинг для производства, e-commerce и сферы услуг</p>
             <Button type="button" className="hr-pill-button" onClick={openForm}>Обсудить проект</Button>
           </motion.div>
         </motion.div>
@@ -141,7 +141,7 @@ export default function HomepageExperience() {
       </section>
 
       <section id="problems" className="hr-problems hr-band">
-        <SectionIntro label="Когда рост остановился" title="Реклама может работать. Модель — нет." />
+        <SectionIntro label="Когда рост остановился" title="Реклама может работать, модель — нет" />
         <div className="hr-problems-layout">
           <div className="hr-problem-list">
             {problems.map((problem, index) => (
@@ -159,7 +159,7 @@ export default function HomepageExperience() {
             ))}
           </div>
           <div className="hr-causes-panel">
-            <p className="hr-panel-lead">Обычно дело не в одном канале, а в отсутствии системы.</p>
+            <p className="hr-panel-lead">Обычно дело не в одном канале, а в отсутствии системы</p>
             {causes.map(([title, description]) => (
               <div className="hr-cause" key={title}>
                 <h3>{title}</h3>
@@ -173,7 +173,7 @@ export default function HomepageExperience() {
       <section className="hr-services hr-band">
         <div className="hr-services-title">
           <p>Что соединяем в одну систему</p>
-          <h2>Не отдельные услуги.<br />Один маршрут к прибыли.</h2>
+          <h2>Не отдельные услуги<br />Один маршрут к прибыли</h2>
         </div>
         <div className="hr-service-list">
           {services.map((service) => (
@@ -187,7 +187,7 @@ export default function HomepageExperience() {
       </section>
 
       <section id="approach" className="hr-approach hr-band">
-        <SectionIntro label="Как работаем" title="От неопределённости — к плану роста." />
+        <SectionIntro label="Как работаем" title="От неопределённости — к плану роста" />
         <div className="hr-steps">
           {steps.map(([title, description], index) => (
             <motion.article
@@ -214,7 +214,7 @@ export default function HomepageExperience() {
       </section>
 
       <section id="cases" className="hr-cases hr-band">
-        <SectionIntro label="Выбранные проекты" title="Сначала — результат. Детали — внутри кейса." />
+        <SectionIntro label="Выбранные проекты" title="Сначала — результат, детали — внутри кейса" />
         <div className="hr-projects">
           {projects.map((project, index) => (
             <motion.article
@@ -248,11 +248,11 @@ export default function HomepageExperience() {
       </section>
 
       <section id="for-whom" className="hr-fit hr-band">
-        <SectionIntro label="Кому подходим" title="Компаниям, которым нужен рост с понятной экономикой." />
+        <SectionIntro label="Кому подходим" title="Компаниям, которым нужен рост с понятной экономикой" />
         <div className="hr-fit-layout">
           <div>
             <div className="hr-industries"><span>Производство</span><span>E-commerce</span><span>Сфера услуг</span></div>
-            <p className="hr-fit-note">Если CRM, аналитика или сайт пока не готовы — начнём с фундамента. Иначе рост будет неуправляемым.</p>
+            <p className="hr-fit-note">Если CRM, аналитика или сайт пока не готовы — начнём с фундамента, иначе рост будет неуправляемым</p>
           </div>
           <div className="hr-fit-list">
             {fitPoints.map((point) => <p key={point}>{point}</p>)}
@@ -263,7 +263,7 @@ export default function HomepageExperience() {
       <section id="trust" className="hr-principles hr-band">
         <p className="hr-principles-word" aria-hidden="true">Честно</p>
         <div className="hr-principles-content">
-          <SectionIntro label="Принципы" title="Маркетинг без действий наугад." />
+          <SectionIntro label="Принципы" title="Маркетинг без действий наугад" />
           <div className="hr-principles-list">
             {principles.map(([title, description]) => (
               <article key={title}><h3>{title}</h3><p>{description}</p></article>
@@ -272,8 +272,8 @@ export default function HomepageExperience() {
         </div>
       </section>
 
-      <TeamSection />
-      <CtaSection />
+      <TeamSection removeDots />
+      <CtaSection removeDots />
     </>
   );
 }

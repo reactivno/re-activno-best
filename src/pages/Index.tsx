@@ -133,7 +133,7 @@ const Index = () => {
             >
               <button className="modal-close" onClick={() => setModalOpen(false)} aria-label="Закрыть">✕</button>
               <h3 className="modal-heading">Обсудить <span className="gradient-text">ваш проект</span></h3>
-              <p className="modal-subtitle">Покажем, где теряются деньги и что реально окупится.</p>
+              <p className="modal-subtitle">Покажем, где теряются деньги и что реально окупится</p>
               <div className="cta-checklist modal-checklist">
                 {["Найдём главное ограничение роста", "Оценим канал по экономике", "Предложим сценарий масштабирования"].map((item, i) => (
                   <div key={i} className="cta-check-item">
@@ -150,7 +150,7 @@ const Index = () => {
 
       <HomepageExperience />
 
-      <SiteFooter />
+      <SiteFooter removeDots />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
