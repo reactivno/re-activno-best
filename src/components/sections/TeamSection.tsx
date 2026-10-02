@@ -1,38 +1,26 @@
-import { AnimatedSection, StaggerChildren, StaggerItem } from "../AnimatedSection";
+import { AnimatedSection } from "../AnimatedSection";
 
-type TeamMember = { name: string; role: string; desc: string; photo: string };
+type TeamMember = { name: string; dept: string; photo: string };
 
-const departments: { title: string; members: TeamMember[] }[] = [
-  {
-    title: "Поисковая оптимизация (SEO)",
-    members: [
-      { name: "Анастасия", role: "Руководитель SEO-отдела", desc: "Выстраивает стратегию поискового продвижения так, чтобы SEO приносило прибыль, а не просто трафик.", photo: "/images/team/anastasiya.webp" },
-      { name: "Антон", role: "Тим лид SEO", desc: "Работает с техническим и коммерческим SEO, выстраивает семантику и управляет ростом позиций.", photo: "/images/team/anton.jpg" },
-    ],
-  },
-  {
-    title: "Разработка",
-    members: [
-      { name: "Елена-Лилиана", role: "Менеджер проектов", desc: "Координирует команду и следит за тем, чтобы проект двигался по плану и по срокам.", photo: "/images/team/elena-liliana-new.png" },
-      { name: "Алексей", role: "Дизайнер / Tap-Top разработчик", desc: "Проектирует интерфейсы, которые повышают конверсию и не мешают пользователю принимать решение.", photo: "/images/team/aleksej.webp" },
-      { name: "Ярослав", role: "Lead Веб-разработчик", desc: "Обеспечивает скорость, безопасность, техническую устойчивость и готовность сайта к масштабированию.", photo: "/images/team/yaroslav.webp" },
-      { name: "Никита", role: "Middle Веб-разработчик", desc: "Реализует техническую часть проектов: вёрстка, интеграции, доработки по SEO-требованиям.", photo: "/images/team/nikita.webp" },
-    ],
-  },
-  {
-    title: "Реклама",
-    members: [
-      { name: "Юлия", role: "Руководитель контекстной рекламы", desc: "Строит стратегию рекламных кампаний так, чтобы каналы окупались и масштабировались по экономике.", photo: "/images/team/yuliya.webp" },
-      { name: "Владислав", role: "Контекстолог-стратег", desc: "Настраивает и оптимизирует рекламные кампании для максимальной отдачи от бюджета.", photo: "/images/team/vladislav.jpg" },
-    ],
-  },
-  {
-    title: "Поддержка",
-    members: [
-      { name: "Елена", role: "Руководитель отдела поддержки", desc: "Организует техническую и клиентскую поддержку, решает вопросы оперативно.", photo: "/images/team/elena.webp" },
-      { name: "Евгения", role: "Контент-менеджер", desc: "Управляет контентом на сайтах клиентов: публикации, обновления, оформление страниц.", photo: "/images/team/evgeniya.webp" },
-    ],
-  },
+const lead = {
+  name: "Дарья Дяпина",
+  role: "Руководитель · Стратегия и performance-подход",
+  desc: "12 лет в digital, фокус на окупаемости и росте. Лично руководит стратегией каждого проекта.",
+  photo: "/images/team/darya.jpg",
+};
+
+// Один смешанный порядок без разбивки по отделам.
+const members: TeamMember[] = [
+  { name: "Анастасия", dept: "Поисковая оптимизация (SEO)", photo: "/images/team/anastasiya.webp" },
+  { name: "Ярослав", dept: "Разработка", photo: "/images/team/yaroslav.webp" },
+  { name: "Юлия", dept: "Реклама", photo: "/images/team/yuliya.webp" },
+  { name: "Елена-Лилиана", dept: "Разработка", photo: "/images/team/elena-liliana-new.png" },
+  { name: "Владислав", dept: "Реклама", photo: "/images/team/vladislav.jpg" },
+  { name: "Алексей", dept: "Разработка", photo: "/images/team/aleksej.webp" },
+  { name: "Евгения", dept: "Поддержка", photo: "/images/team/evgeniya.webp" },
+  { name: "Антон", dept: "Поисковая оптимизация (SEO)", photo: "/images/team/anton.jpg" },
+  { name: "Елена", dept: "Поддержка", photo: "/images/team/elena.webp" },
+  { name: "Никита", dept: "Разработка", photo: "/images/team/nikita.webp" },
 ];
 
 const TeamSection = ({ removeDots = false }: { removeDots?: boolean }) => {
@@ -47,6 +35,7 @@ const TeamSection = ({ removeDots = false }: { removeDots?: boolean }) => {
           <span className="section-label-text">Команда</span>
         </div>
       </AnimatedSection>
+
       <AnimatedSection>
         <h2 className="heading-lg">С вами работает <span className="gradient-text">команда, а не «один директолог»</span></h2>
       </AnimatedSection>
@@ -57,43 +46,33 @@ const TeamSection = ({ removeDots = false }: { removeDots?: boolean }) => {
           <div className="team-lead-inner">
             <div className="team-lead-photo">
               <div className="team-lead-photo-wrap">
-                <img src="/images/team/darya.jpg" alt="Дарья Дяпина" loading="lazy" />
+                <img src={lead.photo} alt={lead.name} loading="lazy" />
               </div>
             </div>
             <div className="team-lead-info">
-              <h3 className="team-lead-name">Дарья Дяпина</h3>
-              <p className="team-lead-role">{text("Руководитель · Стратегия и performance-подход")}</p>
-              <p className="team-lead-desc">{text("12 лет в digital, фокус на окупаемости и росте. Лично руководит стратегией каждого проекта.")}</p>
+              <h3 className="team-lead-name">{lead.name}</h3>
+              <p className="team-lead-role">{text(lead.role)}</p>
+              <p className="team-lead-desc">{text(lead.desc)}</p>
             </div>
           </div>
         </div>
       </AnimatedSection>
 
-      {/* Departments */}
-      <div className="team-depts">
-      {departments.map((dept, di) => (
-        <div key={di} className="team-dept" style={{ marginTop: "2.5rem" }}>
-          <AnimatedSection delay={0.05 * di}>
-            <h3 className="team-dept-title">{dept.title}</h3>
-          </AnimatedSection>
-          <StaggerChildren className="grid-4col">
-            {dept.members.map((member, i) => (
-              <StaggerItem key={i}>
-                <div className="glass-card team-member-card">
-                  <div className="team-member-photo">
-                    <img src={member.photo} alt={member.name} loading="lazy" />
-                  </div>
-                  <div className="team-member-info">
-                    <h3 className="team-member-name">{member.name}</h3>
-                    <p className="team-member-role">{member.role}</p>
-                    <p className="team-member-desc">{text(member.desc)}</p>
-                  </div>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerChildren>
-        </div>
-      ))}
+      {/* Смешанная сетка без отделов */}
+      <div className="team-chaos-grid">
+        {members.map((member, i) => (
+          <div key={i} className="team-chaos-item">
+            <div className="team-member-card">
+              <div className="team-member-photo">
+                <img src={member.photo} alt={member.name} loading="lazy" />
+              </div>
+              <div className="team-member-info">
+                <h3 className="team-member-name">{member.name}</h3>
+                <p className="team-member-dept">{member.dept}</p>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
