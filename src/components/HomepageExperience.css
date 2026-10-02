@@ -249,13 +249,14 @@
 .homepage-redesign #cta .cta-contacts { margin-top: 1rem; padding-top: 1rem; }
 @media (max-width: 767px) { .homepage-redesign #cta .cta-inner { grid-template-columns: 1fr; } .homepage-redesign #team .grid-4col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.homepage-redesign #team .team-depts { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; margin-top: 1rem; }
-.homepage-redesign #team .team-dept { margin-top: 0 !important; }
-.homepage-redesign #team .team-dept .grid-4col { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.homepage-redesign #team .team-member-card { width: 8.5rem; }
+.homepage-redesign #team .team-chaos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.75rem; margin-top: 1rem; align-items: start; }
+.homepage-redesign #team .team-chaos-item:nth-child(4n+2) { margin-top: 1.25rem; }
+.homepage-redesign #team .team-chaos-item:nth-child(4n+3) { margin-top: 0.4rem; }
+.homepage-redesign #team .team-chaos-item:nth-child(4n) { margin-top: 1.9rem; }
+.homepage-redesign #team .team-member-dept { color: hsl(var(--home-orange)); font-size: 0.75rem; line-height: 1.25; margin: 0; }
 .homepage-redesign #team .team-lead-inner { gap: 1.5rem; }
 .homepage-redesign #team .team-lead-info { padding: 1rem 1.25rem; }
-@media (max-width: 767px) { .homepage-redesign #team .team-member-card { width: 7.5rem; } }
+@media (max-width: 767px) { .homepage-redesign #team .team-chaos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .homepage-redesign #team .team-chaos-item { margin-top: 0; } }
 .homepage-redesign .hr-causes-panel .hr-panel-lead { margin: 0 0 0.75rem; font-size: 0.9rem; }
 .homepage-redesign .hr-cause { padding: 0.6rem 0; }
 .homepage-redesign .hr-cause h3 { font-size: 0.95rem; margin-bottom: 0.15rem; }
