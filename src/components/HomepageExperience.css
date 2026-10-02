@@ -1,10 +1,10 @@
 .homepage-redesign {
-  --home-paper: 210 20% 98%;
-  --home-ink: 225 38% 12%;
-  --home-blue: 229 70% 17%;
-  --home-cyan: 184 63% 86%;
-  --home-orange: 18 91% 57%;
-  --home-line: 225 16% 78%;
+  --home-paper: 0 0% 98%;
+  --home-ink: 0 4% 5%;
+  --home-blue: 0 4% 5%;
+  --home-cyan: 0 0% 94%;
+  --home-orange: 11 91% 57%;
+  --home-line: 0 0% 80%;
   background: hsl(var(--home-paper));
   color: hsl(var(--home-ink));
 }
