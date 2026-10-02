@@ -5,7 +5,7 @@ type TeamMember = { name: string; dept: string; photo: string };
 const lead = {
   name: "Дарья Дяпина",
   role: "Руководитель · Стратегия и performance-подход",
-  desc: "12 лет в digital, фокус на окупаемости и росте. Лично руководит стратегией каждого проекта.",
+  desc: "15 лет в диджитал, фокус на окупаемости и росте. Лично руководит стратегией каждого проекта.",
   photo: "/images/team/darya.jpg",
 };
 
