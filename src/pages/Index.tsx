@@ -65,7 +65,6 @@ const Index = () => {
 
   useEffect(() => {
     const handler = (e: Event) => {
-      const detail = (e as CustomEvent).detail;
       setModalOpen(true);
     };
     window.addEventListener("open-modal-form", handler);
