@@ -102,7 +102,7 @@ const SectionIntro = ({ label, title }: { label: string; title: string }) => (
 export default function HomepageExperience() {
   const openForm = () => {
     window.dispatchEvent(new CustomEvent("open-modal-form", {
-      detail: { requestType: "модель привлечения", buttonLabel: "Обсудить модель привлечения" },
+      detail: { requestType: "система привлечения", buttonLabel: "Обсудить систему привлечения" },
     }));
     const trackedWindow = window as Window & { gtag?: (...args: unknown[]) => void };
     trackedWindow.gtag?.("event", "click_main_cta");
@@ -147,7 +147,7 @@ export default function HomepageExperience() {
       </section>
 
       <section id="problems" className="hr-problems hr-band">
-        <SectionIntro label="Когда рост остановился" title="Реклама может работать, модель — нет" />
+        <SectionIntro label="Когда рост остановился" title="Реклама может работать, система — нет" />
         <div className="hr-problems-layout">
           <div className="hr-problem-list">
             {problems.map((problem, index) => (
