@@ -248,3 +248,11 @@
 .homepage-redesign #cta .cta-inner > .glass-card { padding: 1.25rem; box-shadow: 0.5rem 0.5rem 0 hsl(var(--home-blue)); }
 .homepage-redesign #cta .cta-contacts { margin-top: 1rem; padding-top: 1rem; }
 @media (max-width: 767px) { .homepage-redesign #cta .cta-inner { grid-template-columns: 1fr; } .homepage-redesign #team .grid-4col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.homepage-redesign #team .team-depts { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; margin-top: 1rem; }
+.homepage-redesign #team .team-dept { margin-top: 0 !important; }
+.homepage-redesign #team .team-dept .grid-4col { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.homepage-redesign #team .team-member-card { width: 8.5rem; }
+.homepage-redesign #team .team-lead-inner { gap: 1.5rem; }
+.homepage-redesign #team .team-lead-info { padding: 1rem 1.25rem; }
+@media (max-width: 767px) { .homepage-redesign #team .team-member-card { width: 7.5rem; } }

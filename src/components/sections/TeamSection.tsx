@@ -70,8 +70,9 @@ const TeamSection = ({ removeDots = false }: { removeDots?: boolean }) => {
       </AnimatedSection>
 
       {/* Departments */}
+      <div className="team-depts">
       {departments.map((dept, di) => (
-        <div key={di} style={{ marginTop: "2.5rem" }}>
+        <div key={di} className="team-dept" style={{ marginTop: "2.5rem" }}>
           <AnimatedSection delay={0.05 * di}>
             <h3 className="team-dept-title">{dept.title}</h3>
           </AnimatedSection>
@@ -93,6 +94,7 @@ const TeamSection = ({ removeDots = false }: { removeDots?: boolean }) => {
           </StaggerChildren>
         </div>
       ))}
+      </div>
     </div>
   </section>
   );
