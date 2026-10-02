@@ -298,7 +298,8 @@ export default function HomepageExperience() {
       </section>
 
       <TeamSection removeDots />
-      <CtaSection removeDots />
+      {/* Блок с формой скрыт по просьбе клиента — вернуть: <CtaSection removeDots /> */}
+      {/* <CtaSection removeDots /> */}
     </>
   );
 }
