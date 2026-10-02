@@ -24,7 +24,7 @@ export default function SiteFooter({ removeDots = false }: { removeDots?: boolea
         <div className="footer-inner">
           <div>
             <p className="footer-copy">{removeDots ? "© 2026 Re:activno, digital-продвижение, которое окупается" : "© 2026 Re:activno. Digital-продвижение, которое окупается."}</p>
-            <p className="footer-address">г. Пенза, ул. Красная, 9</p>
+            <p className="footer-address">{removeDots ? "Пенза, улица Красная, 9" : "г. Пенза, ул. Красная, 9"}</p>
             <div className="footer-contacts">
               <a href="tel:+78412461415" className="footer-contact-link">+7 (841) 246-14-15</a>
               <a href="mailto:info@re-activno.ru" className="footer-contact-link">info@re-activno.ru</a>

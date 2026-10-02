@@ -272,8 +272,8 @@ export default function HomepageExperience() {
         </div>
       </section>
 
-      <TeamSection />
-      <CtaSection />
+      <TeamSection removeDots />
+      <CtaSection removeDots />
     </>
   );
 }
