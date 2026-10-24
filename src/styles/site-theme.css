@@ -94,6 +94,10 @@
 .service-menu-children[hidden] { display: none; }
 .service-menu-children a { font-size: 0.9rem; color: hsl(var(--site-dim)); padding-block: 0.55rem; }
 .service-chevron-open { transform: rotate(180deg); }
+.service-menu-panel button svg { color: hsl(var(--site-paper)); }
+.internal-redesign :is(.seo-problem-card,.seo-why-card,.dev-approach-card,.dev-trust-card,.dev-result-card) { border-radius: 4px; }
+.internal-redesign :is(.dev-hero-feature-icon,.hero-feature-icon-svg) svg [stroke]:not([stroke="none"]) { stroke: hsl(var(--site-accent)); }
+:is(.b24-window,.b24-window-panel,.b24-window-content,.b24-form-wrapper,.b24-form-wrapper-block,.b24-form-popup,.b24-form-popup-inner,.b24-form-sign) { background-color: hsl(var(--site-ink)) !important; }
 .service-menu-secondary { border-top: 1px solid hsl(var(--site-paper) / 0.35); padding-top: 0.75rem; margin-top: 0.75rem; }
 .site-footer { --foreground: var(--site-paper); --muted-foreground: var(--site-dim); background: hsl(var(--site-ink)) !important; color: hsl(var(--site-paper)); }
 .site-footer .footer-cta { background: hsl(var(--site-paper)); color: hsl(var(--site-ink)); border-radius: 999px; box-shadow: none; }
