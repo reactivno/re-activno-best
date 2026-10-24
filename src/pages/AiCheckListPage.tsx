@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import "./AiCheckListPage.css";
+import SiteHeader from "@/components/SiteHeader";
 
 const PAGE_TITLE = "Самоаудит бизнеса в ответах ИИ — Пенза · Re:activno";
 const PAGE_DESCRIPTION =
@@ -61,6 +62,7 @@ export default function AiCheckListPage() {
 
   return (
     <div className="aic-page">
+      <SiteHeader variant="subpage" />
       <main className="aic-document">
         <header className="aic-intro">
           <p className="aic-eyebrow">Re:activno · конференция в Пензе</p>
