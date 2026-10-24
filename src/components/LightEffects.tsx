@@ -27,7 +27,7 @@ export function GlowOrb({
 
   return (
     <motion.div
-      className="absolute rounded-full pointer-events-none z-0"
+      className="site-glow absolute rounded-full pointer-events-none z-0"
       style={{
         width: size,
         height: size,
@@ -68,7 +68,7 @@ export function FloatingParticles({
   }, [count]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+    <div className="site-particles absolute inset-0 overflow-hidden pointer-events-none z-0">
       {particles.map((p) => (
         <motion.div
           key={p.id}

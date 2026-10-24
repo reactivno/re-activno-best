@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
@@ -30,12 +30,18 @@ const AiCheckListPage = lazy(() => import("./pages/AiCheckListPage"));
 
 const queryClient = new QueryClient();
 
+function SiteTheme({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
+  return <div className={pathname === "/" ? "site-theme" : "site-theme internal-redesign"}>{children}</div>;
+}
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <SiteTheme>
         <Suspense fallback={<div className="min-h-screen bg-background" />}>
           <Routes>
             <Route path="/" element={<Index />} />
@@ -63,6 +69,7 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
+        </SiteTheme>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
