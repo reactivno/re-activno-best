@@ -138,10 +138,11 @@
 }
 
 /* Flat line-based cards instead of boxed grids */
-.internal-redesign :is(.icon-card,.seo-problem-card,.seo-why-card,.dev-approach-card,.dev-result-card,.dev-trust-card,.hero-feature-card,.seo-review-card) {
+.internal-redesign :is(.icon-card,.seo-problem-card,.seo-why-card,.dev-approach-card,.dev-approach-card-inner,.dev-result-card,.dev-trust-card,.hero-feature-card,.seo-review-card) {
   background: transparent; border: 0; border-top: 1px solid hsl(var(--border)); border-radius: 0;
   padding: 1.75rem 0 0; box-shadow: none;
 }
+.internal-redesign .dev-approach-card-inner { border-top: 0; padding: 0; }
 .internal-redesign :is(.icon-card,.seo-problem-card,.seo-why-card,.dev-approach-card,.dev-result-card,.dev-trust-card,.hero-feature-card,.seo-review-card):hover {
   transform: none; box-shadow: none; border-top-color: hsl(var(--site-accent));
 }
