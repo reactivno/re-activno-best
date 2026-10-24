@@ -117,3 +117,54 @@
   .service-menu-panel { position: fixed; top: 4.5rem; left: 0.75rem; width: calc(100vw - 1.5rem); max-height: calc(100dvh - 5.25rem); }
 }
 @media (prefers-reduced-motion: reduce) { .internal-redesign * { animation: none !important; scroll-behavior: auto !important; } }
+
+/* === Homepage composition applied to internal pages === */
+/* Air: wider section rhythm */
+.internal-redesign :is(.section-padding,.dev-section) { padding-block: clamp(5rem, 8vw, 7.5rem); }
+.internal-redesign :is(.seo-hero,.context-hero) { padding-bottom: clamp(4rem, 6vw, 6rem); }
+
+/* Editorial headings: big, tight, left-aligned */
+.internal-redesign :is(.heading-lg,.dev-heading,.seo-hero-title,.context-hero-title,.dev-hero-title) {
+  font-size: clamp(2.4rem, 4.8vw, 4.6rem); line-height: 0.98; font-weight: 800; text-align: left; max-width: 22ch;
+}
+.internal-redesign :is(.heading-lg,.dev-heading) { margin-bottom: clamp(2.5rem, 4vw, 4rem); }
+.internal-redesign :is(.text-sub,.dev-text-lead,.dev-hero-sub) { max-width: 46rem; text-align: left; margin-inline: 0; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.5; }
+
+/* Section labels as coral kickers, like homepage */
+.internal-redesign .section-label { justify-content: flex-start; margin-bottom: 1.5rem; }
+.internal-redesign :is(.section-label-text,.dev-section-tag,.dev-hero-tag) {
+  color: hsl(var(--site-accent)); text-transform: none; letter-spacing: 0; font-weight: 700; font-size: 0.9rem;
+  border: 0; background: none; padding: 0;
+}
+
+/* Flat line-based cards instead of boxed grids */
+.internal-redesign :is(.icon-card,.seo-problem-card,.seo-why-card,.dev-approach-card,.dev-approach-card-inner,.dev-result-card,.dev-trust-card,.hero-feature-card,.seo-review-card) {
+  background: transparent; border: 0; border-top: 1px solid hsl(var(--border)); border-radius: 0;
+  padding: 1.75rem 0 0; box-shadow: none;
+}
+.internal-redesign .dev-approach-card-inner { border-top: 0; padding: 0; }
+.internal-redesign :is(.icon-card,.seo-problem-card,.seo-why-card,.dev-approach-card,.dev-result-card,.dev-trust-card,.hero-feature-card,.seo-review-card):hover {
+  transform: none; box-shadow: none; border-top-color: hsl(var(--site-accent));
+}
+.internal-redesign :is(.grid-2col,.grid-3col,.hero-features-grid,.dev-approach-grid,.dev-results-grid) { gap: 2.5rem clamp(2rem, 4vw, 4rem); }
+
+/* Left-align centered CTA groups and notes */
+.internal-redesign :is(.hero-cta-group,.dev-center-cta,.problems-footer) { justify-content: flex-start; text-align: left; margin-inline: 0; }
+.internal-redesign .dev-center-cta { display: flex; }
+
+/* FAQ as hairline rows, not boxes */
+.internal-redesign :is(.dev-faq-item,[class*="faq-item"],[class*="accordion-item"]) {
+  background: transparent; border: 0; border-bottom: 1px solid hsl(var(--border)); border-radius: 0; box-shadow: none;
+}
+.internal-redesign :is(.dev-faq-trigger,[class*="faq-question"],[class*="accordion-trigger"]) { padding-inline: 0; text-align: left; }
+
+/* Roadmap steps: flatter cards */
+.internal-redesign .roadmap-step .glass-card { border-radius: 0; border-left: 0; border-right: 0; background: transparent; }
+
+/* Form cards keep a surface, but square like homepage */
+.internal-redesign :is(.cta-inner > .glass-card,.seo-form-card,.dev-form-card) { border-radius: 0; }
+
+@media (max-width: 767px) {
+  .internal-redesign :is(.section-padding,.dev-section) { padding-block: 3.5rem; }
+  .internal-redesign :is(.heading-lg,.dev-heading,.seo-hero-title,.context-hero-title,.dev-hero-title) { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+}
