@@ -10,7 +10,7 @@ const TelegramIcon = () => (
   </svg>
 );
 
-export default function SiteFooter({ removeDots = false }: { removeDots?: boolean }) {
+export default function SiteFooter({ removeDots = true }: { removeDots?: boolean }) {
   const [modalOpen, setModalOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -20,7 +20,7 @@ export default function SiteFooter({ removeDots = false }: { removeDots?: boolea
   
   return (
     <>
-      <footer className="site-footer">
+      <footer className="site-footer" id="contacts">
         <div className="footer-inner">
           <div>
             <p className="footer-copy">{removeDots ? "© 2026 Re:activno, digital-продвижение, которое окупается" : "© 2026 Re:activno. Digital-продвижение, которое окупается."}</p>

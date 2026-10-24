@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import ServiceNavigation from "@/components/ServiceNavigation";
 import { motion, AnimatePresence } from "framer-motion";
 const logoSvg = "/images/logo-reactivno.svg";
 import HomepageExperience from "@/components/HomepageExperience";
@@ -11,47 +11,18 @@ const navLinks = [
   { href: "#approach", label: "Подход" },
   { href: "#cases", label: "Кейсы" },
   { href: "#team", label: "Команда" },
-  { href: "#cta", label: "Контакты" },
-];
-
-const burgerLinks = [
-  { to: "/seo", label: "Поисковая оптимизация (SEO)", letter: "S" },
-  { to: "/seo/water-treatment", label: "Поисковая оптимизация (SEO) для компаний по водоочистке", letter: "В", sub: true },
-  { to: "/seo/agro-machinery", label: "Поисковая оптимизация (SEO) для производителей сельскохозяйственной техники и запчастей", letter: "А", sub: true },
-  { to: "/seo/china-delivery", label: "Поисковая оптимизация (SEO) для компаний по доставке грузов из Китая", letter: "Д", sub: true },
-  { to: "/seo/certification-centers", label: "Поисковая оптимизация (SEO) для сертификационных центров", letter: "Ц", sub: true },
-  { to: "/context", label: "Контекстная реклама", letter: "К" },
-  { to: "/context/landscape-design", label: "Контекстная реклама для компаний по ландшафтному дизайну", letter: "Л", sub: true },
-  { to: "/development", label: "Разработка сайтов", letter: "Р" },
-  { to: "/site-support", label: "Техническое сопровождение и обслуживание сайтов", letter: "Т" },
-  { to: "/cases", label: "Портфолио", letter: "П" },
-  { to: "/articles", label: "Статьи и блог", letter: "С" },
+  { href: "#contacts", label: "Контакты" },
 ];
 
 const Index = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setMenuOpen(false);
-      }
-      if (modalRef.current && !modalRef.current.contains(e.target as Node)) {
-        // setModalOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
   useEffect(() => {
@@ -76,24 +47,7 @@ const Index = () => {
       <header className={`site-header ${scrolled ? "site-header--scrolled" : "site-header--transparent"}`}>
         <div className="header-inner">
           <div className="header-left">
-            <div className="burger-wrapper" ref={menuRef}>
-              <button className="burger-btn" onClick={() => setMenuOpen(!menuOpen)} aria-label="Меню разделов">
-                <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
-                <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
-                <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
-              </button>
-              {menuOpen && (
-                <div className="burger-dropdown burger-dropdown--left">
-                  <button className="burger-close" onClick={() => setMenuOpen(false)} aria-label="Закрыть меню">✕</button>
-                  {burgerLinks.map((link) => (
-                    <Link key={link.to} to={link.to} className={`burger-dropdown-link${link.sub ? ' burger-dropdown-link--sub' : ''}`} onClick={() => setMenuOpen(false)}>
-                      <span className="burger-link-icon">{link.letter}</span>
-                      <span>{link.label}</span>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
+            <ServiceNavigation />
             <a href="#hero" className="header-logo"><img src={logoSvg} alt="Re:activno" className="header-logo-img" /></a>
           </div>
           <nav className="header-nav">

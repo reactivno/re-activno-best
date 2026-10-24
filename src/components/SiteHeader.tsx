@@ -3,27 +3,7 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 const logoSvg = "/images/logo-reactivno.svg";
 import BitrixForm from './BitrixForm';
-
-interface BurgerLink {
-  to: string;
-  label: string;
-  letter: string;
-  sub?: boolean;
-}
-
-const burgerLinks: BurgerLink[] = [
-  { to: "/seo", label: "Поисковая оптимизация (SEO)", letter: "S" },
-  { to: "/seo/water-treatment", label: "Поисковая оптимизация (SEO) для компаний по водоочистке", letter: "В", sub: true },
-  { to: "/seo/agro-machinery", label: "Поисковая оптимизация (SEO) для производителей сельскохозяйственной техники и запчастей", letter: "А", sub: true },
-  { to: "/seo/china-delivery", label: "Поисковая оптимизация (SEO) для компаний по доставке грузов из Китая", letter: "Д", sub: true },
-  { to: "/seo/certification-centers", label: "Поисковая оптимизация (SEO) для сертификационных центров", letter: "Ц", sub: true },
-  { to: "/context", label: "Контекстная реклама", letter: "К" },
-  { to: "/context/landscape-design", label: "Контекстная реклама для компаний по ландшафтному дизайну", letter: "Л", sub: true },
-  { to: "/development", label: "Разработка сайтов", letter: "Р" },
-  { to: "/site-support", label: "Техническое сопровождение и обслуживание сайтов", letter: "Т" },
-  { to: "/cases", label: "Портфолио", letter: "П" },
-  { to: "/articles", label: "Статьи и блог", letter: "С" },
-];
+import ServiceNavigation from './ServiceNavigation';
 
 interface NavAnchor {
   href: string;
@@ -55,8 +35,6 @@ const MAX_URL = "https://max.ru/u/f9LHodD0cOJb0KkRi0EEVFmUMrYAgYQLqb_5jP3x0uOwbN
 
 export default function SiteHeader({ navLinks, variant = "default" }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -66,16 +44,6 @@ export default function SiteHeader({ navLinks, variant = "default" }: SiteHeader
     return () => window.removeEventListener("scroll", h);
   }, []);
 
-  useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setMenuOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, []);
-
   // For seo variant, use existing seo-header classes
   if (variant === "seo") {
     return (
@@ -83,32 +51,7 @@ export default function SiteHeader({ navLinks, variant = "default" }: SiteHeader
         <header className={`seo-header ${scrolled ? "seo-header--scrolled" : ""}`}>
           <div className="seo-header-inner">
             <div className="header-left">
-              <div className="burger-wrapper" ref={menuRef}>
-                <button className="burger-btn" onClick={() => setMenuOpen(!menuOpen)} aria-label="Меню разделов">
-                  <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
-                  <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
-                  <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
-                </button>
-                <AnimatePresence>
-                  {menuOpen && (
-                    <motion.div
-                      className="burger-dropdown burger-dropdown--left"
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <button className="burger-close" onClick={() => setMenuOpen(false)} aria-label="Закрыть меню">✕</button>
-                      {burgerLinks.map((link) => (
-                        <Link key={link.to} to={link.to} className={`burger-dropdown-link${link.sub ? ' burger-dropdown-link--sub' : ''}`} onClick={() => setMenuOpen(false)}>
-                          <span className="burger-link-icon">{link.letter}</span>
-                          <span>{link.label}</span>
-                        </Link>
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+              <ServiceNavigation />
               <Link to="/" className="seo-header-logo">
                 <img src={logoSvg} alt="Re:activno" className="header-logo-img" />
               </Link>
@@ -179,32 +122,7 @@ export default function SiteHeader({ navLinks, variant = "default" }: SiteHeader
       <header className={`site-header ${scrolled ? "site-header--scrolled" : "site-header--transparent"}`}>
         <div className="header-inner">
           <div className="header-left">
-            <div className="burger-wrapper" ref={menuRef}>
-              <button className="burger-btn" onClick={() => setMenuOpen(!menuOpen)} aria-label="Меню разделов">
-                <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
-                <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
-                <span className={`burger-line ${menuOpen ? "burger-line--open" : ""}`} />
-              </button>
-              <AnimatePresence>
-                {menuOpen && (
-                  <motion.div
-                    className="burger-dropdown burger-dropdown--left"
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <button className="burger-close" onClick={() => setMenuOpen(false)} aria-label="Закрыть меню">✕</button>
-                    {burgerLinks.map((link) => (
-                      <Link key={link.to} to={link.to} className={`burger-dropdown-link${link.sub ? ' burger-dropdown-link--sub' : ''}`} onClick={() => setMenuOpen(false)}>
-                        <span className="burger-link-icon">{link.letter}</span>
-                        <span>{link.label}</span>
-                      </Link>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+            <ServiceNavigation />
             <Link to="/" className="header-logo"><img src={logoSvg} alt="Re:activno" className="header-logo-img" /></Link>
           </div>
           <div className="header-actions">
