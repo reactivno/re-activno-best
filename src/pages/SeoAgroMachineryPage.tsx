@@ -4,6 +4,7 @@ import { useReveal, useCountUp } from "@/hooks/use-reveal";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BitrixForm from "@/components/BitrixForm";
+import TeamCompact from "@/components/sections/TeamCompact";
 import { AGRO_CASES } from "@/lib/agroCases";
 import { BLOG_ARTICLES } from "@/lib/blogArticles";
 
@@ -1276,40 +1277,8 @@ function Team() {
   ];
   return (
     <Section id="Команда" tag="Команда" title="С вами работает команда, а не «один специалист»">
-      <div className="space-y-14">
-        <TeamGroup label="Поисковая оптимизация (SEO)" members={seo} />
-        <TeamGroup label="Разработка" members={dev} />
-      </div>
+      <TeamCompact members={[...seo, ...dev]} />
     </Section>
-  );
-}
-
-function TeamGroup({ label, members }: { label: string; members: { name: string; role: string; desc: string; photo: string }[] }) {
-  return (
-    <div>
-      <Reveal>
-        <div className="flex items-center gap-4 mb-6">
-          <span className="w-4 h-px bg-orange" />
-          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-orange">{label}</h3>
-        </div>
-      </Reveal>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-        {members.map((m, i) => (
-          <Reveal key={m.name} delay={i * 80}>
-            <article className="group bg-surface ring-1 ring-white/10 rounded-2xl overflow-hidden hover:ring-orange/40 transition-colors h-full flex flex-col">
-              <div className="relative aspect-[3/4] overflow-hidden bg-navy-deep">
-                <img src={m.photo} alt={m.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div className="p-5 flex flex-col gap-2">
-                <h4 className="text-lg font-bold tracking-tight">{m.name}</h4>
-                <div className="text-[11px] font-mono uppercase tracking-widest text-orange">{m.role}</div>
-                <p className="text-sm text-offwhite/60 leading-relaxed mt-1">{m.desc}</p>
-              </div>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-    </div>
   );
 }
 
