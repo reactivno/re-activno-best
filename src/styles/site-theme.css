@@ -191,7 +191,6 @@
 .internal-redesign .team-compact-item:hover .team-compact-photo img { transform: scale(1.05); }
 .internal-redesign .team-compact-info { padding: 0.85rem 0 0; }
 .internal-redesign .team-compact-name {
-  color: hsl(var(--site-ink));
   font-weight: 700;
   font-size: 0.95rem;
 }
