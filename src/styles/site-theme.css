@@ -89,6 +89,26 @@
   .internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero)::before { width: 80vw; right: -30vw; }
   .internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero)::after { width: 52vw; right: -16vw; }
 }
+
+/* Homepage rhythm: gray hero -> slanted edge -> lighter section -> then dark.
+   Doubled .internal-redesign raises specificity above the even-section rule. */
+.internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section {
+  --foreground: var(--site-ink); --card: var(--site-paper); --card-foreground: var(--site-ink);
+  --muted-foreground: 0 0% 30%; --text-dim: 0 0% 35%; --border: var(--site-line); --secondary: 0 0% 88%;
+  position: relative;
+  background: hsl(var(--site-paper)) !important; color: hsl(var(--site-ink));
+}
+.internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section::before {
+  content: ""; position: absolute; top: -1.75rem; left: -4%; right: -4%; height: 3.5rem;
+  background: hsl(var(--site-paper)); transform: rotate(-1.5deg); pointer-events: none;
+}
+.internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is(h1,h2,h3) { color: hsl(var(--site-ink)); }
+.internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is([class~="text-white"],[class*="text-white/"],[class*="text-offwhite/"]) { color: hsl(var(--site-ink) / 0.85); }
+.internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is([class*="border-white/"],[class*="ring-white/"]) { border-color: hsl(var(--site-ink) / 0.2); }
+.internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is(.bg-navy,.bg-navy-deep,.bg-navy-deep\/40) { background: hsl(var(--site-paper)); }
+.internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is(.text-sub,.dev-text-lead,.dev-hero-sub,.seo-hero-sub) { color: hsl(var(--site-ink) / 0.7); }
+.internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is(.glass-card,.hero-feature-card) { background: hsl(var(--site-paper)); }
+.internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section .bg-orange { color: hsl(var(--site-ink)); }
 .internal-redesign :is([class*="rounded-2xl"],[class*="rounded-xl"],.ss-card,.ss-compare-card,.ss-note,.hero-feature-card) { border-radius: 4px; }
 .internal-redesign :is([class*="blur-2xl"],[class*="blur-3xl"]) { display: none; }
 .internal-redesign :is(.text-sub,.dev-text-lead) { color: hsl(var(--muted-foreground)); }
