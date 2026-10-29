@@ -51,14 +51,14 @@
 .internal-redesign :is(.dev-hero-gradient,.dev-hero-grid-bg) { display: none; }
 .internal-redesign .dev-hero-accent { background: none; color: hsl(var(--site-accent)); -webkit-text-fill-color: currentColor; }
 .internal-redesign .ss-hero { padding-top: 8rem; }
-.internal-redesign section:nth-of-type(odd):is(.bg-navy,.bg-navy-deep\/40) {
+.internal-redesign section:nth-of-type(even):is(.bg-navy,.bg-navy-deep\/40) {
   --foreground: var(--site-ink); --card: var(--site-paper); --muted-foreground: 0 0% 30%; --border: var(--site-line); --secondary: 0 0% 88%;
   background: hsl(var(--site-soft)); color: hsl(var(--site-ink));
 }
-.internal-redesign section:nth-of-type(odd):is(.bg-navy,.bg-navy-deep\/40) :is([class~="text-white"],[class*="text-white/"],[class*="text-offwhite/"]) { color: hsl(var(--site-ink) / 0.85); }
-.internal-redesign section:nth-of-type(odd):is(.bg-navy,.bg-navy-deep\/40) :is([class*="border-white/"],[class*="ring-white/"]) { border-color: hsl(var(--site-ink) / 0.2); }
-.internal-redesign section:nth-of-type(odd):is(.bg-navy,.bg-navy-deep\/40) :is(.bg-navy,.bg-navy-deep,.bg-navy-deep\/40) { background: hsl(var(--site-paper)); }
-.internal-redesign section:nth-of-type(odd):is(.bg-navy,.bg-navy-deep\/40) .bg-orange { color: hsl(var(--site-ink)); }
+.internal-redesign section:nth-of-type(even):is(.bg-navy,.bg-navy-deep\/40) :is([class~="text-white"],[class*="text-white/"],[class*="text-offwhite/"]) { color: hsl(var(--site-ink) / 0.85); }
+.internal-redesign section:nth-of-type(even):is(.bg-navy,.bg-navy-deep\/40) :is([class*="border-white/"],[class*="ring-white/"]) { border-color: hsl(var(--site-ink) / 0.2); }
+.internal-redesign section:nth-of-type(even):is(.bg-navy,.bg-navy-deep\/40) :is(.bg-navy,.bg-navy-deep,.bg-navy-deep\/40) { background: hsl(var(--site-paper)); }
+.internal-redesign section:nth-of-type(even):is(.bg-navy,.bg-navy-deep\/40) .bg-orange { color: hsl(var(--site-ink)); }
 
 /* Light first screen, same rhythm as homepage hero */
 .internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) {
