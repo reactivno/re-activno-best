@@ -189,7 +189,7 @@ const CasesPage = () => {
 
       <main>
         {/* Hero intro */}
-        <section className="section-relative" style={{ padding: "10rem 1rem 4rem" }}>
+        <section className="section-relative site-hero" style={{ padding: "10rem 1rem 4rem" }}>
           <GlowOrb color="28 100% 50%" size={800} position="center-right" />
           <div style={{ maxWidth: "1440px", margin: "0 auto" }}>
             <AnimatedSection>
