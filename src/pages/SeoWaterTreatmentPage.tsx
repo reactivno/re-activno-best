@@ -6,6 +6,7 @@ import { CASES } from "@/lib/waterCases";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BitrixForm from "@/components/BitrixForm";
+import TeamCompact from "@/components/sections/TeamCompact";
 const anastasiyaPhoto = { url: "/images/team/anastasiya.webp" };
 const natalyaPhoto = { url: "/images/team/natalya.webp" };
 const antonPhoto = { url: "/images/team/anton.jpg" };

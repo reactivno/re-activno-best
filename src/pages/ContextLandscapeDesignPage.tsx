@@ -4,6 +4,7 @@ import { useReveal, useCountUp } from "@/hooks/use-reveal";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BitrixForm from "@/components/BitrixForm";
+import TeamCompact from "@/components/sections/TeamCompact";
 import { LAND_CASES } from "@/lib/landscapeCases";
 import { BLOG_ARTICLES } from "@/lib/blogArticles";
 
