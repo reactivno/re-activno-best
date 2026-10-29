@@ -99,8 +99,8 @@
   background: hsl(var(--site-paper)) !important; color: hsl(var(--site-ink));
 }
 .internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section::before {
-  content: ""; position: absolute; top: -1.75rem; left: -4%; right: -4%; height: 3.5rem;
-  background: hsl(var(--site-paper)); transform: rotate(-1.5deg); pointer-events: none;
+  content: ""; position: absolute; top: -2.5rem; left: -4%; right: -4%; height: 5rem;
+  background: hsl(var(--site-paper)); transform: rotate(-2.5deg); pointer-events: none;
 }
 .internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is(h1,h2,h3) { color: hsl(var(--site-ink)); }
 .internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is([class~="text-white"],[class*="text-white/"],[class*="text-offwhite/"]) { color: hsl(var(--site-ink) / 0.85); }
