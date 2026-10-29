@@ -55,7 +55,7 @@ export default function ArticlesPage() {
       <SiteHeader variant="subpage" />
 
       {/* Hero */}
-      <section className="relative overflow-hidden pt-40 pb-16 md:pt-48 md:pb-20">
+      <section className="relative overflow-hidden pt-40 pb-16 md:pt-48 md:pb-20 site-hero">
         <GlowOrb position="top-left" />
         <FloatingParticles />
         <div className="relative z-10 mx-auto px-6">
