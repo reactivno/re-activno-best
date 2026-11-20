@@ -1,3 +1,4 @@
+import { BarChart3, Calculator, ClipboardList, Code2, Compass, Eye, FileCheck2, FileText, Filter, GitBranch, Inbox, Layers, LineChart, MonitorX, Network, ScanSearch, Settings2, Target, TrendingDown, TrendingUp, Users, Wallet, Wrench } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
 import SiteHeader from "@/components/SiteHeader";
@@ -22,59 +23,45 @@ const CheckSvg = () => (
 );
 
 const problemIcons = [
-  // Empty inbox
-  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="16" width="20" height="16" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M14 22H34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="28" r="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.4"/></svg>,
-  // Money down
-  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M24 14V34" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round"/><path d="M18 28L24 34L30 28" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="24" cy="20" r="6" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="3 3"/></svg>,
-  // Single channel
-  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="20" r="6" stroke="hsl(28,100%,50%)" strokeWidth="2"/><circle cx="14" cy="34" r="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><circle cx="34" cy="34" r="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><line x1="21" y1="25" x2="16" y2="31" stroke="hsl(28,100%,50%)" strokeWidth="1" strokeDasharray="3 3" opacity="0.3"/><line x1="27" y1="25" x2="32" y2="31" stroke="hsl(28,100%,50%)" strokeWidth="1" strokeDasharray="3 3" opacity="0.3"/></svg>,
-  // Clipboard checklist
-  <svg key="3" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="16" y="14" width="16" height="20" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="20" x2="28" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.5"/><line x1="20" y1="24" x2="28" y2="24" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.5"/><line x1="20" y1="28" x2="25" y2="28" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.5"/></svg>,
-  // Broken site
-  <svg key="4" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="14" width="20" height="20" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M14 20H34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M20 26L28 30M28 26L20 30" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" opacity="0.6"/></svg>,
-  // Rising bars competitor
-  <svg key="5" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="13" y="28" width="4" height="8" rx="1" fill="hsl(28,100%,50%)" opacity="0.3"/><rect x="20" y="22" width="4" height="14" rx="1" fill="hsl(28,100%,50%)" opacity="0.5"/><rect x="27" y="16" width="4" height="20" rx="1" fill="hsl(28,100%,50%)" opacity="0.7"/><path d="M34 12L36 14L34 16" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><line x1="28" y1="14" x2="36" y2="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
+  <Inbox key="0" size={28} strokeWidth={1.5} />,
+  <TrendingDown key="1" size={28} strokeWidth={1.5} />,
+  <GitBranch key="2" size={28} strokeWidth={1.5} />,
+  <ClipboardList key="3" size={28} strokeWidth={1.5} />,
+  <MonitorX key="4" size={28} strokeWidth={1.5} />,
+  <BarChart3 key="5" size={28} strokeWidth={1.5} />,
 ];
 
 const whyIcons = [
-  // No structure
-  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="14" width="20" height="20" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M14 22H34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M22 14V34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
-  // Tech errors
-  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M16 16L32 32M32 16L16 32" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round"/><circle cx="24" cy="24" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="4 3"/></svg>,
-  // No analytics
-  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="30" width="4" height="6" rx="1" fill="hsl(28,100%,50%)" opacity="0.3"/><rect x="21" y="24" width="4" height="12" rx="1" fill="hsl(28,100%,50%)" opacity="0.4"/><rect x="28" y="18" width="4" height="18" rx="1" fill="hsl(28,100%,50%)" opacity="0.3"/><path d="M14 16H36" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.3"/></svg>,
-  // Leaking funnel
-  <svg key="3" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M14 14H34L28 24V34L20 34V24L14 14Z" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="30" cy="30" r="1.5" fill="hsl(28,100%,50%)" opacity="0.6"/><circle cx="33" cy="34" r="1" fill="hsl(28,100%,50%)" opacity="0.4"/></svg>,
+  <Network key="0" size={28} strokeWidth={1.5} />,
+  <Wrench key="1" size={28} strokeWidth={1.5} />,
+  <LineChart key="2" size={28} strokeWidth={1.5} />,
+  <Filter key="3" size={28} strokeWidth={1.5} />,
 ];
 
 const approachIcons = [
-  // Calculator/forecast
-  <svg key="calc" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="12" width="20" height="24" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><rect x="18" y="16" width="12" height="5" rx="1" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.6"/><circle cx="20" cy="26" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="24" cy="26" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="28" cy="26" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="20" cy="31" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="24" cy="31" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/><circle cx="28" cy="31" r="1.5" fill="hsl(28,100%,50%)" opacity="0.5"/></svg>,
-  // Target/diagnostics
-  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="4 3"/><circle cx="24" cy="24" r="6" stroke="hsl(28,100%,50%)" strokeWidth="2"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
-  // Foundation/build
-  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="14" width="20" height="20" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M14 22H34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M22 14V34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
-  // Growth chart
-  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M12 34L18 26L24 30L30 18L36 14" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="36" cy="14" r="2.5" fill="hsl(28,100%,50%)"/></svg>,
+  <Calculator key="0" size={28} strokeWidth={1.5} />,
+  <ScanSearch key="1" size={28} strokeWidth={1.5} />,
+  <Layers key="2" size={28} strokeWidth={1.5} />,
+  <TrendingUp key="3" size={28} strokeWidth={1.5} />,
 ];
 
 const deliverableIcons = [
-  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M14 34L20 26L26 30L34 16" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="34" cy="16" r="2.5" fill="hsl(28,100%,50%)"/></svg>,
-  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M18 18L30 30M30 18L18 30" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round"/><circle cx="24" cy="24" r="8" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
-  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="14" width="20" height="20" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M14 22H34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M22 14V34" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
-  <svg key="3" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="16" y="14" width="16" height="20" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="20" x2="28" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="24" x2="28" y2="24" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="28" x2="25" y2="28" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
-  <svg key="4" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="30" width="4" height="6" rx="1" fill="hsl(28,100%,50%)" opacity="0.4"/><rect x="21" y="24" width="4" height="12" rx="1" fill="hsl(28,100%,50%)" opacity="0.6"/><rect x="28" y="16" width="4" height="20" rx="1" fill="hsl(28,100%,50%)" opacity="0.8"/></svg>,
-  <svg key="5" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M24 12V24L32 28" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
-  <svg key="6" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="20" cy="20" r="5" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="28" cy="20" r="5" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="28" r="5" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M24 14V34" stroke="hsl(28,100%,50%)" strokeWidth="1" opacity="0.3"/></svg>,
-  <svg key="7" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M16 32L24 16L32 32" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><line x1="19" y1="26" x2="29" y2="26" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/><circle cx="24" cy="20" r="2" fill="hsl(28,100%,50%)"/></svg>,
+  <Compass key="0" size={28} strokeWidth={1.5} />,
+  <Settings2 key="1" size={28} strokeWidth={1.5} />,
+  <Network key="2" size={28} strokeWidth={1.5} />,
+  <FileText key="3" size={28} strokeWidth={1.5} />,
+  <BarChart3 key="4" size={28} strokeWidth={1.5} />,
+  <TrendingUp key="5" size={28} strokeWidth={1.5} />,
+  <Users key="6" size={28} strokeWidth={1.5} />,
+  <Wallet key="7" size={28} strokeWidth={1.5} />,
 ];
 
 const trustIcons = [
-  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M14 34L20 26L26 30L34 16" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="34" cy="16" r="2.5" fill="hsl(28,100%,50%)"/><line x1="14" y1="14" x2="14" y2="36" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/><line x1="14" y1="36" x2="36" y2="36" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
-  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="14" width="20" height="20" rx="3" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="14" y1="20" x2="34" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="28" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="28" r="1.5" fill="hsl(28,100%,50%)"/></svg>,
-  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="4 3"/><circle cx="24" cy="24" r="6" stroke="hsl(28,100%,50%)" strokeWidth="2"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
-  <svg key="3" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="18" cy="18" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="30" cy="18" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="32" r="4" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="21" y1="20" x2="27" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="21" x2="22" y2="29" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="28" y1="21" x2="26" y2="29" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/></svg>,
-  <svg key="4" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M24 12L30 20H18L24 12Z" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinejoin="round"/><rect x="16" y="24" width="16" height="12" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M20 28L22 30L28 26" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>,
+  <Calculator key="0" size={28} strokeWidth={1.5} />,
+  <Code2 key="1" size={28} strokeWidth={1.5} />,
+  <Target key="2" size={28} strokeWidth={1.5} />,
+  <Eye key="3" size={28} strokeWidth={1.5} />,
+  <FileCheck2 key="4" size={28} strokeWidth={1.5} />,
 ];
 
 /* ─── Data ─── */
@@ -416,10 +403,10 @@ const heroBullets = [
 ];
 
 const heroBulletIcons = [
-  <svg key="0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 16L12 8L16 16" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><line x1="9.5" y1="13" x2="14.5" y2="13" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
-  <svg key="1" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M7 17L10 10L14 14L17 7" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="17" cy="7" r="1.5" fill="hsl(28,100%,50%)"/></svg>,
-  <svg key="2" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><rect x="8" y="8" width="8" height="8" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="12" cy="12" r="2" fill="hsl(28,100%,50%)"/></svg>,
-  <svg key="3" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><rect x="7" y="14" width="3" height="4" rx="0.5" fill="hsl(28,100%,50%)" opacity="0.4"/><rect x="11" y="11" width="3" height="7" rx="0.5" fill="hsl(28,100%,50%)" opacity="0.6"/><rect x="15" y="8" width="3" height="10" rx="0.5" fill="hsl(28,100%,50%)" opacity="0.8"/></svg>,
+  <Calculator key="0" size={20} strokeWidth={1.6} />,
+  <ScanSearch key="1" size={20} strokeWidth={1.6} />,
+  <Wrench key="2" size={20} strokeWidth={1.6} />,
+  <LineChart key="3" size={20} strokeWidth={1.6} />,
 ];
 
 /* ─── Component ─── */

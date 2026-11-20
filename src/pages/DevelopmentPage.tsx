@@ -11,7 +11,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import BitrixForm from '@/components/BitrixForm';
-import { Route, PenTool, Search, TrendingUp } from "lucide-react";
+import { BarChart3, Code2, Layers, MousePointerClick, PenTool, Rocket, Route, ScanSearch, Search, ShieldCheck, Target, TrendingUp } from "lucide-react";
 
 /* ─── Data ─── */
 
@@ -116,10 +116,10 @@ function ParallaxImage({ src, alt, className = "" }: { src: string; alt: string;
 /* ─── Roadmap helpers (matching other pages) ─── */
 
 const processIcons = [
-  <svg key="0" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeDasharray="4 3"/><circle cx="24" cy="24" r="6" stroke="hsl(28,100%,50%)" strokeWidth="2"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
-  <svg key="1" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="16" y="14" width="16" height="20" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><line x1="20" y1="20" x2="28" y2="20" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.5"/><line x1="20" y1="24" x2="28" y2="24" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.5"/><line x1="20" y1="28" x2="25" y2="28" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.5"/></svg>,
-  <svg key="2" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M16 32L24 16L32 32" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><line x1="19" y1="26" x2="29" y2="26" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
-  <svg key="3" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M24 12V24L32 28" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="24" cy="24" r="14" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="24" cy="24" r="2" fill="hsl(28,100%,50%)"/></svg>,
+  <ScanSearch key="0" size={28} strokeWidth={1.5} />,
+  <PenTool key="1" size={28} strokeWidth={1.5} />,
+  <Code2 key="2" size={28} strokeWidth={1.5} />,
+  <Rocket key="3" size={28} strokeWidth={1.5} />,
 ];
 
 function ScrollDrawnLine() {
@@ -438,21 +438,21 @@ const DevelopmentPage = () => {
                   title: "SEO-оптимизация с нуля",
                   desc: "Делаем сайт видимым для поисковиков с первых дней.",
                   icon: (
-                    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" strokeWidth="1.5" /><path d="M14 34L20 26L26 30L34 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><circle cx="34" cy="16" r="2.5" fill="currentColor"/></svg>
+                    <Search size={28} strokeWidth={1.5} />
                   ),
                 },
                 {
                   title: "Гибкость и масштабируемость",
                   desc: "Учитываем дальнейший рост и изменения в бизнесе.",
                   icon: (
-                    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" strokeWidth="1.5" /><rect x="14" y="14" width="20" height="20" rx="3" stroke="currentColor" strokeWidth="1.5"/><path d="M14 22H34M22 14V34" stroke="currentColor" strokeWidth="1.5"/></svg>
+                    <Layers size={28} strokeWidth={1.5} />
                   ),
                 },
                 {
                   title: "UX-дизайн для пользователя",
                   desc: "Разрабатываем сайты, которые понравятся вашим клиентам.",
                   icon: (
-                    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" strokeWidth="1.5" /><circle cx="24" cy="20" r="6" stroke="currentColor" strokeWidth="1.5"/><path d="M14 36C14 30 18 26 24 26C30 26 34 30 34 36" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                    <MousePointerClick size={28} strokeWidth={1.5} />
                   ),
                 },
               ].map((item, i) => (
@@ -559,21 +559,21 @@ const DevelopmentPage = () => {
                   title: "Прозрачность и аналитика",
                   desc: "Все, что мы делаем, мы отслеживаем и измеряем. Вы видите результат в цифрах.",
                   icon: (
-                    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><rect x="14" y="30" width="4" height="6" rx="1" fill="hsl(28,100%,50%)" opacity="0.4"/><rect x="21" y="24" width="4" height="12" rx="1" fill="hsl(28,100%,50%)" opacity="0.6"/><rect x="28" y="16" width="4" height="20" rx="1" fill="hsl(28,100%,50%)" opacity="0.8"/></svg>
+                    <BarChart3 size={28} strokeWidth={1.5} />
                   ),
                 },
                 {
                   title: "Техническая готовность",
                   desc: "Оптимизируем сайт для быстрого функционирования и хорошей индексации.",
                   icon: (
-                    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><circle cx="24" cy="24" r="8" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><path d="M24 12V16M24 32V36M12 24H16M32 24H36" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                    <ShieldCheck size={28} strokeWidth={1.5} />
                   ),
                 },
                 {
                   title: "Конверсия",
                   desc: "Продуманный дизайн и оптимизированные страницы с фокусом на конверсию.",
                   icon: (
-                    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.2"/><path d="M14 34L20 26L26 30L34 16" stroke="hsl(28,100%,50%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="34" cy="16" r="2.5" fill="hsl(28,100%,50%)"/></svg>
+                    <Target size={28} strokeWidth={1.5} />
                   ),
                 },
               ].map((d, i) => (

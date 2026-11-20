@@ -38,6 +38,12 @@ export default function ServiceNavigation() {
     return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
   }, []);
 
+  const hoverTimer = useRef<number>();
+  const hoverTo = (to: string | null) => {
+    window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(() => setHovered(to), to ? 120 : 280);
+  };
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
   const close = () => setOpen(false);
   return <div className="service-navigation" ref={root}>
     <Button ref={trigger} variant="ghost" size="icon" className="service-menu-trigger" aria-label="Меню разделов" aria-expanded={open} aria-controls="service-navigation-panel" onClick={() => { setOpen(!open); setExpanded(null); setHovered(null); }}>
@@ -47,13 +53,13 @@ export default function ServiceNavigation() {
       <div className="service-menu-heading"><span>Услуги</span><Button variant="ghost" size="icon" aria-label="Закрыть меню" onClick={() => { close(); trigger.current?.focus(); }}><X /></Button></div>
       {groups.map(group => {
         const revealed = expanded === group.to || hovered === group.to;
-        return <div key={group.to} className="service-menu-group" onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(group.to); }} onPointerLeave={() => setHovered(null)}>
+        return <div key={group.to} className="service-menu-group" onPointerEnter={event => { if (event.pointerType === "mouse") hoverTo(group.to); }} onPointerLeave={event => { if (event.pointerType === "mouse") hoverTo(null); }}>
           <div className="service-menu-row">
             <NavLink to={group.to} end onClick={close}>{group.label}</NavLink>
             {group.children.length > 0 && <Button variant="ghost" size="icon" aria-label={`Подразделы: ${group.label}`} aria-expanded={revealed} aria-controls={`submenu-${group.to.slice(1)}`} onClick={() => { setHovered(null); setExpanded(revealed ? null : group.to); }}><ChevronDown className={revealed ? "service-chevron-open" : ""} /></Button>}
           </div>
-          {group.children.length > 0 && <div id={`submenu-${group.to.slice(1)}`} className="service-menu-children" hidden={!revealed}>
-            {group.children.map(child => <NavLink key={child.to} to={child.to} onClick={close}>{child.label}</NavLink>)}
+          {group.children.length > 0 && <div id={`submenu-${group.to.slice(1)}`} className="service-menu-children" data-open={revealed} aria-hidden={!revealed}>
+            <div className="service-menu-children-inner">{group.children.map(child => <NavLink key={child.to} to={child.to} onClick={close} tabIndex={revealed ? undefined : -1}>{child.label}</NavLink>)}</div>
           </div>}
         </div>;
       })}
