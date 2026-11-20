@@ -11,6 +11,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import BitrixForm from '@/components/BitrixForm';
+import { Route, PenTool, Search, TrendingUp } from "lucide-react";
 
 /* ─── Data ─── */
 
@@ -354,19 +355,19 @@ const DevelopmentPage = () => {
               {[
                 {
                   text: "Ведём проект от концепции до готового продукта",
-                  icon: <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M8 16L12 8L16 16" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><line x1="9.5" y1="13" x2="14.5" y2="13" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round"/></svg>,
+                  icon: <Route size={22} strokeWidth={1.5} />,
                 },
                 {
                   text: "Используем уникальные подходы в дизайне",
-                  icon: <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M7 17L10 10L14 14L17 7" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="17" cy="7" r="1.5" fill="hsl(28,100%,50%)"/></svg>,
+                  icon: <PenTool size={22} strokeWidth={1.5} />,
                 },
                 {
                   text: "Разработка под SEO и конверсии",
-                  icon: <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><rect x="8" y="8" width="8" height="8" rx="2" stroke="hsl(28,100%,50%)" strokeWidth="1.5"/><circle cx="12" cy="12" r="2" fill="hsl(28,100%,50%)"/></svg>,
+                  icon: <Search size={22} strokeWidth={1.5} />,
                 },
                 {
                   text: "Быстрая отдача с первых месяцев",
-                  icon: <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="hsl(28,100%,50%)" strokeWidth="1.5" opacity="0.3"/><path d="M12 6V12L16 14" stroke="hsl(28,100%,50%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>,
+                  icon: <TrendingUp size={22} strokeWidth={1.5} />,
                 },
               ].map((b, i) => (
                 <motion.div
