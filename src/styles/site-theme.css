@@ -57,7 +57,8 @@
 }
 .internal-redesign section:nth-of-type(even):is(.bg-navy,.bg-navy-deep\/40) :is([class~="text-white"],[class*="text-white/"],[class*="text-offwhite/"]) { color: hsl(var(--site-ink) / 0.85); }
 .internal-redesign section:nth-of-type(even):is(.bg-navy,.bg-navy-deep\/40) :is([class*="border-white/"],[class*="ring-white/"]) { border-color: hsl(var(--site-ink) / 0.2); }
-.internal-redesign section:nth-of-type(even):is(.bg-navy,.bg-navy-deep\/40) :is(.bg-navy,.bg-navy-deep,.bg-navy-deep\/40) { background: hsl(var(--site-paper)); }
+.internal-redesign section:nth-of-type(even):is(.bg-navy,.bg-navy-deep\/40) :is(.bg-surface,.bg-navy,.bg-navy-deep,.bg-navy-deep\/40) { background: transparent; box-shadow: none; }
+.internal-redesign section:nth-of-type(even):is(.bg-navy,.bg-navy-deep\/40) :is(.ring-1,[class*="ring-white/"]) { box-shadow: none; }
 .internal-redesign section:nth-of-type(even):is(.bg-navy,.bg-navy-deep\/40) .bg-orange { color: hsl(var(--site-ink)); }
 
 /* Light first screen, same rhythm as homepage hero */
@@ -81,10 +82,10 @@
 .internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) :is(h1,h2,h3) { color: hsl(var(--site-ink)); }
 .internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) :is([class~="text-white"],[class*="text-white/"],[class*="text-offwhite/"]) { color: hsl(var(--site-ink) / 0.85); }
 .internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) :is([class*="border-white/"],[class*="ring-white/"]) { border-color: hsl(var(--site-ink) / 0.2); }
-.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) :is(.bg-navy,.bg-navy-deep,.bg-navy-deep\/40) { background: hsl(var(--site-paper)); }
+.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) :is(.bg-navy,.bg-navy-deep,.bg-navy-deep\/40) { background: transparent; box-shadow: none; }
 .internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) :is(.btn-primary,.dev-btn-primary):hover { background: hsl(var(--site-ink)); color: hsl(var(--site-paper)); }
 .internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) :is(.text-sub,.dev-text-lead,.dev-hero-sub,.seo-hero-sub) { color: hsl(var(--site-ink) / 0.7); }
-.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) :is(.hero-feature-card,.glass-card) { background: hsl(var(--site-paper)); }
+.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) .glass-card { background: hsl(var(--site-paper)); }
 @media (max-width: 767px) {
   .internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero)::before { width: 80vw; right: -30vw; }
   .internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero)::after { width: 52vw; right: -16vw; }
@@ -105,10 +106,33 @@
 .internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is(h1,h2,h3) { color: hsl(var(--site-ink)); }
 .internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is([class~="text-white"],[class*="text-white/"],[class*="text-offwhite/"]) { color: hsl(var(--site-ink) / 0.85); }
 .internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is([class*="border-white/"],[class*="ring-white/"]) { border-color: hsl(var(--site-ink) / 0.2); }
-.internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is(.bg-navy,.bg-navy-deep,.bg-navy-deep\/40) { background: hsl(var(--site-paper)); }
+.internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is(.bg-surface,.bg-navy,.bg-navy-deep,.bg-navy-deep\/40) { background: transparent; box-shadow: none; }
+.internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is(.ring-1,[class*="ring-white/"]) { box-shadow: none; }
 .internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is(.text-sub,.dev-text-lead,.dev-hero-sub,.seo-hero-sub) { color: hsl(var(--site-ink) / 0.7); }
 .internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section :is(.glass-card,.hero-feature-card) { background: hsl(var(--site-paper)); }
 .internal-redesign.internal-redesign :is(section#top,.seo-hero,.context-hero,.dev-hero,.ss-hero,.site-hero) + section .bg-orange { color: hsl(var(--site-ink)); }
+
+/* De-genericize icons: no badge/circle chrome, plain coral glyph */
+.internal-redesign :is(.hero-feature-icon,.icon-card-icon) {
+  width: auto; height: auto; border-radius: 0; background: none; padding: 0;
+  display: block; font-size: 1.5rem; line-height: 1; color: hsl(var(--site-accent)); margin-bottom: 0.75rem;
+}
+.internal-redesign :is(.hero-feature-icon-svg,.dev-approach-icon,.problem-icon-svg,.roadmap-step-icon) {
+  width: 2rem; height: 2rem; margin-bottom: 0.75rem; color: hsl(var(--site-accent));
+}
+.internal-redesign :is(.hero-feature-icon-svg,.dev-approach-icon,.problem-icon-svg) svg circle[opacity] { display: none; }
+.internal-redesign .dev-approach-icon svg > circle:first-of-type { display: none; }
+.internal-redesign .icon-card:hover .problem-icon-svg { transform: none; filter: none; }
+.internal-redesign .icon-card:hover .problem-icon-svg svg { animation: none; }
+
+/* Flat rows instead of boxed cards */
+.internal-redesign.internal-redesign .hero-feature-card {
+  background: transparent; border: 0; border-top: 1px solid hsl(var(--border));
+  border-radius: 0; padding: 1.25rem 0 0; box-shadow: none;
+}
+.internal-redesign :is(.section-alt-bg,.dev-section-light) :is(.bg-surface,.bg-navy,.bg-navy-deep,.bg-navy-deep\/40) { background: transparent; box-shadow: none; }
+.internal-redesign :is(.section-alt-bg,.dev-section-light) :is(.ring-1,[class*="ring-white/"]) { box-shadow: none; }
+.internal-redesign .ss-card { background: transparent; border: 0; border-top: 1px solid hsl(var(--border)); border-radius: 0; box-shadow: none; }
 .internal-redesign :is([class*="rounded-2xl"],[class*="rounded-xl"],.ss-card,.ss-compare-card,.ss-note,.hero-feature-card) { border-radius: 4px; }
 .internal-redesign :is([class*="blur-2xl"],[class*="blur-3xl"]) { display: none; }
 .internal-redesign :is(.text-sub,.dev-text-lead) { color: hsl(var(--muted-foreground)); }
