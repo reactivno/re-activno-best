@@ -288,3 +288,40 @@
 @media (max-width: 640px) {
   .internal-redesign .team-compact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.cases-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+.cases-filter-btn {
+  padding: 0.65rem 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--site-ink) / 0.18);
+  background: transparent;
+  color: hsl(var(--site-ink));
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.cases-filter-btn:hover {
+  border-color: hsl(var(--site-accent));
+  color: hsl(var(--site-accent));
+}
+.cases-filter-btn[data-active="true"] {
+  background: hsl(var(--site-accent));
+  border-color: hsl(var(--site-accent));
+  color: hsl(var(--site-paper));
+}
+.cases-show-all-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 3.5rem 1rem;
+  background: hsl(var(--site-surface));
+}
+.case-fs-title {
+  font-size: clamp(2rem, 5.2vw, 4.75rem);
+  overflow-wrap: anywhere;
+}

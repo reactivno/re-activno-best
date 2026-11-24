@@ -15,6 +15,11 @@ const groups = [
   ] },
   { to: "/development", label: "Разработка сайтов", children: [] },
   { to: "/site-support", label: "Техническое сопровождение сайтов", children: [] },
+  { to: "/cases", label: "Кейсы", children: [
+    { to: "/cases?category=development", label: "Кейсы разработка сайтов" },
+    { to: "/cases?category=seo", label: "Кейсы Поисковое продвижение SEO" },
+    { to: "/cases?category=context", label: "Кейсы Контекстная реклама" },
+  ] },
 ];
 
 export default function ServiceNavigation() {
@@ -23,9 +28,9 @@ export default function ServiceNavigation() {
   const [hovered, setHovered] = useState<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
 
-  useEffect(() => { setOpen(false); setExpanded(null); setHovered(null); }, [pathname]);
+  useEffect(() => { setOpen(false); setExpanded(null); setHovered(null); }, [pathname, search]);
   useEffect(() => {
     const outside = (event: PointerEvent) => {
       if (event.target instanceof Node && !root.current?.contains(event.target)) setOpen(false);
@@ -59,12 +64,20 @@ export default function ServiceNavigation() {
             {group.children.length > 0 && <Button variant="ghost" size="icon" aria-label={`Подразделы: ${group.label}`} aria-expanded={revealed} aria-controls={`submenu-${group.to.slice(1)}`} onClick={() => { setHovered(null); setExpanded(revealed ? null : group.to); }}><ChevronDown className={revealed ? "service-chevron-open" : ""} /></Button>}
           </div>
           {group.children.length > 0 && <div id={`submenu-${group.to.slice(1)}`} className="service-menu-children" data-open={revealed} aria-hidden={!revealed}>
-            <div className="service-menu-children-inner">{group.children.map(child => <NavLink key={child.to} to={child.to} onClick={close} tabIndex={revealed ? undefined : -1}>{child.label}</NavLink>)}</div>
+            <div className="service-menu-children-inner">{group.children.map(child => {
+              const hasQuery = child.to.includes("?");
+              return <NavLink
+                key={child.to}
+                to={child.to}
+                onClick={close}
+                tabIndex={revealed ? undefined : -1}
+                className={({ isActive }) => (hasQuery ? pathname + search === child.to : isActive) ? "active" : ""}
+              >{child.label}</NavLink>;
+            })}</div>
           </div>}
         </div>;
       })}
       <div className="service-menu-secondary">
-        <NavLink to="/cases" onClick={close}>Портфолио</NavLink>
         <NavLink to="/articles" onClick={close}>Статьи и блог</NavLink>
         <NavLink to="/" end onClick={close}>Главная</NavLink>
       </div>
