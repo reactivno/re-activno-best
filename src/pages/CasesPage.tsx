@@ -16,7 +16,7 @@ type UnifiedCase =
 
 const FILTERS: { value: FilterValue; label: string }[] = [
   { value: "all", label: "Все кейсы" },
-  { value: "development", label: "Кейсы разработка сайтов" },
+  { value: "development", label: "Кейсы Разработка сайтов" },
   { value: "seo", label: "Кейсы Поисковое продвижение SEO" },
   { value: "context", label: "Кейсы Контекстная реклама" },
 ];

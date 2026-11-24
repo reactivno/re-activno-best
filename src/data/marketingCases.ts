@@ -24,7 +24,7 @@ export const seoCases: MarketingCase[] = [
     result: "Органический трафик вырос на 120%, заявки из SEO — на 82%, запросы в ТОП-3 выросли более чем в 2 раза.",
     before: "1 529 визитов, 33 заявки, ТОП-3: 12",
     after: "3 370 визитов, 60 заявок, ТОП-3: 27",
-    image: "/images/cases/case-tech-ai.jpg",
+    image: "/images/cases/case-seo-dvr.jpg",
     accent: "12 85% 58%",
   },
   {
@@ -36,7 +36,7 @@ export const seoCases: MarketingCase[] = [
     result: "Органический трафик вырос на 26%, заявки из поиска — на 28%, запросы в ТОП-3 выросли на 39 позиций.",
     before: "20 837 визитов, 232 заявки, ТОП-3: 156",
     after: "26 400 визитов, 298 заявок, ТОП-3: 195",
-    image: "/images/cases/hp-show.jpg",
+    image: "/images/cases/case-seo-merch.jpg",
     accent: "28 95% 55%",
   },
   {
@@ -48,7 +48,7 @@ export const seoCases: MarketingCase[] = [
     result: "Рост трафика на 837% (с 312 до 2 923), появились первые 15 заявок из SEO, выход в ТОП-10 по 16 запросам.",
     before: "312 визитов, 0 заявок, ТОП-10: 0",
     after: "2 923 визита, 15 заявок, ТОП-10: 16",
-    image: "/images/cases/case-industrial.jpg",
+    image: "/images/cases/case-seo-elevators.jpg",
     accent: "200 85% 55%",
   },
   {
@@ -60,7 +60,7 @@ export const seoCases: MarketingCase[] = [
     result: "Рост трафика с 0 до 1 287 посетителей, первые 16 заявок из SEO, выход в ТОП-10 по 30 запросам.",
     before: "0 визитов, 0 заявок, ТОП-10: 0",
     after: "1 287 визитов, 16 заявок, ТОП-10: 30",
-    image: "/images/cases/case-plumbing-decor.jpg",
+    image: "/images/cases/case-seo-water.jpg",
     accent: "195 85% 52%",
     route: "/seo/water-treatment",
   },
@@ -86,7 +86,7 @@ export const seoCases: MarketingCase[] = [
     result: "Рост трафика на 44%, заявки выросли более чем в 2 раза (с 190 до 401), +56 запросов в ТОП-3.",
     before: "23 200 визитов, 190 заявок, ТОП-3: 175",
     after: "33 500 визитов, 401 заявка, ТОП-3: 231",
-    image: "/images/cases/diamare.jpg",
+    image: "/images/cases/case-seo-medwear.jpg",
     accent: "12 85% 58%",
   },
   {
@@ -98,7 +98,7 @@ export const seoCases: MarketingCase[] = [
     result: "Органический трафик вырос на 275%, онлайн-продажи — в 4 раза, в ТОП-10 вышло 956 запросов.",
     before: "1 800 визитов, 45 заявок, ТОП-3: 38",
     after: "6 750 визитов, 180 заявок, ТОП-3: 994",
-    image: "/images/cases/kmk.jpg",
+    image: "/images/cases/case-seo-gas.jpg",
     accent: "20 90% 55%",
   },
   {
@@ -110,7 +110,7 @@ export const seoCases: MarketingCase[] = [
     result: "Трафик вырос на 400%, конверсия увеличилась с 2% до 4%, в ТОП-5 дополнительно вышло 158 запросов.",
     before: "1 200 визитов, 24 заявки, ТОП-3: 15",
     after: "4 800 визитов, 96 заявок, ТОП-3: 173",
-    image: "/images/cases/case-auto-service.jpg",
+    image: "/images/cases/case-seo-autolight.jpg",
     accent: "45 95% 55%",
   },
   {
@@ -122,7 +122,7 @@ export const seoCases: MarketingCase[] = [
     result: "Трафик вырос с 0 до 3 800 визитов в месяц, 17 запросов в ТОП-5 и 28 в ТОП-10 Яндекса.",
     before: "0 визитов, 0 заявок, ТОП-3: 0",
     after: "3 800 визитов, 95 заявок, ТОП-3: 74",
-    image: "/images/cases/case-furniture.jpg",
+    image: "/images/cases/case-seo-furniture.jpg",
     accent: "28 85% 55%",
   },
 ];
@@ -137,7 +137,7 @@ export const contextCases: MarketingCase[] = [
     result: "Количество заявок выросло в 838 раз, стоимость лида снизилась в 4 раза — реклама стала основным B2B-каналом.",
     before: "1 заявка, цена лида — 6 901 ₽, CTR — 0.7%",
     after: "838 заявок, цена лида — 1 745 ₽, CTR — 1.32%",
-    image: "/images/cases/case-industrial.jpg",
+    image: "/images/cases/case-ctx-industrial-dvr.jpg",
     accent: "12 85% 58%",
   },
   {
@@ -149,7 +149,7 @@ export const contextCases: MarketingCase[] = [
     result: "Количество заявок выросло в 4,6 раза, стоимость лида снизилась на 77%, новое направление начало приносить стабильные лиды.",
     before: "106 заявок, цена лида — 2 766 ₽",
     after: "491 заявка, цена лида — 642 ₽",
-    image: "/images/cases/case-realestate.jpg",
+    image: "/images/cases/case-ctx-apartments.jpg",
     accent: "28 95% 55%",
   },
   {
@@ -161,7 +161,7 @@ export const contextCases: MarketingCase[] = [
     result: "Контекстная реклама стала стабильным источником оптовых заказов для производства.",
     before: "Отсутствовал сайт и заявки из рекламы",
     after: "164 B2B-заявки, стоимость лида — 1 286 ₽",
-    image: "/images/cases/bystromebel.jpg",
+    image: "/images/cases/case-ctx-furniture-supports.jpg",
     accent: "45 90% 52%",
   },
 ];

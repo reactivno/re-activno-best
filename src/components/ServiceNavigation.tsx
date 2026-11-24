@@ -16,7 +16,7 @@ const groups = [
   { to: "/development", label: "Разработка сайтов", children: [] },
   { to: "/site-support", label: "Техническое сопровождение сайтов", children: [] },
   { to: "/cases", label: "Кейсы", children: [
-    { to: "/cases?category=development", label: "Кейсы разработка сайтов" },
+    { to: "/cases?category=development", label: "Кейсы Разработка сайтов" },
     { to: "/cases?category=seo", label: "Кейсы Поисковое продвижение SEO" },
     { to: "/cases?category=context", label: "Кейсы Контекстная реклама" },
   ] },
