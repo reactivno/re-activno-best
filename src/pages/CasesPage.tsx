@@ -5,101 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { GlowOrb } from "@/components/LightEffects";
 import BitrixForm from "@/components/BitrixForm";
-const lumferImg = { url: "/images/cases/lumfer.jpg" };
-const artmariImg = { url: "/images/cases/frtmari.jpg" };
-const gaoksaImg = { url: "/images/cases/gaoksa.jpg" };
-const svetocenterImg = { url: "/images/cases/svetocenter.jpg" };
-const diamareImg = { url: "/images/cases/diamare.png" };
-const sokruzImg = { url: "/images/cases/sokruz.jpg" };
-const kmkImg = { url: "/images/cases/kmk.jpg" };
-const chinaCargoImg = { url: "/images/cases/china-cargo.jpg" };
-const hpShowImg = { url: "/images/cases/hp-show.jpg" };
-
-const projects = [
-  {
-    name: "Мотор",
-    direction: "Разработка сайта для компании по доставке грузов из Китая",
-    task: "Привлечь B2B-клиентов на официальную доставку грузов из Китая и увеличить конверсию в заявки на расчёт стоимости.",
-    url: "xn----7sbhiqhe9d9e.xn--p1ai",
-    image: chinaCargoImg.url,
-    accent: "200 90% 55%",
-  },
-  {
-    name: "HP-Show",
-    direction: "Разработка сайта продюсерского центра шоу-программ",
-    task: "Показать масштаб шоу-программ и увеличить количество заявок на организацию мероприятий.",
-    url: "hp-show.ru",
-    image: hpShowImg.url,
-    accent: "320 85% 58%",
-  },
-  {
-    name: "LumFer",
-    direction: "Разработка корпоративного сайта для производителя профильных систем",
-    task: "Увеличить конверсию сайта и повысить узнаваемость бренда среди дилеров и монтажников натяжных потолков.",
-    url: "lumfer.ru",
-    image: lumferImg.url,
-    accent: "28 100% 50%",
-  },
-  {
-    name: "Артмари",
-    direction: "Разработка сайта стоматологической клиники с онлайн-записью",
-    task: "Увеличить конверсию в онлайн-запись на приём и повысить доверие к клинике через сайт.",
-    url: "artmari-stom.ru",
-    image: artmariImg.url,
-    accent: "200 90% 55%",
-  },
-  {
-    name: "Gaoksa",
-    direction: "Разработка каталога для оптового производителя туристических товаров",
-    task: "Увеличить конверсию каталога и органический трафик для оптового производителя товаров для туризма.",
-    url: "gaoksa.ru",
-    image: gaoksaImg.url,
-    accent: "150 70% 45%",
-  },
-  {
-    name: "Светоцентр",
-    direction: "Разработка интернет-магазина светотехники с интеграцией 1С",
-    task: "Увеличить конверсию интернет-магазина и автоматизировать обработку заказов через интеграцию с 1С.",
-    url: "svetocenter.ru",
-    image: svetocenterImg.url,
-    accent: "45 100% 55%",
-  },
-  {
-    name: "DIAMARE",
-    direction: "Разработка ювелирного интернет-магазина — розница и опт на одном ядре",
-    task: "Увеличить конверсию и запустить розничный и оптовый интернет-магазин ювелирных изделий на одном ядре.",
-    url: "diamare.ru",
-    image: diamareImg.url,
-    accent: "320 70% 55%",
-  },
-  {
-    name: "Сокруз",
-    direction: "Разработка B2B-сайта для производителя мебели",
-    task: "Увеличить конверсию сайта для оптовых продаж и упростить администрирование каталога.",
-    url: "sokruz.ru",
-    image: sokruzImg.url,
-    accent: "20 80% 50%",
-  },
-  {
-    name: "КМК-Сервис",
-    direction: "Разработка корпоративного сайта сервисной компании",
-    task: "Увеличить конверсию в заявки и повысить доверие к компании через корпоративный сайт.",
-    url: "kmk-servis.ru",
-    image: kmkImg.url,
-    accent: "210 80% 55%",
-  },
-  {
-    name: "Быстромебель",
-    direction: "Разработка сайта-каталога мебельной компании с CRM-интеграцией",
-    task: "Увеличить конверсию сайта-каталога и интегрировать с CRM для автоматизации продаж.",
-    url: "xn--90aalb4acnpik1hva.xn--p1ai",
-    image: sokruzImg.url,
-    accent: "28 100% 50%",
-  },
-];
-
-
-type Project = typeof projects[0];
+import { portfolioProjects as projects, type PortfolioProject as Project } from "@/data/portfolioProjects";
 
 function CaseFullScreen({ p, index }: { p: Project; index: number }) {
   const ref = useRef<HTMLElement>(null);
@@ -155,6 +61,29 @@ function CaseFullScreen({ p, index }: { p: Project; index: number }) {
           >
             {p.task}
           </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-150px" }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="case-fs-meta"
+          >
+            <div className="case-fs-meta-item">
+              <span className="case-fs-meta-label">CMS</span>
+              <span className="case-fs-meta-value">{p.cms}</span>
+            </div>
+            <div className="case-fs-meta-item">
+              <span className="case-fs-meta-label">Формат</span>
+              <span className="case-fs-meta-value">{p.design}, {p.niche}</span>
+            </div>
+            {p.nuances && (
+              <div className="case-fs-meta-item">
+                <span className="case-fs-meta-label">Нюансы разработки</span>
+                <span className="case-fs-meta-value">{p.nuances}</span>
+              </div>
+            )}
+          </motion.div>
 
           <motion.a
             href={`https://${p.url}`}
