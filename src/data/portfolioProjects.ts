@@ -74,7 +74,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     name: "Hircost",
-    direction: "Разработка интернет-магазина медицинской одежды и формы для розницы и опта",
+    direction: "Доработка интернет-магазина медицинской одежды и формы для розницы и опта",
     task: "Выстроить удобную навигацию по большому ассортименту и автоматизировать оплату и обмен с 1С.",
     url: "hircost.ru",
     image: "/images/cases/case-hircost.jpg",
