@@ -179,15 +179,16 @@
 @media (min-width: 1200px) {
   .page-section-tabs { display: none; }
   .page-wrapper { padding-top: 125px; }
-  .page-section-index { display: block; position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 45; }
-  .psi-rail { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.6rem 0.5rem; background: hsl(var(--site-ink) / 0.82); backdrop-filter: blur(10px); border: 1px solid hsl(var(--site-paper) / 0.14); border-radius: 999px; transition: padding 0.25s ease, background 0.25s ease; }
-  .page-section-index:hover .psi-rail, .page-section-index:focus-within .psi-rail { padding: 0.6rem 0.9rem; background: hsl(var(--site-ink) / 0.95); }
-  .psi-item { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; background: none; border: none; padding: 0.3rem 0.15rem; cursor: pointer; color: hsl(var(--site-paper) / 0.6); font-family: inherit; font-size: 0.74rem; line-height: 1.2; transition: color 0.2s ease; }
-  .psi-item:hover, .psi-item.is-active { color: hsl(var(--site-paper)); }
-  .psi-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.5; transition: opacity 0.2s ease, transform 0.2s ease; }
-  .psi-item:hover .psi-dot { opacity: 0.85; }
-  .psi-item.is-active .psi-dot { background: hsl(var(--site-accent)); opacity: 1; transform: scale(1.5); }
-  .psi-label { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; text-align: right; transition: max-width 0.28s ease, opacity 0.2s ease; }
+  .page-section-index { display: block; position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 45; }
+  .psi-rail { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.65rem 0.55rem 0.65rem 0.65rem; background: hsl(var(--site-paper) / 0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid hsl(var(--site-ink) / 0.1); border-right: none; border-radius: 6px 0 0 6px; transition: padding 0.24s ease, background 0.24s ease, border-color 0.24s ease; }
+  .page-section-index:hover .psi-rail, .page-section-index:focus-within .psi-rail { padding: 0.75rem 0.9rem 0.75rem 1.1rem; background: hsl(var(--site-paper) / 0.86); border-color: hsl(var(--site-ink) / 0.18); }
+  .psi-item { display: flex; align-items: center; justify-content: flex-end; gap: 0; background: none; border: none; padding: 0.34rem 0; cursor: pointer; color: hsl(var(--site-ink) / 0.52); font-family: inherit; font-size: 0.75rem; font-weight: 500; line-height: 1.2; transition: color 0.2s ease, gap 0.24s ease; }
+  .page-section-index:hover .psi-item, .page-section-index:focus-within .psi-item { gap: 0.7rem; }
+  .psi-item:hover, .psi-item.is-active { color: hsl(var(--site-ink)); }
+  .psi-dot { flex: none; width: 12px; height: 2px; border-radius: 1px; background: currentColor; opacity: 0.45; transition: width 0.2s ease, opacity 0.2s ease, background 0.2s ease; }
+  .psi-item:hover .psi-dot { width: 18px; opacity: 0.85; }
+  .psi-item.is-active .psi-dot { width: 22px; background: hsl(var(--site-accent)); opacity: 1; }
+  .psi-label { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; text-align: right; transition: max-width 0.26s ease, opacity 0.18s ease; }
   .page-section-index:hover .psi-label, .page-section-index:focus-within .psi-label { max-width: 16rem; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .psi-rail, .psi-label, .psi-dot { transition: none; } }
