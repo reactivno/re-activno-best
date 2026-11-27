@@ -90,19 +90,40 @@ export function PageSectionTabs({ links }: { links: PageNavAnchor[] }) {
   };
 
   return (
-    <nav className="page-section-tabs" aria-label="Разделы страницы">
-      <div className="page-section-tabs-inner">
-        {links.map((link) => (
-          <button
-            key={link.href}
-            type="button"
-            onClick={() => handleClick(link.href)}
-            className={`page-section-tab${activeHref === link.href ? " is-active" : ""}`}
-          >
-            {link.label}
-          </button>
-        ))}
-      </div>
-    </nav>
+    <>
+      <nav className="page-section-tabs" aria-label="Разделы страницы">
+        <div className="page-section-tabs-inner">
+          {links.map((link) => (
+            <button
+              key={link.href}
+              type="button"
+              onClick={() => handleClick(link.href)}
+              className={`page-section-tab${activeHref === link.href ? " is-active" : ""}`}
+            >
+              {link.label}
+            </button>
+          ))}
+        </div>
+      </nav>
+      <nav className="page-section-index" aria-label="Указатель разделов">
+        <div className="psi-rail">
+          {links.map((link) => {
+            const id = link.href.replace(/^#/, "");
+            return (
+              <button
+                key={link.href}
+                type="button"
+                onClick={() => handleClick(link.href)}
+                aria-current={activeHref === link.href ? "true" : undefined}
+                className={`psi-item${activeHref === link.href ? " is-active" : ""}`}
+              >
+                <span className="psi-label">{link.label}</span>
+                <span className="psi-dot" aria-hidden="true" />
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+    </>
   );
 }

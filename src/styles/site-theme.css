@@ -166,12 +166,31 @@
 @media (max-width: 1220px) { .main-header-nav { display: none; } }
 
 .page-section-tabs { position: sticky; top: 73px; z-index: 40; margin-top: 73px; background: hsl(var(--site-paper) / 0.96); backdrop-filter: blur(12px); border-bottom: 1px solid hsl(var(--site-ink) / 0.1); }
-.page-section-tabs-inner { display: flex; align-items: center; gap: 0.45rem; padding: 0.55rem clamp(1rem, 4vw, 3rem); overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+.page-section-tabs-inner { display: flex; align-items: center; gap: 1.1rem; padding: 0.5rem clamp(1rem, 4vw, 3rem); overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
 .page-section-tabs-inner::-webkit-scrollbar { display: none; }
-.page-section-tab { flex: none; background: transparent; border: 1px solid hsl(var(--site-ink) / 0.12); border-radius: 999px; padding: 0.38rem 0.95rem; font-size: 0.82rem; font-weight: 500; color: hsl(var(--site-ink) / 0.78); cursor: pointer; white-space: nowrap; font-family: inherit; transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease; }
-.page-section-tab:hover { color: hsl(var(--site-ink)); background: hsl(var(--site-ink) / 0.06); border-color: hsl(var(--site-ink) / 0.25); }
-.page-section-tab.is-active { color: hsl(var(--site-paper)); background: hsl(var(--site-ink)); border-color: hsl(var(--site-ink)); }
-@media (max-width: 767px) { .page-section-tabs { top: 62px; margin-top: 62px; } .page-section-tab { font-size: 0.78rem; padding: 0.34rem 0.75rem; } }
+.page-section-tab { position: relative; flex: none; background: transparent; border: none; padding: 0.4rem 0; font-size: 0.82rem; font-weight: 500; color: hsl(var(--site-ink) / 0.55); cursor: pointer; white-space: nowrap; font-family: inherit; transition: color 0.18s ease; }
+.page-section-tab:hover { color: hsl(var(--site-ink)); }
+.page-section-tab.is-active { color: hsl(var(--site-ink)); }
+.page-section-tab.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: hsl(var(--site-accent)); border-radius: 2px; }
+@media (max-width: 767px) { .page-section-tabs { top: 62px; margin-top: 62px; } .page-section-tab { font-size: 0.78rem; } }
+
+/* Section index: vertical rail on the right edge, labels revealed on hover */
+.page-section-index { display: none; }
+@media (min-width: 1200px) {
+  .page-section-tabs { display: none; }
+  .page-wrapper { padding-top: 125px; }
+  .page-section-index { display: block; position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 45; }
+  .psi-rail { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.6rem 0.5rem; background: hsl(var(--site-ink) / 0.82); backdrop-filter: blur(10px); border: 1px solid hsl(var(--site-paper) / 0.14); border-radius: 999px; transition: padding 0.25s ease, background 0.25s ease; }
+  .page-section-index:hover .psi-rail, .page-section-index:focus-within .psi-rail { padding: 0.6rem 0.9rem; background: hsl(var(--site-ink) / 0.95); }
+  .psi-item { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; background: none; border: none; padding: 0.3rem 0.15rem; cursor: pointer; color: hsl(var(--site-paper) / 0.6); font-family: inherit; font-size: 0.74rem; line-height: 1.2; transition: color 0.2s ease; }
+  .psi-item:hover, .psi-item.is-active { color: hsl(var(--site-paper)); }
+  .psi-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.5; transition: opacity 0.2s ease, transform 0.2s ease; }
+  .psi-item:hover .psi-dot { opacity: 0.85; }
+  .psi-item.is-active .psi-dot { background: hsl(var(--site-accent)); opacity: 1; transform: scale(1.5); }
+  .psi-label { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; text-align: right; transition: max-width 0.28s ease, opacity 0.2s ease; }
+  .page-section-index:hover .psi-label, .page-section-index:focus-within .psi-label { max-width: 16rem; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .psi-rail, .psi-label, .psi-dot { transition: none; } }
 .service-navigation { position: relative; flex: none; }
 .service-menu-trigger { color: hsl(var(--site-paper)); border-radius: 50%; }
 .service-menu-trigger:hover { background: hsl(var(--site-paper) / 0.12); color: hsl(var(--site-paper)); }
