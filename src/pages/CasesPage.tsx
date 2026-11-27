@@ -244,7 +244,7 @@ const CasesPage = () => {
               className="btn-primary"
               onClick={() => setShowAll(true)}
             >
-              Смотреть все ({filteredCases.length})
+              Смотреть все
             </button>
           </div>
         )}
