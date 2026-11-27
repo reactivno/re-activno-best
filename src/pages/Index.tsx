@@ -10,7 +10,7 @@ import SiteFooter from '@/components/SiteFooter';
 const navLinks = [
   { href: "#problems", label: "Проблемы" },
   { href: "#approach", label: "Подход" },
-  { href: "#cases", label: "Кейсы", to: "/cases" },
+  { href: "#cases", label: "Кейсы" },
   { href: "#team", label: "Команда" },
   { href: "#contacts", label: "Контакты" },
 ];

@@ -4,8 +4,6 @@ import { Link, useLocation } from "react-router-dom";
 export interface PageNavAnchor {
   href: string;
   label: string;
-  /** When set, the item navigates to this page instead of scrolling to a section. */
-  to?: string;
 }
 
 export const MAIN_HEADER_LINKS = [
@@ -53,20 +51,19 @@ export function MainHeaderNav() {
 }
 
 export function PageSectionTabs({ links }: { links: PageNavAnchor[] }) {
-  const scrollLinks = links.filter((l) => !l.to);
-  const [activeHref, setActiveHref] = useState<string>(scrollLinks[0]?.href ?? "");
+  const [activeHref, setActiveHref] = useState<string>(links[0]?.href ?? "");
 
   useEffect(() => {
-    setActiveHref(scrollLinks[0]?.href ?? "");
+    setActiveHref(links[0]?.href ?? "");
   }, [links]);
 
   useEffect(() => {
-    if (!scrollLinks.length) return;
-    const ids = scrollLinks.map((l) => l.href.replace(/^#/, ""));
+    if (!links.length) return;
+    const ids = links.map((l) => l.href.replace(/^#/, ""));
 
     const onScroll = () => {
       const offset = 160;
-      let current = scrollLinks[0]?.href ?? "";
+      let current = links[0]?.href ?? "";
       for (const id of ids) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= offset) {
@@ -96,45 +93,32 @@ export function PageSectionTabs({ links }: { links: PageNavAnchor[] }) {
     <>
       <nav className="page-section-tabs" aria-label="Разделы страницы">
         <div className="page-section-tabs-inner">
-          {links.map((link) =>
-            link.to ? (
-              <Link key={link.href} to={link.to} className="page-section-tab">
-                {link.label}
-              </Link>
-            ) : (
-              <button
-                key={link.href}
-                type="button"
-                onClick={() => handleClick(link.href)}
-                className={`page-section-tab${activeHref === link.href ? " is-active" : ""}`}
-              >
-                {link.label}
-              </button>
-            ),
-          )}
+          {links.map((link) => (
+            <button
+              key={link.href}
+              type="button"
+              onClick={() => handleClick(link.href)}
+              className={`page-section-tab${activeHref === link.href ? " is-active" : ""}`}
+            >
+              {link.label}
+            </button>
+          ))}
         </div>
       </nav>
       <nav className="page-section-index" aria-label="Указатель разделов">
         <div className="psi-rail">
-          {links.map((link) =>
-            link.to ? (
-              <Link key={link.href} to={link.to} className="psi-item">
-                <span className="psi-label">{link.label}</span>
-                <span className="psi-dot" aria-hidden="true" />
-              </Link>
-            ) : (
-              <button
-                key={link.href}
-                type="button"
-                onClick={() => handleClick(link.href)}
-                aria-current={activeHref === link.href ? "true" : undefined}
-                className={`psi-item${activeHref === link.href ? " is-active" : ""}`}
-              >
-                <span className="psi-label">{link.label}</span>
-                <span className="psi-dot" aria-hidden="true" />
-              </button>
-            ),
-          )}
+          {links.map((link) => (
+            <button
+              key={link.href}
+              type="button"
+              onClick={() => handleClick(link.href)}
+              aria-current={activeHref === link.href ? "true" : undefined}
+              className={`psi-item${activeHref === link.href ? " is-active" : ""}`}
+            >
+              <span className="psi-label">{link.label}</span>
+              <span className="psi-dot" aria-hidden="true" />
+            </button>
+          ))}
         </div>
       </nav>
     </>
