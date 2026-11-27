@@ -7,8 +7,8 @@ export interface PageNavAnchor {
 }
 
 export const MAIN_HEADER_LINKS = [
-  { to: "/seo", label: "Поисковая", match: (p: string) => p === "/seo" || p.startsWith("/seo/") },
-  { to: "/context", label: "Контекстная", match: (p: string) => p === "/context" || p.startsWith("/context/") },
+  { to: "/seo", label: "Поисковая оптимизация", match: (p: string) => p === "/seo" || p.startsWith("/seo/") },
+  { to: "/context", label: "Контекстная реклама", match: (p: string) => p === "/context" || p.startsWith("/context/") },
   { to: "/development", label: "Разработка", match: (p: string) => p === "/development" },
   { to: "/site-support", label: "Сопровождение сайтов", match: (p: string) => p === "/site-support" },
   { to: "/vnedrenie-bitrix24", label: "Внедрение Битрикс24", match: (p: string) => p === "/vnedrenie-bitrix24" },
