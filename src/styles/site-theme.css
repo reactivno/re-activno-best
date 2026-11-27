@@ -249,11 +249,13 @@
 .internal-redesign :is(.seo-hero,.context-hero) { padding-bottom: clamp(4rem, 6vw, 6rem); }
 
 /* Editorial headings: big, tight, left-aligned */
-.internal-redesign :is(.heading-lg,.dev-heading,.seo-hero-title,.context-hero-title,.dev-hero-title) {
-  font-size: clamp(2.4rem, 4.8vw, 4.6rem); line-height: 0.98; font-weight: 800; text-align: left; max-width: 22ch;
+.internal-redesign :is(.heading-lg,.heading-xl,.dev-heading,.seo-hero-title,.context-hero-title,.dev-hero-title) {
+  font-size: clamp(2.2rem, 4.4vw, 4.2rem); line-height: 1.06; font-weight: 800; text-align: left; max-width: none !important; text-wrap: balance;
 }
 .internal-redesign :is(.heading-lg,.dev-heading) { margin-bottom: clamp(2.5rem, 4vw, 4rem); }
-.internal-redesign :is(.text-sub,.dev-text-lead,.dev-hero-sub) { max-width: 46rem; text-align: left; margin-inline: 0; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.5; }
+.internal-redesign :is(.text-sub,.dev-text-lead,.dev-hero-sub,.seo-hero-sub,.hero-subtitle,.ss-lead,.ss-micro) {
+  max-width: none !important; width: 100%; text-align: left; margin-inline: 0; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.55; text-wrap: pretty;
+}
 
 /* Section labels as coral kickers, like homepage */
 .internal-redesign .section-label { justify-content: flex-start; margin-bottom: 1.5rem; }
