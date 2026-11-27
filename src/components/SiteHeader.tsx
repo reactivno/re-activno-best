@@ -4,15 +4,11 @@ import { AnimatePresence, motion } from "framer-motion";
 const logoSvg = "/images/logo-reactivno.svg";
 import BitrixForm from './BitrixForm';
 import ServiceNavigation from './ServiceNavigation';
-
-interface NavAnchor {
-  href: string;
-  label: string;
-}
+import { MainHeaderNav, PageSectionTabs, type PageNavAnchor } from './HeaderNav';
 
 interface SiteHeaderProps {
   /** Anchor nav links (scroll-based). If omitted, no center nav is shown. */
-  navLinks?: NavAnchor[];
+  navLinks?: PageNavAnchor[];
   /** Called when "Обсудить проект" button is clicked */
   onCtaClick?: () => void;
   /** Whether to use the branded seo-header style */
@@ -56,16 +52,7 @@ export default function SiteHeader({ navLinks, variant = "default" }: SiteHeader
                 <img src={logoSvg} alt="Re:activno" className="header-logo-img" />
               </Link>
             </div>
-            {navLinks && (
-              <nav className="seo-header-nav">
-                {navLinks.map(n => (
-                  <button key={n.href} onClick={() => {
-                    const el = document.getElementById(n.href.replace("#", ""));
-                    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }} className="seo-header-nav-link">{n.label}</button>
-                ))}
-              </nav>
-            )}
+            <MainHeaderNav />
             <div className="seo-header-actions">
               <a href="https://telegram.me/By_Dyapina" target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="Telegram">
                 <TelegramIcon size={40} />
@@ -77,6 +64,7 @@ export default function SiteHeader({ navLinks, variant = "default" }: SiteHeader
             </div>
           </div>
         </header>
+        {navLinks && navLinks.length > 0 && <PageSectionTabs links={navLinks} />}
         {/* Modal form */}
         <AnimatePresence>
           {modalOpen && (
@@ -125,6 +113,7 @@ export default function SiteHeader({ navLinks, variant = "default" }: SiteHeader
             <ServiceNavigation />
             <Link to="/" className="header-logo"><img src={logoSvg} alt="Re:activno" className="header-logo-img" /></Link>
           </div>
+          <MainHeaderNav />
           <div className="header-actions">
             <a href="https://telegram.me/By_Dyapina" target="_blank" rel="noopener noreferrer" className="header-tg-icon" aria-label="Telegram">
               <TelegramIcon size={40} />
@@ -136,6 +125,7 @@ export default function SiteHeader({ navLinks, variant = "default" }: SiteHeader
           </div>
         </div>
       </header>
+      {navLinks && navLinks.length > 0 && <PageSectionTabs links={navLinks} />}
       {/* Modal form */}
       <AnimatePresence>
         {modalOpen && (
