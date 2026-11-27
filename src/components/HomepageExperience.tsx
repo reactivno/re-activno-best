@@ -136,19 +136,10 @@ export default function HomepageExperience() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
         >
-          <motion.span className="hr-abstract-ring hr-abstract-ring--large" animate={{ rotate: 360 }} transition={{ duration: 32, repeat: Infinity, ease: "linear" }} />
-          <motion.span className="hr-abstract-ring hr-abstract-ring--small" animate={{ rotate: -360 }} transition={{ duration: 24, repeat: Infinity, ease: "linear" }} />
-          <svg className="hr-handshake" viewBox="0 0 240 140" fill="none" aria-hidden="true">
-            <motion.g animate={{ x: [-34, 0, 0, 0, 0, -34], y: [0, 0, -5, 4, 0, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", times: [0, 0.3, 0.42, 0.54, 0.7, 1] }}>
-              <path d="M8 86 L62 86 L92 64 Q104 56 114 64 L128 76" />
-              <path d="M62 86 L84 104 Q92 110 100 104 L126 84" />
-              <path d="M96 106 Q104 114 112 106 L130 90" />
-            </motion.g>
-            <motion.g className="hr-handshake-accent" animate={{ x: [34, 0, 0, 0, 0, 34], y: [0, 0, -5, 4, 0, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", times: [0, 0.3, 0.42, 0.54, 0.7, 1] }}>
-              <path d="M232 86 L178 86 L150 66 Q138 58 126 66 L104 84" />
-              <path d="M178 86 L150 108 Q142 114 134 108" />
-            </motion.g>
-          </svg>
+          <div className="hr-links">
+            <motion.span className="hr-link hr-link--ink" animate={{ x: [-18, 0, 0, -18], rotate: 45 }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", times: [0, 0.3, 0.72, 1] }} />
+            <motion.span className="hr-link hr-link--coral" animate={{ x: [18, 0, 0, 18], rotate: 45 }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", times: [0, 0.3, 0.72, 1] }} />
+          </div>
         </motion.div>
         <div className="hr-hero-footer">
           <span>Экономика до запуска</span>
