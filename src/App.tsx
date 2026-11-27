@@ -27,6 +27,7 @@ const ContextLandscapeDesignPage = lazy(() => import("./pages/ContextLandscapeDe
 const SiteSupportPage = lazy(() => import("./pages/SiteSupportPage"));
 const ContextLandscapeCasePage = lazy(() => import("./pages/ContextLandscapeCasePage"));
 const AiCheckListPage = lazy(() => import("./pages/AiCheckListPage"));
+const Bitrix24Page = lazy(() => import("./pages/Bitrix24Page"));
 
 const queryClient = new QueryClient();
 
@@ -65,6 +66,7 @@ const App = () => (
             <Route path="/context/landscape-design" element={<ContextLandscapeDesignPage />} />
             <Route path="/context/landscape-design/cases/:slug" element={<ContextLandscapeCasePage />} />
             <Route path="/ai-check-list" element={<AiCheckListPage />} />
+            <Route path="/vnedrenie-bitrix24" element={<Bitrix24Page />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

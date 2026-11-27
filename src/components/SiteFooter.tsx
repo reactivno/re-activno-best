@@ -39,6 +39,7 @@ export default function SiteFooter({ removeDots = true }: { removeDots?: boolean
             <Link to="/context" className="footer-link">Контекст</Link>
             <Link to="/development" className="footer-link">Разработка</Link>
             <Link to="/site-support" className="footer-link">Техническое сопровождение сайтов</Link>
+            <Link to="/vnedrenie-bitrix24" className="footer-link">Битрикс24</Link>
             <Link to="/cases" className="footer-link">Кейсы</Link>
             <a href="https://telegram.me/By_Dyapina" target="_blank" rel="noopener noreferrer" className="footer-tg-btn" aria-label="Telegram">
               <TelegramIcon />

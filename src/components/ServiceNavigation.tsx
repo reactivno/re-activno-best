@@ -15,6 +15,7 @@ const groups = [
   ] },
   { to: "/development", label: "Разработка сайтов", children: [] },
   { to: "/site-support", label: "Техническое сопровождение сайтов", children: [] },
+  { to: "/vnedrenie-bitrix24", label: "Внедрение и сопровождение Битрикс24", children: [] },
   { to: "/cases", label: "Кейсы", children: [
     { to: "/cases?category=development", label: "Кейсы Разработка сайтов" },
     { to: "/cases?category=seo", label: "Кейсы Поисковое продвижение SEO" },
