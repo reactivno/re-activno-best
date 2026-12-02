@@ -80,6 +80,7 @@ export default function ServiceNavigation() {
       })}
       <div className="service-menu-secondary">
         <NavLink to="/articles" onClick={close}>Статьи и блог</NavLink>
+        <NavLink to="/contacts" onClick={close}>Контакты</NavLink>
         <NavLink to="/" end onClick={close}>Главная</NavLink>
       </div>
     </nav>}

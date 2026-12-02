@@ -13,17 +13,11 @@ export const MAIN_HEADER_LINKS = [
   { to: "/site-support", label: "Сопровождение сайтов", match: (p: string) => p === "/site-support" },
   { to: "/vnedrenie-bitrix24", label: "Внедрение Битрикс24", match: (p: string) => p === "/vnedrenie-bitrix24" },
   { to: "/cases", label: "Кейсы", match: (p: string) => p === "/cases" },
+  { to: "/contacts", label: "Контакты", match: (p: string) => p === "/contacts" },
 ] as const;
 
 export function MainHeaderNav() {
   const { pathname } = useLocation();
-
-  const scrollToContacts = () => {
-    const el = document.getElementById("contacts");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   return (
     <nav className="main-header-nav" aria-label="Основные разделы">
@@ -39,13 +33,6 @@ export function MainHeaderNav() {
           </Link>
         );
       })}
-      <button
-        type="button"
-        onClick={scrollToContacts}
-        className="main-header-nav-link main-header-nav-btn"
-      >
-        Контакты
-      </button>
     </nav>
   );
 }

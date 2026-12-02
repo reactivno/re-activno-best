@@ -26,7 +26,8 @@ export default function SiteFooter({ removeDots = true }: { removeDots?: boolean
             <p className="footer-copy">{removeDots ? "© 2026 Re:activno, digital-продвижение, которое окупается" : "© 2026 Re:activno. Digital-продвижение, которое окупается."}</p>
             <p className="footer-address">{removeDots ? "Пенза, улица Красная, 9" : "г. Пенза, ул. Красная, 9"}</p>
             <div className="footer-contacts">
-              <a href="tel:+78412461415" className="footer-contact-link">+7 (841) 246-14-15</a>
+              <a href="tel:+78412461415" className="footer-contact-link">+7 (8412) 46-14-15</a>
+              <a href="tel:+79699663348" className="footer-contact-link">+7 (969) 966-33-48</a>
               <a href="mailto:info@re-activno.ru" className="footer-contact-link">info@re-activno.ru</a>
             </div>
             <div className="footer-contacts">
@@ -41,6 +42,7 @@ export default function SiteFooter({ removeDots = true }: { removeDots?: boolean
             <Link to="/site-support" className="footer-link">Техническое сопровождение сайтов</Link>
             <Link to="/vnedrenie-bitrix24" className="footer-link">Битрикс24</Link>
             <Link to="/cases" className="footer-link">Кейсы</Link>
+            <Link to="/contacts" className="footer-link">Контакты</Link>
             <a href="https://telegram.me/By_Dyapina" target="_blank" rel="noopener noreferrer" className="footer-tg-btn" aria-label="Telegram">
               <TelegramIcon />
             </a>
