@@ -184,6 +184,32 @@ export default function ContactsPage() {
             </div>
           </div>
         </section>
+
+        <section className="ct-section ct-section--surface">
+          <div className="ct-inner">
+            <h2 className="ct-h2">Реквизиты</h2>
+            <div className="ct-requisites-grid">
+              {[
+                { label: "Полное наименование", value: "ООО «Альфа-Информ»" },
+                { label: "ИНН", value: "5837072546" },
+                { label: "КПП", value: "583701001" },
+                { label: "ОГРН", value: "1185835006312" },
+                { label: "Банк", value: "Филиал «Нижегородский» АО «АЛЬФА-БАНК», г. Нижний Новгород" },
+                { label: "Расчётный счёт", value: "40702810129170002037" },
+                { label: "Корр. счёт", value: "30101810200000000824" },
+                { label: "БИК", value: "042202824" },
+                { label: "Юридический адрес", value: "440052, г. Пенза, ул. Красная, д. 9" },
+                { label: "Фактический адрес", value: "г. Пенза, ул. Красная, д. 9" },
+                { label: "Почтовый адрес", value: "440026, г. Пенза, ул. Красная, д. 9" },
+              ].map((item) => (
+                <div key={item.label} className="ct-req-item">
+                  <span className="ct-req-label">{item.label}</span>
+                  <span className="ct-req-value">{item.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       <SiteFooter />
