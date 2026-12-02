@@ -2031,6 +2031,21 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
 }
 .footer-tg-btn:hover { opacity: 0.85; }
 
+.footer-actions-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+.footer-messengers {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
 @media (max-width: 767px) {
   .site-footer { padding: 2rem 1rem; }
   .footer-inner { gap: 1.5rem; text-align: center; }
@@ -2044,6 +2059,11 @@ a.cta-contact-item:hover { color: hsl(var(--foreground)); }
   }
   .footer-links > .footer-tg-btn {
     flex: 0 0 auto;
+  }
+  .footer-actions-group {
+    width: 100%;
+    flex-direction: column;
+    gap: 0.75rem;
   }
   .footer-tg-btn { width: 2.6rem; height: 2.6rem; }
   .footer-tg-btn svg { width: 34px; height: 34px; }
