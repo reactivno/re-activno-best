@@ -106,7 +106,7 @@ export default function ContactsPage() {
             <div className="ct-office-grid">
               <div className="ct-office-info">
                 <div className="ct-office-row">
-                  <span className="ct-office-label">Адрес</span>
+                  <span className="ct-office-label">Фактический адрес</span>
                   <span className="ct-office-value">
                     <MapPin size={16} style={{ display: "inline", verticalAlign: "-2px", marginRight: "0.4rem" }} />
                     Пенза, улица Красная, 9
@@ -192,7 +192,8 @@ export default function ContactsPage() {
               {[
                 { label: "Полное наименование", value: "ИП Губанов Виталий Алексеевич" },
                 { label: "ИНН", value: "583403427525" },
-                { label: "Адрес", value: "улица 8 Марта, д. 29, кв./оф. 27, Пензенская область, г. Пенза" },
+                { label: "Почтовый адрес", value: "улица 8 Марта, д. 29, кв./оф. 27, Пензенская область, г. Пенза" },
+                { label: "Фактический адрес", value: "г. Пенза, улица Красная, 9" },
                 { label: "Расчётный счёт", value: "40802810229840003179" },
                 { label: "Валюта", value: "RUR" },
                 { label: "Банк", value: "ФИЛИАЛ «НИЖЕГОРОДСКИЙ» АО «АЛЬФА-БАНК»" },
