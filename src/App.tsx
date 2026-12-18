@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import HolidayGarland from "./components/HolidayGarland";
 
 const SeoPage = lazy(() => import("./pages/SeoPage"));
 const ContextPage = lazy(() => import("./pages/ContextPage"));
@@ -44,6 +45,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <SiteTheme>
+        <HolidayGarland />
         <Suspense fallback={<div className="min-h-screen bg-background" />}>
           <Routes>
             <Route path="/" element={<Index />} />

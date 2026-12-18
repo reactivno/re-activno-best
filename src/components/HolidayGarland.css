@@ -1,0 +1,57 @@
+.holiday-garland {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 19px;
+  z-index: 90;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  contain: layout paint;
+}
+
+.holiday-garland-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: hsl(var(--site-paper) / 0.3);
+  stroke-width: 0.75;
+  vector-effect: non-scaling-stroke;
+}
+
+.holiday-garland-light {
+  position: absolute;
+  top: 6px;
+  width: 5px;
+  height: 8px;
+  border-radius: 2px 2px 50% 50%;
+  transform: translateX(-50%);
+  color: hsl(var(--site-paper));
+  background: currentColor;
+  box-shadow: 0 0 6px 1px currentColor;
+  opacity: 0.72;
+}
+
+.holiday-garland-light.is-coral {
+  color: hsl(var(--site-accent));
+}
+
+/* Only a few lights breathe; the rest remain steady. */
+.holiday-garland-light:nth-of-type(3n) {
+  animation: holiday-light-breathe 5.5s ease-in-out var(--light-delay) infinite;
+}
+
+@keyframes holiday-light-breathe {
+  0%, 100% { opacity: 0.48; }
+  50% { opacity: 0.95; }
+}
+
+@media (max-width: 767px) {
+  .holiday-garland { height: 13px; }
+  .holiday-garland-light { top: 4px; width: 4px; height: 6px; box-shadow: 0 0 4px currentColor; }
+  .holiday-garland-light:nth-of-type(even) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-garland-light:nth-of-type(3n) { animation: none; }
+}
