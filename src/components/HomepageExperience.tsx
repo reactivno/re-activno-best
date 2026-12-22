@@ -3,9 +3,6 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import TeamSection from "@/components/sections/TeamSection";
 // import CtaSection from "@/components/sections/CtaSection"; // скрыто по просьбе клиента — вернуть вместе с блоком ниже
-import polevoyCase from "@/assets/polevoy-agro-case.png.asset.json";
-import dmtCase from "@/assets/dmt-industrial-recorders.png.asset.json";
-import motorCase from "@/assets/motor-china-logistics.png.asset.json";
 import "./HomepageExperience.css";
 
 const reveal = {
@@ -49,7 +46,7 @@ const projects = [
   {
     service: "Поисковая оптимизация",
     title: "Запчасти для сельскохозяйственной техники",
-    image: polevoyCase.url,
+    image: "/images/cases/polevoy-agro-case.png",
     alt: "Сайт компании по продаже запчастей для сельскохозяйственной техники",
     metrics: [["18,7×", "рост трафика"], ["25×", "рост заявок"], ["150", "заявок после роста"]],
     to: "/seo/agro-machinery",
@@ -57,7 +54,7 @@ const projects = [
   {
     service: "Контекстная реклама",
     title: "Производитель промышленных видеорегистраторов",
-    image: dmtCase.url,
+    image: "/images/cases/dmt-industrial-recorders.png",
     alt: "Проект производителя промышленных видеорегистраторов",
     metrics: [["838", "заявок за год"], ["−75%", "стоимость лида"], ["1 745 ₽", "итоговый CPL"]],
     to: "/context",
@@ -65,7 +62,7 @@ const projects = [
   {
     service: "Разработка сайта",
     title: "Мотор — доставка грузов из Китая",
-    image: motorCase.url,
+    image: "/images/cases/motor-china-logistics.png",
     alt: "Сайт компании Мотор по доставке грузов из Китая",
     metrics: [["B2B", "аудитория проекта"], ["Китай — Россия", "направление доставки"], ["с нуля", "разработка сайта"]],
     to: "/cases",
