@@ -17,7 +17,7 @@ export const portfolioProjects: PortfolioProject[] = [
     direction: "Разработка интернет-магазина мебели для офисов и пунктов выдачи",
     task: "Организовать удобный выбор мебели для офисов и пунктов выдачи: поиск по названию, категории и артикулу, обновление каталога из Excel и оформление заказов с оплатой и доставкой.",
     url: "mebel-2b.ru",
-    image: "/images/cases/mebel-2b.png",
+    image: "/images/cases/mebel-2b-office.jpg",
     accent: "210 85% 55%",
     cms: "InSales",
     design: "Интернет-магазин",
