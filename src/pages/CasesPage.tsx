@@ -8,6 +8,7 @@ import { GlowOrb } from "@/components/LightEffects";
 import BitrixForm from "@/components/BitrixForm";
 import { portfolioProjects as projects, type PortfolioProject as Project } from "@/data/portfolioProjects";
 import { seoCases, contextCases, type CaseCategory, type MarketingCase } from "@/data/marketingCases";
+import "./ContextProjectCasePage.css";
 
 type FilterValue = "all" | CaseCategory;
 type UnifiedCase =
@@ -48,7 +49,7 @@ function CaseFullScreen({ item, index }: { item: UnifiedCase; index: number }) {
   return (
     <section
       ref={ref}
-      className="case-fullscreen"
+      className={`case-fullscreen${item.kind === "marketing" && item.data.cardMetrics ? " case-fullscreen-project" : ""}`}
       style={{ ["--case-accent" as string]: p.accent }}
     >
       <motion.div className="case-fs-bg" style={{ y, scale }}>
@@ -60,7 +61,7 @@ function CaseFullScreen({ item, index }: { item: UnifiedCase; index: number }) {
       <motion.div className="case-fs-content" style={{ y: textY }}>
         <div className="case-fs-inner">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={item.kind === "marketing" && item.data.cardMetrics ? false : { opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-150px" }}
             transition={{ duration: 0.7 }}
@@ -71,7 +72,7 @@ function CaseFullScreen({ item, index }: { item: UnifiedCase; index: number }) {
           </motion.div>
 
           <motion.h2
-            initial={{ opacity: 0, y: 40 }}
+            initial={item.kind === "marketing" && item.data.cardMetrics ? false : { opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-150px" }}
             transition={{ duration: 0.8, delay: 0.1 }}
@@ -81,7 +82,7 @@ function CaseFullScreen({ item, index }: { item: UnifiedCase; index: number }) {
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
+            initial={item.kind === "marketing" && item.data.cardMetrics ? false : { opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-150px" }}
             transition={{ duration: 0.7, delay: 0.2 }}
@@ -91,7 +92,7 @@ function CaseFullScreen({ item, index }: { item: UnifiedCase; index: number }) {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={item.kind === "marketing" && item.data.cardMetrics ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-150px" }}
             transition={{ duration: 0.7, delay: 0.3 }}
@@ -114,6 +115,13 @@ function CaseFullScreen({ item, index }: { item: UnifiedCase; index: number }) {
                   </div>
                 )}
               </>
+            ) : item.data.cardMetrics ? (
+              item.data.cardMetrics.map((metric) => (
+                <div className="case-fs-meta-item" key={metric.label}>
+                  <span className="case-fs-meta-label">{metric.label}</span>
+                  <span className="case-fs-meta-value">{metric.value}</span>
+                </div>
+              ))
             ) : (
               <>
                 <div className="case-fs-meta-item">
@@ -151,7 +159,7 @@ function CaseFullScreen({ item, index }: { item: UnifiedCase; index: number }) {
               </svg>
             </motion.a>
           ) : item.data.route ? (
-            <Link to={item.data.route} className="case-fs-arrow" aria-label={`Подробнее о направлении ${item.data.name}`}>
+            <Link to={item.data.route} className="case-fs-arrow" aria-label={`${item.data.cardMetrics ? "Подробнее о кейсе" : "Подробнее о направлении"} ${item.data.name}`}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                 <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

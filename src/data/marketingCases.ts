@@ -1,3 +1,5 @@
+import { contextProjectCases } from "./contextProjectCases";
+
 export type CaseCategory = "development" | "seo" | "context";
 
 export interface MarketingCase {
@@ -12,6 +14,7 @@ export interface MarketingCase {
   image: string;
   accent: string;
   route?: string;
+  cardMetrics?: { value: string; label: string }[];
 }
 
 export const seoCases: MarketingCase[] = [
@@ -128,6 +131,7 @@ export const seoCases: MarketingCase[] = [
 ];
 
 export const contextCases: MarketingCase[] = [
+  ...contextProjectCases.map((c) => ({ ...c, cardMetrics: c.highlights })),
   {
     id: "context-dvr",
     category: "context",

@@ -12,6 +12,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import BitrixForm from '@/components/BitrixForm';
+import { Link } from "react-router-dom";
+import { contextProjectCases } from "@/data/contextProjectCases";
+import "./ContextProjectCasePage.css";
 
 /* ─── SVG Icons ─── */
 
@@ -631,6 +634,20 @@ const ContextPage = () => {
               </div>
             </AnimatedSection>
             <div className="cases-carousel-track" ref={casesTrackRef}>
+              {contextProjectCases.map((c) => (
+                <div className="glass-card case-card case-carousel-card ctx-project-preview" key={c.id}>
+                  <img src={c.image} alt={`Иллюстрация кейса ${c.name}`} loading="lazy" />
+                  <div className="card-padding">
+                    <h3 className="case-title">{c.name}</h3>
+                    <p className="case-task">{c.task}</p>
+                    <p className="ctx-preview-period">{c.period} · {c.geo}</p>
+                    <dl className="ctx-preview-metrics">
+                      {c.highlights.map((h) => <div key={h.label}><dt>{h.label}</dt><dd>{h.value}</dd></div>)}
+                    </dl>
+                    <Link to={c.route!} className="btn-primary">Подробнее о кейсе</Link>
+                  </div>
+                </div>
+              ))}
               {cases.map((c, i) => (
                 <CaseCard key={i} c={c} index={i} />
               ))}

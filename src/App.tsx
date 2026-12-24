@@ -27,6 +27,7 @@ const BlogArticlePage = lazy(() => import("./pages/BlogArticlePage"));
 const ContextLandscapeDesignPage = lazy(() => import("./pages/ContextLandscapeDesignPage"));
 const SiteSupportPage = lazy(() => import("./pages/SiteSupportPage"));
 const ContextLandscapeCasePage = lazy(() => import("./pages/ContextLandscapeCasePage"));
+const ContextProjectCasePage = lazy(() => import("./pages/ContextProjectCasePage"));
 const AiCheckListPage = lazy(() => import("./pages/AiCheckListPage"));
 const Bitrix24Page = lazy(() => import("./pages/Bitrix24Page"));
 const ContactsPage = lazy(() => import("./pages/ContactsPage"));
@@ -51,6 +52,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/seo" element={<SeoPage />} />
             <Route path="/context" element={<ContextPage />} />
+            <Route path="/context/cases/:slug" element={<ContextProjectCasePage />} />
             <Route path="/site-support" element={<SiteSupportPage />} />
             <Route path="/development" element={<DevelopmentPage />} />
             <Route path="/cases" element={<CasesPage />} />
