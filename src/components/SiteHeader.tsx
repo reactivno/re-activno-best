@@ -11,6 +11,8 @@ interface SiteHeaderProps {
   navLinks?: PageNavAnchor[];
   /** Called when "Обсудить проект" button is clicked */
   onCtaClick?: () => void;
+  projectFormOpen?: boolean;
+  onProjectFormOpenChange?: (open: boolean) => void;
   /** Whether to use the branded seo-header style */
   variant?: "default" | "seo" | "subpage";
 }
@@ -29,9 +31,11 @@ const MaxIcon = ({ size = 20 }: { size?: number }) => (
 
 const MAX_URL = "https://max.ru/u/f9LHodD0cOJb0KkRi0EEVFmUMrYAgYQLqb_5jP3x0uOwbNX6Cspg_RO1UR8";
 
-export default function SiteHeader({ navLinks, variant = "default" }: SiteHeaderProps) {
+export default function SiteHeader({ navLinks, variant = "default", projectFormOpen, onProjectFormOpenChange }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [localModalOpen, setLocalModalOpen] = useState(false);
+  const modalOpen = projectFormOpen ?? localModalOpen;
+  const setModalOpen = onProjectFormOpenChange ?? setLocalModalOpen;
   const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

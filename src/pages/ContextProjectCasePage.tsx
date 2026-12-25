@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -7,6 +7,7 @@ import "./ContextProjectCasePage.css";
 
 export default function ContextProjectCasePage() {
   const { slug } = useParams();
+  const [projectFormOpen, setProjectFormOpen] = useState(false);
   const index = contextProjectCases.findIndex((item) => item.slug === slug);
   const c = contextProjectCases[index];
 
@@ -23,7 +24,7 @@ export default function ContextProjectCasePage() {
 
   return (
     <div className="page-wrapper ctx-project-page">
-      <SiteHeader variant="subpage" />
+      <SiteHeader variant="subpage" projectFormOpen={projectFormOpen} onProjectFormOpenChange={setProjectFormOpen} />
       <main>
         <nav className="ctx-project-breadcrumbs" aria-label="Хлебные крошки">
           <Link to="/">Главная</Link><span aria-hidden="true">/</span>
@@ -71,7 +72,7 @@ export default function ContextProjectCasePage() {
           </section>
           <section className="ctx-project-conclusion"><h2>Главный вывод</h2><p>{c.conclusion}</p></section>
         </article>
-        <section className="ctx-project-ending"><div><h2>Разберём вашу рекламу по существу</h2><p>Обсудим цели, ограничения и точки роста вашего проекта</p><Link to="/contacts" className="btn-primary">Обсудить проект</Link></div><Link className="ctx-next-case" to={next.route!}><span>Следующий кейс</span><strong>{next.name}</strong></Link></section>
+        <section className="ctx-project-ending"><div><h2>Разберём вашу рекламу по существу</h2><p>Обсудим цели, ограничения и точки роста вашего проекта</p><button type="button" onClick={() => setProjectFormOpen(true)} className="btn-primary">Обсудить проект</button></div><Link className="ctx-next-case" to={next.route!}><span>Следующий кейс</span><strong>{next.name}</strong></Link></section>
         <div className="ctx-project-back"><Link to="/cases?category=context">Все кейсы контекстной рекламы</Link><Link to="/context">Услуга «Контекстная реклама»</Link></div>
       </main>
       <SiteFooter />
