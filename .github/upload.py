@@ -1,4 +1,4 @@
-"""Publish over plain FTP, starting in the account's login directory."""
+"""Check or publish the site in its FTP document root."""
 
 import argparse
 import os
@@ -82,9 +82,11 @@ def main(mode):
             ftp.connect(host, 21)
             stage = "login"
             ftp.login(user, password)
+            stage = "CWD www/re-activno.ru"
+            ftp.cwd("www/re-activno.ru")
             stage = "pwd"
             if not ftp.pwd():
-                raise SystemExit("Cannot determine FTP login directory")
+                raise SystemExit("Cannot determine FTP site directory")
             stage = "retrlines"
             ftp.retrlines("LIST", lambda line: None)
         except all_errors as exc:
