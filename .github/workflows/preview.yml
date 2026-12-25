@@ -1,0 +1,154 @@
+name: PR previews
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions: {}
+
+env:
+  PR: ${{ github.event.number }}
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      contents: read
+    outputs:
+      base: ${{ steps.config.outputs.base }}
+    steps:
+      - id: config
+        name: Check GitHub Pages source and path
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          if [[ $(gh api "$repo" --jq .has_pages) == false ]]; then
+            if ! gh api -X POST "$repo/pages" -f build_type=workflow --silent 2>pages-error; then
+              echo "::error::Enable Settings → Pages → GitHub Actions. $(head -1 pages-error)"
+              exit 1
+            fi
+          fi
+          config=$(gh api "$repo/pages")
+          jq -e '.build_type == "workflow" and (.cname == null or .cname == "")' <<<"$config" >/dev/null || {
+            echo "::error::Expected dedicated GitHub Actions Pages without a custom domain"
+            exit 1
+          }
+          url=$(jq -r .html_url <<<"$config")
+          path=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.urlsplit(sys.argv[1]).path.rstrip("/"))' "$url")
+          echo "base=$path/pr-$PR/" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: pages
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Build preview
+        env:
+          BASE: ${{ needs.pages.outputs.base }}
+        run: node .github/preview/build.mjs "$BASE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: [pages, build]
+    if: >-
+      always() && !cancelled() && needs.pages.result == 'success' &&
+      (github.event.action == 'closed' || needs.build.result == 'success')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pr-pages
+      queue: max
+    environment: pr-previews
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v4
+        if: github.event.action != 'closed'
+        with:
+          name: preview
+          path: incoming
+      - name: Update only this PR in the shared Pages snapshot
+        id: snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          EVENT: ${{ github.event.action }}
+        run: |
+          set -euo pipefail
+          [[ "$PR" =~ ^[1-9][0-9]*$ ]]
+          state=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")
+          if [[ "$EVENT" == closed ]]; then
+            [[ $(jq -r .state <<<"$state") == closed ]] || exit 0
+          else
+            jq -e --arg sha "$HEAD_SHA" '.state=="open" and .head.sha==$sha' <<<"$state" >/dev/null || exit 0
+            test -s incoming/index.html
+          fi
+          gh auth setup-git
+          git init -q -b preview-state snapshot
+          cd snapshot
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          existing=$(git ls-remote origin refs/heads/preview-state)
+          if [[ -n "$existing" ]]; then
+            git fetch --depth=1 origin preview-state
+            git reset --hard FETCH_HEAD
+          fi
+          mkdir -p site
+          echo 'User-agent: *' > site/robots.txt
+          echo 'Disallow: /' >> site/robots.txt
+          rm -rf -- "site/pr-$PR"
+          if [[ "$EVENT" != closed ]]; then
+            mv ../incoming "site/pr-$PR"
+          fi
+          git add -Af site
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Preview #$PR ($EVENT)"
+            git push origin HEAD:preview-state
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.snapshot.outputs.ready
+        with:
+          path: snapshot/site
+      - uses: actions/deploy-pages@v4
+        id: deploy
+        if: steps.snapshot.outputs.ready
+      - name: Create or update preview comment
+        if: steps.deploy.outcome == 'success' && github.event.action != 'closed'
+        uses: actions/github-script@v7
+        env:
+          SITE: ${{ steps.deploy.outputs.page_url }}
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const issue_number = context.issue.number;
+            const marker = '<!-- pr-pages-preview -->';
+            const url = process.env.SITE.replace(/\/$/, '') + '/pr-' + issue_number + '/';
+            const body = marker + '\n[**Открыть сайт с правками**](' + url + ')\n\n' +
+              'Версия `' + context.payload.pull_request.head.sha.slice(0, 7) + '`';
+            const comments = await github.paginate(github.rest.issues.listComments,
+              {owner, repo, issue_number, per_page: 100});
+            const old = comments.find(c => c.user.login === 'github-actions[bot]' && c.body.startsWith(marker));
+            if (old) {
+              await github.rest.issues.updateComment({owner, repo, comment_id: old.id, body});
+            } else {
+              await github.rest.issues.createComment({owner, repo, issue_number, body});
+            }
