@@ -266,7 +266,7 @@ export default function HomepageExperience() {
             </motion.article>
           ))}
         </div>
-        <Link to="/cases" className="hr-all-cases">Все проекты <span aria-hidden="true">↗</span></Link>
+        <Link to="/cases" className="hr-all-cases">Смотреть все проекты <span aria-hidden="true">↗</span></Link>
       </section>
 
       <section id="for-whom" className="hr-fit hr-band">
