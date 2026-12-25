@@ -39,7 +39,15 @@ def compare_index(ftp):
     try:
         ftp.retrbinary("RETR index.html", remote.extend)
     except all_errors as exc:
-        print(f"::error::FTP RETR index.html failed ({type(exc).__name__})")
+        code = str(exc)[:3]
+        if not code.isdigit():
+            code = type(exc).__name__
+        try:
+            names = {Path(name).name for name in ftp.nlst()}
+            status = "listed" if "index.html" in names else "not listed"
+        except all_errors:
+            status = "listing unavailable"
+        print(f"::error::FTP RETR index.html failed ({code}), index.html {status}")
         raise SystemExit(1) from None
 
     request = Request("https://re-activno.ru/", headers={
