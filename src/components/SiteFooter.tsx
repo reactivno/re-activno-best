@@ -32,7 +32,7 @@ export default function SiteFooter({ removeDots = true }: { removeDots?: boolean
             </div>
           </div>
           <div className="footer-links">
-            <button type="button" className="footer-link" onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}>Настройки cookies</button>
+            <button type="button" className="footer-link" onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}>Cookies</button>
             <Link to="/seo" className="footer-link">Поисковая оптимизация (SEO)</Link>
             <Link to="/context" className="footer-link">Контекст</Link>
             <Link to="/development" className="footer-link">Разработка</Link>

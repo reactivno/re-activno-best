@@ -1,12 +1,8 @@
-.site-cookie-panel { position: fixed; bottom: 20px; left: 20px; z-index: 1000; width: min(540px, calc(100vw - 40px)); max-height: calc(100dvh - 40px); overflow-y: auto; box-sizing: border-box; background: #fff; color: #202020; border: 1px solid #ddd; border-radius: 16px; padding: 24px; box-shadow: 0 8px 40px #0002; font: 14px/1.5 Arial, sans-serif; }
+.site-cookie-panel { position: fixed; bottom: 20px; left: 20px; z-index: 1000; width: min(440px, calc(100vw - 40px)); max-height: calc(100dvh - 40px); overflow-y: auto; box-sizing: border-box; background: #fff; color: #202020; border: 1px solid #ddd; border-radius: 16px; padding: 20px; box-shadow: 0 8px 40px #0002; font: 14px/1.5 Arial, sans-serif; }
 .site-cookie-panel h2 { font-size: 20px; line-height: 1.25; margin: 0 25px 12px 0; }
 .site-cookie-panel p { margin: 0 0 12px; }
 .site-cookie-panel a { color: inherit; text-decoration: underline; }
 .site-cookie-close { position: absolute; right: 12px; top: 8px; padding: 6px; font-size: 24px; background: none; border: 0; color: inherit; }
 .site-cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .site-cookie-actions button { flex: 1; padding: 10px 14px; border: 1px solid #202020; border-radius: 8px; background: #202020; color: #fff; cursor: pointer; font: inherit; white-space: nowrap; }
-.site-cookie-actions .site-cookie-secondary { background: transparent; color: #202020; border-color: #ddd; }
-.site-cookie-settings { display: grid; gap: 12px; margin-bottom: 20px; }
-.site-cookie-settings label { display: flex; align-items: center; gap: 10px; }
-.site-cookie-settings input { width: 18px; height: 18px; accent-color: #f46c50; flex-shrink: 0; }
 @media(max-width: 480px) { .site-cookie-panel { left: 12px; bottom: 12px; width: calc(100vw - 24px); padding: 20px; } }

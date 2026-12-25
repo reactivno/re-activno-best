@@ -10,6 +10,24 @@ describe("Разрешение рекламного отслеживания", (
   });
   afterEach(() => vi.unstubAllGlobals());
 
+  it("единое согласие не определяет страну и разрешает оба счётчика после нажатия", async () => {
+    Object.assign(window, { consentAskEverywhere: true });
+    try {
+      const c = await import("./consent");
+      expect(await c.canTrack("advertising")).toBe(false);
+      expect(await c.canTrack("analytics")).toBe(false);
+      expect(fetch).not.toHaveBeenCalled();
+      c.saveChoices({ advertising: "granted", analytics: "granted" });
+      expect(await c.canTrack("advertising")).toBe(true);
+      expect(await c.canTrack("analytics")).toBe(true);
+      c.saveChoices({ advertising: "denied", analytics: "denied" });
+      expect(await c.canTrack("advertising")).toBe(false);
+      expect(await c.canTrack("analytics")).toBe(false);
+    } finally {
+      Object.assign(window, { consentAskEverywhere: false });
+    }
+  });
+
   it("не разрешает Авито до согласия в стране, требующей согласие", async () => {
     const c = await import("./consent");
     expect(await c.canTrack("advertising")).toBe(false);
