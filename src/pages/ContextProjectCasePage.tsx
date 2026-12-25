@@ -39,7 +39,6 @@ export default function ContextProjectCasePage() {
               <div><dt>География</dt><dd>{c.geo}</dd></div>
               {c.site && <div><dt>Сайт проекта</dt><dd>{c.site}</dd></div>}
             </dl>
-            <p className="ctx-project-period-explanation">В кейсе показаны результаты за выбранный период, а не весь срок работы с клиентом — наше сотрудничество продолжается</p>
             <a href="#results" className="btn-primary">К результатам</a>
           </div>
           <figure className="ctx-project-cover"><img src={c.image} alt={`Иллюстрация тематики: ${c.name}`} /></figure>
