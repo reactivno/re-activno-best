@@ -8,6 +8,12 @@ if (!/^\/(?:[\w.-]+\/)*pr-[1-9]\d*\/$/.test(base)) throw Error("Invalid preview 
 // React Router handles Link and navigate via basename.
 await build({
   base,
+  build: { sourcemap: false },
+  // Suppress the application’s production API key fallbacks in public previews.
+  define: {
+    "import.meta.env.VITE_WORDSTAT_API_KEY": '""',
+    "import.meta.env.VITE_LANDSCAPE_API_KEY": '""',
+  },
   plugins: [{
     name: "pr-preview",
     enforce: "pre",

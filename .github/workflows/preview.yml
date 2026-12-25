@@ -7,42 +7,10 @@ permissions: {}
 
 env:
   PR: ${{ github.event.number }}
+  SITE: https://reactivno.github.io/re-activno-previews
 
 jobs:
-  pages:
-    runs-on: ubuntu-latest
-    permissions:
-      pages: read
-      contents: read
-    outputs:
-      base: ${{ steps.config.outputs.base }}
-      enabled: ${{ steps.config.outputs.enabled }}
-    steps:
-      - id: config
-        name: Check GitHub Pages source and path
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          repo="repos/$GITHUB_REPOSITORY"
-          enabled=$(gh api "$repo" --jq .has_pages)
-          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
-          if [[ "$enabled" != true ]]; then
-            echo "::warning::Preview build only. Enable Settings → Pages → GitHub Actions and rerun all jobs."
-            echo "base=/${GITHUB_REPOSITORY#*/}/pr-$PR/" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          config=$(gh api "$repo/pages")
-          jq -e '.build_type == "workflow" and (.cname == null or .cname == "")' <<<"$config" >/dev/null || {
-            echo "::error::Expected dedicated GitHub Actions Pages without a custom domain"
-            exit 1
-          }
-          url=$(jq -r .html_url <<<"$config")
-          path=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.urlsplit(sys.argv[1]).path.rstrip("/"))' "$url")
-          echo "base=$path/pr-$PR/" >> "$GITHUB_OUTPUT"
-
   build:
-    needs: pages
     if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     permissions:
@@ -57,87 +25,116 @@ jobs:
           node-version: 24
       - run: npm ci
       - name: Build preview
-        env:
-          BASE: ${{ needs.pages.outputs.base }}
-        run: node .github/preview/build.mjs "$BASE"
+        run: node .github/preview/build.mjs "/re-activno-previews/pr-$PR/"
       - uses: actions/upload-artifact@v4
         with:
           name: preview
-          path: dist/
+          path: |
+            dist/
+            !dist/robots.txt
+            !dist/sitemap.xml
+            !dist/**/*.map
           if-no-files-found: error
           retention-days: 1
 
   publish:
-    needs: [pages, build]
+    needs: build
     if: >-
-      always() && !cancelled() && needs.pages.result == 'success' &&
-      needs.pages.outputs.enabled == 'true' &&
+      always() && !cancelled() && github.event.pull_request.head.repo.full_name == github.repository &&
       (github.event.action == 'closed' || needs.build.result == 'success')
     runs-on: ubuntu-latest
     concurrency:
       group: pr-pages
       queue: max
-    environment: pr-previews
     permissions:
-      contents: write
-      pages: write
-      id-token: write
       pull-requests: write
     steps:
-      - uses: actions/download-artifact@v4
-        if: github.event.action != 'closed'
-        with:
-          name: preview
-          path: incoming
-      - name: Update only this PR in the shared Pages snapshot
-        id: snapshot
+      - name: Check credentials and skip obsolete events
+        id: current
         env:
           GH_TOKEN: ${{ github.token }}
+          CONFIGURED: ${{ secrets.PREVIEWS_TOKEN != '' }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           EVENT: ${{ github.event.action }}
         run: |
           set -euo pipefail
+          if [[ "$CONFIGURED" != true ]]; then
+            echo "::warning::PREVIEWS_TOKEN is missing. No preview will be published or removed."
+            exit 0
+          fi
           [[ "$PR" =~ ^[1-9][0-9]*$ ]]
           state=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")
           if [[ "$EVENT" == closed ]]; then
             [[ $(jq -r .state <<<"$state") == closed ]] || exit 0
           else
             jq -e --arg sha "$HEAD_SHA" '.state=="open" and .head.sha==$sha' <<<"$state" >/dev/null || exit 0
-            test -s incoming/index.html
-          fi
-          gh auth setup-git
-          git init -q -b preview-state snapshot
-          cd snapshot
-          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
-          existing=$(git ls-remote origin refs/heads/preview-state)
-          if [[ -n "$existing" ]]; then
-            git fetch --depth=1 origin preview-state
-            git checkout -B preview-state FETCH_HEAD
-          fi
-          mkdir -p site
-          printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
-          rm -rf -- "site/pr-$PR"
-          if [[ "$EVENT" != closed ]]; then
-            mv ../incoming "site/pr-$PR"
-          fi
-          git add -Af site
-          if ! git diff --cached --quiet; then
-            git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Preview #$PR ($EVENT)"
-            git push origin HEAD:preview-state
           fi
           echo "ready=true" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.snapshot.outputs.ready
+
+      - uses: actions/download-artifact@v4
+        if: steps.current.outputs.ready && github.event.action != 'closed'
         with:
-          path: snapshot/site
-      - uses: actions/deploy-pages@v4
-        id: deploy
-        if: steps.snapshot.outputs.ready
-      - name: Create or update preview comment
-        if: steps.deploy.outcome == 'success' && github.event.action != 'closed'
-        uses: actions/github-script@v7
+          name: preview
+          path: incoming
+
+      # This job never checks out or executes the source branch.
+      - uses: actions/checkout@v6
+        if: steps.current.outputs.ready
+        with:
+          repository: reactivno/re-activno-previews
+          ref: main
+          token: ${{ secrets.PREVIEWS_TOKEN }}
+          path: pages
+
+      - name: Replace or remove only this PR directory
+        if: steps.current.outputs.ready
+        working-directory: pages
         env:
-          SITE: ${{ steps.deploy.outputs.page_url }}
+          EVENT: ${{ github.event.action }}
+        run: |
+          set -euo pipefail
+          dir="pr-$PR"
+          if [[ "$EVENT" == closed && ! -d "$dir" ]]; then exit 0; fi
+          if [[ "$EVENT" != closed ]]; then
+            test -s ../incoming/index.html
+            python3 - <<'PYTHON'
+          from pathlib import Path
+          root = Path('../incoming')
+          allowed = {'.html', '.css', '.js', '.woff', '.woff2', '.ico', '.svg',
+                     '.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.pdf'}
+          for path in root.rglob('*'):
+              if path.is_symlink() or path.name.startswith('.'):
+                  raise SystemExit('Hidden file or symlink in preview')
+              if path.is_file() and path.suffix.lower() not in allowed:
+                  raise SystemExit('Unexpected file type in preview')
+          PYTHON
+          fi
+          rm -rf -- "$dir"
+          if [[ "$EVENT" != closed ]]; then mv ../incoming "$dir"; fi
+          git add -Af -- "$dir"
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Update $dir"
+            git push origin HEAD:main
+          fi
+
+      - name: Wait for Pages to serve this build
+        if: steps.current.outputs.ready && github.event.action != 'closed'
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          for attempt in {1..50}; do
+            if curl -fsS --max-time 10 "$SITE/pr-$PR/?v=$GITHUB_RUN_ID-$attempt" -o live.html &&
+               cmp -s live.html "pages/pr-$PR/index.html"; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Check Pages source in re-activno-previews (main, root)."
+          exit 1
+
+      - name: Create or update preview comment
+        if: steps.current.outputs.ready && github.event.action != 'closed'
+        uses: actions/github-script@v8
         with:
           script: |
             const {owner, repo} = context.repo;
