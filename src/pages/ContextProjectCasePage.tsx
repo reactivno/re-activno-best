@@ -41,7 +41,7 @@ export default function ContextProjectCasePage() {
             </dl>
             <a href="#results" className="btn-primary">К результатам</a>
           </div>
-          <figure className="ctx-project-cover"><img src={c.image} alt={`Иллюстрация тематики: ${c.name}`} /><figcaption>Иллюстративная обложка, не фотография объекта клиента</figcaption></figure>
+          <figure className="ctx-project-cover"><img src={c.image} alt={`Иллюстрация тематики: ${c.name}`} /></figure>
         </section>
         <dl className="ctx-project-highlights">
           {c.highlights.map((h) => <div key={h.label}><dt>{h.label}</dt><dd>{h.value}</dd></div>)}
@@ -60,11 +60,10 @@ export default function ContextProjectCasePage() {
           </section>
           <section className="ctx-project-results" id="results">
             <h2>Результаты в цифрах</h2>
-            <p>Показатели за {c.period.toLocaleLowerCase("ru-RU")}, по материалам проекта</p>
+            <p>Показатели за {c.period.toLocaleLowerCase("ru-RU")}</p>
             <div className="ctx-project-table-wrap" role="region" aria-label="Таблица результатов" tabIndex={0}>
               <table><caption>Динамика показателей — {c.name}</caption><thead><tr>{c.table.columns.map((col) => <th scope="col" key={col}>{col}</th>)}</tr></thead><tbody>{c.table.rows.map((row) => <tr key={row[0]}>{row.map((cell, i) => i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i}>{cell}</td>)}</tr>)}</tbody></table>
             </div>
-            {c.note && <p className="ctx-project-note">{c.note}</p>}
           </section>
           <section className="ctx-project-section" id="insights">
             <h2>Что особенно повлияло на результат</h2>
