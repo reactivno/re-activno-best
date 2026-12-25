@@ -12,10 +12,11 @@ jobs:
   pages:
     runs-on: ubuntu-latest
     permissions:
-      pages: write
+      pages: read
       contents: read
     outputs:
       base: ${{ steps.config.outputs.base }}
+      enabled: ${{ steps.config.outputs.enabled }}
     steps:
       - id: config
         name: Check GitHub Pages source and path
@@ -24,11 +25,12 @@ jobs:
         run: |
           set -euo pipefail
           repo="repos/$GITHUB_REPOSITORY"
-          if [[ $(gh api "$repo" --jq .has_pages) == false ]]; then
-            if ! gh api -X POST "$repo/pages" -f build_type=workflow --silent 2>pages-error; then
-              echo "::error::Enable Settings → Pages → GitHub Actions. $(head -1 pages-error)"
-              exit 1
-            fi
+          enabled=$(gh api "$repo" --jq .has_pages)
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+          if [[ "$enabled" != true ]]; then
+            echo "::warning::Preview build only. Enable Settings → Pages → GitHub Actions and rerun all jobs."
+            echo "base=/${GITHUB_REPOSITORY#*/}/pr-$PR/" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           config=$(gh api "$repo/pages")
           jq -e '.build_type == "workflow" and (.cname == null or .cname == "")' <<<"$config" >/dev/null || {
@@ -46,11 +48,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
       - run: npm ci
@@ -69,6 +71,7 @@ jobs:
     needs: [pages, build]
     if: >-
       always() && !cancelled() && needs.pages.result == 'success' &&
+      needs.pages.outputs.enabled == 'true' &&
       (github.event.action == 'closed' || needs.build.result == 'success')
     runs-on: ubuntu-latest
     concurrency:
@@ -109,11 +112,10 @@ jobs:
           existing=$(git ls-remote origin refs/heads/preview-state)
           if [[ -n "$existing" ]]; then
             git fetch --depth=1 origin preview-state
-            git reset --hard FETCH_HEAD
+            git checkout -B preview-state FETCH_HEAD
           fi
           mkdir -p site
-          echo 'User-agent: *' > site/robots.txt
-          echo 'Disallow: /' >> site/robots.txt
+          printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
           rm -rf -- "site/pr-$PR"
           if [[ "$EVENT" != closed ]]; then
             mv ../incoming "site/pr-$PR"
