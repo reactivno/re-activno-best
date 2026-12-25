@@ -35,10 +35,11 @@ export default function ContextProjectCasePage() {
             <h1>{c.name}</h1>
             <p className="ctx-project-task">{c.task}</p>
             <dl className="ctx-project-facts">
-              <div><dt>Период</dt><dd>{c.period}</dd></div>
+              <div><dt>Период результатов в кейсе</dt><dd>{c.period}</dd></div>
               <div><dt>География</dt><dd>{c.geo}</dd></div>
               {c.site && <div><dt>Сайт проекта</dt><dd>{c.site}</dd></div>}
             </dl>
+            <p className="ctx-project-period-explanation">В кейсе показаны результаты за выбранный период, а не весь срок работы с клиентом — наше сотрудничество продолжается</p>
             <a href="#results" className="btn-primary">К результатам</a>
           </div>
           <figure className="ctx-project-cover"><img src={c.image} alt={`Иллюстрация тематики: ${c.name}`} /></figure>
@@ -60,7 +61,7 @@ export default function ContextProjectCasePage() {
           </section>
           <section className="ctx-project-results" id="results">
             <h2>Результаты в цифрах</h2>
-            <p>Показатели за {c.period.toLocaleLowerCase("ru-RU")}</p>
+            <p>Показатели за период, описанный в кейсе: {c.period}</p>
             <div className="ctx-project-table-wrap" role="region" aria-label="Таблица результатов" tabIndex={0}>
               <table><caption>Динамика показателей — {c.name}</caption><thead><tr>{c.table.columns.map((col) => <th scope="col" key={col}>{col}</th>)}</tr></thead><tbody>{c.table.rows.map((row) => <tr key={row[0]}>{row.map((cell, i) => i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i}>{cell}</td>)}</tr>)}</tbody></table>
             </div>

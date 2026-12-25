@@ -11,6 +11,7 @@
 .ctx-project-facts div { display:grid; grid-template-columns:110px 1fr; gap:12px; }
 .ctx-project-facts dt { color:#686868; font-size:14px; }
 .ctx-project-facts dd { margin:0; line-height:1.45; overflow-wrap:anywhere; }
+.ctx-project-period-explanation { font-size:14px; line-height:1.6; color:#626262; margin:0 0 24px; text-wrap:pretty; }
 .ctx-project-cover { margin:0; min-width:0; }
 .ctx-project-cover img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:4px; }
 .ctx-project-cover figcaption { font-size:12px; color:#686868; margin-top:10px; line-height:1.5; }
