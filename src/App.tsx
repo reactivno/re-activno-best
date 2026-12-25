@@ -7,6 +7,7 @@ import { lazy, Suspense } from "react";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import HolidayGarland from "./components/HolidayGarland";
+import CookieConsent from "./components/CookieConsent";
 
 const SeoPage = lazy(() => import("./pages/SeoPage"));
 const ContextPage = lazy(() => import("./pages/ContextPage"));
@@ -47,6 +48,7 @@ const App = () => (
       <BrowserRouter>
         <SiteTheme>
         <HolidayGarland />
+        <CookieConsent />
         <Suspense fallback={<div className="min-h-screen bg-background" />}>
           <Routes>
             <Route path="/" element={<Index />} />

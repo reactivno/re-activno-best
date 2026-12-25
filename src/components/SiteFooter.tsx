@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import BitrixForm from './BitrixForm';
-import AcceptCookiePopup from 'accept-cookie-popup';
 
 const TelegramIcon = () => (
   <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -14,9 +13,6 @@ export default function SiteFooter({ removeDots = true }: { removeDots?: boolean
   const [modalOpen, setModalOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
 
-  new AcceptCookiePopup({
-    linkCookiePage: '/docs/cookie-policy.pdf'
-  });
   
   return (
     <>
@@ -36,6 +32,7 @@ export default function SiteFooter({ removeDots = true }: { removeDots?: boolean
             </div>
           </div>
           <div className="footer-links">
+            <button type="button" className="footer-link" onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}>Настройки cookies</button>
             <Link to="/seo" className="footer-link">Поисковая оптимизация (SEO)</Link>
             <Link to="/context" className="footer-link">Контекст</Link>
             <Link to="/development" className="footer-link">Разработка</Link>
