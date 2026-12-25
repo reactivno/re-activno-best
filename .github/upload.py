@@ -5,6 +5,7 @@ import os
 import uuid
 from ftplib import FTP, all_errors, error_perm
 from pathlib import Path
+from urllib.request import Request, urlopen
 
 # Keep the server's routing and crawler configuration until explicitly migrated.
 PROTECTED = {".htaccess", "robots.txt", "sitemap.xml"}
@@ -33,6 +34,31 @@ def assets(ftp, directory, index):
             upload(ftp, path)
 
 
+def compare_index(ftp):
+    remote = bytearray()
+    try:
+        ftp.retrbinary("RETR index.html", remote.extend)
+    except all_errors as exc:
+        print(f"::error::FTP RETR index.html failed ({type(exc).__name__})")
+        raise SystemExit(1) from None
+
+    request = Request("https://re-activno.ru/", headers={
+        "Cache-Control": "no-cache", "Accept-Encoding": "identity",
+    })
+    with urlopen(request, timeout=60) as response:
+        if (response.status != 200 or response.geturl() != request.full_url
+                or response.headers.get_content_type() != "text/html"
+                or response.headers.get("Content-Encoding", "identity") != "identity"):
+            raise SystemExit("::error::Expected uncompressed HTML from the site root")
+        live = response.read()
+
+    sizes = f"FTP {len(remote)} bytes, HTTPS {len(live)} bytes"
+    if remote != live:
+        print(f"::error::index.html differs from HTTPS ({sizes})")
+        raise SystemExit(1)
+    print(f"::notice::index.html matches HTTPS byte for byte ({sizes})")
+
+
 def main(mode):
     host, user, password = (os.environ[key] for key in
                             ("FTP_SERVER", "FTP_USERNAME", "FTP_PASSWORD"))
@@ -58,6 +84,7 @@ def main(mode):
             raise SystemExit(1) from None
         print("FTP login and directory listing succeeded")
         if mode != "deploy":
+            compare_index(ftp)
             return
 
         assets(ftp, index.parent, index)
