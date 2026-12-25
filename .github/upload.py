@@ -1,10 +1,9 @@
-"""Publish over explicit FTPS, starting in the account's login directory."""
+"""Publish over plain FTP, starting in the account's login directory."""
 
 import argparse
 import os
 import uuid
-import ssl
-from ftplib import FTP_TLS, all_errors, error_perm
+from ftplib import FTP, all_errors, error_perm
 from pathlib import Path
 
 # Keep the server's routing and crawler configuration until explicitly migrated.
@@ -43,14 +42,21 @@ def main(mode):
     if mode == "deploy" and (not index.is_file() or not index.stat().st_size):
         raise SystemExit("Missing or empty dist/index.html")
 
-    with FTP_TLS(context=ssl.create_default_context(), timeout=60) as ftp:
-        ftp.connect(host)
-        ftp.login(user, password)
-        ftp.prot_p()
-        if not ftp.pwd():
-            raise SystemExit("Cannot determine FTP login directory")
-        ftp.retrlines("LIST", lambda line: None)
-        print("FTPS login and directory listing succeeded")
+    with FTP(timeout=60) as ftp:
+        try:
+            stage = "connect"
+            ftp.connect(host, 21)
+            stage = "login"
+            ftp.login(user, password)
+            stage = "pwd"
+            if not ftp.pwd():
+                raise SystemExit("Cannot determine FTP login directory")
+            stage = "retrlines"
+            ftp.retrlines("LIST", lambda line: None)
+        except all_errors as exc:
+            print(f"::error::FTP {stage} failed ({type(exc).__name__})")
+            raise SystemExit(1) from None
+        print("FTP login and directory listing succeeded")
         if mode != "deploy":
             return
 
@@ -62,7 +68,7 @@ def main(mode):
             ftp.rename(temporary, index.name)
         except all_errors as exc:
             raise SystemExit(
-                "FTPS rename failed. Deployment stopped without direct overwrite. "
+                "FTP rename failed. Deployment stopped without direct overwrite. "
                 f"Check server rename support and temporary file {temporary}"
             ) from exc
 
@@ -70,10 +76,4 @@ def main(mode):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["check", "deploy"])
-    try:
-        main(parser.parse_args().mode)
-    except ssl.SSLCertVerificationError as exc:
-        raise SystemExit(
-            "Не удалось проверить сертификат FTPS. Если сертификат не подходит "
-            "для IP в FTP_SERVER, укажите FTP-хост из настроек хостинга."
-        ) from exc
+    main(parser.parse_args().mode)

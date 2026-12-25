@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Check FTPS without writing or publish the site
+        description: Check FTP without writing or publish the site
         type: choice
         required: true
         default: check
@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 jobs:
-  deploy:
+  ftp:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -37,7 +37,7 @@ jobs:
         run: npm test
       - if: inputs.mode == 'deploy'
         run: npm run build
-      - name: Check FTPS or publish dist
+      - name: Check FTP or publish dist
         env:
           MODE: ${{ inputs.mode }}
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
