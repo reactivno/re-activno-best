@@ -47,6 +47,8 @@ jobs:
       group: pr-pages
       queue: max
     environment: pr-previews
+    outputs:
+      link: ${{ steps.comment.outputs.link }}
     permissions:
       contents: write
       pages: write
@@ -74,7 +76,8 @@ jobs:
             jq -e --arg sha "$HEAD_SHA" '.state=="open" and .head.sha==$sha' <<<"$state" >/dev/null || exit 0
             test -s incoming/index.html
           fi
-          gh api "repos/$GITHUB_REPOSITORY/pages" | jq -e --arg site "$SITE/"             '.build_type == "workflow" and .html_url == $site and (.cname == null or .cname == "")' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/pages" | jq -e --arg site "$SITE/" \
+            '.build_type == "workflow" and .html_url == $site and (.cname == null or .cname == "")' >/dev/null
           gh auth setup-git
           git init -q -b preview-state snapshot
           cd snapshot
@@ -121,6 +124,7 @@ jobs:
           exit 1
 
       - name: Create or update preview comment
+        id: comment
         if: steps.deploy.outcome == 'success' && github.event.action != 'closed'
         uses: actions/github-script@v8
         with:
@@ -134,8 +138,53 @@ jobs:
             const comments = await github.paginate(github.rest.issues.listComments,
               {owner, repo, issue_number, per_page: 100});
             const old = comments.find(c => c.user.login === 'github-actions[bot]' && c.body.startsWith(marker));
+            let result;
             if (old) {
-              await github.rest.issues.updateComment({owner, repo, comment_id: old.id, body});
+              result = await github.rest.issues.updateComment({owner, repo, comment_id: old.id, body});
             } else {
-              await github.rest.issues.createComment({owner, repo, issue_number, body});
+              result = await github.rest.issues.createComment({owner, repo, issue_number, body});
             }
+
+            const link = result.data.body.match(/\[\*\*Открыть сайт с правками\*\*\]\(([^)]+)\)/)?.[1];
+            if (link !== url) throw new Error('Unexpected preview link in comment');
+            core.setOutput('link', link);
+
+  verify:
+    needs: publish
+    if: needs.publish.outputs.link != ''
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 5
+    steps:
+      - run: npm install --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+      - name: Open the bot comment link in Chrome
+        env:
+          LINK: ${{ needs.publish.outputs.link }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { chromium } from 'playwright-core';
+          const url = process.env.LINK;
+          assert.equal(url, process.env.SITE + '/pr-' + process.env.PR + '/');
+          const browser = await chromium.launch({channel: 'chrome'});
+          try {
+            const page = await browser.newPage();
+            await page.route('**/*', route => route.request().url().startsWith(url)
+              ? route.continue() : route.abort());
+            for (const path of ['', 'seo/water-treatment/']) {
+              const response = await page.goto(url + path, {waitUntil: 'domcontentloaded'});
+              assert.equal(response.status(), 200);
+              await page.locator('h1').first().waitFor();
+              assert.ok(await page.evaluate(() => [...document.styleSheets].some(s => s.href)));
+              if (!path) {
+                const image = page.locator('#cases img').first();
+                await image.scrollIntoViewIfNeeded();
+                await image.evaluate(img => img.decode());
+                assert.equal(await page.locator('.hr-all-cases').getAttribute('href'),
+                  new URL(url).pathname + 'cases');
+              }
+            }
+          } finally {
+            await browser.close();
+          }
+          JS
