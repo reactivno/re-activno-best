@@ -3,7 +3,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { lazy, Suspense } from "react";
+import { trackPageView } from "./lib/site-tracking";
+import { lazy, Suspense, useEffect } from "react";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import HolidayGarland from "./components/HolidayGarland";
@@ -36,7 +37,8 @@ const ContactsPage = lazy(() => import("./pages/ContactsPage"));
 const queryClient = new QueryClient();
 
 function SiteTheme({ children }: { children: React.ReactNode }) {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  useEffect(trackPageView, [pathname, search]);
   return <div className={pathname === "/" ? "site-theme" : "site-theme internal-redesign"}>{children}</div>;
 }
 
@@ -58,7 +60,7 @@ const App = () => (
             <Route path="/site-support" element={<SiteSupportPage />} />
             <Route path="/development" element={<DevelopmentPage />} />
             <Route path="/cases" element={<CasesPage />} />
-            <Route path="/thanks" element={<ThanksPage />} />
+            <Route path="/thanks/" element={<ThanksPage />} />
             <Route path="/articles" element={<ArticlesPage />} />
             <Route path="/seo/water-treatment" element={<SeoWaterTreatmentPage />} />
             <Route path="/seo/water-treatment/cases/:slug" element={<SeoWaterCasePage />} />

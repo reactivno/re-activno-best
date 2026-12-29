@@ -92,6 +92,18 @@ export function readChoice(purpose: Purpose): Choice | null {
   return globalPrivacyControl() ? "denied" : storedChoice(purpose);
 }
 
+// Only Metrika starts before the first answer. A refusal (including GPC)
+// takes precedence, even after the banner becomes eligible to reappear.
+export function allowsMetrika(): boolean {
+  const choice = readChoice("analytics");
+  if (choice !== null) return choice === "granted";
+  try {
+    return localStorage.getItem(LEGACY_KEY) !== "denied";
+  } catch {
+    return false;
+  }
+}
+
 export async function canTrack(purpose: Purpose): Promise<boolean> {
   const choice = readChoice(purpose);
   if (choice !== null) return choice === "granted";
