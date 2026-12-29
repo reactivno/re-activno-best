@@ -1,3 +1,4 @@
+import { trackGoal as track } from "@/lib/site-tracking";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import SiteHeader from "@/components/SiteHeader";
@@ -21,19 +22,6 @@ const navAnchors = [
 ];
 
 /* ─── Analytics ─── */
-
-type YmFn = (id: number, action: string, goal?: string, params?: Record<string, unknown>) => void;
-
-function track(goal: string, params?: Record<string, unknown>) {
-  const ym = (window as unknown as { ym?: YmFn }).ym;
-  if (typeof ym === "function") {
-    try {
-      ym(86254223, "reachGoal", goal, params);
-    } catch {
-      /* noop */
-    }
-  }
-}
 
 function collectUtm() {
   const p = new URLSearchParams(window.location.search);

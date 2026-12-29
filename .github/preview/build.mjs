@@ -24,7 +24,14 @@ await build({
         .replace(/href=(["'])\/(?=seo\/|["'])/g, "href=$1" + base);
     },
     transformIndexHtml() {
-      return [{ tag: "meta", attrs: { name: "robots", content: "noindex,nofollow" } }];
+      return [
+        { tag: "meta", attrs: { name: "robots", content: "noindex,nofollow" } },
+        // Never load live CRM forms or tracking scripts from a public preview.
+        { tag: "meta", injectTo: "head-prepend", attrs: {
+          "http-equiv": "Content-Security-Policy",
+          content: "script-src 'self' 'unsafe-inline'; form-action 'none'; frame-src 'none'",
+        } },
+      ];
     },
   }],
 });
