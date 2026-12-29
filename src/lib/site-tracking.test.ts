@@ -73,6 +73,21 @@ it("counts navigation before consent and keeps the previous URL across consent",
   ]);
 });
 
+it("queues only one automatic view when consent arrives before tag.js", async () => {
+  vi.stubGlobal("ym", undefined);
+  const { trackPageView, syncSiteTracking } = await import("./site-tracking");
+  const { saveChoices } = await import("./consent");
+  trackPageView();
+  saveChoices({ analytics: "granted" });
+  await syncSiteTracking();
+  const queue = (window as Window & { ym: { a: unknown[][] } }).ym.a;
+  expect(queue).toEqual([
+    [86254223, "init", expect.objectContaining({ defer: false, webvisor: false, clickmap: false })],
+    [86254223, "destruct"],
+    [86254223, "init", expect.objectContaining({ defer: true, webvisor: true, clickmap: true })],
+  ]);
+});
+
 it.each(["denied", "legacy", "GPC", "preview"])("blocks views and goals for %s", async reason => {
   if (reason === "denied") localStorage.cookie_consent_analytics = JSON.stringify({ choice: "denied", at: 1 });
   if (reason === "legacy") localStorage.cookie_consent = "denied";
