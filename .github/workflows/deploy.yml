@@ -11,6 +11,11 @@ on:
           - check
           - deploy
 
+      projects_redirect:
+        description: Add the /projects/ to /cases 301 to the existing .htaccess (deploy only)
+        type: boolean
+        default: false
+
 concurrency:
   group: re-activno-production
   cancel-in-progress: false
@@ -39,6 +44,7 @@ jobs:
         run: npm run build
       - name: Check FTP or publish dist
         env:
+          PROJECTS_REDIRECT: ${{ inputs.projects_redirect }}
           MODE: ${{ inputs.mode }}
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
