@@ -3,6 +3,8 @@
 import argparse
 import os
 import uuid
+from http.client import HTTPSConnection
+from io import BytesIO
 from ftplib import FTP, all_errors, error_perm
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -67,6 +69,46 @@ def compare_index(ftp):
     print(f"::notice::index.html matches HTTPS byte for byte ({sizes})")
 
 
+def read_config(ftp, name=".htaccess"):
+    data = bytearray()
+    ftp.retrbinary("RETR " + name, data.extend)
+    return bytes(data)
+
+
+def replace_config(ftp, expected, updated):
+    temp = ".htaccess." + uuid.uuid4().hex
+    ftp.storbinary("STOR " + temp, BytesIO(updated))
+    if read_config(ftp, temp) != updated or read_config(ftp) != expected:
+        raise RuntimeError("Configuration changed or upload incomplete, rename cancelled")
+    ftp.rename(temp, ".htaccess")
+
+
+def install_projects_redirect(ftp):
+    original = read_config(ftp)
+    if not original.strip():
+        raise RuntimeError("Expected an existing .htaccess")
+    rule = b"RewriteEngine On\nRewriteRule ^projects/?$ https://re-activno.ru/cases [R=301,L]\n"
+    if rule.splitlines()[1] in original.splitlines():
+        return
+    updated = rule + original
+    replace_config(ftp, original, updated)
+    try:
+        # Check the first response without following redirects or running analytics.
+        for path, status in [("/projects/", 301), ("/cases", 200)]:
+            conn = HTTPSConnection("re-activno.ru", timeout=30)
+            try:
+                conn.request("GET", path, headers={"Cache-Control": "no-cache"})
+                response = conn.getresponse()
+                if response.status != status or (status == 301 and
+                        response.getheader("Location") != "https://re-activno.ru/cases"):
+                    raise RuntimeError(f"Unexpected response for {path}: {response.status}")
+            finally:
+                conn.close()
+    except Exception:
+        replace_config(ftp, updated, original)
+        raise
+
+
 def main(mode):
     host, user, password = (os.environ[key] for key in
                             ("FTP_SERVER", "FTP_USERNAME", "FTP_PASSWORD"))
@@ -98,6 +140,8 @@ def main(mode):
             return
 
         assets(ftp, index.parent, index)
+        if os.environ.get("PROJECTS_REDIRECT") == "true":
+            install_projects_redirect(ftp)
         temporary = f".index-{uuid.uuid4().hex}.tmp"
         with index.open("rb") as stream:
             ftp.storbinary("STOR " + temporary, stream)

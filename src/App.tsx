@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { trackPageView } from "./lib/site-tracking";
 import { lazy, Suspense, useEffect } from "react";
 import Index from "./pages/Index";
@@ -36,6 +36,11 @@ const ContactsPage = lazy(() => import("./pages/ContactsPage"));
 
 const queryClient = new QueryClient();
 
+function ProjectsRedirect() {
+  const { search, hash } = useLocation();
+  return <Navigate replace to={{ pathname: "/cases", search, hash }} />;
+}
+
 function SiteTheme({ children }: { children: React.ReactNode }) {
   const { pathname, search } = useLocation();
   useEffect(trackPageView, [pathname, search]);
@@ -59,6 +64,7 @@ const App = () => (
             <Route path="/context/cases/:slug" element={<ContextProjectCasePage />} />
             <Route path="/site-support" element={<SiteSupportPage />} />
             <Route path="/development" element={<DevelopmentPage />} />
+            <Route path="/projects" caseSensitive element={<ProjectsRedirect />} />
             <Route path="/cases" element={<CasesPage />} />
             <Route path="/thanks/" element={<ThanksPage />} />
             <Route path="/articles" element={<ArticlesPage />} />
