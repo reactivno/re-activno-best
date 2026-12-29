@@ -26,33 +26,48 @@ export function installAvito() {
 
 const counterId = Number(document.querySelector<HTMLMetaElement>('meta[name="yandex-metrika-id"]')?.content);
 let lastView: string | undefined;
+let detailedAnalytics: boolean | undefined;
 
 function metrikaEnabled() {
   return ["re-activno.ru", "www.re-activno.ru"].includes(location.hostname)
     && counterId > 0 && allowsMetrika();
 }
 
-export function trackPageView() {
-  if (!metrikaEnabled()) return;
-  // Section anchors are not new pages.
-  const url = location.origin + location.pathname + location.search;
-  if (url === lastView) return;
+function loadMetrika() {
   const w = window as TrackingWindow;
-  const previous = lastView;
-  lastView = url;
-  if (previous) {
-    w.ym?.(counterId, "hit", url, { referer: previous });
-    return;
-  }
-
-  // init sends the first hit. Queue menu transitions even while tag.js loads.
   const ym = w.ym || (w.ym = Object.assign((...args: unknown[]) => { ym.a!.push(args); }, { a: [] as unknown[][], l: Date.now() }));
   const script = document.createElement("script");
   script.async = true;
   script.id = "site-metrika-code";
   script.src = "https://mc.yandex.ru/metrika/tag.js";
   document.head.appendChild(script);
-  ym(counterId, "init", { webvisor: true, clickmap: true, referrer: document.referrer, url, accurateTrackBounce: true, trackLinks: true });
+  return ym;
+}
+
+export function trackPageView() {
+  if (!metrikaEnabled()) return;
+  // Section anchors are not new pages.
+  const url = location.origin + location.pathname + location.search;
+  const detailed = readChoice("analytics") === "granted";
+  const ym = lastView ? (window as TrackingWindow).ym : loadMetrika();
+  if (!ym) return;
+
+  if (detailedAnalytics !== detailed) {
+    // Only the first init sends a view. Changing consent must preserve SPA history.
+    if (lastView) ym(counterId, "destruct");
+    ym(counterId, "init", {
+      url,
+      referrer: document.referrer,
+      defer: !!lastView,
+      webvisor: detailed,
+      clickmap: detailed,
+      accurateTrackBounce: detailed,
+      trackLinks: detailed,
+    });
+    detailedAnalytics = detailed;
+  }
+  if (lastView && url !== lastView) ym(counterId, "hit", url, { referer: lastView });
+  lastView = url;
 }
 
 export function trackGoal(goal: string, params?: Record<string, unknown>) {

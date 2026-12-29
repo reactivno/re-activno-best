@@ -3,7 +3,7 @@ import { needsAnswer, onConsentChange, saveChoices } from "@/lib/consent";
 import { syncSiteTracking } from "@/lib/site-tracking";
 import "./CookieConsent.css";
 
-const NOTICE_VERSION = "cookies-metrika-3";
+const NOTICE_VERSION = "cookies-metrika-4";
 
 export default function CookieConsent() {
   const [open, setOpen] = useState(false);
@@ -39,7 +39,7 @@ export default function CookieConsent() {
   return <section className="site-cookie-panel" aria-label="Согласие на cookies">
     <button className="site-cookie-close" type="button" aria-label="Закрыть уведомление cookies" onClick={() => setOpen(false)}>×</button>
     <h2>Cookies</h2>
-    <p>Яндекс Метрика учитывает посещения с открытия сайта, если вы не отказались от аналитики. «Хорошо» разрешает также рекламное отслеживание Авито. «Не разрешать» отключает оба счётчика.</p>
+    <p>Яндекс Метрика учитывает посещения с открытия сайта, если вы не отказались от аналитики. «Хорошо» разрешает запись сеансов Вебвизором, карту кликов и рекламное отслеживание Авито. «Не разрешать» отключает оба счётчика.</p>
     <p><a href="/tracking-policy.html" target="_blank" rel="noopener noreferrer">Подробнее об использовании данных</a></p>
     {gpc && <p>Сигнал конфиденциальности вашего браузера отключает отслеживание.</p>}
     <div className="site-cookie-actions">
